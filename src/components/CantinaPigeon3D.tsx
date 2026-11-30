@@ -132,6 +132,42 @@ function buildPlayableAudioUrl(base64: string, mimeType = ''): string {
   return URL.createObjectURL(new Blob([wavBuffer], { type: 'audio/wav' }));
 }
 
+// Convert base64 audio (MP3, WAV, or raw 24kHz PCM) into an ArrayBuffer for Web Audio decodeAudioData
+function base64ToPlayableBuffer(base64: string, mimeType = ''): ArrayBuffer {
+  const binary = atob(base64);
+  const len = binary.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  const hasRiffHeader = len >= 4 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46;
+  if (mimeType.includes('mpeg') || mimeType.includes('mp3') || hasRiffHeader) {
+    return bytes.buffer.slice(0);
+  }
+  const rateMatch = /rate=(\d+)/i.exec(mimeType);
+  const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+  const wavBuffer = new ArrayBuffer(44 + len);
+  const view = new DataView(wavBuffer);
+  const writeStr = (offset: number, str: string) => {
+    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+  };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + len, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, len, true);
+  new Uint8Array(wavBuffer, 44).set(bytes);
+  return wavBuffer;
+}
+
 // Expressive, clearly audible Cantina Pigeon formant-chatter via unlocked shared AudioContext
 function playPigeonSyllable(pitchSeed = 0) {
   try {
@@ -178,6 +214,11 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const audioElRef = useRef<HTMLAudioElement | null>(null);
+  const audioSourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const analyserDataRef = useRef<Uint8Array<ArrayBuffer> | null>(null);
+  const ttsCacheRef = useRef<Map<string, Promise<{ audioBase64: string; mimeType?: string } | null>>>(new Map());
+  const sceneDurationMsRef = useRef<number>(4500);
   const moodRef = useRef<PigeonMood>(mood);
   const speakingRef = useRef<boolean>(false);
   const playingRef = useRef<boolean>(true);
@@ -193,6 +234,8 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
   const [wideMode, setWideMode] = useState(false);
   const [audioSourceLabel, setAudioSourceLabel] = useState<string>('');
   const [noPersianVoiceHint, setNoPersianVoiceHint] = useState(false);
+  const [audioBlocked, setAudioBlocked] = useState(false);
+  const [replayNonce, setReplayNonce] = useState(0);
   const [resetTick, setResetTick] = useState(0);
 
   const activeScene = scenes[sceneIdx] || null;
@@ -237,6 +280,17 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
 
   // Stop all audio helper
   const stopAllAudio = () => {
+    if (audioSourceRef.current) {
+      try {
+        audioSourceRef.current.onended = null;
+        audioSourceRef.current.stop();
+        audioSourceRef.current.disconnect();
+      } catch {
+        // ignore if already stopped
+      }
+      audioSourceRef.current = null;
+    }
+    analyserRef.current = null;
     if (audioElRef.current) {
       audioElRef.current.pause();
       audioElRef.current = null;
@@ -245,6 +299,45 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
       window.speechSynthesis.cancel();
     }
     setIsSpeaking(false);
+  };
+
+  // Cached TTS fetcher so adjacent scenes preload with zero silence gap
+  const fetchSceneTtsCached = (speechText: string) => {
+    const cleanText = speechText.trim().slice(0, 700);
+    const cacheKey = `${lang}:${cleanText}`;
+    const existing = ttsCacheRef.current.get(cacheKey);
+    if (existing) return existing;
+
+    const promise = (async () => {
+      try {
+        const ttsResp = await fetch('/api/ai/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: cleanText,
+            voiceName: 'Puck',
+            style:
+              lang === 'fa'
+                ? 'با لحن پرانرژی، بامزه، سریع و کاراکتر میم کبوتر کانتینا بخوان'
+                : 'Read in an energetic, quirky, slightly comedic animated Cantina Pigeon meme character voice',
+          }),
+        });
+        if (!ttsResp.ok) return null;
+        const ttsData = await ttsResp.json();
+        if (ttsData?.audioBase64) {
+          return { audioBase64: ttsData.audioBase64 as string, mimeType: ttsData.mimeType as string | undefined };
+        }
+      } catch {
+        // ignore
+      }
+      return null;
+    })();
+
+    ttsCacheRef.current.set(cacheKey, promise);
+    promise.then((res) => {
+      if (!res) ttsCacheRef.current.delete(cacheKey);
+    });
+    return promise;
   };
 
   // Video Timeline + Multi-Layer Audio Driver (1. /api/ai/tts -> 2. Native OS Voice -> 3. Pigeon Chirp Cadence)
@@ -263,11 +356,18 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
     let cancelled = false;
     burstRef.current = 0.9;
     setActiveWordIdx(0);
+    setAudioBlocked(false);
 
     const sceneWords = current.speechText.trim().split(/\s+/);
     const wordCount = Math.max(1, sceneWords.length);
     const msPerWord = 310;
     const estimatedMs = Math.max(4200, wordCount * msPerWord);
+    sceneDurationMsRef.current = estimatedMs;
+
+    // Prefetch next scene TTS in the background while current scene plays
+    if (!isMuted && sceneIdx + 1 < scenes.length && scenes[sceneIdx + 1]?.speechText) {
+      void fetchSceneTtsCached(scenes[sceneIdx + 1].speechText);
+    }
 
     let advanced = false;
     const goNext = () => {
@@ -284,22 +384,23 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
       }
     };
 
-    const startTime = Date.now();
+    let timelineStart = Date.now();
     let lastChirpWord = -1;
     let useChirpFallback = false;
 
     const progressTimer = window.setInterval(() => {
       if (cancelled) return;
-      const elapsed = Date.now() - startTime;
-      const pct = Math.min(100, (elapsed / estimatedMs) * 100);
+      const totalMs = Math.max(1500, sceneDurationMsRef.current);
+      const elapsed = Date.now() - timelineStart;
+      const pct = Math.min(100, (elapsed / totalMs) * 100);
       setSceneProgress(pct);
-      const wIdx = Math.min(wordCount - 1, Math.floor((elapsed / estimatedMs) * wordCount));
+      const wIdx = Math.min(wordCount - 1, Math.floor((elapsed / totalMs) * wordCount));
       setActiveWordIdx(wIdx);
       if (useChirpFallback && !isMuted && wIdx !== lastChirpWord) {
         lastChirpWord = wIdx;
         playPigeonSyllable(wIdx + sceneIdx * 7);
       }
-    }, 85);
+    }, 80);
 
     let fallbackTimeout: number | undefined;
 
@@ -311,29 +412,75 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
         return;
       }
 
-      // Layer 1: Try backend /api/ai/tts (Gemini TTS with Cantina Pigeon Puck voice)
+      setAudioSourceLabel(lang === 'fa' ? 'در حال آماده‌سازی صدا...' : 'Loading Voice...');
+
+      // Layer 1: Try backend /api/ai/tts (Cloudflare Worker / Gemini TTS) via unlocked shared AudioContext
       try {
-        const ttsResp = await fetch('/api/ai/tts', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            text: current.speechText,
-            voiceName: 'Puck',
-            style:
-              lang === 'fa'
-                ? 'Ø¨Ø§ Ù„Ø­Ù† Ù¾Ø±Ø§Ù†Ø±Ú˜ÛŒØŒ Ø¨Ø§Ù…Ø²Ù‡ØŒ Ø³Ø±ÛŒØ¹ Ùˆ Ú©Ø§Ø±Ø§Ú©ØªØ± Ù…ÛŒÙ… Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§ Ø¨Ø®ÙˆØ§Ù†'
-                : 'Read in an energetic, quirky, slightly comedic animated Cantina Pigeon meme character voice',
-          }),
-        });
-        if (!cancelled && ttsResp.ok) {
-          const ttsData = await ttsResp.json();
-          if (ttsData?.audioBase64) {
+        const ttsData = await fetchSceneTtsCached(current.speechText);
+        if (!cancelled && ttsData?.audioBase64) {
+          const ctx = getSharedAudioContext();
+          if (ctx) {
+            try {
+              if (ctx.state === 'suspended') {
+                await ctx.resume();
+              }
+              const arrBuf = base64ToPlayableBuffer(ttsData.audioBase64, ttsData.mimeType);
+              const decoded = await ctx.decodeAudioData(arrBuf);
+              if (cancelled) return;
+
+              if (ctx.state === 'suspended') {
+                setAudioBlocked(true);
+              }
+
+              const source = ctx.createBufferSource();
+              const analyser = ctx.createAnalyser();
+              analyser.fftSize = 256;
+              const gain = ctx.createGain();
+              gain.gain.value = 1.15;
+
+              const rate = 1.04;
+              source.buffer = decoded;
+              source.playbackRate.value = rate;
+              source.connect(analyser);
+              analyser.connect(gain);
+              gain.connect(ctx.destination);
+
+              audioSourceRef.current = source;
+              analyserRef.current = analyser;
+              analyserDataRef.current = new Uint8Array(analyser.frequencyBinCount);
+
+              const actualMs = Math.max(1800, (decoded.duration / rate) * 1000);
+              sceneDurationMsRef.current = actualMs;
+              timelineStart = Date.now();
+
+              setAudioSourceLabel(lang === 'fa' ? 'صدای کبوتر کانتینا (AI)' : 'Cantina Pigeon AI Voice');
+              setIsSpeaking(true);
+
+              source.onended = () => {
+                if (!cancelled) goNext();
+              };
+              source.start(0);
+              fallbackTimeout = window.setTimeout(goNext, actualMs + 1200);
+              return;
+            } catch {
+              // Fall through to HTMLAudioElement below
+            }
+          }
+
+          // Layer 1b: HTMLAudioElement fallback
+          if (!cancelled) {
             const wavUrl = buildPlayableAudioUrl(ttsData.audioBase64, ttsData.mimeType);
             const audio = new Audio(wavUrl);
-            audio.playbackRate = 1.06;
+            audio.playbackRate = 1.04;
             audioElRef.current = audio;
-            setAudioSourceLabel(lang === 'fa' ? 'ØµØ¯Ø§ÛŒ Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§ (AI)' : 'Cantina Pigeon AI Voice');
+            setAudioSourceLabel(lang === 'fa' ? 'صدای کبوتر کانتینا (AI)' : 'Cantina Pigeon AI Voice');
             setIsSpeaking(true);
+            audio.onloadedmetadata = () => {
+              if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                sceneDurationMsRef.current = (audio.duration / 1.04) * 1000;
+                timelineStart = Date.now();
+              }
+            };
             audio.onended = () => {
               URL.revokeObjectURL(wavUrl);
               goNext();
@@ -343,8 +490,13 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
               useChirpFallback = true;
               fallbackTimeout = window.setTimeout(goNext, estimatedMs);
             };
-            await audio.play();
-            return;
+            try {
+              await audio.play();
+              return;
+            } catch {
+              setAudioBlocked(true);
+              URL.revokeObjectURL(wavUrl);
+            }
           }
         }
       } catch {
@@ -417,7 +569,7 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
       if (fallbackTimeout) window.clearTimeout(fallbackTimeout);
       stopAllAudio();
     };
-  }, [videoPlaying, sceneIdx, isMuted, lang, scenes]);
+  }, [videoPlaying, sceneIdx, isMuted, lang, scenes, replayNonce]);
 
   // Three.js Warm Cantina Cafe 3D Scene
   useEffect(() => {
@@ -689,8 +841,21 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
         }
 
         if (speaking) {
-          const chatter = (Math.sin(t * 26) * 0.5 + 0.5) * 0.46 + (Math.sin(t * 16) * 0.5 + 0.5) * 0.18;
-          lowerBeakPivot.rotation.x = chatter;
+          let audioAmp = 0;
+          if (analyserRef.current && analyserDataRef.current) {
+            analyserRef.current.getByteTimeDomainData(analyserDataRef.current);
+            let sum = 0;
+            const buf = analyserDataRef.current;
+            for (let i = 0; i < buf.length; i++) {
+              const v = (buf[i] - 128) / 128;
+              sum += v * v;
+            }
+            const rms = Math.sqrt(sum / buf.length);
+            audioAmp = Math.min(1, rms * 5.2);
+          }
+          const synthChatter = (Math.sin(t * 26) * 0.5 + 0.5) * 0.42 + (Math.sin(t * 16) * 0.5 + 0.5) * 0.16;
+          const targetBeak = analyserRef.current ? Math.max(0.04, audioAmp * 0.72) : synthChatter;
+          lowerBeakPivot.rotation.x = THREE.MathUtils.lerp(lowerBeakPivot.rotation.x, targetBeak, 0.35);
         } else {
           lowerBeakPivot.rotation.x = THREE.MathUtils.lerp(lowerBeakPivot.rotation.x, 0.02, 0.2);
         }
@@ -824,6 +989,7 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
             type="button"
             onClick={() => {
               unlockPigeonAudio();
+              setAudioBlocked(false);
               if (sceneIdx === scenes.length - 1 && sceneProgress >= 99) {
                 setSceneIdx(0);
                 setSceneProgress(0);
@@ -831,9 +997,25 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
               setVideoPlaying(true);
             }}
             className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-amber-500/90 hover:bg-amber-400 text-slate-950 flex items-center justify-center shadow-2xl backdrop-blur-sm transition-transform hover:scale-110 cursor-pointer z-20"
-            title={lang === 'fa' ? 'Ù¾Ø®Ø´ ÙˆÛŒØ¯ÛŒÙˆ' : 'Play Video'}
+            title={lang === 'fa' ? 'پخش ویدیو' : 'Play Video'}
           >
             <Play className="w-7 h-7 fill-current ml-0.5" />
+          </button>
+        )}
+
+        {/* Explicit Tap-to-Unblock Audio Overlay if browser autoplay blocked async playback */}
+        {videoPlaying && audioBlocked && !isMuted && (
+          <button
+            type="button"
+            onClick={() => {
+              unlockPigeonAudio();
+              setAudioBlocked(false);
+              setReplayNonce((n) => n + 1);
+            }}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shadow-2xl animate-bounce cursor-pointer"
+          >
+            <Volume2 className="w-4 h-4" />
+            <span>{lang === 'fa' ? 'برای شنیدن صدای کبوتر کلیک کنید' : 'Tap to Enable Pigeon Voice'}</span>
           </button>
         )}
 
