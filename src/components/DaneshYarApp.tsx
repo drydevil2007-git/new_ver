@@ -1,4 +1,5 @@
 'use client';
+import '@/lib/apiBridge';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
