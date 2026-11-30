@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React from 'react';
 
 interface ErrorBoundaryState {
@@ -38,9 +38,9 @@ export class ErrorBoundary extends React.Component<
             <div className="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto text-xl font-black">
               !
             </div>
-            <h2 className="text-lg font-extrabold">Ø®Ø·Ø§ Ø¯Ø± Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ø±Ø§Ø¨Ø· Ú©Ø§Ø±Ø¨Ø±ÛŒ</h2>
+            <h2 className="text-lg font-extrabold">خطا در بارگذاری رابط کاربری</h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Ù…Ù…Ú©Ù† Ø§Ø³Øª Ù†Ø³Ø®Ù‡ Ú©Ø´â€ŒØ´Ø¯Ù‡ Ù…Ø±ÙˆØ±Ú¯Ø± Ù‚Ø¯ÛŒÙ…ÛŒ Ø¨Ø§Ø´Ø¯ ÛŒØ§ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ù…ÙˆÙ‚Øª Ù†ÛŒØ§Ø² Ø¨Ù‡ Ø¨Ø§Ø²Ù†Ø´Ø§Ù†ÛŒ Ø¯Ø§Ø´ØªÙ‡ Ø¨Ø§Ø´Ù†Ø¯.
+              ممکن است نسخه کش‌شده مرورگر قدیمی باشد یا داده‌های موقت نیاز به بازنشانی داشته باشند.
             </p>
             {this.state.errorMessage && (
               <div
@@ -56,7 +56,7 @@ export class ErrorBoundary extends React.Component<
                 onClick={() => window.location.reload()}
                 className="flex-1 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold cursor-pointer"
               >
-                Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ù…Ø¬Ø¯Ø¯ ØµÙØ­Ù‡
+                بارگذاری مجدد صفحه
               </button>
               <button
                 type="button"
@@ -70,7 +70,7 @@ export class ErrorBoundary extends React.Component<
                 }}
                 className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
-                Ù¾Ø§Ú©Ø³Ø§Ø²ÛŒ Ú©Ø´ Ùˆ Ø´Ø±ÙˆØ¹ Ù…Ø¬Ø¯Ø¯
+                پاکسازی کش و شروع مجدد
               </button>
             </div>
           </div>
@@ -81,4 +81,3 @@ export class ErrorBoundary extends React.Component<
     return this.props.children;
   }
 }
-

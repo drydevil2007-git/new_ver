@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
@@ -34,12 +34,12 @@ const GLOBAL_LIBRARY_RESOURCES: ScientificResourceItem[] = [
   {
     id: 'lib-1',
     type: 'book',
-    titleFa: 'Ù…Ø¨Ø§Ù†ÛŒ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ (Ø³Ø§Ø¯ÛŒÚ©Ùˆ Ùˆ Ø§Ù„Ú©Ø³Ø§Ù†Ø¯Ø±)',
+    titleFa: 'مبانی مدارهای الکتریکی (سادیکو و الکساندر)',
     titleEn: 'Fundamentals of Electric Circuits (Alexander & Sadiku)',
     authors: 'Charles K. Alexander, Matthew N. O. Sadiku',
-    editionOrJournal: 'ÙˆÛŒØ±Ø§ÛŒØ´ Û·Ø§Ù… (7th Edition)',
+    editionOrJournal: 'ویرایش ۷ام (7th Edition)',
     year: '2021',
-    summaryFa: 'ØªÚ©Ø³Øªâ€ŒØ¨ÙˆÚ© Ø´Ù…Ø§Ø±Ù‡ ÛŒÚ© Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Ø¯Ø± Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡â€ŒÙ‡Ø§ÛŒ Ø§ÛŒØ±Ø§Ù† Ùˆ Ø¬Ù‡Ø§Ù†Ø› ØªØ­Ù„ÛŒÙ„ Ú¯Ø±Ù‡ Ùˆ Ù…Ø´ØŒ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ RLC Ùˆ ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³.',
+    summaryFa: 'تکست‌بوک شماره یک مدارهای الکتریکی در دانشگاه‌های ایران و جهان؛ تحلیل گره و مش، مدارهای RLC و تبدیل لاپلاس.',
     summaryEn: 'Definitive circuit theory textbook covering complete nodal/mesh and RLC transient analysis.',
     downloadUrl: 'https://libgen.rs/search.php?req=Fundamentals+of+Electric+Circuits+Alexander+Sadiku',
     platform: 'LibGen',
@@ -48,12 +48,12 @@ const GLOBAL_LIBRARY_RESOURCES: ScientificResourceItem[] = [
   {
     id: 'lib-2',
     type: 'book',
-    titleFa: 'Ø³ÛŒÚ¯Ù†Ø§Ù„â€ŒÙ‡Ø§ Ùˆ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ (Ø¢Ù„Ù† ÙˆÛŒ. Ø§ÙˆÙ¾Ù†Ù‡Ø§ÛŒÙ…)',
+    titleFa: 'سیگنال‌ها و سیستم‌ها (آلن وی. اوپنهایم)',
     titleEn: 'Signals and Systems (Alan V. Oppenheim & Alan S. Willsky)',
     authors: 'Alan V. Oppenheim, Alan S. Willsky',
-    editionOrJournal: 'ÙˆÛŒØ±Ø§ÛŒØ´ Û²Ø§Ù… (Prentice Hall)',
+    editionOrJournal: 'ویرایش ۲ام (Prentice Hall)',
     year: '1997',
-    summaryFa: 'Ú©ØªØ§Ø¨ Ù…Ø±Ø¬Ø¹ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ MITØŒ Ø´Ø±ÛŒÙ Ùˆ ØªÙ‡Ø±Ø§Ù† Ø¨Ø±Ø§ÛŒ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ LTIØŒ Ú©Ø§Ù†ÙˆÙ„ÙˆØ´Ù†ØŒ ÙÙˆØ±ÛŒÙ‡ Ùˆ Ù„Ø§Ù¾Ù„Ø§Ø³.',
+    summaryFa: 'کتاب مرجع دانشگاه MIT، شریف و تهران برای سیستم‌های LTI، کانولوشن، فوریه و لاپلاس.',
     summaryEn: 'Standard university textbook for continuous and discrete LTI systems, convolution, and Fourier/Z transforms.',
     downloadUrl: 'https://libgen.rs/search.php?req=Signals+and+Systems+Oppenheim+Willsky',
     platform: 'LibGen',
@@ -62,12 +62,12 @@ const GLOBAL_LIBRARY_RESOURCES: ScientificResourceItem[] = [
   {
     id: 'lib-3',
     type: 'book',
-    titleFa: 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ú©Ù†ØªØ±Ù„ Ù…Ø¯Ø±Ù† (Ú©Ø§ØªØ³ÙˆÙ‡ÛŒÚ©Ùˆ Ø§ÙˆÚ¯Ø§ØªØ§)',
+    titleFa: 'مهندسی کنترل مدرن (کاتسوهیکو اوگاتا)',
     titleEn: 'Modern Control Engineering (Katsuhiko Ogata)',
     authors: 'Katsuhiko Ogata',
-    editionOrJournal: 'ÙˆÛŒØ±Ø§ÛŒØ´ ÛµØ§Ù… (Pearson)',
+    editionOrJournal: 'ویرایش ۵ام (Pearson)',
     year: '2010',
-    summaryFa: 'Ú©ØªØ§Ø¨ Ø¬Ø§Ù…Ø¹ Ú©Ù†ØªØ±Ù„ Ø®Ø·ÛŒØ› Ù…Ú©Ø§Ù† Ø±ÛŒØ´Ù‡â€ŒÙ‡Ø§ (Root Locus)ØŒ Ù†Ù…ÙˆØ¯Ø§Ø± Ø¨ÙˆØ¯ØŒ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ù†Ø§ÛŒÚ©ÙˆÛŒØ³Øª Ùˆ ÙØ¶Ø§ÛŒ Ø­Ø§Ù„Øª.',
+    summaryFa: 'کتاب جامع کنترل خطی؛ مکان ریشه‌ها (Root Locus)، نمودار بود، پایداری نایکویست و فضای حالت.',
     summaryEn: 'Comprehensive guide covering classical feedback, Bode/Nyquist stability criteria, and modern state-space control.',
     downloadUrl: 'https://libgen.rs/search.php?req=Modern+Control+Engineering+Ogata',
     platform: 'LibGen',
@@ -76,12 +76,12 @@ const GLOBAL_LIBRARY_RESOURCES: ScientificResourceItem[] = [
   {
     id: 'lib-4',
     type: 'book',
-    titleFa: 'Ù…Ù‚Ø¯Ù…Ù‡â€ŒØ§ÛŒ Ø¨Ø± Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§ (CLRS)',
+    titleFa: 'مقدمه‌ای بر الگوریتم‌ها (CLRS)',
     titleEn: 'Introduction to Algorithms (Cormen, Leiserson, Rivest, Stein)',
     authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein',
-    editionOrJournal: 'ÙˆÛŒØ±Ø§ÛŒØ´ Û´Ø§Ù… (MIT Press)',
+    editionOrJournal: 'ویرایش ۴ام (MIT Press)',
     year: '2022',
-    summaryFa: 'Ù…Ø¹ØªØ¨Ø±ØªØ±ÛŒÙ† Ù…Ø±Ø¬Ø¹ Ø¬Ù‡Ø§Ù†ÛŒ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§Ø› Ù¾ÛŒÚ†ÛŒØ¯Ú¯ÛŒ Ø²Ù…Ø§Ù†ÛŒØŒ Ø¯Ø±Ø®Øªâ€ŒÙ‡Ø§ØŒ Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒÙ†ÙˆÛŒØ³ÛŒ Ù¾ÙˆÛŒØ§ Ùˆ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§ÛŒ Ú¯Ø±Ø§Ù.',
+    summaryFa: 'معتبرترین مرجع جهانی الگوریتم‌ها؛ پیچیدگی زمانی، درخت‌ها، برنامه‌نویسی پویا و الگوریتم‌های گراف.',
     summaryEn: 'The international standard textbook on algorithmic design, dynamic programming, and graph theory.',
     downloadUrl: 'https://libgen.rs/search.php?req=Introduction+to+Algorithms+Cormen+Leiserson+Rivest+Stein',
     platform: 'LibGen',
@@ -90,12 +90,12 @@ const GLOBAL_LIBRARY_RESOURCES: ScientificResourceItem[] = [
   {
     id: 'lib-5',
     type: 'book',
-    titleFa: 'Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ: Ø±ÙˆÛŒÚ©Ø±Ø¯ÛŒ Ù…Ø¯Ø±Ù† (AIMA)',
+    titleFa: 'هوش مصنوعی: رویکردی مدرن (AIMA)',
     titleEn: 'Artificial Intelligence: A Modern Approach (Russell & Norvig)',
     authors: 'Stuart Russell, Peter Norvig',
-    editionOrJournal: 'ÙˆÛŒØ±Ø§ÛŒØ´ Û´Ø§Ù… (Pearson)',
+    editionOrJournal: 'ویرایش ۴ام (Pearson)',
     year: '2020',
-    summaryFa: 'Ú©ØªØ§Ø¨ Ù…Ø±Ø¬Ø¹ Ø´Ù…Ø§Ø±Ù‡ ÛŒÚ© Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡â€ŒÙ‡Ø§ÛŒ Ø¬Ù‡Ø§Ù† Ø¯Ø± Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒØ› Ø¹Ø§Ù…Ù„â€ŒÙ‡Ø§ÛŒ Ù‡ÙˆØ´Ù…Ù†Ø¯ØŒ ÛŒØ§Ø¯Ú¯ÛŒØ±ÛŒ Ø¹Ù…ÛŒÙ‚ Ùˆ Ù…Ù†Ø·Ù‚.',
+    summaryFa: 'کتاب مرجع شماره یک دانشگاه‌های جهان در هوش مصنوعی؛ عامل‌های هوشمند، یادگیری عمیق و منطق.',
     summaryEn: 'Leading university AI text covering rational agents, probabilistic reasoning, and deep learning.',
     downloadUrl: 'https://libgen.rs/search.php?req=Artificial+Intelligence+A+Modern+Approach+Russell+Norvig',
     platform: 'LibGen',
@@ -104,13 +104,13 @@ const GLOBAL_LIBRARY_RESOURCES: ScientificResourceItem[] = [
   {
     id: 'lib-6',
     type: 'paper',
-    titleFa: 'ØªÙˆØ¬Ù‡ ØªÙ†Ù‡Ø§ Ú†ÛŒØ²ÛŒ Ø§Ø³Øª Ú©Ù‡ Ù†ÛŒØ§Ø² Ø¯Ø§Ø±ÛŒØ¯ (Ù…Ù‚Ø§Ù„Ù‡ ØªØ±Ù†Ø³ÙÙˆØ±Ù…Ø±Ù‡Ø§)',
+    titleFa: 'توجه تنها چیزی است که نیاز دارید (مقاله ترنسفورمرها)',
     titleEn: 'Attention Is All You Need (Transformer Architecture)',
     authors: 'Ashish Vaswani, Noam Shazeer, et al. (Google Brain)',
     editionOrJournal: 'NeurIPS / arXiv Open Access',
     year: '2017',
     doi: '10.48550/arXiv.1706.03762',
-    summaryFa: 'Ù…Ù‚Ø§Ù„Ù‡ Ø³Ø±Ù†ÙˆØ´Øªâ€ŒØ³Ø§Ø² ØªØ§Ø±ÛŒØ® Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ú©Ù‡ Ù…Ú©Ø§Ù†ÛŒØ²Ù… Self-Attention Ùˆ Ù…Ø¹Ù…Ø§Ø±ÛŒ Transformer Ø±Ø§ Ù…Ø¹Ø±ÙÛŒ Ú©Ø±Ø¯.',
+    summaryFa: 'مقاله سرنوشت‌ساز تاریخ هوش مصنوعی که مکانیزم Self-Attention و معماری Transformer را معرفی کرد.',
     summaryEn: 'Introduced the Transformer architecture, revolutionizing natural language processing and modern LLMs.',
     downloadUrl: 'https://oa.mg/search?q=Attention+Is+All+You+Need+Vaswani',
     platform: 'OA.mg',
@@ -119,13 +119,13 @@ const GLOBAL_LIBRARY_RESOURCES: ScientificResourceItem[] = [
   {
     id: 'lib-7',
     type: 'paper',
-    titleFa: 'Ø±ÙˆÛŒÚ©Ø±Ø¯ÛŒ Ù†Ùˆ Ø¯Ø± ÙÛŒÙ„ØªØ±ÛŒÙ†Ú¯ Ùˆ Ù¾ÛŒØ´â€ŒØ¨ÛŒÙ†ÛŒ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ø®Ø·ÛŒ (ÙÛŒÙ„ØªØ± Ú©Ø§Ù„Ù…Ù†)',
+    titleFa: 'رویکردی نو در فیلترینگ و پیش‌بینی سیستم‌های خطی (فیلتر کالمن)',
     titleEn: 'A New Approach to Linear Filtering and Prediction Problems',
     authors: 'Rudolf E. Kalman',
     editionOrJournal: 'Journal of Basic Engineering (ASME)',
     year: '1960',
     doi: '10.1115/1.3662552',
-    summaryFa: 'ÙØ±Ù…ÙˆÙ„â€ŒØ¨Ù†Ø¯ÛŒ ØªØ§Ø±ÛŒØ®ÛŒ ÙÛŒÙ„ØªØ± Ú©Ø§Ù„Ù…Ù† Ø¨Ø±Ø§ÛŒ ØªØ®Ù…ÛŒÙ† Ø¨Ù‡ÛŒÙ†Ù‡ Ø­Ø§Ù„Øª Ø¯Ø± Ø­Ø¶ÙˆØ± Ù†ÙˆÛŒØ² (Ù†Ø§ÙˆØ¨Ø±ÛŒ Ø¢Ù¾ÙˆÙ„Ùˆ Ùˆ Ù¾Ù‡Ù¾Ø§Ø¯Ù‡Ø§).',
+    summaryFa: 'فرمول‌بندی تاریخی فیلتر کالمن برای تخمین بهینه حالت در حضور نویز (ناوبری آپولو و پهپادها).',
     summaryEn: 'Landmark formulation of recursive Kalman filtering for optimal state estimation in dynamic systems.',
     downloadUrl: 'https://core.ac.uk/search?q=Kalman+New+Approach+Linear+Filtering+Prediction',
     platform: 'CORE',
@@ -134,12 +134,12 @@ const GLOBAL_LIBRARY_RESOURCES: ScientificResourceItem[] = [
   {
     id: 'lib-8',
     type: 'book',
-    titleFa: 'Ø­Ø³Ø§Ø¨ Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ùˆ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø¬ÛŒÙ…Ø² Ø§Ø³ØªÙˆØ§Ø±Øª',
+    titleFa: 'حساب دیفرانسیل و انتگرال جیمز استوارت',
     titleEn: 'Calculus: Early Transcendentals (James Stewart)',
     authors: 'James Stewart, Daniel Clegg, Saleem Watson',
-    editionOrJournal: 'ÙˆÛŒØ±Ø§ÛŒØ´ Û¹Ø§Ù… (Cengage)',
+    editionOrJournal: 'ویرایش ۹ام (Cengage)',
     year: '2020',
-    summaryFa: 'Ù…Ø­Ø¨ÙˆØ¨â€ŒØªØ±ÛŒÙ† Ú©ØªØ§Ø¨ Ø±ÛŒØ§Ø¶ÛŒ Ø¹Ù…ÙˆÙ…ÛŒ Û± Ùˆ Û² Ù…Ù‡Ù†Ø¯Ø³ÛŒØ› Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒÙ‡Ø§ÛŒ Ú†Ù†Ø¯Ú¯Ø§Ù†Ù‡ØŒ Ù…ÛŒØ¯Ø§Ù†â€ŒÙ‡Ø§ÛŒ Ø¨Ø±Ø¯Ø§Ø±ÛŒØŒ Ø§Ø³ØªÙˆÚ©Ø³ Ùˆ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³.',
+    summaryFa: 'محبوب‌ترین کتاب ریاضی عمومی ۱ و ۲ مهندسی؛ انتگرال‌های چندگانه، میدان‌های برداری، استوکس و دیورژانس.',
     summaryEn: 'Premier multivariable calculus reference covering limits, vector fields, and surface integrals.',
     downloadUrl: 'https://libgen.rs/search.php?req=Calculus+Early+Transcendentals+James+Stewart',
     platform: 'LibGen',
@@ -148,12 +148,12 @@ const GLOBAL_LIBRARY_RESOURCES: ScientificResourceItem[] = [
   {
     id: 'lib-9',
     type: 'book',
-    titleFa: 'Ù…Ø¨Ø§Ù†ÛŒ ÙÛŒØ²ÛŒÚ© Ù‡Ø§Ù„ÛŒØ¯ÛŒØŒ Ø±Ø²Ù†ÛŒÚ© Ùˆ ÙˆØ§Ú©Ø±',
+    titleFa: 'مبانی فیزیک هالیدی، رزنیک و واکر',
     titleEn: 'Fundamentals of Physics (Halliday, Resnick & Walker)',
     authors: 'David Halliday, Robert Resnick, Jearl Walker',
-    editionOrJournal: 'ÙˆÛŒØ±Ø§ÛŒØ´ Û±Û²Ø§Ù… (Wiley)',
+    editionOrJournal: 'ویرایش ۱۲ام (Wiley)',
     year: '2021',
-    summaryFa: 'Ù…Ø±Ø¬Ø¹ Ø¨ÛŒâ€ŒØ±Ù‚ÛŒØ¨ ÙÛŒØ²ÛŒÚ© Ù¾Ø§ÛŒÙ‡ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒØ› Ù…Ú©Ø§Ù†ÛŒÚ© Ù†ÛŒÙˆØªÙ†ÛŒØŒ Ø§Ù…ÙˆØ§Ø¬ØŒ Ø§Ù„Ú©ØªØ±ÙˆÙ…ØºÙ†Ø§Ø·ÛŒØ³ Ùˆ Ù†ÙˆØ±Ø´Ù†Ø§Ø³ÛŒ.',
+    summaryFa: 'مرجع بی‌رقیب فیزیک پایه دانشگاهی؛ مکانیک نیوتنی، امواج، الکترومغناطیس و نورشناسی.',
     summaryEn: 'World standard physics text spanning mechanics, thermodynamics, and electromagnetism.',
     downloadUrl: 'https://libgen.rs/search.php?req=Fundamentals+of+Physics+Halliday+Resnick+Walker',
     platform: 'LibGen',
@@ -162,12 +162,12 @@ const GLOBAL_LIBRARY_RESOURCES: ScientificResourceItem[] = [
   {
     id: 'lib-10',
     type: 'book',
-    titleFa: 'ØªØ±Ù…ÙˆØ¯ÛŒÙ†Ø§Ù…ÛŒÚ© Ø¨Ø§ Ø±ÙˆÛŒÚ©Ø±Ø¯ Ù…Ù‡Ù†Ø¯Ø³ÛŒ (Ø³Ù†Ø¬Ù„ Ùˆ Ø¨ÙˆÙ„Ø²)',
+    titleFa: 'ترمودینامیک با رویکرد مهندسی (سنجل و بولز)',
     titleEn: 'Thermodynamics: An Engineering Approach (Cengel & Boles)',
     authors: 'Yunus A. Cengel, Michael A. Boles',
-    editionOrJournal: 'ÙˆÛŒØ±Ø§ÛŒØ´ Û¹Ø§Ù… (McGraw-Hill)',
+    editionOrJournal: 'ویرایش ۹ام (McGraw-Hill)',
     year: '2019',
-    summaryFa: 'Ù…Ø±Ø¬Ø¹ ØªØ±Ù…ÙˆØ¯ÛŒÙ†Ø§Ù…ÛŒÚ© Ù…Ù‡Ù†Ø¯Ø³ÛŒØ› Ù‚Ø§Ù†ÙˆÙ† Ø§ÙˆÙ„ Ùˆ Ø¯ÙˆÙ…ØŒ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø§Ú¯Ø²Ø±Ú˜ÛŒØŒ Ú†Ø±Ø®Ù‡â€ŒÙ‡Ø§ÛŒ Ú©Ø§Ø±Ù†ÙˆØŒ Ø±Ø§Ù†Ú©ÛŒÙ† Ùˆ Ø¨Ø±Ø§ÛŒØªÙˆÙ†.',
+    summaryFa: 'مرجع ترمودینامیک مهندسی؛ قانون اول و دوم، محاسبه اگزرژی، چرخه‌های کارنو، رانکین و برایتون.',
     summaryEn: 'Standard engineering thermodynamics reference on power cycles, entropy, and energy systems.',
     downloadUrl: 'https://libgen.rs/search.php?req=Thermodynamics+An+Engineering+Approach+Cengel+Boles',
     platform: 'LibGen',
@@ -217,10 +217,10 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
       type: newLibType,
       titleFa: newLibTitleFa.trim() || newLibTitleEn.trim(),
       titleEn: newLibTitleEn.trim() || newLibTitleFa.trim(),
-      authors: newLibAuthors.trim() || (lang === 'fa' ? 'Ù†ÙˆÛŒØ³Ù†Ø¯Ù‡ Ù…Ø±Ø¬Ø¹' : 'Author'),
-      editionOrJournal: newLibEdition.trim() || (newLibType === 'book' ? 'ÙˆÛŒØ±Ø§ÛŒØ´ Ø¬Ø¯ÛŒØ¯' : 'Ú˜ÙˆØ±Ù†Ø§Ù„ Ø¹Ù„Ù…ÛŒ'),
+      authors: newLibAuthors.trim() || (lang === 'fa' ? 'نویسنده مرجع' : 'Author'),
+      editionOrJournal: newLibEdition.trim() || (newLibType === 'book' ? 'ویرایش جدید' : 'ژورنال علمی'),
       year: newLibYear.trim() || '2024',
-      summaryFa: newLibSummary.trim() || (lang === 'fa' ? 'Ù…Ù†Ø¨Ø¹ ØªÚ©Ù…ÛŒÙ„ÛŒ Ø§Ø¶Ø§ÙÙ‡ Ø´Ø¯Ù‡ Ø¨Ù‡ Ú©ØªØ§Ø¨Ø®Ø§Ù†Ù‡' : 'Added library resource'),
+      summaryFa: newLibSummary.trim() || (lang === 'fa' ? 'منبع تکمیلی اضافه شده به کتابخانه' : 'Added library resource'),
       summaryEn: newLibSummary.trim() || 'Added library resource',
       doi: newLibDoi.trim() || undefined,
       downloadUrl:
@@ -277,13 +277,13 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
   // Article Editor Modal
   const [showEditor, setShowEditor] = useState(false);
   const [titleFa, setTitleFa] = useState('');
-  const [categoryFa, setCategoryFa] = useState('Ø¨Ø±Ù‚ Ùˆ Ú©Ù†ØªØ±Ù„');
+  const [categoryFa, setCategoryFa] = useState('برق و کنترل');
   const [difficulty, setDifficulty] = useState<DifficultyLevel>('intermediate');
-  const [authorFa, setAuthorFa] = useState('Ø§Ù…ÛŒØ±Ø­Ø³ÛŒÙ† Ø±Ø¶Ø§ÛŒÛŒ');
+  const [authorFa, setAuthorFa] = useState('امیرحسین رضایی');
   const [readMinutes, setReadMinutes] = useState(6);
   const [excerptFa, setExcerptFa] = useState('');
   const [markdownFa, setMarkdownFa] = useState(
-    '## Ù…Ù‚Ø¯Ù…Ù‡ Ùˆ Ø§ÛŒØ¯Ù‡ Ø§ØµÙ„ÛŒ\nØ¯Ø± ØªØ­Ù„ÛŒÙ„ Ù…Ù‡Ù†Ø¯Ø³ÛŒØŒ Ø±Ø§Ø¨Ø·Ù‡ Ø²ÛŒØ± Ù¾Ø§ÛŒÙ‡ Ù…Ø¯Ù„â€ŒØ³Ø§Ø²ÛŒ Ø³ÛŒØ³ØªÙ… Ø§Ø³Øª:\n\n$$\\frac{d^2y}{dt^2} + 2\\zeta\\omega_n\\frac{dy}{dt} + \\omega_n^2 y = \\omega_n^2 u(t)$$\n\n## Ù†Ú©Ø§Øª Ù¾ÛŒØ§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ\nØ¨Ø§ ØªÙ†Ø¸ÛŒÙ… Ø¶Ø±ÛŒØ¨ Ù…ÛŒØ±Ø§ÛŒÛŒ $\\zeta$ Ù…ÛŒâ€ŒØªÙˆØ§Ù† ÙØ±Ø§Ø¬Ù‡Ø´ (Overshoot) Ù¾Ø§Ø³Ø® Ù¾Ù„Ù‡ Ø±Ø§ Ú©Ù†ØªØ±Ù„ Ú©Ø±Ø¯.'
+    '## مقدمه و ایده اصلی\nدر تحلیل مهندسی، رابطه زیر پایه مدل‌سازی سیستم است:\n\n$$\\frac{d^2y}{dt^2} + 2\\zeta\\omega_n\\frac{dy}{dt} + \\omega_n^2 y = \\omega_n^2 u(t)$$\n\n## نکات پیاده‌سازی\nبا تنظیم ضریب میرایی $\\zeta$ می‌توان فراجهش (Overshoot) پاسخ پله را کنترل کرد.'
   );
   const [codeTitle, setCodeTitle] = useState('');
   const [codeBody, setCodeBody] = useState('');
@@ -314,9 +314,9 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
   }, [articles, selectedCategory, selectedDifficulty, lang]);
 
   const difficultyLabel = (d: DifficultyLevel) => {
-    if (d === 'introductory') return lang === 'fa' ? 'Ù¾Ø§ÛŒÙ‡' : 'Introductory';
-    if (d === 'intermediate') return lang === 'fa' ? 'ØªØ®ØµØµÛŒ' : 'Intermediate';
-    return lang === 'fa' ? 'Ù¾ÛŒØ´Ø±ÙØªÙ‡' : 'Advanced';
+    if (d === 'introductory') return lang === 'fa' ? 'پایه' : 'Introductory';
+    if (d === 'intermediate') return lang === 'fa' ? 'تخصصی' : 'Intermediate';
+    return lang === 'fa' ? 'پیشرفته' : 'Advanced';
   };
 
   const handlePublishArticle = async (e: React.FormEvent) => {
@@ -408,19 +408,19 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {hubTab === 'library'
               ? lang === 'fa'
-                ? 'Ú©ØªØ§Ø¨Ø®Ø§Ù†Ù‡ Ú©ØªØ¨ Ù…Ø±Ø¬Ø¹ Ùˆ Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ (Û· Ù¾Ø§ÛŒÚ¯Ø§Ù‡)'
+                ? 'کتابخانه کتب مرجع و مقالات علمی (۷ پایگاه)'
                 : 'Scientific Books & Academic Papers Library (7 Hubs)'
               : lang === 'fa'
-              ? 'Ù…Ø¬Ù„Ù‡ Ø¹Ù„Ù…ÛŒ Ùˆ Ù…Ù‚Ø§Ù„Ø§Øª Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±'
+              ? 'مجله علمی و مقالات مهندسی دانشیار'
               : 'Scientific Articles & Engineering Publication Hub'}
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
             {hubTab === 'library'
               ? lang === 'fa'
-                ? 'Ø¯Ø³ØªØ±Ø³ÛŒ Ø¨Ù‡ Ú©ØªØ¨ Ù…Ø±Ø¬Ø¹ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒØŒ ØªÚ©Ø³Øªâ€ŒØ¨ÙˆÚ©â€ŒÙ‡Ø§ÛŒ Ø²Ø¨Ø§Ù† Ø§ØµÙ„ÛŒ Ùˆ Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ Ø§Ø² Ø·Ø±ÛŒÙ‚ COREØŒ DOAJØŒ arXivØŒ OA.mg Ùˆ Ù…Ù†Ø§Ø¨Ø¹ Ø¨ÛŒÙ†â€ŒØ§Ù„Ù…Ù„Ù„ÛŒ'
+                ? 'دسترسی به کتب مرجع دانشگاهی، تکست‌بوک‌های زبان اصلی و مقالات علمی از طریق CORE، DOAJ، arXiv، OA.mg و منابع بین‌المللی'
                 : 'Access to academic textbooks, reference books, and scientific papers via CORE, DOAJ, arXiv, OA.mg, and international databases'
               : lang === 'fa'
-              ? 'Ø±Ø§Ù‡Ù†Ù…Ø§Ù‡Ø§ÛŒ Ø¹Ù…ÛŒÙ‚ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø§ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ LaTeXØŒ Ù‚Ø·Ø¹Ù‡ Ú©Ø¯Ù‡Ø§ÛŒ Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡ÛŒ Ùˆ Ù†Ú©Ø§Øª Ú©Ù„ÛŒØ¯ÛŒ Ø§Ù…ØªØ­Ø§Ù†'
+              ? 'راهنماهای عمیق مهندسی با فرمول‌های LaTeX، قطعه کدهای آزمایشگاهی و نکات کلیدی امتحان'
               : 'In-depth engineering guides with KaTeX derivations, annotated code snippets, and key takeaways'}
           </p>
         </div>
@@ -438,7 +438,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold self-start cursor-pointer shadow-sm"
           >
             <Plus className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ø§ÙØ²ÙˆØ¯Ù† Ú©ØªØ§Ø¨ ÛŒØ§ Ù…Ù‚Ø§Ù„Ù‡ Ø¨Ù‡ Ú©ØªØ§Ø¨Ø®Ø§Ù†Ù‡' : 'Add Book / Paper to Library'}</span>
+            <span>{lang === 'fa' ? 'افزودن کتاب یا مقاله به کتابخانه' : 'Add Book / Paper to Library'}</span>
           </button>
         ) : (
           <button
@@ -453,7 +453,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold self-start cursor-pointer shadow-sm"
           >
             <Plus className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ø§Ù†ØªØ´Ø§Ø± Ù…Ù‚Ø§Ù„Ù‡ Ø¬Ø¯ÛŒØ¯' : 'Publish Guide'}</span>
+            <span>{lang === 'fa' ? 'انتشار مقاله جدید' : 'Publish Guide'}</span>
           </button>
         )}
       </div>
@@ -473,7 +473,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
           }`}
         >
           <BookOpen className="w-4 h-4" />
-          <span>{lang === 'fa' ? 'Ù…Ø¬Ù„Ù‡ Ùˆ Ù…Ù‚Ø§Ù„Ø§Øª Ø¢Ù…ÙˆØ²Ø´ÛŒ' : 'Articles & Guides'}</span>
+          <span>{lang === 'fa' ? 'مجله و مقالات آموزشی' : 'Articles & Guides'}</span>
         </button>
 
         <button
@@ -489,9 +489,9 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
           }`}
         >
           <Library className="w-4 h-4" />
-          <span>{lang === 'fa' ? 'Ù…Ø±Ø¬Ø¹ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ú©ØªØ¨ Ùˆ Ù…Ù‚Ø§Ù„Ø§Øª (Û· Ù¾Ø§ÛŒÚ¯Ø§Ù‡)' : 'Books & Papers Library (7 Platforms)'}</span>
+          <span>{lang === 'fa' ? 'مرجع دانلود کتب و مقالات (۷ پایگاه)' : 'Books & Papers Library (7 Platforms)'}</span>
           <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 font-bold">
-            Ø±Ø§ÛŒÚ¯Ø§Ù†
+            رایگان
           </span>
         </button>
       </div>
@@ -509,17 +509,17 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
             >
               <BackArrow className="w-4 h-4" />
-              <span>{lang === 'fa' ? 'Ø¨Ø§Ø²Ú¯Ø´Øª Ø¨Ù‡ ÙÙ‡Ø±Ø³Øª Ù…Ù‚Ø§Ù„Ø§Øª' : 'Back to Articles'}</span>
+              <span>{lang === 'fa' ? 'بازگشت به فهرست مقالات' : 'Back to Articles'}</span>
             </button>
 
             <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
               <span>{lang === 'fa' ? activeArticle.categoryFa : activeArticle.categoryEn}</span>
-              <span aria-hidden="true">Â·</span>
+              <span aria-hidden="true">·</span>
               <span>{difficultyLabel(activeArticle.difficulty)}</span>
-              <span aria-hidden="true">Â·</span>
+              <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
-                {activeArticle.readMinutes} {lang === 'fa' ? 'Ø¯Ù‚ÛŒÙ‚Ù‡' : 'min'}
+                {activeArticle.readMinutes} {lang === 'fa' ? 'دقیقه' : 'min'}
               </span>
             </div>
           </div>
@@ -529,7 +529,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
               {lang === 'fa' ? activeArticle.titleFa : activeArticle.titleEn}
             </h1>
             <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              {lang === 'fa' ? activeArticle.authorFa : activeArticle.authorEn} Â· {activeArticle.date}
+              {lang === 'fa' ? activeArticle.authorFa : activeArticle.authorEn} · {activeArticle.date}
             </div>
           </div>
 
@@ -569,7 +569,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                   className="inline-flex items-center gap-1 text-slate-300 hover:text-white cursor-pointer"
                 >
                   {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedCode ? (lang === 'fa' ? 'Ú©Ù¾ÛŒ Ø´Ø¯' : 'Copied') : (lang === 'fa' ? 'Ú©Ù¾ÛŒ Ú©Ø¯' : 'Copy')}</span>
+                  <span>{copiedCode ? (lang === 'fa' ? 'کپی شد' : 'Copied') : (lang === 'fa' ? 'کپی کد' : 'Copy')}</span>
                 </button>
               </div>
               <pre dir="ltr" className="p-4 text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed text-sky-100">
@@ -582,7 +582,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
           <div className="max-w-3xl rounded-2xl bg-emerald-50/75 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 p-5 space-y-2.5">
             <div className="flex items-center gap-2 text-sm font-bold text-emerald-800 dark:text-emerald-300">
               <CheckCircle2 className="w-4 h-4" />
-              <span>{lang === 'fa' ? 'Ù†Ú©Ø§Øª Ú©Ù„ÛŒØ¯ÛŒ Ù…Ù‚Ø§Ù„Ù‡' : 'Key Engineering Takeaways'}</span>
+              <span>{lang === 'fa' ? 'نکات کلیدی مقاله' : 'Key Engineering Takeaways'}</span>
             </div>
             <ul className="space-y-1.5 text-xs sm:text-sm text-slate-800 dark:text-slate-100">
               {(lang === 'fa' ? activeArticle.takeawaysFa : activeArticle.takeawaysEn).map((tk, i) => (
@@ -602,15 +602,15 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
                 <span className="px-2 py-0.5 rounded-md bg-sky-600 text-white text-[11px] font-bold">
-                  {lang === 'fa' ? 'Ø±Ø§Ù‡Ù†Ù…Ø§ÛŒ ÙˆÛŒÚ˜Ù‡ Ù¾Ú˜ÙˆÙ‡Ø´' : 'Featured Research Guide'}
+                  {lang === 'fa' ? 'راهنمای ویژه پژوهش' : 'Featured Research Guide'}
                 </span>
                 <span className="text-xs font-semibold text-sky-800 dark:text-sky-300">
-                  {lang === 'fa' ? 'Û· Ø³Ø§ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø¯ÛŒ Ø¨Ø±Ø§ÛŒ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø±Ø§ÛŒÚ¯Ø§Ù† Ù…Ù‚Ø§Ù„Ø§Øª Ùˆ Ú©ØªØ¨' : '7 Free Academic Paper & Textbook Search Engines'}
+                  {lang === 'fa' ? '۷ سایت کاربردی برای دانلود رایگان مقالات و کتب' : '7 Free Academic Paper & Textbook Search Engines'}
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {lang === 'fa'
-                  ? 'Ù†ÛŒØ§Ø²ÛŒ Ø¨Ù‡ Ù¾Ø±Ø¯Ø§Ø®Øª Ø¯Ù„Ø§Ø±ÛŒ Ø¨Ø±Ø§ÛŒ Ù…Ù‚Ø§Ù„Ø§Øª ISI Ùˆ Ú©ØªØ§Ø¨â€ŒÙ‡Ø§ÛŒ Ù…Ø±Ø¬Ø¹ Ù†ÛŒØ³ØªØ› Ø§Ø² UnpaywallØŒ Open Access ButtonØŒ COREØŒ DOAJØŒ OA.mgØŒ PaperPanda Ùˆ LibGen Ø§Ø³ØªÙØ§Ø¯Ù‡ Ú©Ù†ÛŒØ¯.'
+                  ? 'نیازی به پرداخت دلاری برای مقالات ISI و کتاب‌های مرجع نیست؛ از Unpaywall، Open Access Button، CORE، DOAJ، OA.mg، PaperPanda و LibGen استفاده کنید.'
                   : 'Bypass academic paywalls legally with open-access repositories and automated DOI retrieval tools.'}
               </p>
             </div>
@@ -622,7 +622,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
               >
                 <Library className="w-3.5 h-3.5" />
-                <span>{lang === 'fa' ? 'ÙˆØ±ÙˆØ¯ Ø¨Ù‡ Ú©ØªØ§Ø¨Ø®Ø§Ù†Ù‡ Ú©ØªØ¨ Ùˆ Ù…Ù‚Ø§Ù„Ø§Øª' : 'Enter Books & Papers Library'}</span>
+                <span>{lang === 'fa' ? 'ورود به کتابخانه کتب و مقالات' : 'Enter Books & Papers Library'}</span>
               </button>
 
               <button
@@ -632,13 +632,13 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                   if (target) {
                     setActiveArticle(target);
                   } else {
-                    setSelectedCategory(lang === 'fa' ? 'Ù…Ù‡Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ù¾Ú˜ÙˆÙ‡Ø´ÛŒ Ùˆ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ' : 'Academic & Research Skills');
+                    setSelectedCategory(lang === 'fa' ? 'مهارت‌های پژوهشی و دانشگاهی' : 'Academic & Research Skills');
                   }
                 }}
                 className="px-3.5 py-2 rounded-xl border border-sky-400 dark:border-sky-700 text-sky-700 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-950/40 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <BookOpen className="w-3.5 h-3.5" />
-                <span>{lang === 'fa' ? 'Ù…Ø·Ø§Ù„Ø¹Ù‡ Ø±Ø§Ù‡Ù†Ù…Ø§' : 'Read Guide'}</span>
+                <span>{lang === 'fa' ? 'مطالعه راهنما' : 'Read Guide'}</span>
               </button>
             </div>
           </div>
@@ -656,7 +656,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                       : 'text-slate-600 dark:text-slate-300'
                   }`}
                 >
-                  {cat === 'all' ? (lang === 'fa' ? 'Ù‡Ù…Ù‡ Ù…ÙˆØ¶ÙˆØ¹Ø§Øª' : 'All Categories') : cat}
+                  {cat === 'all' ? (lang === 'fa' ? 'همه موضوعات' : 'All Categories') : cat}
                 </button>
               ))}
             </div>
@@ -673,7 +673,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                       : 'text-slate-600 dark:text-slate-300'
                   }`}
                 >
-                  {d === 'all' ? (lang === 'fa' ? 'Ù‡Ù…Ù‡ Ø³Ø·ÙˆØ­' : 'All') : difficultyLabel(d)}
+                  {d === 'all' ? (lang === 'fa' ? 'همه سطوح' : 'All') : difficultyLabel(d)}
                 </button>
               ))}
             </div>
@@ -701,10 +701,10 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                   <div className="p-5 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                       <span>{lang === 'fa' ? art.categoryFa : art.categoryEn}</span>
-                      <span aria-hidden="true">Â·</span>
+                      <span aria-hidden="true">·</span>
                       <span>{difficultyLabel(art.difficulty)}</span>
-                      <span aria-hidden="true">Â·</span>
-                      <span>{art.readMinutes} {lang === 'fa' ? 'Ø¯Ù‚ÛŒÙ‚Ù‡ Ù…Ø·Ø§Ù„Ø¹Ù‡' : 'min read'}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{art.readMinutes} {lang === 'fa' ? 'دقیقه مطالعه' : 'min read'}</span>
                     </div>
                     <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 leading-snug">
                       {lang === 'fa' ? art.titleFa : art.titleEn}
@@ -720,7 +720,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                   </span>
                   <span className="inline-flex items-center gap-1 font-semibold text-sky-600 dark:text-sky-400">
                     <BookOpen className="w-3.5 h-3.5" />
-                    <span>{lang === 'fa' ? 'Ù…Ø·Ø§Ù„Ø¹Ù‡ Ù…Ù‚Ø§Ù„Ù‡' : 'Read Guide'}</span>
+                    <span>{lang === 'fa' ? 'مطالعه مقاله' : 'Read Guide'}</span>
                   </span>
                 </div>
               </article>
@@ -744,11 +744,11 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
               <div>
                 <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
                   {lang === 'fa'
-                    ? 'Ù¾Ø§ÛŒÚ¯Ø§Ù‡ Ø¬Ø§Ù…Ø¹ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø±Ø§ÛŒÚ¯Ø§Ù† Ùˆ Ù‚Ø§Ù†ÙˆÙ†ÛŒ Ú©ØªØ¨ Ùˆ Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ'
+                    ? 'پایگاه جامع دانلود رایگان و قانونی کتب و مقالات علمی دانشگاهی'
                     : 'Open Access Textbooks & Research Papers Repository'}
                 </h3>
                 <p className="text-xs text-sky-700 dark:text-sky-300 font-semibold mt-0.5">
-                  CORE Â· OA.mg Â· DOAJ Â· Library Genesis Â· Unpaywall Â· Open Access Button Â· PaperPanda
+                  CORE · OA.mg · DOAJ · Library Genesis · Unpaywall · Open Access Button · PaperPanda
                 </p>
               </div>
             </div>
@@ -759,13 +759,13 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-md transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
-              <span>{lang === 'fa' ? 'Ø§ÙØ²ÙˆØ¯Ù† Ú©ØªØ§Ø¨ ÛŒØ§ Ù…Ù‚Ø§Ù„Ù‡ Ø¬Ø¯ÛŒØ¯' : 'Add Resource'}</span>
+              <span>{lang === 'fa' ? 'افزودن کتاب یا مقاله جدید' : 'Add Resource'}</span>
             </button>
           </div>
 
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
             {lang === 'fa'
-              ? 'Ø¯ÛŒÚ¯Ø± Ù†ÛŒØ§Ø²ÛŒ Ø¨Ù‡ Ù¾Ø±Ø¯Ø§Ø®Øª Ø¯Ù„Ø§Ø±ÛŒ Ø¨Ø±Ø§ÛŒ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ù…Ù‚Ø§Ù„Ø§Øª ISI Ùˆ Ú©ØªØ§Ø¨â€ŒÙ‡Ø§ÛŒ Ù…Ø±Ø¬Ø¹ Ù†ÛŒØ³Øª. Ø¯Ø± Ø§ÛŒÙ† Ø¨Ø®Ø´ Ù…Ù‡Ù…â€ŒØªØ±ÛŒÙ† ØªÚ©Ø³Øªâ€ŒØ¨ÙˆÚ©â€ŒÙ‡Ø§ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ Ø¹Ù„ÙˆÙ… Ù¾Ø§ÛŒÙ‡ Ø¨Ù‡ Ù‡Ù…Ø±Ø§Ù‡ Ù…Ù‚Ø§Ù„Ø§Øª Ú©Ù„ÛŒØ¯ÛŒ Ø§Ø¶Ø§ÙÙ‡ Ø´Ø¯Ù‡â€ŒØ§Ù†Ø¯ Ùˆ Ù…ÛŒâ€ŒØªÙˆØ§Ù†ÛŒØ¯ Ø¨Ø§ Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Û· Ù¾Ø§ÛŒÚ¯Ø§Ù‡ Ø¯Ø³ØªØ±Ø³ÛŒ Ø¢Ø²Ø§Ø¯ Ø¬Ù‡Ø§Ù†ÛŒ Ø¨Ù‡ Ø¨ÛŒØ´ Ø§Ø² Û²ÛµÛ° Ù…ÛŒÙ„ÛŒÙˆÙ† Ù¾Ú˜ÙˆÙ‡Ø´ Ø±Ø³Ù…ÛŒ Ø¯ÛŒÚ¯Ø± Ø¯Ø³ØªØ±Ø³ÛŒ Ø¯Ø§Ø´ØªÙ‡ Ø¨Ø§Ø´ÛŒØ¯.'
+              ? 'دیگر نیازی به پرداخت دلاری برای دانلود مقالات ISI و کتاب‌های مرجع نیست. در این بخش مهم‌ترین تکست‌بوک‌های مهندسی و علوم پایه به همراه مقالات کلیدی اضافه شده‌اند و می‌توانید با استفاده از ۷ پایگاه دسترسی آزاد جهانی به بیش از ۲۵۰ میلیون پژوهش رسمی دیگر دسترسی داشته باشید.'
               : 'Access hundreds of millions of peer-reviewed papers and university textbooks directly without commercial paywalls.'}
           </p>
         </div>
@@ -780,7 +780,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
               onChange={(e) => setLibSearchQuery(e.target.value)}
               placeholder={
                 lang === 'fa'
-                  ? 'Ø¬Ø³ØªØ¬Ùˆ Ø¯Ø± Ø¹Ù†ÙˆØ§Ù† Ú©ØªØ§Ø¨ØŒ Ù†Ø§Ù… Ù†ÙˆÛŒØ³Ù†Ø¯Ù‡ ÛŒØ§ Ù…ÙˆØ¶ÙˆØ¹ (Ù…Ø«Ù„Ø§Ù‹: Ø³Ø§Ø¯ÛŒÚ©ÙˆØŒ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…ØŒ Ù„Ø§Ù¾Ù„Ø§Ø³ØŒ Ø§Ø³ØªÙˆØ§Ø±Øª)...'
+                  ? 'جستجو در عنوان کتاب، نام نویسنده یا موضوع (مثلاً: سادیکو، الگوریتم، لاپلاس، استوارت)...'
                   : 'Search by book title, author or subject...'
               }
               className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -797,7 +797,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                   : 'text-slate-600 dark:text-slate-400'
               }`}
             >
-              {lang === 'fa' ? `Ù‡Ù…Ù‡ Ù…Ù†Ø§Ø¨Ø¹ (${allLibraryItems.length})` : `All (${allLibraryItems.length})`}
+              {lang === 'fa' ? `همه منابع (${allLibraryItems.length})` : `All (${allLibraryItems.length})`}
             </button>
             <button
               type="button"
@@ -809,7 +809,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
               }`}
             >
               {lang === 'fa'
-                ? `Ú©ØªØ¨ Ù…Ø±Ø¬Ø¹ (${allLibraryItems.filter((i) => i.type === 'book').length})`
+                ? `کتب مرجع (${allLibraryItems.filter((i) => i.type === 'book').length})`
                 : `Books (${allLibraryItems.filter((i) => i.type === 'book').length})`}
             </button>
             <button
@@ -822,7 +822,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
               }`}
             >
               {lang === 'fa'
-                ? `Ù…Ù‚Ø§Ù„Ø§Øª ISI (${allLibraryItems.filter((i) => i.type === 'paper').length})`
+                ? `مقالات ISI (${allLibraryItems.filter((i) => i.type === 'paper').length})`
                 : `Papers (${allLibraryItems.filter((i) => i.type === 'paper').length})`}
             </button>
           </div>
@@ -847,7 +847,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                       }`}
                     >
                       {isBook ? <BookOpen className="w-3 h-3" /> : <FileText className="w-3 h-3" />}
-                      <span>{isBook ? (lang === 'fa' ? 'ØªÚ©Ø³Øªâ€ŒØ¨ÙˆÚ© Ù…Ø±Ø¬Ø¹' : 'Textbook') : (lang === 'fa' ? 'Ù…Ù‚Ø§Ù„Ù‡ Ø¹Ù„Ù…ÛŒ' : 'Research Paper')}</span>
+                      <span>{isBook ? (lang === 'fa' ? 'تکست‌بوک مرجع' : 'Textbook') : (lang === 'fa' ? 'مقاله علمی' : 'Research Paper')}</span>
                     </span>
 
                     <div className="flex items-center gap-1.5">
@@ -858,7 +858,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                         <button
                           type="button"
                           onClick={() => handleDeleteLibResource(res.id)}
-                          title="Ø­Ø°Ù Ù…Ù†Ø¨Ø¹"
+                          title="حذف منبع"
                           className="p-1 rounded-md text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -880,10 +880,10 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
 
                   <div className="text-xs text-slate-600 dark:text-slate-300 space-y-0.5">
                     <p className="font-semibold text-slate-700 dark:text-slate-200">
-                      âœï¸ {res.authors}
+                      ✍️ {res.authors}
                     </p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                      {res.editionOrJournal} Â· {res.year}
+                      {res.editionOrJournal} · {res.year}
                     </p>
                   </div>
 
@@ -903,10 +903,10 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                     <span>
                       {isBook
                         ? lang === 'fa'
-                          ? `Ø¯Ø±ÛŒØ§ÙØª Ú©ØªØ§Ø¨ (${res.platform})`
+                          ? `دریافت کتاب (${res.platform})`
                           : `Download Book (${res.platform})`
                         : lang === 'fa'
-                        ? `Ø¯Ø±ÛŒØ§ÙØª Ù…Ù‚Ø§Ù„Ù‡ (${res.platform})`
+                        ? `دریافت مقاله (${res.platform})`
                         : `Download Paper (${res.platform})`}
                     </span>
                   </a>
@@ -934,11 +934,11 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
           <div className="space-y-1">
             <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Globe className="w-4 h-4 text-sky-600" />
-              <span>{lang === 'fa' ? 'Ú©Ø§ÙˆØ´ Ù…Ø³ØªÙ‚ÛŒÙ… Ø¯Ø± Û· Ù¾Ø§ÛŒÚ¯Ø§Ù‡ Ø¹Ù„Ù…ÛŒ Ø¯Ø³ØªØ±Ø³ÛŒ Ø¢Ø²Ø§Ø¯' : 'Direct Search on 7 Open Access Hubs'}</span>
+              <span>{lang === 'fa' ? 'کاوش مستقیم در ۷ پایگاه علمی دسترسی آزاد' : 'Direct Search on 7 Open Access Hubs'}</span>
             </h4>
             <p className="text-xs text-slate-600 dark:text-slate-400">
               {lang === 'fa'
-                ? 'Ø¨Ø±Ø§ÛŒ Ø¬Ø³ØªØ¬ÙˆÛŒ Ù‡Ø± Ù…ÙˆØ¶ÙˆØ¹ ÛŒØ§ Ú©ØªØ§Ø¨ Ø®Ø§ØµØŒ Ø±ÙˆÛŒ Ù‡Ø± Ú©Ø¯Ø§Ù… Ø§Ø² Ù…ÙˆØªÙˆØ±Ù‡Ø§ÛŒ Ø¬Ø³ØªØ¬Ùˆ Ú©Ù„ÛŒÚ© Ú©Ù†ÛŒØ¯:'
+                ? 'برای جستجوی هر موضوع یا کتاب خاص، روی هر کدام از موتورهای جستجو کلیک کنید:'
                 : 'Click any engine to launch deep academic search:'}
             </p>
           </div>
@@ -955,7 +955,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                {lang === 'fa' ? 'Ø¨Ø²Ø±Ú¯â€ŒØªØ±ÛŒÙ† Ù…Ø¬Ù…Ø¹ Ù…Ù‚Ø§Ù„Ø§Øª Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ (Û²ÛµÛ°M+)' : '250M+ open papers'}
+                {lang === 'fa' ? 'بزرگ‌ترین مجمع مقالات دانشگاهی (۲۵۰M+)' : '250M+ open papers'}
               </p>
             </a>
 
@@ -970,7 +970,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                {lang === 'fa' ? 'Ù…ÙˆØªÙˆØ± Ø¬Ø³ØªØ¬ÙˆÛŒ Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ Ø¨Ø§ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ' : 'Smart paper search engine'}
+                {lang === 'fa' ? 'موتور جستجوی مقالات علمی با هوش مصنوعی' : 'Smart paper search engine'}
               </p>
             </a>
 
@@ -985,7 +985,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                {lang === 'fa' ? 'Ø¯Ø§ÛŒØ±Ú©ØªÙˆØ±ÛŒ Ú˜ÙˆØ±Ù†Ø§Ù„â€ŒÙ‡Ø§ÛŒ Ø¯Ø§ÙˆØ±ÛŒâ€ŒØ´Ø¯Ù‡ Ù…Ø¹ØªØ¨Ø±' : 'Peer-reviewed open journals'}
+                {lang === 'fa' ? 'دایرکتوری ژورنال‌های داوری‌شده معتبر' : 'Peer-reviewed open journals'}
               </p>
             </a>
 
@@ -1000,7 +1000,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                {lang === 'fa' ? 'Ø¯Ø§Ù†Ù„ÙˆØ¯ Ú©ØªØ§Ø¨â€ŒÙ‡Ø§ÛŒ Ù…Ø±Ø¬Ø¹ Ùˆ ØªÚ©Ø³Øªâ€ŒØ¨ÙˆÚ©â€ŒÙ‡Ø§' : 'Textbooks & reference manuals'}
+                {lang === 'fa' ? 'دانلود کتاب‌های مرجع و تکست‌بوک‌ها' : 'Textbooks & reference manuals'}
               </p>
             </a>
           </div>
@@ -1018,7 +1018,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 <ExternalLink className="w-3 h-3 text-slate-400" />
               </div>
               <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                {lang === 'fa' ? 'Ø§ÙØ²ÙˆÙ†Ù‡ Ú©Ø±ÙˆÙ… Ø¨Ø±Ø§ÛŒ Ù‚ÙÙ„ Ø³Ø¨Ø² Ø¯Ø§Ù†Ù„ÙˆØ¯ Ù‚Ø§Ù†ÙˆÙ†ÛŒ' : 'Browser extension for green legal locks'}
+                {lang === 'fa' ? 'افزونه کروم برای قفل سبز دانلود قانونی' : 'Browser extension for green legal locks'}
               </p>
             </a>
 
@@ -1033,7 +1033,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 <ExternalLink className="w-3 h-3 text-slate-400" />
               </div>
               <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                {lang === 'fa' ? 'Ù¾ÛŒØ¯Ø§ Ú©Ø±Ø¯Ù† Ù†Ø³Ø®Ù‡ Ø¢Ø²Ø§Ø¯ Ø¨Ø§ DOI ÛŒØ§ URL' : 'Find free version with DOI or URL'}
+                {lang === 'fa' ? 'پیدا کردن نسخه آزاد با DOI یا URL' : 'Find free version with DOI or URL'}
               </p>
             </a>
 
@@ -1048,7 +1048,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 <ExternalLink className="w-3 h-3 text-slate-400" />
               </div>
               <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                {lang === 'fa' ? 'Ø§ÙØ²ÙˆÙ†Ù‡ Ø¯Ø§Ù†Ù„ÙˆØ¯ ØªÚ©â€ŒÚ©Ù„ÛŒÚ© Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ' : '1-click academic paper downloader'}
+                {lang === 'fa' ? 'افزونه دانلود تک‌کلیک مقالات علمی' : '1-click academic paper downloader'}
               </p>
             </a>
           </div>
@@ -1056,7 +1056,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
           {/* Quick DOI Lookup in Library */}
           <div className="rounded-xl bg-slate-50 dark:bg-slate-950/70 p-3.5 space-y-2">
             <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
-              {lang === 'fa' ? 'Ø¬Ø³ØªØ¬ÙˆÛŒ Ù…Ø³ØªÙ‚ÛŒÙ… Ø´Ù†Ø§Ø³Ù‡ Ø¯ÛŒØ¬ÛŒØªØ§Ù„ (DOI):' : 'Direct DOI Resolver:'}
+              {lang === 'fa' ? 'جستجوی مستقیم شناسه دیجیتال (DOI):' : 'Direct DOI Resolver:'}
             </span>
             <div className="flex flex-col sm:flex-row gap-2">
               <input
@@ -1095,11 +1095,11 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
           <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <div className="text-xs text-amber-900 dark:text-amber-200 space-y-1">
             <span className="font-bold">
-              {lang === 'fa' ? 'ØªÙˆØµÛŒÙ‡ Ø§Ø®Ù„Ø§Ù‚ÛŒ Ùˆ Ù¾Ú˜ÙˆÙ‡Ø´ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±:' : 'DaneshYar Research Advisory:'}
+              {lang === 'fa' ? 'توصیه اخلاقی و پژوهشی دانشیار:' : 'DaneshYar Research Advisory:'}
             </span>
             <p className="leading-relaxed">
               {lang === 'fa'
-                ? 'Ø¨Ø±Ø§ÛŒ Ø¯Ø³ØªØ±Ø³ÛŒ Ù‚Ø§Ù†ÙˆÙ†ÛŒ Ùˆ Ù…Ø·Ù…Ø¦Ù†ØŒ Ù‡Ù…ÙˆØ§Ø±Ù‡ Ø§ÙˆÙ„ÙˆÛŒØª Ø§ÙˆÙ„ Ø´Ù…Ø§ Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Ù…Ù†Ø§Ø¨Ø¹ Ø±Ø³Ù…ÛŒ Open Access (CORE Ùˆ DOAJ) Ùˆ Ù…Ø®Ø§Ø²Ù† Ø±Ø³Ù…ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡â€ŒÙ‡Ø§ Ø¨Ø§Ø´Ø¯.'
+                ? 'برای دسترسی قانونی و مطمئن، همواره اولویت اول شما استفاده از منابع رسمی Open Access (CORE و DOAJ) و مخازن رسمی دانشگاه‌ها باشد.'
                 : 'Prioritize open-access repositories and official institutional archives for compliant scholarly literature.'}
             </p>
           </div>
@@ -1115,7 +1115,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
             <div className="flex items-center gap-2">
               <Plus className="w-5 h-5 text-emerald-600" />
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'Ø§ÙØ²ÙˆØ¯Ù† Ú©ØªØ§Ø¨ ÛŒØ§ Ù…Ù‚Ø§Ù„Ù‡ Ø¨Ù‡ Ú©ØªØ§Ø¨Ø®Ø§Ù†Ù‡' : 'Add Book or Paper to Library'}
+                {lang === 'fa' ? 'افزودن کتاب یا مقاله به کتابخانه' : 'Add Book or Paper to Library'}
               </h3>
             </div>
             <button
@@ -1138,7 +1138,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
-                {lang === 'fa' ? 'Ú©ØªØ§Ø¨ Ù…Ø±Ø¬Ø¹ (Textbook)' : 'Textbook'}
+                {lang === 'fa' ? 'کتاب مرجع (Textbook)' : 'Textbook'}
               </button>
               <button
                 type="button"
@@ -1149,27 +1149,27 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
-                {lang === 'fa' ? 'Ù…Ù‚Ø§Ù„Ù‡ Ø¹Ù„Ù…ÛŒ / ISI' : 'Research Paper'}
+                {lang === 'fa' ? 'مقاله علمی / ISI' : 'Research Paper'}
               </button>
             </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                {lang === 'fa' ? 'Ø¹Ù†ÙˆØ§Ù† ÙØ§Ø±Ø³ÛŒ Ù…Ù†Ø¨Ø¹:' : 'Persian Title:'}
+                {lang === 'fa' ? 'عنوان فارسی منبع:' : 'Persian Title:'}
               </label>
               <input
                 type="text"
                 required
                 value={newLibTitleFa}
                 onChange={(e) => setNewLibTitleFa(e.target.value)}
-                placeholder="Ù…Ø«Ù„Ø§Ù‹: Ø·Ø±Ø§Ø­ÛŒ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ù…Ø¬ØªÙ…Ø¹ CMOS"
+                placeholder="مثلاً: طراحی مدارهای مجتمع CMOS"
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-xs"
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                {lang === 'fa' ? 'Ø¹Ù†ÙˆØ§Ù† Ø§Ù†Ú¯Ù„ÛŒØ³ÛŒ Ù…Ù†Ø¨Ø¹:' : 'English Title:'}
+                {lang === 'fa' ? 'عنوان انگلیسی منبع:' : 'English Title:'}
               </label>
               <input
                 type="text"
@@ -1183,7 +1183,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
             <div className="grid grid-cols-2 gap-2.5">
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  {lang === 'fa' ? 'Ù†ÙˆÛŒØ³Ù†Ø¯Ù‡ / Ù†ÙˆÛŒØ³Ù†Ø¯Ú¯Ø§Ù†:' : 'Authors:'}
+                  {lang === 'fa' ? 'نویسنده / نویسندگان:' : 'Authors:'}
                 </label>
                 <input
                   type="text"
@@ -1195,7 +1195,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
               </div>
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  {lang === 'fa' ? 'Ù¾Ù„ØªÙØ±Ù…:' : 'Platform:'}
+                  {lang === 'fa' ? 'پلتفرم:' : 'Platform:'}
                 </label>
                 <select
                   value={newLibPlatform}
@@ -1203,9 +1203,9 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-xs"
                 >
                   <option value="LibGen">Library Genesis (LibGen)</option>
-                  <option value="CORE">CORE (Ù…Ø®Ø§Ø²Ù† Ø±Ø³Ù…ÛŒ)</option>
-                  <option value="DOAJ">DOAJ (Ø¯Ø³ØªØ±Ø³ÛŒ Ø¢Ø²Ø§Ø¯)</option>
-                  <option value="OA.mg">OA.mg (Ø¬Ø³ØªØ¬ÙˆÛŒ Ù‡ÙˆØ´Ù…Ù†Ø¯)</option>
+                  <option value="CORE">CORE (مخازن رسمی)</option>
+                  <option value="DOAJ">DOAJ (دسترسی آزاد)</option>
+                  <option value="OA.mg">OA.mg (جستجوی هوشمند)</option>
                   <option value="Unpaywall">Unpaywall</option>
                   <option value="OpenAccessButton">Open Access Button</option>
                   <option value="PaperPanda">PaperPanda</option>
@@ -1215,13 +1215,13 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                {lang === 'fa' ? 'Ù„ÛŒÙ†Ú© Ø¯Ø§Ù†Ù„ÙˆØ¯ Ù…Ø³ØªÙ‚ÛŒÙ… ÛŒØ§ DOI:' : 'Download Link or DOI:'}
+                {lang === 'fa' ? 'لینک دانلود مستقیم یا DOI:' : 'Download Link or DOI:'}
               </label>
               <input
                 type="text"
                 value={newLibUrl}
                 onChange={(e) => setNewLibUrl(e.target.value)}
-                placeholder="https://... ÛŒØ§ Ø®Ø§Ù„ÛŒ Ø¨Ø±Ø§ÛŒ Ø¬Ø³ØªØ¬ÙˆÛŒ Ø®ÙˆØ¯Ú©Ø§Ø± Ø¯Ø± Ù¾Ø§ÛŒÚ¯Ø§Ù‡"
+                placeholder="https://... یا خالی برای جستجوی خودکار در پایگاه"
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-xs font-mono"
               />
             </div>
@@ -1232,13 +1232,13 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 onClick={() => setShowAddLibModal(false)}
                 className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø§Ù†ØµØ±Ø§Ù' : 'Cancel'}
+                {lang === 'fa' ? 'انصراف' : 'Cancel'}
               </button>
               <button
                 type="submit"
                 className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-sm"
               >
-                {lang === 'fa' ? 'Ø°Ø®ÛŒØ±Ù‡ Ø¯Ø± Ú©ØªØ§Ø¨Ø®Ø§Ù†Ù‡' : 'Save to Library'}
+                {lang === 'fa' ? 'ذخیره در کتابخانه' : 'Save to Library'}
               </button>
             </div>
           </form>
@@ -1255,7 +1255,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´Ú¯Ø± Ø§Ù†ØªØ´Ø§Ø± Ù…Ù‚Ø§Ù„Ù‡ Ø¹Ù„Ù…ÛŒ Ø¬Ø¯ÛŒØ¯' : 'Publish New Engineering Guide'}
+                {lang === 'fa' ? 'ویرایشگر انتشار مقاله علمی جدید' : 'Publish New Engineering Guide'}
               </h3>
               <button
                 type="button"
@@ -1272,14 +1272,14 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 required
                 value={titleFa}
                 onChange={(e) => setTitleFa(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ø¹Ù†ÙˆØ§Ù† Ù…Ù‚Ø§Ù„Ù‡ Ù…Ù‡Ù†Ø¯Ø³ÛŒ' : 'Article Title'}
+                placeholder={lang === 'fa' ? 'عنوان مقاله مهندسی' : 'Article Title'}
                 className="sm:col-span-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
               />
               <input
                 type="text"
                 value={categoryFa}
                 onChange={(e) => setCategoryFa(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ (Ù…Ø«Ù„Ø§Ù‹ Ø¨Ø±Ù‚ Ùˆ Ú©Ù†ØªØ±Ù„)' : 'Category'}
+                placeholder={lang === 'fa' ? 'دسته‌بندی (مثلاً برق و کنترل)' : 'Category'}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-white"
               />
               <select
@@ -1287,15 +1287,15 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 onChange={(e) => setDifficulty(e.target.value as DifficultyLevel)}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-white"
               >
-                <option value="introductory">{lang === 'fa' ? 'Ù¾Ø§ÛŒÙ‡' : 'Introductory'}</option>
-                <option value="intermediate">{lang === 'fa' ? 'ØªØ®ØµØµÛŒ' : 'Intermediate'}</option>
-                <option value="advanced">{lang === 'fa' ? 'Ù¾ÛŒØ´Ø±ÙØªÙ‡' : 'Advanced'}</option>
+                <option value="introductory">{lang === 'fa' ? 'پایه' : 'Introductory'}</option>
+                <option value="intermediate">{lang === 'fa' ? 'تخصصی' : 'Intermediate'}</option>
+                <option value="advanced">{lang === 'fa' ? 'پیشرفته' : 'Advanced'}</option>
               </select>
               <input
                 type="text"
                 value={authorFa}
                 onChange={(e) => setAuthorFa(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ù†Ø§Ù… Ù†ÙˆÛŒØ³Ù†Ø¯Ù‡' : 'Author'}
+                placeholder={lang === 'fa' ? 'نام نویسنده' : 'Author'}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-white"
               />
               <input
@@ -1313,13 +1313,13 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
               type="text"
               value={excerptFa}
               onChange={(e) => setExcerptFa(e.target.value)}
-              placeholder={lang === 'fa' ? 'Ú†Ú©ÛŒØ¯Ù‡ Ú©ÙˆØªØ§Ù‡ Ù…Ù‚Ø§Ù„Ù‡ (Û± ØªØ§ Û² Ø®Ø·)' : 'Short summary excerpt'}
+              placeholder={lang === 'fa' ? 'چکیده کوتاه مقاله (۱ تا ۲ خط)' : 'Short summary excerpt'}
               className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-white"
             />
 
             <div className="space-y-1">
               <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-                {lang === 'fa' ? 'Ù…ØªÙ† Ù…Ù‚Ø§Ù„Ù‡ (Ø¨Ø§ Ù¾Ø´ØªÛŒØ¨Ø§Ù†ÛŒ Markdown Ùˆ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ $...$ Ùˆ $$...$$)' : 'Article Body (Markdown + LaTeX)'}
+                {lang === 'fa' ? 'متن مقاله (با پشتیبانی Markdown و فرمول‌های $...$ و $$...$$)' : 'Article Body (Markdown + LaTeX)'}
               </label>
               <textarea
                 rows={6}
@@ -1335,14 +1335,14 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 type="text"
                 value={codeTitle}
                 onChange={(e) => setCodeTitle(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ø¹Ù†ÙˆØ§Ù† Ù‚Ø·Ø¹Ù‡ Ú©Ø¯ (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)' : 'Code snippet title (optional)'}
+                placeholder={lang === 'fa' ? 'عنوان قطعه کد (اختیاری)' : 'Code snippet title (optional)'}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
               <input
                 type="text"
                 value={takeawaysInput}
                 onChange={(e) => setTakeawaysInput(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ù†Ú©ØªÙ‡ Ú©Ù„ÛŒØ¯ÛŒ Ù…Ù‚Ø§Ù„Ù‡ (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)' : 'Key takeaway (optional)'}
+                placeholder={lang === 'fa' ? 'نکته کلیدی مقاله (اختیاری)' : 'Key takeaway (optional)'}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2 text-xs text-slate-900 dark:text-white"
               />
             </div>
@@ -1364,13 +1364,13 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                 onClick={() => setShowEditor(false)}
                 className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø§Ù†ØµØ±Ø§Ù' : 'Cancel'}
+                {lang === 'fa' ? 'انصراف' : 'Cancel'}
               </button>
               <button
                 type="submit"
                 className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø§Ù†ØªØ´Ø§Ø± Ø¯Ø± Ù…Ø¬Ù„Ù‡ Ø¹Ù„Ù…ÛŒ' : 'Publish Article'}
+                {lang === 'fa' ? 'انتشار در مجله علمی' : 'Publish Article'}
               </button>
             </div>
           </form>
@@ -1379,4 +1379,3 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
     </div>
   );
 };
-

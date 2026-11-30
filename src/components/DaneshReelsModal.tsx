@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   X,
@@ -44,19 +44,19 @@ interface ReelCommentItem {
 const DEFAULT_REEL_COMMENTS: ReelCommentItem[] = [
   {
     id: 'rc-1',
-    author: 'Ø§Ù…ÛŒØ±Ø­Ø³ÛŒÙ† Ø±Ø¶Ø§ÛŒÛŒ',
-    badge: 'Ø¨Ø±Ù‚ Â· Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØªÙ‡Ø±Ø§Ù†',
-    text: 'ØªÙˆØ¶ÛŒØ­ Ø´Ù‡ÙˆØ¯ÛŒ Ø§ÛŒÙ† Ø±Ø§Ø¨Ø·Ù‡ Ø¯Ù‚ÛŒÙ‚Ø§Ù‹ Ù‡Ù…ÙˆÙ† Ú†ÛŒØ²ÛŒ Ø¨ÙˆØ¯ Ú©Ù‡ Ø³Ø± Ú©Ù„Ø§Ø³ Ù…ØªÙˆØ¬Ù‡ Ù†Ø´Ø¯Ù‡ Ø¨ÙˆØ¯Ù…!',
+    author: 'امیرحسین رضایی',
+    badge: 'برق · دانشگاه تهران',
+    text: 'توضیح شهودی این رابطه دقیقاً همون چیزی بود که سر کلاس متوجه نشده بودم!',
     likes: 24,
-    time: 'Û² Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
+    time: '۲ ساعت پیش',
   },
   {
     id: 'rc-2',
-    author: 'Ø³Ø§Ø±Ø§ Ù…Ø­Ù…Ø¯ÛŒ',
-    badge: 'Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ± Â· ØµÙ†Ø¹ØªÛŒ Ø´Ø±ÛŒÙ',
-    text: 'Ù†Ú©ØªÙ‡ ÙØ±Ù…ÙˆÙ„ÛŒ Ø¢Ø®Ø±Ø´ ØªÙˆÛŒ Ø§Ù…ØªØ­Ø§Ù† Ù¾Ø§ÛŒØ§Ù†â€ŒØªØ±Ù… Ø®ÛŒÙ„ÛŒ Ø¨Ù‡ Ú©Ø§Ø± Ù…ÛŒØ§Ø¯.',
+    author: 'سارا محمدی',
+    badge: 'کامپیوتر · صنعتی شریف',
+    text: 'نکته فرمولی آخرش توی امتحان پایان‌ترم خیلی به کار میاد.',
     likes: 15,
-    time: 'Û´Ûµ Ø¯Ù‚ÛŒÙ‚Ù‡ Ù¾ÛŒØ´',
+    time: '۴۵ دقیقه پیش',
   },
 ];
 
@@ -236,7 +236,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [audioLoading, setAudioLoading] = useState(false);
 
-  // Per-reel expanded caption toggle ("Ø¨ÛŒØ´ØªØ±... / Ø¨Ø³ØªÙ†")
+  // Per-reel expanded caption toggle ("بیشتر... / بستن")
   const [expandedMap, setExpandedMap] = useState<Record<string, boolean>>({});
 
   // Like / Save / Share states persisted in localStorage
@@ -461,7 +461,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
   };
 
   const handleShare = (reel: ReelLesson) => {
-    const summary = `${lang === 'fa' ? reel.titleFa : reel.titleEn} (${reel.courseCode}) â€” DaneshYar`;
+    const summary = `${lang === 'fa' ? reel.titleFa : reel.titleEn} (${reel.courseCode}) — DaneshYar`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(summary).catch(() => {});
     }
@@ -480,11 +480,11 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
     if (!text || !activeReel) return;
     const newComment: ReelCommentItem = {
       id: `rc-${Date.now()}`,
-      author: lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'DaneshYar Student',
-      badge: lang === 'fa' ? 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Â· Ù‡Ù…â€ŒÚ©Ù„Ø§Ø³ÛŒ' : 'Engineering Peer',
+      author: lang === 'fa' ? 'دانشجوی دانشیار' : 'DaneshYar Student',
+      badge: lang === 'fa' ? 'مهندسی · هم‌کلاسی' : 'Engineering Peer',
       text,
       likes: 1,
-      time: lang === 'fa' ? 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†' : 'Just now',
+      time: lang === 'fa' ? 'هم‌اکنون' : 'Just now',
     };
     setCommentsByReel((prev) => {
       const updated = {
@@ -520,7 +520,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
       const data = await resp.json();
       setAskAnswer(data.answer || data.error || '');
     } catch {
-      setAskAnswer(lang === 'fa' ? 'Ø®Ø·Ø§ Ø¯Ø± Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ Ø¯Ø³ØªÛŒØ§Ø± Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ.' : 'Could not reach AI assistant.');
+      setAskAnswer(lang === 'fa' ? 'خطا در ارتباط با دستیار هوش مصنوعی.' : 'Could not reach AI assistant.');
     } finally {
       setAskLoading(false);
     }
@@ -533,7 +533,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={lang === 'fa' ? 'Ù¾Ø®Ø´â€ŒÚ©Ù†Ù†Ø¯Ù‡ ØªÙ…Ø§Ù…â€ŒØµÙØ­Ù‡ Ø¯Ø§Ù†Ø´Ø±ÛŒÙ„Ø²' : 'Fullscreen DaneshReels Player'}
+      aria-label={lang === 'fa' ? 'پخش‌کننده تمام‌صفحه دانشریلز' : 'Fullscreen DaneshReels Player'}
       className="fixed inset-0 z-[9999] h-[100dvh] w-screen bg-slate-950 overflow-hidden select-none"
     >
       {/* Desktop Vertical Quick Navigation Controls (Floating outside central reel lane) */}
@@ -542,7 +542,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
           type="button"
           onClick={() => scrollToReel(activeIndex - 1)}
           disabled={activeIndex === 0}
-          aria-label={lang === 'fa' ? 'Ø±ÛŒÙ„ Ù‚Ø¨Ù„ÛŒ' : 'Previous reel'}
+          aria-label={lang === 'fa' ? 'ریل قبلی' : 'Previous reel'}
           className="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-30 text-white flex items-center justify-center border border-white/15 backdrop-blur-xl transition-colors cursor-pointer"
         >
           <ChevronUp className="w-5 h-5" />
@@ -554,7 +554,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
           type="button"
           onClick={() => scrollToReel(activeIndex + 1)}
           disabled={activeIndex === reels.length - 1}
-          aria-label={lang === 'fa' ? 'Ø±ÛŒÙ„ Ø¨Ø¹Ø¯ÛŒ' : 'Next reel'}
+          aria-label={lang === 'fa' ? 'ریل بعدی' : 'Next reel'}
           className="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-30 text-white flex items-center justify-center border border-white/15 backdrop-blur-xl transition-colors cursor-pointer"
         >
           <ChevronDown className="w-5 h-5" />
@@ -565,11 +565,11 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
       <button
         type="button"
         onClick={onClose}
-        aria-label={lang === 'fa' ? 'Ø¨Ø³ØªÙ† ØªÙ…Ø§Ù…â€ŒØµÙØ­Ù‡' : 'Exit fullscreen'}
+        aria-label={lang === 'fa' ? 'بستن تمام‌صفحه' : 'Exit fullscreen'}
         className="hidden lg:flex fixed top-5 end-6 z-40 min-h-[44px] px-4 rounded-full bg-white/10 hover:bg-rose-500/80 border border-white/15 backdrop-blur-xl text-white items-center gap-2 text-xs font-semibold transition-colors cursor-pointer"
       >
         <X className="w-4 h-4" />
-        <span>{lang === 'fa' ? 'Ø®Ø±ÙˆØ¬ Ø§Ø² Ø±ÛŒÙ„Ø²' : 'Close Reels'}</span>
+        <span>{lang === 'fa' ? 'خروج از ریلز' : 'Close Reels'}</span>
       </button>
 
       {/* True Fullscreen 100dvh Snap-Scroll Vertical Feed */}
@@ -668,7 +668,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                           {lang === 'fa' ? reel.storyTitleFa : reel.storyTitleEn}
                         </div>
                         <div className="text-[11px] text-slate-300 font-mono truncate">
-                          {reel.courseCode} Â· {lang === 'fa' ? reel.categoryFa : reel.categoryEn}
+                          {reel.courseCode} · {lang === 'fa' ? reel.categoryFa : reel.categoryEn}
                         </div>
                       </div>
                     </div>
@@ -677,7 +677,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setSoundEnabled((s) => !s)}
-                        aria-label={lang === 'fa' ? 'ØªØºÛŒÛŒØ± ÙˆØ¶Ø¹ÛŒØª ØµØ¯Ø§ Ùˆ Ø±ÙˆØ§ÛŒØª' : 'Toggle voice narration'}
+                        aria-label={lang === 'fa' ? 'تغییر وضعیت صدا و روایت' : 'Toggle voice narration'}
                         className="min-h-[44px] min-w-[44px] rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center backdrop-blur-md border border-white/10 transition-colors cursor-pointer"
                       >
                         {audioLoading && isCurrent ? (
@@ -701,7 +701,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                       <button
                         type="button"
                         onClick={onClose}
-                        aria-label={lang === 'fa' ? 'Ø¨Ø³ØªÙ† Ø±ÛŒÙ„Ø²' : 'Close Reels'}
+                        aria-label={lang === 'fa' ? 'بستن ریلز' : 'Close Reels'}
                         className="lg:hidden min-h-[44px] min-w-[44px] rounded-full bg-white/15 hover:bg-rose-500/80 text-white flex items-center justify-center backdrop-blur-md border border-white/10 transition-colors cursor-pointer"
                       >
                         <X className="w-4 h-4" />
@@ -761,7 +761,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                         {isExpanded && (
                           <div className="rounded-xl bg-white/10 border border-white/15 p-3 text-xs sm:text-[13px] text-slate-100 leading-relaxed space-y-1.5">
                             <div className="text-[11px] font-bold text-amber-300">
-                              {lang === 'fa' ? 'ØªÙˆØ¶ÛŒØ­ Ú©Ø§Ù…Ù„ ÙØ§ÛŒÙ†Ù…Ù† Ùˆ Ø±ÙˆØ§ÛŒØª Ù…ÙÙ‡ÙˆÙ…ÛŒ:' : 'Full Feynman Explanation:'}
+                              {lang === 'fa' ? 'توضیح کامل فاینمن و روایت مفهومی:' : 'Full Feynman Explanation:'}
                             </div>
                             <p>{narration}</p>
                           </div>
@@ -778,8 +778,8 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                         >
                           <span>
                             {isExpanded
-                              ? lang === 'fa' ? 'Ø¨Ø³ØªÙ†' : 'Show less'
-                              : lang === 'fa' ? 'Ø¨ÛŒØ´ØªØ±...' : 'Read more...'}
+                              ? lang === 'fa' ? 'بستن' : 'Show less'
+                              : lang === 'fa' ? 'بیشتر...' : 'Read more...'}
                           </span>
                           <ChevronRight
                             className={`w-3.5 h-3.5 transition-transform ${
@@ -796,7 +796,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                           >
                             <BookOpen className="w-3.5 h-3.5 text-sky-300" />
                             <span>
-                              {lang === 'fa' ? 'Ø¯Ø±Ø³â€ŒÙ†Ø§Ù…Ù‡ Ø¹Ù…ÛŒÙ‚ Ùˆ ØºÙˆÙ„ Ø§Ù…ØªØ­Ø§Ù†' : 'Full Course & Exam'}
+                              {lang === 'fa' ? 'درس‌نامه عمیق و غول امتحان' : 'Full Course & Exam'}
                             </span>
                           </button>
                         )}
@@ -810,8 +810,8 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                   <span>
                     {lang === 'fa'
                       ? idx < reels.length - 1
-                        ? 'Ø¨Ø±Ø§ÛŒ Ø±ÛŒÙ„ Ø¨Ø¹Ø¯ÛŒ Ø¨Ù‡ Ø¨Ø§Ù„Ø§ Ø¨Ú©Ø´ÛŒØ¯ ÛŒØ§ Ø§Ø³Ú©Ø±ÙˆÙ„ Ú©Ù†ÛŒØ¯'
-                        : 'Ù¾Ø§ÛŒØ§Ù† ÙÙ‡Ø±Ø³Øª Ø¯Ø§Ù†Ø´Ø±ÛŒÙ„Ø²'
+                        ? 'برای ریل بعدی به بالا بکشید یا اسکرول کنید'
+                        : 'پایان فهرست دانشریلز'
                       : idx < reels.length - 1
                       ? 'Swipe or scroll up for next reel'
                       : 'End of DaneshReels feed'}
@@ -823,14 +823,14 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
 
                 {/* Floating Side Action Buttons Stack (inset-inline-end: 16px, bottom: 100px) */}
                 <aside
-                  aria-label={lang === 'fa' ? 'Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒ ØªØ¹Ø§Ù…Ù„ÛŒ Ø±ÛŒÙ„' : 'Reel interactions'}
+                  aria-label={lang === 'fa' ? 'ابزارهای تعاملی ریل' : 'Reel interactions'}
                   className="absolute end-4 bottom-[100px] z-30 flex flex-col items-center gap-3 p-2 rounded-3xl bg-slate-900/55 backdrop-blur-xl border border-white/15 shadow-2xl"
                 >
                   {/* Like */}
                   <button
                     type="button"
                     onClick={() => toggleLike(reel.id)}
-                    aria-label={lang === 'fa' ? 'Ù¾Ø³Ù†Ø¯ÛŒØ¯Ù†' : 'Like'}
+                    aria-label={lang === 'fa' ? 'پسندیدن' : 'Like'}
                     className="flex flex-col items-center gap-0.5 text-white cursor-pointer group"
                   >
                     <span className="w-11 h-11 rounded-full bg-white/12 group-hover:bg-white/25 flex items-center justify-center transition-colors">
@@ -849,7 +849,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                   <button
                     type="button"
                     onClick={() => toggleSave(reel.id)}
-                    aria-label={lang === 'fa' ? 'Ø°Ø®ÛŒØ±Ù‡' : 'Bookmark'}
+                    aria-label={lang === 'fa' ? 'ذخیره' : 'Bookmark'}
                     className="flex flex-col items-center gap-0.5 text-white cursor-pointer group"
                   >
                     <span className="w-11 h-11 rounded-full bg-white/12 group-hover:bg-white/25 flex items-center justify-center transition-colors">
@@ -871,7 +871,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                       setAskAiOpen(false);
                       setCommentsOpen(true);
                     }}
-                    aria-label={lang === 'fa' ? 'Ù†Ø¸Ø±Ø§Øª Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒØ§Ù†' : 'Comments'}
+                    aria-label={lang === 'fa' ? 'نظرات دانشجویان' : 'Comments'}
                     className="flex flex-col items-center gap-0.5 text-white cursor-pointer group"
                   >
                     <span className="w-11 h-11 rounded-full bg-white/12 group-hover:bg-white/25 flex items-center justify-center transition-colors">
@@ -889,7 +889,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                       setCommentsOpen(false);
                       setAskAiOpen(true);
                     }}
-                    aria-label={lang === 'fa' ? 'Ù¾Ø±Ø³Ø´ Ø§Ø² Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ' : 'Ask AI'}
+                    aria-label={lang === 'fa' ? 'پرسش از هوش مصنوعی' : 'Ask AI'}
                     className="flex flex-col items-center gap-0.5 text-white cursor-pointer group"
                   >
                     <span className="w-11 h-11 rounded-full bg-sky-500 hover:bg-sky-400 text-white shadow-lg flex items-center justify-center transition-colors">
@@ -904,7 +904,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleShare(reel)}
-                    aria-label={lang === 'fa' ? 'Ø§Ø´ØªØ±Ø§Ú©â€ŒÚ¯Ø°Ø§Ø±ÛŒ' : 'Share'}
+                    aria-label={lang === 'fa' ? 'اشتراک‌گذاری' : 'Share'}
                     className="flex flex-col items-center gap-0.5 text-white cursor-pointer group"
                   >
                     <span className="w-11 h-11 rounded-full bg-white/12 group-hover:bg-white/25 flex items-center justify-center transition-colors">
@@ -915,7 +915,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                       )}
                     </span>
                     <span className="text-[11px] font-mono tabular-nums">
-                      {copiedShareId === reel.id ? (lang === 'fa' ? 'Ú©Ù¾ÛŒ' : 'Copied') : reel.shares}
+                      {copiedShareId === reel.id ? (lang === 'fa' ? 'کپی' : 'Copied') : reel.shares}
                     </span>
                   </button>
                 </aside>
@@ -941,7 +941,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                 <MessageCircle className="w-4 h-4 text-sky-400" />
                 <span>
                   {lang === 'fa'
-                    ? `Ø¯ÛŒØ¯Ú¯Ø§Ù‡â€ŒÙ‡Ø§ÛŒ Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒØ§Ù† (${activeComments.length})`
+                    ? `دیدگاه‌های دانشجویان (${activeComments.length})`
                     : `Student Comments (${activeComments.length})`}
                 </span>
               </div>
@@ -963,7 +963,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                   <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400">
                     <div className="flex items-center gap-1.5 min-w-0 truncate">
                       <span className="font-bold text-slate-100">{c.author}</span>
-                      <span aria-hidden="true">Â·</span>
+                      <span aria-hidden="true">·</span>
                       <span className="truncate">{c.badge}</span>
                     </div>
                     <span className="shrink-0">{c.time}</span>
@@ -982,7 +982,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                 type="text"
                 value={commentInput}
                 onChange={(e) => setCommentInput(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ù†Ø¸Ø± ÛŒØ§ Ù†Ú©ØªÙ‡ Ø§Ù…ØªØ­Ø§Ù†ÛŒ Ø®ÙˆØ¯ Ø±Ø§ Ø¨Ù†ÙˆÛŒØ³ÛŒØ¯...' : 'Add a study note or comment...'}
+                placeholder={lang === 'fa' ? 'نظر یا نکته امتحانی خود را بنویسید...' : 'Add a study note or comment...'}
                 className="flex-1 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500"
               />
               <button
@@ -990,7 +990,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                 className="min-h-[44px] px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>{lang === 'fa' ? 'Ø§Ø±Ø³Ø§Ù„' : 'Post'}</span>
+                <span>{lang === 'fa' ? 'ارسال' : 'Post'}</span>
               </button>
             </form>
           </div>
@@ -1012,7 +1012,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
               <div className="flex items-center gap-2 text-sm font-bold text-white">
                 <Bot className="w-4 h-4 text-sky-400" />
                 <span>
-                  {lang === 'fa' ? 'Ù¾Ø±Ø³Ø´ ÙÙˆØ±ÛŒ Ø§Ø² Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ø¯Ø±Ø¨Ø§Ø±Ù‡ Ø§ÛŒÙ† Ø±ÛŒÙ„' : 'Ask AI About This Micro-Lesson'}
+                  {lang === 'fa' ? 'پرسش فوری از دانشیار درباره این ریل' : 'Ask AI About This Micro-Lesson'}
                 </span>
               </div>
               <button
@@ -1026,7 +1026,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
 
             <div className="flex flex-wrap gap-1.5">
               {(lang === 'fa'
-                ? ['Ú†Ø±Ø§ Ø§ÛŒÙ† ÙØ±Ù…ÙˆÙ„ Ø§ÛŒÙ†Ø¬ÙˆØ±ÛŒÙ‡ØŸ', 'ÛŒÙ‡ Ù…Ø«Ø§Ù„ ÙˆØ§Ù‚Ø¹ÛŒ Ø§Ø² ØµÙ†Ø¹Øª Ø¨Ø²Ù†', 'ØªÙ„Ù‡ Ø§Ù…ØªØ­Ø§Ù†ÛŒ Ø§ÛŒÙ† Ù…Ø¨Ø­Ø« Ú†ÛŒÙ‡ØŸ']
+                ? ['چرا این فرمول اینجوریه؟', 'یه مثال واقعی از صنعت بزن', 'تله امتحانی این مبحث چیه؟']
                 : ['Why does this formula work?', 'Give an industry example', 'Common exam trap?']
               ).map((preset) => (
                 <button
@@ -1043,7 +1043,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
             {askLoading && (
               <div className="flex items-center gap-2 text-xs text-sky-300 py-2">
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>{lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ Ù†Ú¯Ø§Ø±Ø´ Ù¾Ø§Ø³Ø® Ø³Ø±ÛŒØ¹...' : 'Generating quick answer...'}</span>
+                <span>{lang === 'fa' ? 'در حال نگارش پاسخ سریع...' : 'Generating quick answer...'}</span>
               </div>
             )}
 
@@ -1064,7 +1064,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                 type="text"
                 value={askQuestion}
                 onChange={(e) => setAskQuestion(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ù‡Ø± Ø³ÙˆØ§Ù„ÛŒ Ø¯Ø±Ø¨Ø§Ø±Ù‡ Ø§ÛŒÙ† Ù…ÙÙ‡ÙˆÙ… Ø¯Ø§Ø±ÛŒØ¯ Ø¨Ù¾Ø±Ø³ÛŒØ¯...' : 'Ask anything about this topic...'}
+                placeholder={lang === 'fa' ? 'هر سوالی درباره این مفهوم دارید بپرسید...' : 'Ask anything about this topic...'}
                 className="flex-1 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500"
               />
               <button
@@ -1073,7 +1073,7 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
                 className="min-h-[44px] px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>{lang === 'fa' ? 'Ø¨Ù¾Ø±Ø³' : 'Ask'}</span>
+                <span>{lang === 'fa' ? 'بپرس' : 'Ask'}</span>
               </button>
             </form>
           </div>
@@ -1082,4 +1082,3 @@ export const DaneshReelsModal: React.FC<DaneshReelsModalProps> = ({
     </div>
   );
 };
-

@@ -406,7 +406,7 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
 
     const startAudio = async () => {
       if (isMuted) {
-        setAudioSourceLabel(lang === 'fa' ? 'Ø¨ÛŒâ€ŒØµØ¯Ø§' : 'Muted');
+        setAudioSourceLabel(lang === 'fa' ? 'بی‌صدا' : 'Muted');
         setIsSpeaking(true);
         fallbackTimeout = window.setTimeout(goNext, estimatedMs);
         return;
@@ -524,7 +524,7 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
           utter.lang = matchingVoice.lang;
           utter.rate = 1.06;
           utter.pitch = 1.22;
-          setAudioSourceLabel(lang === 'fa' ? 'ØµØ¯Ø§ÛŒ Ú¯ÙˆÛŒÙ†Ø¯Ù‡' : 'System Voice');
+          setAudioSourceLabel(lang === 'fa' ? 'صدای گوینده' : 'System Voice');
           setIsSpeaking(true);
 
           let started = false;
@@ -541,7 +541,7 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
           window.setTimeout(() => {
             if (!cancelled && !started && !window.speechSynthesis.speaking) {
               useChirpFallback = true;
-              setAudioSourceLabel(lang === 'fa' ? 'ØµØ¯Ø§ÛŒ Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§' : 'Pigeon Voice');
+              setAudioSourceLabel(lang === 'fa' ? 'صدای کبوتر کانتینا' : 'Pigeon Voice');
             }
           }, 450);
 
@@ -555,7 +555,7 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
         setNoPersianVoiceHint(true);
       }
       useChirpFallback = true;
-      setAudioSourceLabel(lang === 'fa' ? 'ØµØ¯Ø§ÛŒ Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§' : 'Pigeon Chirp Audio');
+      setAudioSourceLabel(lang === 'fa' ? 'صدای کبوتر کانتینا' : 'Pigeon Chirp Audio');
       setIsSpeaking(true);
       playPigeonSyllable(sceneIdx);
       fallbackTimeout = window.setTimeout(goNext, estimatedMs);
@@ -933,7 +933,7 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
               unlockPigeonAudio();
               setIsMuted((m) => !m);
             }}
-            title={isMuted ? (lang === 'fa' ? 'ÙˆØµÙ„ ØµØ¯Ø§' : 'Unmute') : lang === 'fa' ? 'Ù‚Ø·Ø¹ ØµØ¯Ø§' : 'Mute'}
+            title={isMuted ? (lang === 'fa' ? 'وصل صدا' : 'Unmute') : lang === 'fa' ? 'قطع صدا' : 'Mute'}
             className="p-2 rounded-xl bg-black/70 backdrop-blur-md border border-white/15 text-slate-200 hover:text-white cursor-pointer"
           >
             {isMuted ? <VolumeX className="w-3.5 h-3.5 text-rose-400" /> : <Volume2 className="w-3.5 h-3.5 text-emerald-400" />}
@@ -941,7 +941,7 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
           <button
             type="button"
             onClick={() => setWideMode((w) => !w)}
-            title={wideMode ? (lang === 'fa' ? 'Ù†Ù…Ø§ÛŒ Ø¹Ù…ÙˆØ¯ÛŒ ÙˆÛŒØ¯ÛŒÙˆ' : 'Portrait Reel View') : lang === 'fa' ? 'Ù†Ù…Ø§ÛŒ Ø¹Ø±ÛŒØ¶' : 'Wide View'}
+            title={wideMode ? (lang === 'fa' ? 'نمای عمودی ویدیو' : 'Portrait Reel View') : lang === 'fa' ? 'نمای عریض' : 'Wide View'}
             className="p-2 rounded-xl bg-black/70 backdrop-blur-md border border-white/15 text-slate-200 hover:text-white cursor-pointer"
           >
             {wideMode ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -949,7 +949,7 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
           <button
             type="button"
             onClick={() => setResetTick((t) => t + 1)}
-            title={lang === 'fa' ? 'Ø¨Ø§Ø²Ù†Ø´Ø§Ù†ÛŒ Ø¯ÙˆØ±Ø¨ÛŒÙ†' : 'Reset Camera'}
+            title={lang === 'fa' ? 'بازنشانی دوربین' : 'Reset Camera'}
             className="p-2 rounded-xl bg-black/70 backdrop-blur-md border border-white/15 text-slate-200 hover:text-white cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -1045,7 +1045,7 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
             <div className="px-3.5 py-2 rounded-2xl bg-black/65 backdrop-blur-md text-xs font-bold text-amber-100 text-center">
               {caption ||
                 (lang === 'fa'
-                  ? 'Ù…Ø³Ø¦Ù„Ù‡ Ø±Ùˆ Ø¨ÙØ±Ø³Øª ØªØ§ Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§ ÙˆÛŒØ¯ÛŒÙˆØ´ Ø±Ùˆ Ø¨Ø³Ø§Ø²Ù‡!'
+                  ? 'مسئله رو بفرست تا کبوتر کانتینا ویدیوش رو بسازه!'
                   : 'Send a problem to generate your 3D Cantina Pigeon video!')}
             </div>
           )}
@@ -1111,10 +1111,10 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
                 <span>
                   {videoPlaying
                     ? lang === 'fa'
-                      ? 'ØªÙˆÙ‚Ù'
+                      ? 'توقف'
                       : 'Pause'
                     : lang === 'fa'
-                    ? 'Ù¾Ø®Ø´ ÙˆÛŒØ¯ÛŒÙˆ'
+                    ? 'پخش ویدیو'
                     : 'Play'}
                 </span>
               </button>
@@ -1139,7 +1139,7 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
           </div>
           {noPersianVoiceHint && lang === 'fa' && (
             <p className="text-[10px] text-amber-300/90 leading-snug pt-0.5">
-              Ù…Ø±ÙˆØ±Ú¯Ø± ÙØ¹Ù„ÛŒ ØµØ¯Ø§ÛŒ ÙØ§Ø±Ø³ÛŒ Ù†Ø¯Ø§Ø±Ø¯Ø› Ø¨Ø±Ø§ÛŒ Ø´Ù†ÛŒØ¯Ù† Ú¯ÙˆÛŒÙ†Ø¯Ù‡ Ø·Ø¨ÛŒØ¹ÛŒ ÙØ§Ø±Ø³ÛŒØŒ Ø³Ø§ÛŒØª Ø±Ø§ Ø¯Ø± Microsoft Edge Ø¨Ø§Ø² Ú©Ù†ÛŒØ¯ ÛŒØ§ Ú©Ù„ÛŒØ¯ Gemini Ø±Ø§ Ø¯Ø± ØªÙ†Ø¸ÛŒÙ…Ø§Øª ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.
+              مرورگر فعلی صدای فارسی ندارد؛ برای شنیدن گوینده طبیعی فارسی، سایت را در Microsoft Edge باز کنید یا کلید Gemini را در تنظیمات وارد کنید.
             </p>
           )}
         </div>

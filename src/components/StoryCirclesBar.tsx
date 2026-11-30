@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React from 'react';
 import { Play, Clapperboard } from 'lucide-react';
 import { DANESH_REELS } from '../data/reelsAndCourseDetails';
@@ -19,17 +19,17 @@ export const StoryCirclesBar: React.FC<StoryCirclesBarProps> = ({
 }) => {
   return (
     <section
-      aria-label={lang === 'fa' ? 'Ø§Ø³ØªÙˆØ±ÛŒâ€ŒÙ‡Ø§ÛŒ Ø¯Ø§Ù†Ø´Ø±ÛŒÙ„Ø²' : 'DaneshReels Course Stories'}
+      aria-label={lang === 'fa' ? 'استوری‌های دانشریلز' : 'DaneshReels Course Stories'}
       className="glass-surface rounded-3xl p-4 sm:p-5 space-y-3"
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <Clapperboard className="w-4 h-4 text-sky-600 dark:text-sky-400" />
           <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-            {lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ø±ÛŒÙ„Ø² â€” Ø±ÛŒØ²Ø¢Ù…ÙˆØ²Ø´â€ŒÙ‡Ø§ÛŒ Û³Û° Ø«Ø§Ù†ÛŒÙ‡â€ŒØ§ÛŒ Ø¯Ø±ÙˆØ³' : 'DaneshReels â€” 30s Course Micro-Lessons'}
+            {lang === 'fa' ? 'دانشریلز — ریزآموزش‌های ۳۰ ثانیه‌ای دروس' : 'DaneshReels — 30s Course Micro-Lessons'}
           </h3>
           <span className="px-2 py-0.5 text-[11px] font-bold rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 font-mono">
-            {lang === 'fa' ? `${reels.length} Ø±ÛŒÙ„Ø²` : `${reels.length} Reels`}
+            {lang === 'fa' ? `${reels.length} ریلز` : `${reels.length} Reels`}
           </span>
         </div>
         <button
@@ -38,7 +38,7 @@ export const StoryCirclesBar: React.FC<StoryCirclesBarProps> = ({
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
         >
           <Play className="w-3.5 h-3.5 fill-current" />
-          <span>{lang === 'fa' ? 'Ù¾Ø®Ø´ Ù‡Ù…Ù‡ Ø±ÛŒÙ„Ø²Ù‡Ø§' : 'Watch Feed'}</span>
+          <span>{lang === 'fa' ? 'پخش همه ریلزها' : 'Watch Feed'}</span>
         </button>
       </div>
 
@@ -81,4 +81,3 @@ export const StoryCirclesBar: React.FC<StoryCirclesBarProps> = ({
     </section>
   );
 };
-

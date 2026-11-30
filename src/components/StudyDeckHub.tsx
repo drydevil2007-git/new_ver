@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Layers,
@@ -90,7 +90,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
   const [boxFilter, setBoxFilter] = useState<'all' | 1 | 2 | 3 | 4 | 5>('all');
   const [cardIndex, setCardIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [genTopic, setGenTopic] = useState(initialFlashcardTopic || 'Ù‚Ø¶Ø§ÛŒØ§ÛŒ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Ùˆ Ù„Ø§Ù¾Ù„Ø§Ø³');
+  const [genTopic, setGenTopic] = useState(initialFlashcardTopic || 'قضایای مدارهای الکتریکی و لاپلاس');
   const [genLoading, setGenLoading] = useState(false);
   const [genError, setGenError] = useState<string | null>(null);
 
@@ -125,7 +125,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
         body: JSON.stringify({ sourceText: genTopic, courseTitle: genTopic, count: 6, lang }),
       });
       const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || 'Ø®Ø·Ø§ Ø¯Ø± ØªÙˆÙ„ÛŒØ¯ ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øª');
+      if (!resp.ok) throw new Error(data.error || 'خطا در تولید فلش‌کارت');
       if (Array.isArray(data.cards)) {
         onAddCards(
           data.cards.map((c: { front: string; back: string; formulaLatex?: string; hint?: string }) => ({
@@ -141,7 +141,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
         setFlipped(false);
       }
     } catch (err) {
-      setGenError(err instanceof Error ? err.message : 'Ø®Ø·Ø§ÛŒ Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ Ø³Ø±ÙˆØ±');
+      setGenError(err instanceof Error ? err.message : 'خطای ارتباط با سرور');
     } finally {
       setGenLoading(false);
     }
@@ -150,7 +150,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
   // ==========================================================================
   // 2. Smart Quiz & Exam Simulator with Grading & Performance Metrics
   // ==========================================================================
-  const [quizTopic, setQuizTopic] = useState(initialQuizTopic || 'Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ú©Ù†ØªØ±Ù„ Ø®Ø·ÛŒ Ùˆ Ù…Ø¹ÛŒØ§Ø± Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ');
+  const [quizTopic, setQuizTopic] = useState(initialQuizTopic || 'سیستم‌های کنترل خطی و معیار پایداری');
   const [quizDifficulty, setQuizDifficulty] = useState<'introductory' | 'intermediate' | 'advanced'>('intermediate');
   const [quizCount, setQuizCount] = useState(4);
   const [quizLoading, setQuizLoading] = useState(false);
@@ -184,23 +184,23 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
     return [
       {
         id: 'ex-seed-1',
-        topic: 'ØªØ­Ù„ÛŒÙ„ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ RLC Ùˆ Ù„Ø§Ù¾Ù„Ø§Ø³',
+        topic: 'تحلیل مدارهای RLC و لاپلاس',
         difficulty: 'intermediate',
         correct: 4,
         total: 5,
         accuracy: 80,
         durationSec: 185,
-        date: 'Ø¯ÛŒØ±ÙˆØ²',
+        date: 'دیروز',
       },
       {
         id: 'ex-seed-2',
-        topic: 'Ø±ÛŒØ§Ø¶ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ (Ø³Ø±ÛŒ ÙÙˆØ±ÛŒÙ‡)',
+        topic: 'ریاضی مهندسی (سری فوریه)',
         difficulty: 'advanced',
         correct: 3,
         total: 4,
         accuracy: 75,
         durationSec: 210,
-        date: 'Û² Ø±ÙˆØ² Ù¾ÛŒØ´',
+        date: '۲ روز پیش',
       },
     ];
   });
@@ -238,13 +238,13 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
         body: JSON.stringify({ topic: quizTopic, difficulty: quizDifficulty, count: quizCount, lang }),
       });
       const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || 'Ø®Ø·Ø§ Ø¯Ø± Ø³Ø§Ø®Øª Ø¢Ø²Ù…ÙˆÙ†');
+      if (!resp.ok) throw new Error(data.error || 'خطا در ساخت آزمون');
       setQuizTitle(data.quizTitle || quizTopic);
       setQuizQuestions(data.questions || []);
       setSelectedAnswers({});
       setExamSeconds(0);
     } catch (err) {
-      setQuizError(err instanceof Error ? err.message : 'Ø®Ø·Ø§ÛŒ Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ Ø³Ø±ÙˆØ±');
+      setQuizError(err instanceof Error ? err.message : 'خطای ارتباط با سرور');
     } finally {
       setQuizLoading(false);
     }
@@ -274,7 +274,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
       total: quizScore.total,
       accuracy: quizScore.accuracy,
       durationSec: Math.max(1, examSeconds),
-      date: lang === 'fa' ? 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†' : 'Just now',
+      date: lang === 'fa' ? 'هم‌اکنون' : 'Just now',
     };
     setExamHistory((prev) => [newAttempt, ...prev].slice(0, 8));
   };
@@ -305,7 +305,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
   // 3. Voice AI Study Coach (Live WebSocket + Turn-Based Oral Exam Mode)
   // ==========================================================================
   const [coachTopic, setCoachTopic] = useState(
-    lang === 'fa' ? 'ØªØ­Ù„ÛŒÙ„ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ RLC Ùˆ ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³' : 'RLC Transients & Laplace Transforms'
+    lang === 'fa' ? 'تحلیل مدارهای RLC و تبدیل لاپلاس' : 'RLC Transients & Laplace Transforms'
   );
   const [coachMode, setCoachMode] = useState<'oral_exam' | 'concept_drill' | 'thesis_defense'>('oral_exam');
   const [liveStatus, setLiveStatus] = useState<'idle' | 'connecting' | 'live' | 'error'>('idle');
@@ -319,7 +319,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
       role: 'coach',
       text:
         lang === 'fa'
-          ? 'Ø³Ù„Ø§Ù…! Ù…Ù† Ù…Ø±Ø¨ÛŒ ØµÙˆØªÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù‡Ø³ØªÙ…. Ø¨Ø±Ø§ÛŒ Ø´Ø±ÙˆØ¹ Ø¢Ø²Ù…ÙˆÙ† Ø´ÙØ§Ù‡ÛŒØŒ Ù…ÛŒÚ©Ø±ÙˆÙÙˆÙ† Ø²Ù†Ø¯Ù‡ Ø±Ø§ Ø±ÙˆØ´Ù† Ú©Ù†ÛŒØ¯ ÛŒØ§ Ù¾Ø§Ø³Ø® Ø®ÙˆØ¯ Ø±Ø§ Ù¾Ø§ÛŒÛŒÙ† Ø¨Ù†ÙˆÛŒØ³ÛŒØ¯.'
+          ? 'سلام! من مربی صوتی دانشیار هستم. برای شروع آزمون شفاهی، میکروفون زنده را روشن کنید یا پاسخ خود را پایین بنویسید.'
           : 'Welcome! Start Live Voice Session for real-time two-way coaching, or type/record your oral exam answer below.',
     },
   ]);
@@ -408,7 +408,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
               JSON.stringify({
                 text:
                   lang === 'fa'
-                    ? `Ø³Ù„Ø§Ù… Ù…Ø±Ø¨ÛŒØŒ Ù„Ø·ÙØ§Ù‹ Ø¢Ø²Ù…ÙˆÙ† Ø´ÙØ§Ù‡ÛŒ Ø¯Ø±Ø¨Ø§Ø±Ù‡ Â«${coachTopic}Â» Ø±Ø§ Ø¨Ø§ Ø§ÙˆÙ„ÛŒÙ† Ø³ÙˆØ§Ù„ Ø´Ø±ÙˆØ¹ Ú©Ù†.`
+                    ? `سلام مربی، لطفاً آزمون شفاهی درباره «${coachTopic}» را با اولین سوال شروع کن.`
                     : `Hello Coach, please start our oral exam session on "${coachTopic}" with your first question.`,
               })
             );
@@ -441,7 +441,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
           } else if (msg.type === 'interrupted' && outputCtxRef.current) {
             nextPlayTimeRef.current = outputCtxRef.current.currentTime;
           } else if (msg.type === 'error') {
-            setLiveError(msg.message || 'Ø®Ø·Ø§ Ø¯Ø± Ø¬Ù„Ø³Ù‡ ØµÙˆØªÛŒ Ø²Ù†Ø¯Ù‡');
+            setLiveError(msg.message || 'خطا در جلسه صوتی زنده');
             stopLiveSession();
           }
         } catch {
@@ -450,7 +450,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
       };
 
       ws.onerror = () => {
-        setLiveError(lang === 'fa' ? 'Ø§ØªØµØ§Ù„ ØµÙˆØªÛŒ Ø²Ù†Ø¯Ù‡ Ø¨Ø±Ù‚Ø±Ø§Ø± Ù†Ø´Ø¯.' : 'Could not connect live audio session.');
+        setLiveError(lang === 'fa' ? 'اتصال صوتی زنده برقرار نشد.' : 'Could not connect live audio session.');
         stopLiveSession();
       };
     } catch (err) {
@@ -458,7 +458,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
         err instanceof Error
           ? err.message
           : lang === 'fa'
-          ? 'Ø¯Ø³ØªØ±Ø³ÛŒ Ø¨Ù‡ Ù…ÛŒÚ©Ø±ÙˆÙÙˆÙ† Ù…Ø¬Ø§Ø² Ù†ÛŒØ³ØªØ› Ø§Ø² Ø­Ø§Ù„Øª Ù…Ú©Ø§Ù„Ù…Ù‡ Ù¾Ø§ÛŒÛŒÙ† Ø§Ø³ØªÙØ§Ø¯Ù‡ Ú©Ù†ÛŒØ¯.'
+          ? 'دسترسی به میکروفون مجاز نیست؛ از حالت مکالمه پایین استفاده کنید.'
           : 'Microphone unavailable; use the turn-based voice/text mode below.'
       );
       setLiveStatus('error');
@@ -493,7 +493,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
         }),
       });
       const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || 'Ø®Ø·Ø§ Ø¯Ø± Ù¾Ø§Ø³Ø® Ù…Ø±Ø¨ÛŒ');
+      if (!resp.ok) throw new Error(data.error || 'خطا در پاسخ مربی');
 
       let audioUrl: string | undefined;
       if (data.audioBase64) {
@@ -507,7 +507,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
         { id: `c-${Date.now()}`, role: 'coach', text: data.replyText, audioUrl },
       ]);
     } catch (err) {
-      setLiveError(err instanceof Error ? err.message : 'Ø®Ø·Ø§ Ø¯Ø± Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ Ù…Ø±Ø¨ÛŒ');
+      setLiveError(err instanceof Error ? err.message : 'خطا در ارتباط با مربی');
     } finally {
       setTurnLoading(false);
     }
@@ -518,11 +518,11 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-            {lang === 'fa' ? 'Ø¬Ø¹Ø¨Ù‡ ÛŒØ§Ø¯Ú¯ÛŒØ±ÛŒ ÙØ¹Ø§Ù„ Ùˆ Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ø§Ù…ØªØ­Ø§Ù†' : 'Active Study Deck & Exam Prep'}
+            {lang === 'fa' ? 'جعبه یادگیری فعال و آمادگی امتحان' : 'Active Study Deck & Exam Prep'}
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
             {lang === 'fa'
-              ? 'ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øª ØªÚ©Ø±Ø§Ø± ÙØ§ØµÙ„Ù‡â€ŒØ¯Ø§Ø± Ù„Ø§ÛŒØªÙ†Ø±ØŒ Ø¢Ø²Ù…ÙˆÙ†â€ŒÙ‡Ø§ÛŒ Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø¨Ø§ ØªÙˆØ¶ÛŒØ­ ÙØ§ÛŒÙ†Ù…Ù† Ùˆ Ù…Ø±Ø¨ÛŒ ØµÙˆØªÛŒ Ø²Ù†Ø¯Ù‡'
+              ? 'فلش‌کارت تکرار فاصله‌دار لایتنر، آزمون‌های هوشمند با توضیح فاینمن و مربی صوتی زنده'
               : 'Leitner spaced-repetition flashcards, Feynman-explained quizzes, and two-way voice coaching'}
           </p>
         </div>
@@ -538,7 +538,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
             }`}
           >
             <Layers className="w-4 h-4" />
-            <span>{lang === 'fa' ? `Ø¬Ø¹Ø¨Ù‡ Ù„Ø§ÛŒØªÙ†Ø± (${cards.length})` : `Leitner Box (${cards.length})`}</span>
+            <span>{lang === 'fa' ? `جعبه لایتنر (${cards.length})` : `Leitner Box (${cards.length})`}</span>
           </button>
           <button
             type="button"
@@ -550,7 +550,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
             }`}
           >
             <BrainCircuit className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ø¢Ø²Ù…ÙˆÙ† Ù‡ÙˆØ´Ù…Ù†Ø¯ ÙØ§ÛŒÙ†Ù…Ù†' : 'Smart MCQ Quiz'}</span>
+            <span>{lang === 'fa' ? 'آزمون هوشمند فاینمن' : 'Smart MCQ Quiz'}</span>
           </button>
           <button
             type="button"
@@ -562,7 +562,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
             }`}
           >
             <Mic className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ù…Ø±Ø¨ÛŒ ØµÙˆØªÛŒ Ø²Ù†Ø¯Ù‡' : 'Voice Study Coach'}</span>
+            <span>{lang === 'fa' ? 'مربی صوتی زنده' : 'Voice Study Coach'}</span>
           </button>
         </div>
       </div>
@@ -577,7 +577,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
             <div className="glass-surface rounded-3xl p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                  {lang === 'fa' ? 'ØªÙˆØ²ÛŒØ¹ Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§ Ø¯Ø± Ûµ Ø¬Ø¹Ø¨Ù‡ Ù„Ø§ÛŒØªÙ†Ø±' : 'Leitner 5-Box Mastery'}
+                  {lang === 'fa' ? 'توزیع کارت‌ها در ۵ جعبه لایتنر' : 'Leitner 5-Box Mastery'}
                 </h3>
                 <button
                   type="button"
@@ -590,7 +590,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                     boxFilter === 'all' ? 'text-sky-600 dark:text-sky-400' : 'text-slate-500'
                   }`}
                 >
-                  {lang === 'fa' ? `Ù‡Ù…Ù‡ (${cards.length})` : `All (${cards.length})`}
+                  {lang === 'fa' ? `همه (${cards.length})` : `All (${cards.length})`}
                 </button>
               </div>
 
@@ -616,7 +616,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                         {boxCounts[b]}
                       </div>
                       <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                        {lang === 'fa' ? `Ø¬Ø¹Ø¨Ù‡ ${b}` : `Box ${b}`}
+                        {lang === 'fa' ? `جعبه ${b}` : `Box ${b}`}
                       </div>
                     </button>
                   );
@@ -624,20 +624,20 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {lang === 'fa'
-                  ? 'Ø¬Ø¹Ø¨Ù‡ Û±: Ù…Ø±ÙˆØ± Ø±ÙˆØ²Ø§Ù†Ù‡ Â· Ø¬Ø¹Ø¨Ù‡ Û²: Ù‡Ø± Û² Ø±ÙˆØ² Â· Ø¬Ø¹Ø¨Ù‡ Û³: Ù‡Ø± Û´ Ø±ÙˆØ² Â· Ø¬Ø¹Ø¨Ù‡ Û´: Ù‡Ø± Û¸ Ø±ÙˆØ² Â· Ø¬Ø¹Ø¨Ù‡ Ûµ: ØªØ³Ù„Ø· Ú©Ø§Ù…Ù„'
-                  : 'Box 1: Daily Â· Box 2: 2d Â· Box 3: 4d Â· Box 4: 8d Â· Box 5: Mastered'}
+                  ? 'جعبه ۱: مرور روزانه · جعبه ۲: هر ۲ روز · جعبه ۳: هر ۴ روز · جعبه ۴: هر ۸ روز · جعبه ۵: تسلط کامل'
+                  : 'Box 1: Daily · Box 2: 2d · Box 3: 4d · Box 4: 8d · Box 5: Mastered'}
               </p>
             </div>
 
             <form onSubmit={handleGenerateFlashcards} className="glass-surface rounded-3xl p-5 space-y-3">
               <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'ØªÙˆÙ„ÛŒØ¯ Ø®ÙˆØ¯Ú©Ø§Ø± ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øª Ø§Ø² Ù…ÙˆØ¶ÙˆØ¹ ÛŒØ§ Ø¬Ø²ÙˆÙ‡' : 'Auto-Generate Flashcards with AI'}
+                {lang === 'fa' ? 'تولید خودکار فلش‌کارت از موضوع یا جزوه' : 'Auto-Generate Flashcards with AI'}
               </h4>
               <textarea
                 rows={3}
                 value={genTopic}
                 onChange={(e) => setGenTopic(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ù†Ø§Ù… Ù…Ø¨Ø­Ø« ÛŒØ§ Ø¨Ø®Ø´ÛŒ Ø§Ø² Ø¬Ø²ÙˆÙ‡ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯...' : 'Enter a topic or paste lecture notes...'}
+                placeholder={lang === 'fa' ? 'نام مبحث یا بخشی از جزوه را وارد کنید...' : 'Enter a topic or paste lecture notes...'}
                 className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 p-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
               />
               <button
@@ -646,7 +646,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white text-sm font-semibold cursor-pointer"
               >
                 {genLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                <span>{lang === 'fa' ? 'Ø³Ø§Ø®Øª Û¶ ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øª Ø¬Ø¯ÛŒØ¯' : 'Generate 6 Smart Cards'}</span>
+                <span>{lang === 'fa' ? 'ساخت ۶ فلش‌کارت جدید' : 'Generate 6 Smart Cards'}</span>
               </button>
               {genError && <p className="text-xs text-rose-600 dark:text-rose-400">{genError}</p>}
             </form>
@@ -658,7 +658,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
               <>
                 <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                   <span>
-                    {currentCard.deck} Â· {lang === 'fa' ? `Ø¬Ø¹Ø¨Ù‡ ${currentCard.box}` : `Box ${currentCard.box}`}
+                    {currentCard.deck} · {lang === 'fa' ? `جعبه ${currentCard.box}` : `Box ${currentCard.box}`}
                   </span>
                   <span className="tabular-nums font-mono">
                     {(cardIndex % activeCards.length) + 1} / {activeCards.length}
@@ -677,14 +677,14 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                     {/* Front */}
                     <div className="absolute inset-0 backface-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 p-6 flex flex-col items-center justify-center text-center space-y-4">
                       <span className="text-xs font-semibold text-sky-600 dark:text-sky-400">
-                        {lang === 'fa' ? 'Ù¾Ø±Ø³Ø´ / Ù…ÙÙ‡ÙˆÙ… (Ø¨Ø±Ø§ÛŒ Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ù¾Ø§Ø³Ø® Ú©Ù„ÛŒÚ© Ú©Ù†ÛŒØ¯)' : 'Prompt (Click to flip)'}
+                        {lang === 'fa' ? 'پرسش / مفهوم (برای مشاهده پاسخ کلیک کنید)' : 'Prompt (Click to flip)'}
                       </span>
                       <p className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed">
                         {currentCard.front}
                       </p>
                       {currentCard.hint && (
                         <p className="text-xs text-slate-500 dark:text-slate-400">
-                          {lang === 'fa' ? `Ø±Ø§Ù‡Ù†Ù…Ø§: ${currentCard.hint}` : `Hint: ${currentCard.hint}`}
+                          {lang === 'fa' ? `راهنما: ${currentCard.hint}` : `Hint: ${currentCard.hint}`}
                         </p>
                       )}
                     </div>
@@ -692,7 +692,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                     {/* Back */}
                     <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border border-sky-400/50 bg-sky-50/85 dark:bg-slate-900/95 p-6 flex flex-col items-center justify-center text-center space-y-4">
                       <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                        {lang === 'fa' ? 'Ù¾Ø§Ø³Ø® Ùˆ ÙØ±Ù…ÙˆÙ„ Ú©Ù„ÛŒØ¯ÛŒ' : 'Answer & Key Equation'}
+                        {lang === 'fa' ? 'پاسخ و فرمول کلیدی' : 'Answer & Key Equation'}
                       </span>
                       <p className="text-base sm:text-lg font-medium text-slate-900 dark:text-white leading-relaxed">
                         {currentCard.back}
@@ -717,7 +717,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                     className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50/70 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 text-xs font-semibold cursor-pointer"
                   >
                     <XCircle className="w-4 h-4" />
-                    <span>{lang === 'fa' ? 'Ù…Ø±ÙˆØ± Ù…Ø¬Ø¯Ø¯ (Ø¬Ø¹Ø¨Ù‡ Û±)' : 'Review Again (Box 1)'}</span>
+                    <span>{lang === 'fa' ? 'مرور مجدد (جعبه ۱)' : 'Review Again (Box 1)'}</span>
                   </button>
 
                   <button
@@ -726,7 +726,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                     className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer"
                   >
                     <RotateCw className="w-4 h-4" />
-                    <span>{lang === 'fa' ? 'Ø¨Ø±Ú¯Ø±Ø¯Ø§Ù†Ø¯Ù† Ú©Ø§Ø±Øª' : 'Flip Card'}</span>
+                    <span>{lang === 'fa' ? 'برگرداندن کارت' : 'Flip Card'}</span>
                   </button>
 
                   <button
@@ -739,7 +739,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                     className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>{lang === 'fa' ? 'Ø¨Ù„Ø¯ Ø¨ÙˆØ¯Ù… (Ø§Ø±ØªÙ‚Ø§)' : 'Mastered (+Box)'}</span>
+                    <span>{lang === 'fa' ? 'بلد بودم (ارتقا)' : 'Mastered (+Box)'}</span>
                   </button>
                 </div>
               </>
@@ -747,7 +747,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
               <div className="h-full min-h-[320px] flex flex-col items-center justify-center text-center space-y-3 text-slate-500 dark:text-slate-400">
                 <Layers className="w-10 h-10 text-sky-500/70" />
                 <p className="text-sm font-semibold">
-                  {lang === 'fa' ? 'Ø¯Ø± Ø§ÛŒÙ† Ø¬Ø¹Ø¨Ù‡ Ú©Ø§Ø±ØªÛŒ Ù†ÛŒØ³Øª. ÙÛŒÙ„ØªØ± Ø±Ø§ Ø±ÙˆÛŒ Â«Ù‡Ù…Ù‡Â» Ø¨Ú¯Ø°Ø§Ø±ÛŒØ¯ ÛŒØ§ Ú©Ø§Ø±Øª Ø¨Ø³Ø§Ø²ÛŒØ¯.' : 'No cards in this box. Switch to All or generate new cards.'}
+                  {lang === 'fa' ? 'در این جعبه کارتی نیست. فیلتر را روی «همه» بگذارید یا کارت بسازید.' : 'No cards in this box. Switch to All or generate new cards.'}
                 </p>
               </div>
             )}
@@ -765,7 +765,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
             <div className="glass-surface rounded-2xl p-4 flex items-center justify-between">
               <div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
-                  {lang === 'fa' ? 'Ù…ÛŒØ§Ù†Ú¯ÛŒÙ† Ø¯Ù‚Øª Ø¢Ø²Ù…ÙˆÙ†â€ŒÙ‡Ø§' : 'Avg Exam Accuracy'}
+                  {lang === 'fa' ? 'میانگین دقت آزمون‌ها' : 'Avg Exam Accuracy'}
                 </div>
                 <div className="text-2xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400 mt-0.5">
                   {performanceMetrics.avgAccuracy}%
@@ -777,7 +777,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
             <div className="glass-surface rounded-2xl p-4 flex items-center justify-between">
               <div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
-                  {lang === 'fa' ? 'ØªØ¹Ø¯Ø§Ø¯ Ø¢Ø²Ù…ÙˆÙ†â€ŒÙ‡Ø§ÛŒ ØªÚ©Ù…ÛŒÙ„â€ŒØ´Ø¯Ù‡' : 'Completed Simulations'}
+                  {lang === 'fa' ? 'تعداد آزمون‌های تکمیل‌شده' : 'Completed Simulations'}
                 </div>
                 <div className="text-2xl font-bold font-mono tabular-nums text-sky-600 dark:text-sky-400 mt-0.5">
                   {performanceMetrics.examsCount}
@@ -789,7 +789,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
             <div className="glass-surface rounded-2xl p-4 flex items-center justify-between">
               <div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
-                  {lang === 'fa' ? 'Ù…ÛŒØ§Ù†Ú¯ÛŒÙ† Ø²Ù…Ø§Ù† Ù‡Ø± Ø³ÙˆØ§Ù„' : 'Avg Speed / Question'}
+                  {lang === 'fa' ? 'میانگین زمان هر سوال' : 'Avg Speed / Question'}
                 </div>
                 <div className="text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-0.5">
                   {performanceMetrics.avgTimePerQ}s
@@ -803,11 +803,11 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
             <div className="lg:col-span-4 space-y-5">
               <form onSubmit={handleGenerateQuiz} className="glass-surface rounded-3xl p-6 space-y-4">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                  {lang === 'fa' ? 'Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø² Ø¢Ø²Ù…ÙˆÙ† Ùˆ Ú©ÙˆÛŒÛŒØ² Ù‡ÙˆØ´Ù…Ù†Ø¯' : 'Smart Exam & Quiz Simulator'}
+                  {lang === 'fa' ? 'شبیه‌ساز آزمون و کوییز هوشمند' : 'Smart Exam & Quiz Simulator'}
                 </h3>
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    {lang === 'fa' ? 'Ù†Ø§Ù… Ø¯Ø±Ø³ ÛŒØ§ Ù…ÙˆØ¶ÙˆØ¹ Ø§Ù…ØªØ­Ø§Ù†' : 'Exam Topic or Course'}
+                    {lang === 'fa' ? 'نام درس یا موضوع امتحان' : 'Exam Topic or Course'}
                   </label>
                   <input
                     type="text"
@@ -820,21 +820,21 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      {lang === 'fa' ? 'Ø³Ø·Ø­ Ø¯Ø´ÙˆØ§Ø±ÛŒ' : 'Difficulty'}
+                      {lang === 'fa' ? 'سطح دشواری' : 'Difficulty'}
                     </label>
                     <select
                       value={quizDifficulty}
                       onChange={(e) => setQuizDifficulty(e.target.value as 'introductory' | 'intermediate' | 'advanced')}
                       className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs text-slate-800 dark:text-slate-100"
                     >
-                      <option value="introductory">{lang === 'fa' ? 'Ù¾Ø§ÛŒÙ‡' : 'Introductory'}</option>
-                      <option value="intermediate">{lang === 'fa' ? 'ØªØ®ØµØµÛŒ' : 'Intermediate'}</option>
-                      <option value="advanced">{lang === 'fa' ? 'Ù¾ÛŒØ´Ø±ÙØªÙ‡' : 'Advanced'}</option>
+                      <option value="introductory">{lang === 'fa' ? 'پایه' : 'Introductory'}</option>
+                      <option value="intermediate">{lang === 'fa' ? 'تخصصی' : 'Intermediate'}</option>
+                      <option value="advanced">{lang === 'fa' ? 'پیشرفته' : 'Advanced'}</option>
                     </select>
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      {lang === 'fa' ? 'ØªØ¹Ø¯Ø§Ø¯ Ø³ÙˆØ§Ù„' : 'Questions'}
+                      {lang === 'fa' ? 'تعداد سوال' : 'Questions'}
                     </label>
                     <select
                       value={quizCount}
@@ -855,14 +855,14 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white text-sm font-semibold cursor-pointer"
                 >
                   {quizLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <BrainCircuit className="w-4 h-4" />}
-                  <span>{lang === 'fa' ? 'Ø´Ø±ÙˆØ¹ Ø¢Ø²Ù…ÙˆÙ† Ø²Ù…Ø§Ù†â€ŒØ¯Ø§Ø± Ø¬Ø¯ÛŒØ¯' : 'Start New Timed Exam'}</span>
+                  <span>{lang === 'fa' ? 'شروع آزمون زمان‌دار جدید' : 'Start New Timed Exam'}</span>
                 </button>
 
                 {quizQuestions.length > 0 && (
                   <div className="rounded-2xl bg-slate-100 dark:bg-slate-900 p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-                        {lang === 'fa' ? 'Ø²Ù…Ø§Ù† Ø³Ù¾Ø±ÛŒâ€ŒØ´Ø¯Ù‡' : 'Exam Timer'}
+                        {lang === 'fa' ? 'زمان سپری‌شده' : 'Exam Timer'}
                       </span>
                       <span className="text-base font-bold font-mono tabular-nums text-slate-900 dark:text-white">
                         {formatTimer(examSeconds)}
@@ -870,7 +870,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-                        {lang === 'fa' ? 'Ù†Ù…Ø±Ù‡ Ù„Ø­Ø¸Ù‡â€ŒØ§ÛŒ' : 'Live Score'}
+                        {lang === 'fa' ? 'نمره لحظه‌ای' : 'Live Score'}
                       </span>
                       <span className="text-base font-bold font-mono tabular-nums text-sky-600 dark:text-sky-400">
                         {quizScore.correct} / {quizScore.total} ({quizScore.accuracy}%)
@@ -882,7 +882,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                         onClick={handleFinishExam}
                         className="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
                       >
-                        {lang === 'fa' ? 'Ø«Ø¨Øª Ø¨Ø±Ú¯Ù‡ Ùˆ ØµØ¯ÙˆØ± Ú©Ø§Ø±Ù†Ø§Ù…Ù‡' : 'Submit Exam & Grade'}
+                        {lang === 'fa' ? 'ثبت برگه و صدور کارنامه' : 'Submit Exam & Grade'}
                       </button>
                     )}
                   </div>
@@ -894,7 +894,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
               {/* Recent Exam Attempts History */}
               <div className="glass-surface rounded-3xl p-5 space-y-3">
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                  {lang === 'fa' ? 'Ú©Ø§Ø±Ù†Ø§Ù…Ù‡ Ø¢Ø²Ù…ÙˆÙ†â€ŒÙ‡Ø§ÛŒ Ø§Ø®ÛŒØ±' : 'Recent Exam History'}
+                  {lang === 'fa' ? 'کارنامه آزمون‌های اخیر' : 'Recent Exam History'}
                 </h4>
                 <div className="space-y-2.5">
                   {examHistory.slice(0, 4).map((ex) => (
@@ -907,7 +907,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                         <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${ex.accuracy}%` }} />
                       </div>
                       <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                        <span>{ex.correct}/{ex.total} Â· {formatTimer(ex.durationSec)}</span>
+                        <span>{ex.correct}/{ex.total} · {formatTimer(ex.durationSec)}</span>
                         <span>{ex.date}</span>
                       </div>
                     </div>
@@ -921,11 +921,11 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                 <div className="min-h-[340px] flex flex-col items-center justify-center text-center space-y-3 text-slate-500 dark:text-slate-400">
                   <BrainCircuit className="w-10 h-10 text-sky-500/70" />
                   <h4 className="text-base font-bold text-slate-800 dark:text-slate-200">
-                    {lang === 'fa' ? 'Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø² Ø¢Ø²Ù…ÙˆÙ† Ø¨Ø§ ØªØµØ­ÛŒØ­ Ø®ÙˆØ¯Ú©Ø§Ø± Ùˆ ØªØ­Ù„ÛŒÙ„ ÙØ§ÛŒÙ†Ù…Ù†' : 'Exam Simulator with Automated Grading & Feynman Diagnostics'}
+                    {lang === 'fa' ? 'شبیه‌ساز آزمون با تصحیح خودکار و تحلیل فاینمن' : 'Exam Simulator with Automated Grading & Feynman Diagnostics'}
                   </h4>
                   <p className="text-sm max-w-md">
                     {lang === 'fa'
-                      ? 'Ø¨Ø§ Ø´Ø±ÙˆØ¹ Ø¢Ø²Ù…ÙˆÙ†ØŒ ØªØ§ÛŒÙ…Ø± ÙØ¹Ø§Ù„ Ù…ÛŒâ€ŒØ´ÙˆØ¯ Ùˆ Ù¾Ø³ Ø§Ø² Ù¾Ø§Ø³Ø® ÛŒØ§ Ø«Ø¨Øª Ø¨Ø±Ú¯Ù‡ØŒ ØªØ´Ø®ÛŒØµ Ù†Ù‚Ø§Ø· Ø¶Ø¹Ù Ùˆ ØªÙˆØ¶ÛŒØ­ Ø´Ù‡ÙˆØ¯ÛŒ ÙØ§ÛŒÙ†Ù…Ù† Ø¨Ø±Ø§ÛŒ Ù‡Ø± Ø³ÙˆØ§Ù„ Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.'
+                      ? 'با شروع آزمون، تایمر فعال می‌شود و پس از پاسخ یا ثبت برگه، تشخیص نقاط ضعف و توضیح شهودی فاینمن برای هر سوال نمایش داده می‌شود.'
                       : 'Start a timed simulation to receive instant Feynman-style concept diagnostics and performance grading.'}
                   </p>
                 </div>
@@ -935,7 +935,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                 <div className="min-h-[340px] flex flex-col items-center justify-center space-y-3">
                   <Loader2 className="w-8 h-8 animate-spin text-sky-600" />
                   <p className="text-sm text-slate-600 dark:text-slate-300">
-                    {lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ Ø·Ø±Ø§Ø­ÛŒ Ø³ÙˆØ§Ù„Ø§Øª Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ...' : 'Drafting engineering exam questions...'}
+                    {lang === 'fa' ? 'در حال طراحی سوالات دانشگاهی...' : 'Drafting engineering exam questions...'}
                   </p>
                 </div>
               )}
@@ -945,7 +945,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white">{quizTitle}</h3>
                     <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
-                      {quizScore.answered}/{quizScore.total} {lang === 'fa' ? 'Ù¾Ø§Ø³Ø®â€ŒØ¯Ø§Ø¯Ù‡â€ŒØ´Ø¯Ù‡' : 'Answered'}
+                      {quizScore.answered}/{quizScore.total} {lang === 'fa' ? 'پاسخ‌داده‌شده' : 'Answered'}
                     </span>
                   </div>
 
@@ -956,21 +956,21 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                           <Award className="w-5 h-5" />
                           <span>
                             {lang === 'fa'
-                              ? `Ú©Ø§Ø±Ù†Ø§Ù…Ù‡ Ù†Ù‡Ø§ÛŒÛŒ: Ù†Ù…Ø±Ù‡ ${quizScore.correct} Ø§Ø² ${quizScore.total} (${quizScore.accuracy}%)`
+                              ? `کارنامه نهایی: نمره ${quizScore.correct} از ${quizScore.total} (${quizScore.accuracy}%)`
                               : `Final Grade: ${quizScore.correct} / ${quizScore.total} (${quizScore.accuracy}%)`}
                           </span>
                         </div>
                         <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400">
-                          {lang === 'fa' ? `Ù…Ø¯Øª Ø¢Ø²Ù…ÙˆÙ†: ${formatTimer(examSeconds)}` : `Duration: ${formatTimer(examSeconds)}`}
+                          {lang === 'fa' ? `مدت آزمون: ${formatTimer(examSeconds)}` : `Duration: ${formatTimer(examSeconds)}`}
                         </span>
                       </div>
                       <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
                         {quizScore.accuracy >= 75
                           ? lang === 'fa'
-                            ? 'ØªØ³Ù„Ø· Ø¨Ø³ÛŒØ§Ø± Ø®ÙˆØ¨ÛŒ Ø±ÙˆÛŒ Ù…ÙØ§Ù‡ÛŒÙ… Ø§ÛŒÙ† Ù…Ø¨Ø­Ø« Ø¯Ø§Ø±ÛŒØ¯. Ù…ÛŒâ€ŒØªÙˆØ§Ù†ÛŒØ¯ Ø¨Ù‡ Ø³Ø·Ø­ Ø¯Ø´ÙˆØ§Ø±ÛŒ Ø¨Ø§Ù„Ø§ØªØ± Ø¨Ø±ÙˆÛŒØ¯ ÛŒØ§ Ù†Ú©Ø§Øª Ú©Ù„ÛŒØ¯ÛŒ Ø±Ø§ Ø¯Ø± Ø¬Ø¹Ø¨Ù‡ Ù„Ø§ÛŒØªÙ†Ø± Ù…Ø±ÙˆØ± Ú©Ù†ÛŒØ¯.'
+                            ? 'تسلط بسیار خوبی روی مفاهیم این مبحث دارید. می‌توانید به سطح دشواری بالاتر بروید یا نکات کلیدی را در جعبه لایتنر مرور کنید.'
                             : 'Strong conceptual mastery! Consider stepping up to Advanced difficulty.'
                           : lang === 'fa'
-                          ? 'ØªØ­Ù„ÛŒÙ„ ÙØ§ÛŒÙ†Ù…Ù†: Ø¨Ø±Ø®ÛŒ Ù…Ø¨Ø§Ø­Ø« Ù¾Ø§ÛŒÙ‡ Ù†ÛŒØ§Ø² Ø¨Ù‡ Ù…Ø±ÙˆØ± Ø¹Ù…ÛŒÙ‚â€ŒØªØ± Ø¯Ø§Ø±Ù†Ø¯. ØªÙˆØ¶ÛŒØ­Ø§Øª ÙØ§ÛŒÙ†Ù…Ù† Ø²ÛŒØ± Ø³ÙˆØ§Ù„Ø§Øª ØºÙ„Ø· Ø±Ø§ Ø¨Ø§ Ø¯Ù‚Øª Ø¨Ø®ÙˆØ§Ù†ÛŒØ¯ Ùˆ ÛŒÚ© Ø¯ÙˆØ± Ø¨Ø§ Ø¯Ø³ØªÛŒØ§Ø± ÙØ§ÛŒÙ†Ù…Ù† ØªÙ…Ø±ÛŒÙ† Ú©Ù†ÛŒØ¯.'
+                          ? 'تحلیل فاینمن: برخی مباحث پایه نیاز به مرور عمیق‌تر دارند. توضیحات فاینمن زیر سوالات غلط را با دقت بخوانید و یک دور با دستیار فاینمن تمرین کنید.'
                           : 'Feynman Diagnostic: Review the missed conceptual traps below and drill the core intuition in the Feynman AI tab.'}
                       </p>
                     </div>
@@ -1020,7 +1020,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                         {answered && (
                           <div className="rounded-xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-800/60 p-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
                             <span className="font-bold text-sky-700 dark:text-sky-400">
-                              {lang === 'fa' ? 'ØªØ­Ù„ÛŒÙ„ ØªØ´Ø®ÛŒØµÛŒ ÙØ§ÛŒÙ†Ù…Ù†: ' : 'Feynman Diagnostic: '}
+                              {lang === 'fa' ? 'تحلیل تشخیصی فاینمن: ' : 'Feynman Diagnostic: '}
                             </span>
                             {q.feynmanExplanation}
                           </div>
@@ -1044,18 +1044,18 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
           <div className="lg:col-span-5 glass-surface rounded-3xl p-6 space-y-5">
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'Ù…Ø±Ø¨ÛŒ ØµÙˆØªÛŒ Ø¢Ø²Ù…ÙˆÙ† Ø´ÙØ§Ù‡ÛŒ' : 'Voice AI Study Coach'}
+                {lang === 'fa' ? 'مربی صوتی آزمون شفاهی' : 'Voice AI Study Coach'}
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
                 {lang === 'fa'
-                  ? 'Ù…Ú©Ø§Ù„Ù…Ù‡ ØµÙˆØªÛŒ Ø¯ÙˆØ·Ø±ÙÙ‡ Ø²Ù†Ø¯Ù‡ Ø¨Ø±Ø§ÛŒ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ø¢Ø²Ù…ÙˆÙ† Ø´ÙØ§Ù‡ÛŒØŒ Ø¯ÙØ§Ø¹ Ù¾Ø±ÙˆÚ˜Ù‡ Ùˆ ØªØ«Ø¨ÛŒØª Ø¹Ù…ÛŒÙ‚ Ù…ÙØ§Ù‡ÛŒÙ…'
+                  ? 'مکالمه صوتی دوطرفه زنده برای شبیه‌سازی آزمون شفاهی، دفاع پروژه و تثبیت عمیق مفاهیم'
                   : 'Two-way real-time spoken coaching for oral exam prep and deep Socratic concept drilling.'}
               </p>
             </div>
 
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                {lang === 'fa' ? 'Ù…ÙˆØ¶ÙˆØ¹ Ø¬Ù„Ø³Ù‡ ØªÙ…Ø±ÛŒÙ†' : 'Session Topic'}
+                {lang === 'fa' ? 'موضوع جلسه تمرین' : 'Session Topic'}
               </label>
               <input
                 type="text"
@@ -1068,14 +1068,14 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
 
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                {lang === 'fa' ? 'Ø­Ø§Ù„Øª Ú¯ÙØªÚ¯Ùˆ' : 'Coaching Mode'}
+                {lang === 'fa' ? 'حالت گفتگو' : 'Coaching Mode'}
               </label>
               <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80">
                 {(
                   [
-                    { id: 'oral_exam', fa: 'Ø¢Ø²Ù…ÙˆÙ† Ø´ÙØ§Ù‡ÛŒ', en: 'Oral Exam' },
-                    { id: 'concept_drill', fa: 'ØªÙ…Ø±ÛŒÙ† Ù…ÙÙ‡ÙˆÙ…ÛŒ', en: 'Concept Drill' },
-                    { id: 'thesis_defense', fa: 'Ø¯ÙØ§Ø¹ Ù¾Ø±ÙˆÚ˜Ù‡', en: 'Defense' },
+                    { id: 'oral_exam', fa: 'آزمون شفاهی', en: 'Oral Exam' },
+                    { id: 'concept_drill', fa: 'تمرین مفهومی', en: 'Concept Drill' },
+                    { id: 'thesis_defense', fa: 'دفاع پروژه', en: 'Defense' },
                   ] as const
                 ).map((m) => (
                   <button
@@ -1102,10 +1102,10 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                   <Radio className={`w-4 h-4 ${liveStatus === 'live' ? 'text-emerald-500' : 'text-slate-400'}`} />
                   <span>
                     {liveStatus === 'live'
-                      ? lang === 'fa' ? 'Ù…Ú©Ø§Ù„Ù…Ù‡ Ø²Ù†Ø¯Ù‡ Ø¨Ø±Ù‚Ø±Ø§Ø± Ø§Ø³Øª' : 'Live Voice Connected'
+                      ? lang === 'fa' ? 'مکالمه زنده برقرار است' : 'Live Voice Connected'
                       : liveStatus === 'connecting'
-                      ? lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ Ø§ØªØµØ§Ù„ ØµÙˆØªÛŒ...' : 'Connecting Live Audio...'
-                      : lang === 'fa' ? 'Ø¢Ù…Ø§Ø¯Ù‡ Ø§ØªØµØ§Ù„ Ù…ÛŒÚ©Ø±ÙˆÙÙˆÙ† Ø²Ù†Ø¯Ù‡' : 'Ready for Live Mic'}
+                      ? lang === 'fa' ? 'در حال اتصال صوتی...' : 'Connecting Live Audio...'
+                      : lang === 'fa' ? 'آماده اتصال میکروفون زنده' : 'Ready for Live Mic'}
                   </span>
                 </div>
                 <span className="text-xs font-mono tabular-nums text-slate-500">{micLevel}%</span>
@@ -1126,7 +1126,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold cursor-pointer"
                 >
                   {liveStatus === 'connecting' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Mic className="w-4 h-4" />}
-                  <span>{lang === 'fa' ? 'Ø´Ø±ÙˆØ¹ Ù…Ú©Ø§Ù„Ù…Ù‡ ØµÙˆØªÛŒ Ø¯ÙˆØ·Ø±ÙÙ‡ Ø²Ù†Ø¯Ù‡' : 'Start Live Two-Way Voice'}</span>
+                  <span>{lang === 'fa' ? 'شروع مکالمه صوتی دوطرفه زنده' : 'Start Live Two-Way Voice'}</span>
                 </button>
               ) : (
                 <button
@@ -1135,7 +1135,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold cursor-pointer"
                 >
                   <MicOff className="w-4 h-4" />
-                  <span>{lang === 'fa' ? 'Ù¾Ø§ÛŒØ§Ù† Ø¬Ù„Ø³Ù‡ ØµÙˆØªÛŒ Ø²Ù†Ø¯Ù‡' : 'End Live Voice Session'}</span>
+                  <span>{lang === 'fa' ? 'پایان جلسه صوتی زنده' : 'End Live Voice Session'}</span>
                 </button>
               )}
             </div>
@@ -1163,8 +1163,8 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <span className="text-xs font-bold text-sky-700 dark:text-sky-400">
                       {entry.role === 'coach'
-                        ? lang === 'fa' ? 'Ù…Ø±Ø¨ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'DaneshYar Coach'
-                        : lang === 'fa' ? 'Ø´Ù…Ø§ (Ø¯Ø§Ù†Ø´Ø¬Ùˆ)' : 'You (Student)'}
+                        ? lang === 'fa' ? 'مربی دانشیار' : 'DaneshYar Coach'
+                        : lang === 'fa' ? 'شما (دانشجو)' : 'You (Student)'}
                     </span>
                     {entry.audioUrl && (
                       <button
@@ -1173,7 +1173,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                         className="inline-flex items-center gap-1 text-xs text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
                       >
                         <Volume2 className="w-3.5 h-3.5" />
-                        <span>{lang === 'fa' ? 'Ù¾Ø®Ø´ ØµØ¯Ø§' : 'Replay Audio'}</span>
+                        <span>{lang === 'fa' ? 'پخش صدا' : 'Replay Audio'}</span>
                       </button>
                     )}
                   </div>
@@ -1189,7 +1189,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                 onChange={(e) => setTurnInput(e.target.value)}
                 placeholder={
                   lang === 'fa'
-                    ? 'Ù¾Ø§Ø³Ø® Ø®ÙˆØ¯ Ø±Ø§ Ø¨Ù†ÙˆÛŒØ³ÛŒØ¯ (Ù…Ø±Ø¨ÛŒ Ø¨Ø§ Ù…ØªÙ† Ùˆ ØµØ¯Ø§ÛŒ ÙØ§Ø±Ø³ÛŒ/Ø§Ù†Ú¯Ù„ÛŒØ³ÛŒ Ù¾Ø§Ø³Ø® Ù…ÛŒâ€ŒØ¯Ù‡Ø¯)...'
+                    ? 'پاسخ خود را بنویسید (مربی با متن و صدای فارسی/انگلیسی پاسخ می‌دهد)...'
                     : 'Type your oral exam answer for spoken + text AI coaching...'
                 }
                 className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 px-4 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -1200,7 +1200,7 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white text-sm font-semibold cursor-pointer"
               >
                 {turnLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                <span>{lang === 'fa' ? 'Ø§Ø±Ø³Ø§Ù„ Ù¾Ø§Ø³Ø®' : 'Send'}</span>
+                <span>{lang === 'fa' ? 'ارسال پاسخ' : 'Send'}</span>
               </button>
             </form>
           </div>
@@ -1209,4 +1209,3 @@ export const StudyDeckHub: React.FC<StudyDeckHubProps> = ({
     </div>
   );
 };
-

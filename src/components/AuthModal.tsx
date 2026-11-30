@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -38,7 +38,7 @@ interface StoredRegisteredUser extends UserSession {
 
 const REGISTERED_USERS_KEY = 'daneshyar_registered_users_v1';
 
-// Convert Persian (Û°-Û¹) and Arabic-Indic (Ù -Ù©) digits to Latin (0-9) so Iranian keyboards never break CAPTCHA or credentials
+// Convert Persian (۰-۹) and Arabic-Indic (٠-٩) digits to Latin (0-9) so Iranian keyboards never break CAPTCHA or credentials
 function normalizeDigits(input: string): string {
   return input
     .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
@@ -94,14 +94,14 @@ const makeSvgAvatar = (bg: string, fg: string, symbol: string) =>
   )}`;
 
 const REG_AVATAR_PRESETS = [
-  { id: 'p1', nameFa: 'Ù…Ù‡Ù†Ø¯Ø³ Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø±', url: makeSvgAvatar('#0ea5e9', '#ffffff', '</>') },
-  { id: 'p2', nameFa: 'Ù¾Ú˜ÙˆÙ‡Ø´Ú¯Ø± ÙÛŒØ²ÛŒÚ©', url: makeSvgAvatar('#6366f1', '#ffffff', 'Ïˆ') },
-  { id: 'p3', nameFa: 'Ù…Ù‡Ù†Ø¯Ø³ Ø¨Ø±Ù‚', url: makeSvgAvatar('#f59e0b', '#ffffff', 'Î©') },
-  { id: 'p4', nameFa: 'Ø¯Ø§Ù†Ø´Ù…Ù†Ø¯ Ø¯Ø§Ø¯Ù‡', url: makeSvgAvatar('#8b5cf6', '#ffffff', 'Î£') },
-  { id: 'p5', nameFa: 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ù¾Ø²Ø´Ú©ÛŒ', url: makeSvgAvatar('#10b981', '#ffffff', '+') },
-  { id: 'p6', nameFa: 'Ù…Ù‡Ù†Ø¯Ø³ Ù‡ÙˆØ§ÙØ¶Ø§', url: makeSvgAvatar('#ec4899', '#ffffff', 'Î”') },
-  { id: 'p7', nameFa: 'Ø±ÛŒØ§Ø¶ÛŒâ€ŒØ¯Ø§Ù†', url: makeSvgAvatar('#14b8a6', '#ffffff', 'Ï€') },
-  { id: 'p8', nameFa: 'Ù…Ù‡Ù†Ø¯Ø³ Ù…Ú©Ø§Ù†ÛŒÚ©', url: makeSvgAvatar('#f97316', '#ffffff', 'âš™') },
+  { id: 'p1', nameFa: 'مهندس نرم‌افزار', url: makeSvgAvatar('#0ea5e9', '#ffffff', '</>') },
+  { id: 'p2', nameFa: 'پژوهشگر فیزیک', url: makeSvgAvatar('#6366f1', '#ffffff', 'ψ') },
+  { id: 'p3', nameFa: 'مهندس برق', url: makeSvgAvatar('#f59e0b', '#ffffff', 'Ω') },
+  { id: 'p4', nameFa: 'دانشمند داده', url: makeSvgAvatar('#8b5cf6', '#ffffff', 'Σ') },
+  { id: 'p5', nameFa: 'دانشجوی پزشکی', url: makeSvgAvatar('#10b981', '#ffffff', '+') },
+  { id: 'p6', nameFa: 'مهندس هوافضا', url: makeSvgAvatar('#ec4899', '#ffffff', 'Δ') },
+  { id: 'p7', nameFa: 'ریاضی‌دان', url: makeSvgAvatar('#14b8a6', '#ffffff', 'π') },
+  { id: 'p8', nameFa: 'مهندس مکانیک', url: makeSvgAvatar('#f97316', '#ffffff', '⚙') },
 ];
 
 function computeInitials(name: string): string {
@@ -215,12 +215,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       if (isAuthorizedAdmin) {
         const adminSession: UserSession = {
           id: `admin-${gUser.uid}`,
-          name: gUser.name || (lang === 'fa' ? 'Ù…Ø¯ÛŒØ± Ø§Ø±Ø´Ø¯ Ø³ÛŒØ³ØªÙ…' : 'System Administrator'),
+          name: gUser.name || (lang === 'fa' ? 'مدیر ارشد سیستم' : 'System Administrator'),
           email,
-          university: lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØµÙ†Ø¹ØªÛŒ Ø´Ø±ÛŒÙ' : 'Sharif University',
-          field: lang === 'fa' ? 'Ù…Ø¯ÛŒØ±ÛŒØª Ø§Ø±Ø´Ø¯ Ø³ÛŒØ³ØªÙ…' : 'System Administration',
+          university: lang === 'fa' ? 'دانشگاه صنعتی شریف' : 'Sharif University',
+          field: lang === 'fa' ? 'مدیریت ارشد سیستم' : 'System Administration',
           role: 'admin',
-          avatarInitials: computeInitials(gUser.name || 'Ù…Ø¯ÛŒØ± Ø§Ø±Ø´Ø¯'),
+          avatarInitials: computeInitials(gUser.name || 'مدیر ارشد'),
           joinedAt: new Date().toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US'),
           photoURL: gUser.photoURL,
         };
@@ -238,16 +238,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         id: `google-${gUser.uid}`,
         name: gUser.name || email.split('@')[0],
         email,
-        university: existing?.university || (lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØµÙ†Ø¹ØªÛŒ Ø§Ù…ÛŒØ±Ú©Ø¨ÛŒØ±' : 'Amirkabir University'),
-        field: existing?.field || (lang === 'fa' ? 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ± / Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ' : 'Computer Engineering'),
+        university: existing?.university || (lang === 'fa' ? 'دانشگاه صنعتی امیرکبیر' : 'Amirkabir University'),
+        field: existing?.field || (lang === 'fa' ? 'مهندسی کامپیوتر / هوش مصنوعی' : 'Computer Engineering'),
         role: existing && existing.role !== 'admin' ? existing.role : 'student',
         avatarInitials: computeInitials(gUser.name || email),
         joinedAt: existing?.joinedAt || new Date().toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US'),
         photoURL: existing?.photoURL || defaultGoogleAvatar,
         studentId,
-        bio: existing?.bio || (lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ù…Ø´ØªØ§Ù‚ ÛŒØ§Ø¯Ú¯ÛŒØ±ÛŒ Ø¯Ø± Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'Enthusiastic learner at DaneshYar'),
-        academicLevel: existing?.academicLevel || 'Ú©Ø§Ø±Ø´Ù†Ø§Ø³ÛŒ',
-        semester: existing?.semester || 'ØªØ±Ù… Û³',
+        bio: existing?.bio || (lang === 'fa' ? 'دانشجوی مشتاق یادگیری در دانشیار' : 'Enthusiastic learner at DaneshYar'),
+        academicLevel: existing?.academicLevel || 'کارشناسی',
+        semester: existing?.semester || 'ترم ۳',
       };
 
       if (isNew) {
@@ -283,25 +283,25 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
         setErrorMsg(
           lang === 'fa'
-            ? 'Ù¾Ù†Ø¬Ø±Ù‡ ÙˆØ±ÙˆØ¯ Ø¨Ø§ Ú¯ÙˆÚ¯Ù„ Ø¨Ø³ØªÙ‡ Ø´Ø¯. Ø¯Ø± ØµÙˆØ±Øª ØªÙ…Ø§ÛŒÙ„ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.'
+            ? 'پنجره ورود با گوگل بسته شد. در صورت تمایل دوباره تلاش کنید.'
             : 'Google Sign-In popup was closed before finishing.'
         );
       } else if (code === 'auth/popup-blocked') {
         setErrorMsg(
           lang === 'fa'
-            ? 'Ù…Ø±ÙˆØ±Ú¯Ø± Ù¾Ù†Ø¬Ø±Ù‡ ÙˆØ±ÙˆØ¯ Ú¯ÙˆÚ¯Ù„ Ø±Ø§ Ù…Ø³Ø¯ÙˆØ¯ Ú©Ø±Ø¯Ø› Ù„Ø·ÙØ§Ù‹ Ù…Ø¬ÙˆØ² Pop-up Ø±Ø§ ÙØ¹Ø§Ù„ Ú©Ù†ÛŒØ¯.'
+            ? 'مرورگر پنجره ورود گوگل را مسدود کرد؛ لطفاً مجوز Pop-up را فعال کنید.'
             : 'Browser blocked the sign-in popup. Please allow popups for this site.'
         );
       } else if (code === 'auth/unauthorized-domain') {
         setErrorMsg(
           lang === 'fa'
-            ? 'Ø¯Ø§Ù…Ù†Ù‡ Ø³Ø§ÛŒØª Ø¯Ø± Firebase Ù…Ø¬Ø§Ø² Ù†ÛŒØ³Øª. Ù„Ø·ÙØ§Ù‹ Ø§Ø² danshyar-edu.web.app Ø§Ø³ØªÙØ§Ø¯Ù‡ Ú©Ù†ÛŒØ¯ ÛŒØ§ Ø¨Ø§ Ù…Ø¯ÛŒØ± Ø³Ø§ÛŒØª ØªÙ…Ø§Ø³ Ø¨Ú¯ÛŒØ±ÛŒØ¯.'
+            ? 'دامنه سایت در Firebase مجاز نیست. لطفاً از danshyar-edu.web.app استفاده کنید یا با مدیر سایت تماس بگیرید.'
             : 'This domain is not authorized in Firebase. Please use danshyar-edu.web.app or contact admin.'
         );
       } else {
         setErrorMsg(
           lang === 'fa'
-            ? `Ø®Ø·Ø§ Ø¯Ø± ÙˆØ±ÙˆØ¯ Ø¨Ø§ Ø­Ø³Ø§Ø¨ Ú¯ÙˆÚ¯Ù„: ${err?.message || 'Ù„Ø·ÙØ§Ù‹ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.'}`
+            ? `خطا در ورود با حساب گوگل: ${err?.message || 'لطفاً دوباره تلاش کنید.'}`
             : `Google Sign-In failed: ${err?.message || 'Please try again.'}`
         );
       }
@@ -315,18 +315,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     const guestId = `DY-${Math.floor(10000 + Math.random() * 90000)}`;
     const guestSession: UserSession = {
       id: `guest-${Date.now()}`,
-      name: lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ù…Ù‡Ù…Ø§Ù† Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'DaneshYar Guest Student',
+      name: lang === 'fa' ? 'دانشجوی مهمان دانشیار' : 'DaneshYar Guest Student',
       email: `guest.${guestId.toLowerCase()}@danshyar.ir`,
-      university: lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØµÙ†Ø¹ØªÛŒ Ø´Ø±ÛŒÙ' : 'Sharif University of Technology',
-      field: lang === 'fa' ? 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø±Ù‚ Ùˆ Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ±' : 'Electrical & Computer Engineering',
+      university: lang === 'fa' ? 'دانشگاه صنعتی شریف' : 'Sharif University of Technology',
+      field: lang === 'fa' ? 'مهندسی برق و کامپیوتر' : 'Electrical & Computer Engineering',
       role: 'student',
-      avatarInitials: 'Ø¯Ù…',
+      avatarInitials: 'دم',
       joinedAt: new Date().toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US'),
       photoURL: REG_AVATAR_PRESETS[0].url,
       studentId: guestId,
-      bio: lang === 'fa' ? 'ÙˆØ±ÙˆØ¯ Ø³Ø±ÛŒØ¹ Ø¨Ø±Ø§ÛŒ Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ùˆ Ù…Ø¯Ù„â€ŒÙ‡Ø§ÛŒ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ' : 'Quick guest session for AI lab and 3D models',
-      academicLevel: lang === 'fa' ? 'Ú©Ø§Ø±Ø´Ù†Ø§Ø³ÛŒ' : 'Undergraduate',
-      semester: lang === 'fa' ? 'ØªØ±Ù… Û´' : 'Semester 4',
+      bio: lang === 'fa' ? 'ورود سریع برای استفاده از آزمایشگاه هوش مصنوعی و مدل‌های سه‌بعدی' : 'Quick guest session for AI lab and 3D models',
+      academicLevel: lang === 'fa' ? 'کارشناسی' : 'Undergraduate',
+      semester: lang === 'fa' ? 'ترم ۴' : 'Semester 4',
     };
     onLoginSuccess(guestSession, false);
     onClose();
@@ -341,7 +341,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     if (!email || !pass) {
       setErrorMsg(
         lang === 'fa'
-          ? 'Ù„Ø·ÙØ§Ù‹ Ø§ÛŒÙ…ÛŒÙ„ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ùˆ Ø±Ù…Ø² Ø¹Ø¨ÙˆØ± Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.'
+          ? 'لطفاً ایمیل دانشگاهی و رمز عبور را وارد کنید.'
           : 'Please enter both email and password.'
       );
       return;
@@ -350,7 +350,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     if (pass.length < 4) {
       setErrorMsg(
         lang === 'fa'
-          ? 'Ø±Ù…Ø² Ø¹Ø¨ÙˆØ± Ø¨Ø§ÛŒØ¯ Ø­Ø¯Ø§Ù‚Ù„ Û´ Ú©Ø§Ø±Ø§Ú©ØªØ± Ø¨Ø§Ø´Ø¯.'
+          ? 'رمز عبور باید حداقل ۴ کاراکتر باشد.'
           : 'Password must be at least 4 characters.'
       );
       return;
@@ -361,7 +361,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     if (!normalizedCaptcha || normalizedCaptcha !== loginCaptchaCode.toUpperCase()) {
       setErrorMsg(
         lang === 'fa'
-          ? 'Ú©Ø¯ Ø§Ù…Ù†ÛŒØªÛŒ Ú©Ù¾Ú†Ø§ Ù†Ø§Ø¯Ø±Ø³Øª Ø§Ø³ØªØ› Ù„Ø·ÙØ§Ù‹ Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.'
+          ? 'کد امنیتی کپچا نادرست است؛ لطفاً دوباره تلاش کنید.'
           : 'Security CAPTCHA is incorrect. Please try again with the new code.'
       );
       regenerateLoginCaptcha();
@@ -375,7 +375,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       if (!matched.password) {
         setErrorMsg(
           lang === 'fa'
-            ? 'Ø§ÛŒÙ† Ø­Ø³Ø§Ø¨ Ø¨Ø§ Ú¯ÙˆÚ¯Ù„ Ø³Ø§Ø®ØªÙ‡ Ø´Ø¯Ù‡ Ø§Ø³ØªØ› Ù„Ø·ÙØ§Ù‹ Ø¨Ø§ Ø¯Ú©Ù…Ù‡ Â«ÙˆØ±ÙˆØ¯ Ø¨Ø§ Ø­Ø³Ø§Ø¨ Ú¯ÙˆÚ¯Ù„Â» ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.'
+            ? 'این حساب با گوگل ساخته شده است؛ لطفاً با دکمه «ورود با حساب گوگل» وارد شوید.'
             : 'This account was created with Google. Please use Continue with Google.'
         );
         regenerateLoginCaptcha();
@@ -383,7 +383,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       }
       const ok = await verifyPassword(matched.password, pass);
       if (!ok) {
-        setErrorMsg(lang === 'fa' ? 'Ø±Ù…Ø² Ø¹Ø¨ÙˆØ± Ù†Ø§Ø¯Ø±Ø³Øª Ø§Ø³Øª.' : 'Incorrect password.');
+        setErrorMsg(lang === 'fa' ? 'رمز عبور نادرست است.' : 'Incorrect password.');
         regenerateLoginCaptcha();
         return;
       }
@@ -397,7 +397,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     if (AUTHORIZED_ADMIN_EMAILS.includes(email)) {
       setErrorMsg(
         lang === 'fa'
-          ? 'Ø¨Ø±Ø§ÛŒ ÙˆØ±ÙˆØ¯ Ø¨Ù‡ Ø­Ø³Ø§Ø¨ Ù…Ø¯ÛŒØ±ÛŒØªØŒ Ø§Ø² Â«ÙˆØ±ÙˆØ¯ Ø¨Ø§ Ø­Ø³Ø§Ø¨ Ú¯ÙˆÚ¯Ù„Â» Ø§Ø³ØªÙØ§Ø¯Ù‡ Ú©Ù†ÛŒØ¯ ÛŒØ§ Ø§Ø¨ØªØ¯Ø§ Ø¯Ø± ØªØ¨ Ø«Ø¨Øªâ€ŒÙ†Ø§Ù… Ø±Ù…Ø² Ø¹Ø¨ÙˆØ± ØªÙ†Ø¸ÛŒÙ… Ù†Ù…Ø§ÛŒÛŒØ¯.'
+          ? 'برای ورود به حساب مدیریت، از «ورود با حساب گوگل» استفاده کنید یا ابتدا در تب ثبت‌نام رمز عبور تنظیم نمایید.'
           : 'For administrator login, please sign in with Google or register a password first.'
       );
       regenerateLoginCaptcha();
@@ -407,7 +407,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     // No mock demo user generation: prompt the user to register first
     setErrorMsg(
       lang === 'fa'
-        ? 'Ø­Ø³Ø§Ø¨ Ú©Ø§Ø±Ø¨Ø±ÛŒ Ø¨Ø§ Ø§ÛŒÙ† Ù…Ø´Ø®ØµØ§Øª ÛŒØ§ÙØª Ù†Ø´Ø¯. Ù„Ø·ÙØ§Ù‹ Ø§Ø¨ØªØ¯Ø§ Ø¯Ø± ØªØ¨ Ø«Ø¨Øªâ€ŒÙ†Ø§Ù… Ø­Ø³Ø§Ø¨ Ø¨Ø³Ø§Ø²ÛŒØ¯ ÛŒØ§ Ø¨Ø§ Ø­Ø³Ø§Ø¨ Ú¯ÙˆÚ¯Ù„ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.'
+        ? 'حساب کاربری با این مشخصات یافت نشد. لطفاً ابتدا در تب ثبت‌نام حساب بسازید یا با حساب گوگل وارد شوید.'
         : 'Account not found. Please register first or sign in with Google.'
     );
     regenerateLoginCaptcha();
@@ -424,7 +424,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     if (!name || !email || pass.length < 4) {
       setErrorMsg(
         lang === 'fa'
-          ? 'Ù†Ø§Ù…ØŒ Ø§ÛŒÙ…ÛŒÙ„ Ù…Ø¹ØªØ¨Ø± Ùˆ Ø±Ù…Ø² Ø¹Ø¨ÙˆØ± Ø­Ø¯Ø§Ù‚Ù„ Û´ Ú©Ø§Ø±Ø§Ú©ØªØ±ÛŒ Ø§Ù„Ø²Ø§Ù…ÛŒ Ø§Ø³Øª.'
+          ? 'نام، ایمیل معتبر و رمز عبور حداقل ۴ کاراکتری الزامی است.'
           : 'Name, valid email, and a password (min 4 chars) are required.'
       );
       return;
@@ -435,7 +435,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     if (alreadyExists) {
       setErrorMsg(
         lang === 'fa'
-          ? 'Ø§ÛŒÙ† Ø§ÛŒÙ…ÛŒÙ„ Ù‚Ø¨Ù„Ø§Ù‹ Ø«Ø¨Øªâ€ŒÙ†Ø§Ù… Ø´Ø¯Ù‡ Ø§Ø³Øª. Ù„Ø·ÙØ§Ù‹ Ø¨Ù‡ ØªØ¨ Â«ÙˆØ±ÙˆØ¯Â» Ø¨Ø±ÙˆÛŒØ¯ ÛŒØ§ Ø¨Ø§ Ú¯ÙˆÚ¯Ù„ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.'
+          ? 'این ایمیل قبلاً ثبت‌نام شده است. لطفاً به تب «ورود» بروید یا با گوگل وارد شوید.'
           : 'This email is already registered. Please switch to Sign In or use Google.'
       );
       return;
@@ -446,7 +446,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     if (!normalizedRegCaptcha || normalizedRegCaptcha !== regCaptchaCode.toUpperCase()) {
       setErrorMsg(
         lang === 'fa'
-          ? 'Ú©Ø¯ Ø§Ù…Ù†ÛŒØªÛŒ Ú©Ù¾Ú†Ø§ Ù†Ø§Ø¯Ø±Ø³Øª Ø§Ø³ØªØ› Ù„Ø·ÙØ§Ù‹ Ú©Ø¯ Ø¬Ø¯ÛŒØ¯ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.'
+          ? 'کد امنیتی کپچا نادرست است؛ لطفاً کد جدید را وارد کنید.'
           : 'Security CAPTCHA is incorrect. Please try again with the new code.'
       );
       regenerateRegCaptcha();
@@ -461,18 +461,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       id: `usr-${Date.now()}`,
       name,
       email,
-      university: regUniversity.trim() || (lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØµÙ†Ø¹ØªÛŒ Ø§Ù…ÛŒØ±Ú©Ø¨ÛŒØ±' : 'Amirkabir University'),
-      field: regField.trim() || (lang === 'fa' ? 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø±Ù‚ / Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ±' : 'Engineering'),
+      university: regUniversity.trim() || (lang === 'fa' ? 'دانشگاه صنعتی امیرکبیر' : 'Amirkabir University'),
+      field: regField.trim() || (lang === 'fa' ? 'مهندسی برق / کامپیوتر' : 'Engineering'),
       role: regRole,
       avatarInitials: computeInitials(name),
       joinedAt: new Date().toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US'),
       photoURL: defaultAvatarUrl,
       studentId,
       bio: lang === 'fa'
-        ? `Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ ${regField.trim() || 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ'} Ø¯Ø± ${regUniversity.trim() || 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡'}`
+        ? `دانشجوی ${regField.trim() || 'مهندسی'} در ${regUniversity.trim() || 'دانشگاه'}`
         : `Student of ${regField.trim() || 'Engineering'} at ${regUniversity.trim() || 'University'}`,
-      academicLevel: lang === 'fa' ? 'Ú©Ø§Ø±Ø´Ù†Ø§Ø³ÛŒ' : 'Undergraduate',
-      semester: lang === 'fa' ? 'ØªØ±Ù… Û³' : 'Semester 3',
+      academicLevel: lang === 'fa' ? 'کارشناسی' : 'Undergraduate',
+      semester: lang === 'fa' ? 'ترم ۳' : 'Semester 3',
     };
 
     try {
@@ -541,18 +541,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
-            aria-label={lang === 'fa' ? 'Ø­Ø³Ø§Ø¨ Ú©Ø§Ø±Ø¨Ø±ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'DaneshYar Authentication'}
+            aria-label={lang === 'fa' ? 'حساب کاربری دانشیار' : 'DaneshYar Authentication'}
             className="my-auto glass-surface bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl border border-white/60 dark:border-white/10"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
-                  {lang === 'fa' ? 'Ø­Ø³Ø§Ø¨ Ú©Ø§Ø±Ø¨Ø±ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'DaneshYar Account'}
+                  {lang === 'fa' ? 'حساب کاربری دانشیار' : 'DaneshYar Account'}
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
                   {lang === 'fa'
-                    ? 'Ø¨Ø§ Ø­Ø³Ø§Ø¨ Ú¯ÙˆÚ¯Ù„ ÛŒØ§ Ø§ÛŒÙ…ÛŒÙ„ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯ ØªØ§ Ù¾ÛŒØ´Ø±ÙØª Ø¯Ø±ÙˆØ³ Ùˆ ÛŒØ§Ø¯Ø¯Ø§Ø´Øªâ€ŒÙ‡Ø§ÛŒ Ø´Ù…Ø§ Ø°Ø®ÛŒØ±Ù‡ Ø´ÙˆØ¯.'
+                    ? 'با حساب گوگل یا ایمیل دانشگاهی وارد شوید تا پیشرفت دروس و یادداشت‌های شما ذخیره شود.'
                     : 'Sign in with Google or your university email to sync courses and notes.'}
                 </p>
               </div>
@@ -563,10 +563,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   title={
                     isVideoMuted
                       ? lang === 'fa'
-                        ? 'Ù¾Ø®Ø´ ØµØ¯Ø§ÛŒ Ù…ÙˆØ³ÛŒÙ‚ÛŒ'
+                        ? 'پخش صدای موسیقی'
                         : 'Unmute soundtrack audio'
                       : lang === 'fa'
-                      ? 'Ù‚Ø·Ø¹ ØµØ¯Ø§ÛŒ Ù…ÙˆØ³ÛŒÙ‚ÛŒ'
+                      ? 'قطع صدای موسیقی'
                       : 'Mute soundtrack audio'
                   }
                   aria-label={isVideoMuted ? 'Unmute soundtrack audio' : 'Mute soundtrack audio'}
@@ -581,7 +581,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label={lang === 'fa' ? 'Ø¨Ø³ØªÙ†' : 'Close'}
+                  aria-label={lang === 'fa' ? 'بستن' : 'Close'}
                   className="min-w-[40px] min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
@@ -624,8 +624,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               )}
               <span>
                 {googleLoading
-                  ? lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ Ø§ØªØµØ§Ù„ Ø¨Ù‡ Ú¯ÙˆÚ¯Ù„...' : 'Connecting to Google...'
-                  : lang === 'fa' ? 'ÙˆØ±ÙˆØ¯ Ø¨Ø§ Ø­Ø³Ø§Ø¨ Ú¯ÙˆÚ¯Ù„' : 'Continue with Google'}
+                  ? lang === 'fa' ? 'در حال اتصال به گوگل...' : 'Connecting to Google...'
+                  : lang === 'fa' ? 'ورود با حساب گوگل' : 'Continue with Google'}
               </span>
             </button>
 
@@ -638,7 +638,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <UserCheck className="w-4 h-4 shrink-0" />
               <span>
                 {lang === 'fa'
-                  ? 'ÙˆØ±ÙˆØ¯ Ø³Ø±ÛŒØ¹ Ù…Ù‡Ù…Ø§Ù† (Ø¨Ø¯ÙˆÙ† Ù†ÛŒØ§Ø² Ø¨Ù‡ Ø«Ø¨Øªâ€ŒÙ†Ø§Ù…)'
+                  ? 'ورود سریع مهمان (بدون نیاز به ثبت‌نام)'
                   : 'Quick Guest Student Entry (No Sign-Up Needed)'}
               </span>
             </button>
@@ -646,7 +646,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <div className="relative flex items-center justify-center">
               <div className="absolute inset-x-0 h-px bg-slate-200 dark:bg-slate-800" />
               <span className="relative px-3 bg-white dark:bg-slate-900 text-[11px] font-medium text-slate-400">
-                {lang === 'fa' ? 'ÛŒØ§ Ø¨Ø§ Ø§ÛŒÙ…ÛŒÙ„ Ùˆ Ø±Ù…Ø² Ø¹Ø¨ÙˆØ±' : 'or with email and password'}
+                {lang === 'fa' ? 'یا با ایمیل و رمز عبور' : 'or with email and password'}
               </span>
             </div>
 
@@ -665,7 +665,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 }`}
               >
                 <LogIn className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'ÙˆØ±ÙˆØ¯' : 'Sign In'}</span>
+                <span>{lang === 'fa' ? 'ورود' : 'Sign In'}</span>
               </button>
               <button
                 type="button"
@@ -680,7 +680,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 }`}
               >
                 <UserPlus className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'Ø«Ø¨Øªâ€ŒÙ†Ø§Ù…' : 'Register'}</span>
+                <span>{lang === 'fa' ? 'ثبت‌نام' : 'Register'}</span>
               </button>
             </div>
 
@@ -694,7 +694,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <form onSubmit={handleSignInSubmit} className="space-y-4">
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    {lang === 'fa' ? 'Ø§ÛŒÙ…ÛŒÙ„' : 'Email Address'}
+                    {lang === 'fa' ? 'ایمیل' : 'Email Address'}
                   </label>
                   <div className="relative">
                     <Mail className="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3.5" />
@@ -712,7 +712,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    {lang === 'fa' ? 'Ø±Ù…Ø² Ø¹Ø¨ÙˆØ±' : 'Password'}
+                    {lang === 'fa' ? 'رمز عبور' : 'Password'}
                   </label>
                   <div className="relative">
                     <Lock className="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3.5" />
@@ -722,7 +722,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       required
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
-                      placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                      placeholder="••••••••"
                       className="w-full ps-10 pe-10 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                     />
                     <button
@@ -741,10 +741,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                       <Shield className="w-3.5 h-3.5 text-sky-500" />
-                      <span>{lang === 'fa' ? 'Ú©Ø¯ Ø§Ù…Ù†ÛŒØªÛŒ Ú©Ù¾Ú†Ø§' : 'Security CAPTCHA'}</span>
+                      <span>{lang === 'fa' ? 'کد امنیتی کپچا' : 'Security CAPTCHA'}</span>
                     </label>
                     <span className="text-[11px] text-slate-400">
-                      {lang === 'fa' ? 'ØªØ£ÛŒÛŒØ¯ Ù‡ÙˆÛŒØª Ø¶Ø¯ Ø±Ø¨Ø§Øª' : 'Anti-bot verification'}
+                      {lang === 'fa' ? 'تأیید هویت ضد ربات' : 'Anti-bot verification'}
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
@@ -780,7 +780,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       <button
                         type="button"
                         onClick={regenerateLoginCaptcha}
-                        title={lang === 'fa' ? 'ØªØºÛŒÛŒØ± Ú©Ø¯ Ú©Ù¾Ú†Ø§' : 'Refresh captcha code'}
+                        title={lang === 'fa' ? 'تغییر کد کپچا' : 'Refresh captcha code'}
                         className="z-10 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
                       >
                         <RefreshCw className="w-4 h-4" />
@@ -796,7 +796,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         maxLength={8}
                         value={loginCaptchaInput}
                         onChange={(e) => setLoginCaptchaInput(e.target.value.toUpperCase())}
-                        placeholder={lang === 'fa' ? 'Ú©Ø¯ Ø¨Ø§Ù„Ø§ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯' : 'Enter captcha'}
+                        placeholder={lang === 'fa' ? 'کد بالا را وارد کنید' : 'Enter captcha'}
                         className="w-full px-3.5 py-2.5 text-sm font-mono tracking-widest uppercase rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 placeholder:normal-case placeholder:font-sans placeholder:tracking-normal"
                       />
                     </div>
@@ -807,7 +807,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="submit"
                   className="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold transition-colors cursor-pointer shadow-sm"
                 >
-                  {lang === 'fa' ? 'ÙˆØ±ÙˆØ¯ Ø¨Ù‡ Ø­Ø³Ø§Ø¨ Ú©Ø§Ø±Ø¨Ø±ÛŒ' : 'Sign In to DaneshYar'}
+                  {lang === 'fa' ? 'ورود به حساب کاربری' : 'Sign In to DaneshYar'}
                 </button>
               </form>
             ) : (
@@ -815,7 +815,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      {lang === 'fa' ? 'Ù†Ø§Ù… Ùˆ Ù†Ø§Ù… Ø®Ø§Ù†ÙˆØ§Ø¯Ú¯ÛŒ' : 'Full Name'}
+                      {lang === 'fa' ? 'نام و نام خانوادگی' : 'Full Name'}
                     </label>
                     <div className="relative">
                       <User className="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3" />
@@ -824,7 +824,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         required
                         value={regName}
                         onChange={(e) => setRegName(e.target.value)}
-                        placeholder={lang === 'fa' ? 'Ù…Ø«Ø§Ù„: Ù†ÛŒÙ…Ø§ Ù…Ø­Ù…Ø¯ÛŒ' : 'Nima Mohammadi'}
+                        placeholder={lang === 'fa' ? 'مثال: نیما محمدی' : 'Nima Mohammadi'}
                         className="w-full ps-9 pe-3 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                       />
                     </div>
@@ -832,15 +832,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
                   <div className="space-y-1">
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      {lang === 'fa' ? 'Ù†Ù‚Ø´ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ' : 'Academic Role'}
+                      {lang === 'fa' ? 'نقش دانشگاهی' : 'Academic Role'}
                     </label>
                     <select
                       value={regRole}
                       onChange={(e) => setRegRole(e.target.value as Exclude<UserRole, 'admin'>)}
                       className="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                     >
-                      <option value="student">{lang === 'fa' ? 'ðŸŽ“ Ø¯Ø§Ù†Ø´Ø¬Ùˆ' : 'ðŸŽ“ Student'}</option>
-                      <option value="professor">{lang === 'fa' ? 'ðŸ‘¨â€ðŸ« Ø§Ø³ØªØ§Ø¯ / Ù‡ÛŒØ¦Øª Ø¹Ù„Ù…ÛŒ' : 'ðŸ‘¨â€ðŸ« Professor'}</option>
+                      <option value="student">{lang === 'fa' ? '🎓 دانشجو' : '🎓 Student'}</option>
+                      <option value="professor">{lang === 'fa' ? '👨‍🏫 استاد / هیئت علمی' : '👨‍🏫 Professor'}</option>
                     </select>
                   </div>
                 </div>
@@ -848,7 +848,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      {lang === 'fa' ? 'Ø§ÛŒÙ…ÛŒÙ„' : 'Email'}
+                      {lang === 'fa' ? 'ایمیل' : 'Email'}
                     </label>
                     <div className="relative">
                       <Mail className="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3" />
@@ -866,7 +866,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
                   <div className="space-y-1">
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      {lang === 'fa' ? 'Ø±Ù…Ø² Ø¹Ø¨ÙˆØ±' : 'Password'}
+                      {lang === 'fa' ? 'رمز عبور' : 'Password'}
                     </label>
                     <div className="relative">
                       <Lock className="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3" />
@@ -876,7 +876,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         required
                         value={regPassword}
                         onChange={(e) => setRegPassword(e.target.value)}
-                        placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                        placeholder="••••••••"
                         className="w-full ps-9 pe-9 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                       />
                       <button
@@ -894,7 +894,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      {lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡' : 'University'}
+                      {lang === 'fa' ? 'دانشگاه' : 'University'}
                     </label>
                     <div className="relative">
                       <Building2 className="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3" />
@@ -902,7 +902,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         type="text"
                         value={regUniversity}
                         onChange={(e) => setRegUniversity(e.target.value)}
-                        placeholder={lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØªÙ‡Ø±Ø§Ù† / Ø´Ø±ÛŒÙ' : 'University name'}
+                        placeholder={lang === 'fa' ? 'دانشگاه تهران / شریف' : 'University name'}
                         className="w-full ps-9 pe-3 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                       />
                     </div>
@@ -910,7 +910,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
                   <div className="space-y-1">
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      {lang === 'fa' ? 'Ø±Ø´ØªÙ‡ Ùˆ Ú¯Ø±Ø§ÛŒØ´' : 'Field of Study'}
+                      {lang === 'fa' ? 'رشته و گرایش' : 'Field of Study'}
                     </label>
                     <div className="relative">
                       <GraduationCap className="w-4 h-4 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3" />
@@ -918,7 +918,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         type="text"
                         value={regField}
                         onChange={(e) => setRegField(e.target.value)}
-                        placeholder={lang === 'fa' ? 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø±Ù‚ / Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ±' : 'Major / Field'}
+                        placeholder={lang === 'fa' ? 'مهندسی برق / کامپیوتر' : 'Major / Field'}
                         className="w-full ps-9 pe-3 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                       />
                     </div>
@@ -930,10 +930,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-sky-500" />
-                      <span>{lang === 'fa' ? 'Ø§Ù†ØªØ®Ø§Ø¨ Ø¢ÙˆØ§ØªØ§Ø± Û³Ø¨Ø¹Ø¯ÛŒ Ù¾Ø±ÙˆÙØ§ÛŒÙ„' : 'Choose 3D Profile Avatar'}</span>
+                      <span>{lang === 'fa' ? 'انتخاب آواتار ۳بعدی پروفایل' : 'Choose 3D Profile Avatar'}</span>
                     </label>
                     <span className="text-[11px] text-slate-400">
-                      {lang === 'fa' ? 'Ø³Ø§Ø®Øª Ø®ÙˆØ¯Ú©Ø§Ø± Ù¾Ø±ÙˆÙØ§ÛŒÙ„' : 'Auto Profile'}
+                      {lang === 'fa' ? 'ساخت خودکار پروفایل' : 'Auto Profile'}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 overflow-x-auto p-2 rounded-2xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 no-scrollbar">
@@ -954,7 +954,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                           <img src={p.url} alt={p.nameFa} className="w-full h-full object-cover rounded-lg" />
                           {isSel && (
                             <span className="absolute -top-1 -end-1 w-3.5 h-3.5 rounded-full bg-sky-600 text-white flex items-center justify-center text-[9px] font-bold">
-                              âœ“
+                              ✓
                             </span>
                           )}
                         </button>
@@ -968,10 +968,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                       <Shield className="w-3.5 h-3.5 text-sky-500" />
-                      <span>{lang === 'fa' ? 'Ú©Ø¯ Ø§Ù…Ù†ÛŒØªÛŒ Ú©Ù¾Ú†Ø§' : 'Security CAPTCHA'}</span>
+                      <span>{lang === 'fa' ? 'کد امنیتی کپچا' : 'Security CAPTCHA'}</span>
                     </label>
                     <span className="text-[11px] text-slate-400">
-                      {lang === 'fa' ? 'ØªØ£ÛŒÛŒØ¯ Ù‡ÙˆÛŒØª Ø¶Ø¯ Ø±Ø¨Ø§Øª' : 'Anti-bot verification'}
+                      {lang === 'fa' ? 'تأیید هویت ضد ربات' : 'Anti-bot verification'}
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
@@ -1007,7 +1007,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       <button
                         type="button"
                         onClick={regenerateRegCaptcha}
-                        title={lang === 'fa' ? 'ØªØºÛŒÛŒØ± Ú©Ø¯ Ú©Ù¾Ú†Ø§' : 'Refresh captcha code'}
+                        title={lang === 'fa' ? 'تغییر کد کپچا' : 'Refresh captcha code'}
                         className="z-10 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
                       >
                         <RefreshCw className="w-4 h-4" />
@@ -1023,7 +1023,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         maxLength={8}
                         value={regCaptchaInput}
                         onChange={(e) => setRegCaptchaInput(e.target.value.toUpperCase())}
-                        placeholder={lang === 'fa' ? 'Ú©Ø¯ Ø¨Ø§Ù„Ø§ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯' : 'Enter captcha'}
+                        placeholder={lang === 'fa' ? 'کد بالا را وارد کنید' : 'Enter captcha'}
                         className="w-full px-3.5 py-2.5 text-sm font-mono tracking-widest uppercase rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 placeholder:normal-case placeholder:font-sans placeholder:tracking-normal"
                       />
                     </div>
@@ -1034,7 +1034,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="submit"
                   className="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold transition-colors cursor-pointer shadow-sm"
                 >
-                  {lang === 'fa' ? 'Ø§ÛŒØ¬Ø§Ø¯ Ø­Ø³Ø§Ø¨ Ùˆ ÙˆØ±ÙˆØ¯' : 'Create Account & Continue'}
+                  {lang === 'fa' ? 'ایجاد حساب و ورود' : 'Create Account & Continue'}
                 </button>
               </form>
             )}
@@ -1044,7 +1044,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                 <span>
                   {lang === 'fa'
-                    ? 'Ù†Ø´Ø³Øª Ø´Ù…Ø§ Ø¨Ù‡â€ŒØµÙˆØ±Øª Ø§Ù…Ù† Ø¨Ø§ Ø§Ø­Ø±Ø§Ø² Ù‡ÙˆÛŒØª Ú¯ÙˆÚ¯Ù„ ÛŒØ§ Ø­Ø³Ø§Ø¨ Ù…Ø­Ù„ÛŒ Ø°Ø®ÛŒØ±Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.'
+                    ? 'نشست شما به‌صورت امن با احراز هویت گوگل یا حساب محلی ذخیره می‌شود.'
                     : 'Your session is securely persisted with Google Auth or local account storage.'}
                 </span>
               </span>
@@ -1055,4 +1055,3 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     </AnimatePresence>
   );
 };
-

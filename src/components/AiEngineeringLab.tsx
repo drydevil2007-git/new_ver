@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useEffect, useState } from 'react';
 import {
   Calculator,
@@ -158,7 +158,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
   // 1. Formula Solver State
   const [solverProblem, setSolverProblem] = useState(
-    'ÛŒÚ© Ù…Ø¯Ø§Ø± Ø³Ø±ÛŒ RLC Ø¨Ø§ R = 4 Î©ØŒ L = 1 H Ùˆ C = 0.04 F Ø¨Ù‡ ÛŒÚ© Ù…Ù†Ø¨Ø¹ Ù¾Ù„Ù‡ 10 ÙˆÙ„Øª Ù…ØªØµÙ„ Ø§Ø³Øª. Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ø¬Ø±ÛŒØ§Ù† i(t) Ùˆ Ù¾Ø§Ø³Ø® Ø·Ø¨ÛŒØ¹ÛŒ/Ú©Ø§Ù…Ù„ Ø±Ø§ Ø¯Ø± Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ ØµÙØ± Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ú©Ù†.'
+    'یک مدار سری RLC با R = 4 Ω، L = 1 H و C = 0.04 F به یک منبع پله 10 ولت متصل است. معادله دیفرانسیل جریان i(t) و پاسخ طبیعی/کامل را در شرایط اولیه صفر استخراج کن.'
   );
   const [solverDomain, setSolverDomain] = useState('auto');
   const [solverImage, setSolverImage] = useState<{ base64: string; mimeType: string; name: string } | null>(null);
@@ -182,14 +182,14 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
   const [schematicCategory, setSchematicCategory] = useState<'analog_circuit' | 'free_body' | 'control_block' | 'truss_structure'>('analog_circuit');
   const [schematicPresetKey, setSchematicPresetKey] = useState('mosfet_cs');
   const [schematicImage, setSchematicImage] = useState<{ base64: string; mimeType: string; name: string } | null>(null);
-  const [schematicPrompt, setSchematicPrompt] = useState('ØªØ­Ù„ÛŒÙ„ Ú©Ø§Ù…Ù„ Ø³ÛŒÚ¯Ù†Ø§Ù„ Ú©ÙˆÚ†Ú©ØŒ Ø¨Ù‡Ø±Ù‡ ÙˆÙ„ØªØ§Ú˜ØŒ ÙØ±Ú©Ø§Ù†Ø³ Ù‚Ø·Ø¹ Ù…ÛŒÙ„Ø± Ùˆ Ø­Ø§Ø´ÛŒÙ‡ Ø§Ø´Ø¨Ø§Ø¹ ØªØ±Ø§Ù†Ø²ÛŒØ³ØªÙˆØ±.');
+  const [schematicPrompt, setSchematicPrompt] = useState('تحلیل کامل سیگنال کوچک، بهره ولتاژ، فرکانس قطع میلر و حاشیه اشباع ترانزیستور.');
   const [schematicLoading, setSchematicLoading] = useState(false);
   const [schematicError, setSchematicError] = useState<string | null>(null);
   const [schematicResult, setSchematicResult] = useState<SchematicResult | null>(null);
 
   // 4. Feynman State
   const [feynmanTopic, setFeynmanTopic] = useState(
-    initialFeynmanTopic || 'ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ Ùˆ Ù‚Ø·Ø¨â€ŒÙ‡Ø§ÛŒ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ø³ÛŒØ³ØªÙ…'
+    initialFeynmanTopic || 'تبدیل لاپلاس و قطب‌های پایداری سیستم'
   );
   const [feynmanLevel, setFeynmanLevel] = useState<'child5' | 'highschool' | 'undergrad' | 'researcher'>('undergrad');
   const [feynmanLoading, setFeynmanLoading] = useState(false);
@@ -227,7 +227,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
   // 8. Cantina Pigeon 3D AI Explainer State
   const [pigeonProblem, setPigeonProblem] = useState(
-    'Ù…Ø³Ø¦Ù„Ù‡: ÛŒÚ© Ù…Ø¯Ø§Ø± RC Ø³Ø±ÛŒ Ø¨Ø§ Ù…Ù‚Ø§ÙˆÙ…Øª R = 10 kÎ© Ùˆ Ø®Ø§Ø²Ù† C = 100 Î¼F Ø¨Ù‡ Ù…Ù†Ø¨Ø¹ Ù¾Ù„Ù‡ Ûµ ÙˆÙ„Øª Ù…ØªØµÙ„ Ø§Ø³Øª. ÙˆÙ„ØªØ§Ú˜ Ø®Ø§Ø²Ù† Ø¯Ø± Ø²Ù…Ø§Ù† t Ùˆ Ø«Ø§Ø¨Øª Ø²Ù…Ø§Ù†ÛŒ Ù…Ø¯Ø§Ø± Ø±Ø§ Ø­Ø³Ø§Ø¨ Ú©Ù†.'
+    'مسئله: یک مدار RC سری با مقاومت R = 10 kΩ و خازن C = 100 μF به منبع پله ۵ ولت متصل است. ولتاژ خازن در زمان t و ثابت زمانی مدار را حساب کن.'
   );
   const [pigeonLoading, setPigeonLoading] = useState(false);
   const [pigeonError, setPigeonError] = useState<string | null>(null);
@@ -311,22 +311,22 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
     lang === 'fa'
       ? [
           {
-            label: 'Ù…Ø¯Ø§Ø± Ú¯Ø°Ø±Ø§ RLC',
-            text: 'Ø¯Ø± ÛŒÚ© Ù…Ø¯Ø§Ø± Ø³Ø±ÛŒ RLC Ø¨Ø§ R = 4 Î©ØŒ L = 1 H Ùˆ C = 0.04 F Ùˆ ÙˆØ±ÙˆØ¯ÛŒ Ù¾Ù„Ù‡ V_s = 10u(t)ØŒ Ù¾Ø§Ø³Ø® Ú©Ø§Ù…Ù„ Ø¬Ø±ÛŒØ§Ù† i(t) Ø±Ø§ Ø¨Ø§ ÙØ±Ø¶ Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ ØµÙØ± Ù…Ø­Ø§Ø³Ø¨Ù‡ Ú©Ù†.',
+            label: 'مدار گذرا RLC',
+            text: 'در یک مدار سری RLC با R = 4 Ω، L = 1 H و C = 0.04 F و ورودی پله V_s = 10u(t)، پاسخ کامل جریان i(t) را با فرض شرایط اولیه صفر محاسبه کن.',
           },
           {
-            label: 'Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø³Ù‡â€ŒÚ¯Ø§Ù†Ù‡ Ú©Ø±ÙˆÛŒ',
-            text: 'Ø­Ø¬Ù… Ùˆ Ú¯Ø´ØªØ§ÙˆØ± Ù„Ø®ØªÛŒ ÛŒÚ© Ú©Ø±Ù‡ ØªÙˆÙ¾Ø± Ù‡Ù…Ú¯Ù† Ø¨Ù‡ Ø´Ø¹Ø§Ø¹ R Ùˆ Ú†Ú¯Ø§Ù„ÛŒ Ø«Ø§Ø¨Øª Ï Ø±Ø§ Ø¨Ø§ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø³Ù‡â€ŒÚ¯Ø§Ù†Ù‡ Ø¯Ø± Ù…Ø®ØªØµØ§Øª Ú©Ø±ÙˆÛŒ Ø¨Ù‡ Ø¯Ø³Øª Ø¢ÙˆØ±.',
+            label: 'انتگرال سه‌گانه کروی',
+            text: 'حجم و گشتاور لختی یک کره توپر همگن به شعاع R و چگالی ثابت ρ را با انتگرال سه‌گانه در مختصات کروی به دست آور.',
           },
           {
-            label: 'Ù…ÛŒØ¯Ø§Ù† Ù…ØºÙ†Ø§Ø·ÛŒØ³ÛŒ Ú¯Ø§ÙˆØ³/Ø¢Ù…Ù¾Ø±',
-            text: 'Ø¨Ø§ Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Ù‚Ø§Ù†ÙˆÙ† Ø¢Ù…Ù¾Ø±ØŒ Ù…ÛŒØ¯Ø§Ù† Ù…ØºÙ†Ø§Ø·ÛŒØ³ÛŒ B(r) Ø±Ø§ Ø¯Ø± Ø¯Ø§Ø®Ù„ Ùˆ Ø®Ø§Ø±Ø¬ ÛŒÚ© Ø³ÛŒÙ… Ø§Ø³ØªÙˆØ§Ù†Ù‡â€ŒØ§ÛŒ Ø¶Ø®ÛŒÙ… Ø¨Ù‡ Ø´Ø¹Ø§Ø¹ R Ø¨Ø§ Ú†Ú¯Ø§Ù„ÛŒ Ø¬Ø±ÛŒØ§Ù† ÛŒÚ©Ù†ÙˆØ§Ø®Øª J Ù…Ø­Ø§Ø³Ø¨Ù‡ Ú©Ù†.',
+            label: 'میدان مغناطیسی گاوس/آمپر',
+            text: 'با استفاده از قانون آمپر، میدان مغناطیسی B(r) را در داخل و خارج یک سیم استوانه‌ای ضخیم به شعاع R با چگالی جریان یکنواخت J محاسبه کن.',
           },
         ]
       : [
           {
             label: 'RLC Step Response',
-            text: 'A series RLC circuit has R = 4 Î©, L = 1 H, and C = 0.04 F driven by Vs = 10u(t). Derive the differential equation and find i(t) for zero initial conditions.',
+            text: 'A series RLC circuit has R = 4 Ω, L = 1 H, and C = 0.04 F driven by Vs = 10u(t). Derive the differential equation and find i(t) for zero initial conditions.',
           },
           {
             label: 'Spherical Integral',
@@ -355,10 +355,10 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
         }),
       });
       const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || 'Ø®Ø·Ø§ Ø¯Ø± Ø­Ù„ ÙØ±Ù…ÙˆÙ„');
+      if (!resp.ok) throw new Error(data.error || 'خطا در حل فرمول');
       setSolverResult(data);
     } catch (err) {
-      setSolverError(err instanceof Error ? err.message : 'Ø®Ø·Ø§ÛŒ Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ Ø³Ø±ÙˆØ±');
+      setSolverError(err instanceof Error ? err.message : 'خطای ارتباط با سرور');
     } finally {
       setSolverLoading(false);
     }
@@ -385,11 +385,11 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
         }),
       });
       const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || 'Ø®Ø·Ø§ Ø¯Ø± Ø¯Ø±ÛŒØ§ÙØª ØªÙˆØ¶ÛŒØ­ Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§');
+      if (!resp.ok) throw new Error(data.error || 'خطا در دریافت توضیح کبوتر کانتینا');
       setPigeonResult(data);
       setPigeonAutoPlayNonce((n) => n + 1);
     } catch (err) {
-      setPigeonError(err instanceof Error ? err.message : 'Ø®Ø·Ø§ÛŒ Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ Ø³Ø±ÙˆØ±');
+      setPigeonError(err instanceof Error ? err.message : 'خطای ارتباط با سرور');
     } finally {
       setPigeonLoading(false);
     }
@@ -399,8 +399,8 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
     ? [
         {
           id: 'intro',
-          badge: lang === 'fa' ? 'Ø´Ø±ÙˆØ¹ ÙˆÛŒØ¯ÛŒÙˆ' : 'Intro',
-          title: lang === 'fa' ? 'Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§ ÙˆØ§Ø±Ø¯ Ù…ÛŒâ€ŒØ´ÙˆØ¯' : 'Cantina Pigeon Intro',
+          badge: lang === 'fa' ? 'شروع ویدیو' : 'Intro',
+          title: lang === 'fa' ? 'کبوتر کانتینا وارد می‌شود' : 'Cantina Pigeon Intro',
           speechText: `${pigeonResult.openingQuip} ${pigeonResult.tldr}`,
           latex: pigeonResult.keyFormulaLatex,
         },
@@ -413,8 +413,8 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
         })),
         {
           id: 'trap',
-          badge: lang === 'fa' ? 'ØªÙ„Ù‡ Ø§Ù…ØªØ­Ø§Ù†ÛŒ Ùˆ Ø¬Ù…Ø¹â€ŒØ¨Ù†Ø¯ÛŒ' : 'Exam Trap & Outro',
-          title: lang === 'fa' ? 'Ø¬Ù…Ø¹â€ŒØ¨Ù†Ø¯ÛŒ Ù†Ù‡Ø§ÛŒÛŒ Ú©Ø¨ÙˆØªØ±ÛŒ' : 'Final Pigeon Takeaways',
+          badge: lang === 'fa' ? 'تله امتحانی و جمع‌بندی' : 'Exam Trap & Outro',
+          title: lang === 'fa' ? 'جمع‌بندی نهایی کبوتری' : 'Final Pigeon Takeaways',
           speechText: `${pigeonResult.examTrap} ${pigeonResult.closingQuip}`,
           latex: pigeonResult.keyFormulaLatex,
         },
@@ -447,12 +447,12 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
       const systemName =
         simDiscipline === 'control'
-          ? 'Ø³ÛŒØ³ØªÙ… Ú©Ù†ØªØ±Ù„ Ø­Ù„Ù‚Ù‡ Ø¨Ø³ØªÙ‡ Ø¯Ø±Ø¬Ù‡ Û²'
+          ? 'سیستم کنترل حلقه بسته درجه ۲'
           : simDiscipline === 'mechanics'
-          ? 'Ø®Ù…Ø´ Ùˆ ØªÙ†Ø´ ØªÛŒØ± Ø¯Ùˆ Ø³Ø± Ø³Ø§Ø¯Ù‡'
+          ? 'خمش و تنش تیر دو سر ساده'
           : simDiscipline === 'fluids'
-          ? 'Ø¯ÛŒÙ†Ø§Ù…ÛŒÚ© Ø³ÛŒØ§Ù„Ø§Øª Ùˆ Ø§ÙØª ÙØ´Ø§Ø± Ø¯Ø§Ø±Ø³ÛŒ Ø¯Ø± Ù„ÙˆÙ„Ù‡'
-          : 'Ù‚Ø¶ÛŒÙ‡ Ù…Ø³ØªØ± Ùˆ Ù¾ÛŒÚ†ÛŒØ¯Ú¯ÛŒ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§ÛŒ Ø¨Ø§Ø²Ú¯Ø´ØªÛŒ';
+          ? 'دینامیک سیالات و افت فشار دارسی در لوله'
+          : 'قضیه مستر و پیچیدگی الگوریتم‌های بازگشتی';
 
       const resp = await fetch('/api/ai/studio-simulate', {
         method: 'POST',
@@ -466,10 +466,10 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
         }),
       });
       const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || 'Ø®Ø·Ø§ Ø¯Ø± Ø§Ø¬Ø±Ø§ÛŒ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ');
+      if (!resp.ok) throw new Error(data.error || 'خطا در اجرای شبیه‌سازی مهندسی');
       setSimResult(data);
     } catch (err) {
-      setSimError(err instanceof Error ? err.message : 'Ø®Ø·Ø§ÛŒ Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø² Ø§Ø³ØªÙˆØ¯ÛŒÙˆ');
+      setSimError(err instanceof Error ? err.message : 'خطای ارتباط با شبیه‌ساز استودیو');
     } finally {
       setSimLoading(false);
     }
@@ -491,10 +491,10 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
         }),
       });
       const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || 'Ø®Ø·Ø§ Ø¯Ø± ØªØ­Ù„ÛŒÙ„ Ø¯ÛŒØ§Ú¯Ø±Ø§Ù…');
+      if (!resp.ok) throw new Error(data.error || 'خطا در تحلیل دیاگرام');
       setSchematicResult(data);
     } catch (err) {
-      setSchematicError(err instanceof Error ? err.message : 'Ø®Ø·Ø§ÛŒ ØªØ­Ù„ÛŒÙ„ Ú†Ù†Ø¯ÙˆØ¬Ù‡ÛŒ');
+      setSchematicError(err instanceof Error ? err.message : 'خطای تحلیل چندوجهی');
     } finally {
       setSchematicLoading(false);
     }
@@ -522,10 +522,10 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
         body: JSON.stringify({ topic: feynmanTopic, level: feynmanLevel, lang }),
       });
       const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || 'Ø®Ø·Ø§ Ø¯Ø± Ø¯Ø±ÛŒØ§ÙØª ØªÙˆØ¶ÛŒØ­ ÙØ§ÛŒÙ†Ù…Ù†');
+      if (!resp.ok) throw new Error(data.error || 'خطا در دریافت توضیح فاینمن');
       setFeynmanResult(data);
     } catch (err) {
-      setFeynmanError(err instanceof Error ? err.message : 'Ø®Ø·Ø§ÛŒ Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ Ø³Ø±ÙˆØ±');
+      setFeynmanError(err instanceof Error ? err.message : 'خطای ارتباط با سرور');
     } finally {
       setFeynmanLoading(false);
     }
@@ -563,7 +563,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
   const handleExtractPdf = async () => {
     if (!uploadedFile && !pastedNotes.trim()) {
-      setPdfError(lang === 'fa' ? 'Ù„Ø·ÙØ§Ù‹ ÙØ§ÛŒÙ„ Ø§Ø³Ù„Ø§ÛŒØ¯ Ø±Ø§ Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ú©Ù†ÛŒØ¯ ÛŒØ§ Ù…ØªÙ† Ø¬Ø²ÙˆÙ‡ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ù†Ù…Ø§ÛŒÛŒØ¯.' : 'Please upload a slide file or paste lecture notes.');
+      setPdfError(lang === 'fa' ? 'لطفاً فایل اسلاید را بارگذاری کنید یا متن جزوه را وارد نمایید.' : 'Please upload a slide file or paste lecture notes.');
       return;
     }
     setPdfLoading(true);
@@ -582,11 +582,11 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
         }),
       });
       const data = await resp.json();
-      if (!resp.ok) throw new Error(data.error || 'Ø®Ø·Ø§ Ø¯Ø± Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ù…Ø­ØªÙˆØ§');
+      if (!resp.ok) throw new Error(data.error || 'خطا در استخراج محتوا');
       setPdfResult(data);
       setPdfViewTab('summary');
     } catch (err) {
-      setPdfError(err instanceof Error ? err.message : 'Ø®Ø·Ø§ÛŒ Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ Ø³Ø±ÙˆØ±');
+      setPdfError(err instanceof Error ? err.message : 'خطای ارتباط با سرور');
     } finally {
       setPdfLoading(false);
     }
@@ -684,7 +684,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-bold text-slate-900 dark:text-white text-base">
-                  {lang === 'fa' ? 'Ø§Ø³ØªÙˆØ¯ÛŒÙˆÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'DaneshYar AI Engineering Studio'}
+                  {lang === 'fa' ? 'استودیوی مهندسی هوش مصنوعی دانشیار' : 'DaneshYar AI Engineering Studio'}
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-700 dark:text-sky-300 border border-sky-500/30">
                   Google AI Studio Powered
@@ -692,7 +692,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                 {lang === 'fa'
-                  ? 'Ù…Ø¬Ù‡Ø² Ø¨Ù‡ Ø§Ø¬Ø±Ø§ÛŒ Ø²Ù†Ø¯Ù‡ Ú©Ø¯Ù‡Ø§ÛŒ Ù¾Ø§ÛŒØªÙˆÙ† (Code Execution)ØŒ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ù…Ø§ØªØ±ÛŒØ³ÛŒ Ùˆ ØªØ­Ù„ÛŒÙ„ Ú†Ù†Ø¯ÙˆØ¬Ù‡ÛŒ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ'
+                  ? 'مجهز به اجرای زنده کدهای پایتون (Code Execution)، شبیه‌سازی ماتریسی و تحلیل چندوجهی مدارهای مهندسی'
                   : 'Equipped with live Python code execution, matrix state-space simulations, and multimodal circuit vision.'}
               </p>
             </div>
@@ -701,7 +701,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{lang === 'fa' ? 'Ù…ÙˆØªÙˆØ± Ø¬Ù…ÛŒÙ†Ø§ÛŒ Û³.Û¸ / Û³.Ûµ Ø¢Ù†Ù„Ø§ÛŒÙ†' : 'Gemini 3.8 / 3.5 Engine Online'}</span>
+              <span>{lang === 'fa' ? 'موتور جمینای ۳.۸ / ۳.۵ آنلاین' : 'Gemini 3.8 / 3.5 Engine Online'}</span>
             </span>
 
             <a
@@ -711,7 +711,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-sky-500 shadow-xs transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5 text-sky-500" />
-              <span>{lang === 'fa' ? 'Ø§Ù¾Ù„ÛŒÚ©ÛŒØ´Ù† Ø¯Ø± Google AI Studio' : 'Open in Google AI Studio'}</span>
+              <span>{lang === 'fa' ? 'اپلیکیشن در Google AI Studio' : 'Open in Google AI Studio'}</span>
             </a>
 
             <button
@@ -720,7 +720,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
               <Settings className="w-3.5 h-3.5" />
-              <span>{lang === 'fa' ? 'ØªÙ†Ø¸ÛŒÙ…Ø§Øª API' : 'API Config'}</span>
+              <span>{lang === 'fa' ? 'تنظیمات API' : 'API Config'}</span>
             </button>
           </div>
         </div>
@@ -732,7 +732,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               type="password"
               value={customStudioKey}
               onChange={(e) => setCustomStudioKey(e.target.value)}
-              placeholder={lang === 'fa' ? 'Ú©Ù„ÛŒØ¯ API Ø§Ø®ØªØµØ§ØµÛŒ Google AI Studio (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)...' : 'Personal Google AI Studio API Key...'}
+              placeholder={lang === 'fa' ? 'کلید API اختصاصی Google AI Studio (اختیاری)...' : 'Personal Google AI Studio API Key...'}
               className="flex-1 px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
             />
             <button
@@ -740,7 +740,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               onClick={saveStudioKey}
               className="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition-colors cursor-pointer"
             >
-              {lang === 'fa' ? 'Ø°Ø®ÛŒØ±Ù‡ Ú©Ù„ÛŒØ¯' : 'Save Key'}
+              {lang === 'fa' ? 'ذخیره کلید' : 'Save Key'}
             </button>
             <button
               type="button"
@@ -759,11 +759,11 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-            {lang === 'fa' ? 'Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡ Ùˆ Ø§Ø³ØªÙˆØ¯ÛŒÙˆÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ' : 'AI Engineering & Study Studio'}
+            {lang === 'fa' ? 'آزمایشگاه و استودیوی مهندسی' : 'AI Engineering & Study Studio'}
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
             {lang === 'fa'
-              ? 'Ø­Ù„ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ LaTeXØŒ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø² Ù¾Ø§ÛŒØªÙˆÙ†ØŒ ØªØ­Ù„ÛŒÙ„ Ù†Ù‚Ø´Ù‡â€ŒÙ‡Ø§ Ùˆ Ù…Ø¯Ø§Ø±Ù‡Ø§ØŒ Ø¯Ø³ØªÛŒØ§Ø± ÙØ§ÛŒÙ†Ù…Ù† Ùˆ Ø§Ø³ØªØ®Ø±Ø§Ø¬ PDF'
+              ? 'حل فرمول‌های LaTeX، شبیه‌ساز پایتون، تحلیل نقشه‌ها و مدارها، دستیار فاینمن و استخراج PDF'
               : 'LaTeX equation solver, Python simulations, circuit schematics, Feynman AI, and PDF slide extraction'}
           </p>
         </div>
@@ -779,7 +779,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
             }`}
           >
             <Calculator className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ø­Ù„ ÙØ±Ù…ÙˆÙ„ LaTeX' : 'Formula Solver'}</span>
+            <span>{lang === 'fa' ? 'حل فرمول LaTeX' : 'Formula Solver'}</span>
           </button>
 
           <button
@@ -792,7 +792,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
             }`}
           >
             <Terminal className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø² Ùˆ Ù¾Ø§ÛŒØªÙˆÙ† Ø§Ø³ØªÙˆØ¯ÛŒÙˆ' : 'Studio Simulation'}</span>
+            <span>{lang === 'fa' ? 'شبیه‌ساز و پایتون استودیو' : 'Studio Simulation'}</span>
           </button>
 
           <button
@@ -805,7 +805,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
             }`}
           >
             <Network className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'ØªØ­Ù„ÛŒÙ„ Ù…Ø¯Ø§Ø± Ùˆ Ø¯ÛŒØ§Ú¯Ø±Ø§Ù…' : 'Schematic Vision'}</span>
+            <span>{lang === 'fa' ? 'تحلیل مدار و دیاگرام' : 'Schematic Vision'}</span>
           </button>
 
           <button
@@ -818,7 +818,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
             }`}
           >
             <Sparkles className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ø¯Ø³ØªÛŒØ§Ø± ÙØ§ÛŒÙ†Ù…Ù†' : 'Feynman AI'}</span>
+            <span>{lang === 'fa' ? 'دستیار فاینمن' : 'Feynman AI'}</span>
           </button>
 
           <button
@@ -831,7 +831,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
             }`}
           >
             <FileUp className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ø§Ø³Ù„Ø§ÛŒØ¯ PDF' : 'PDF Extractor'}</span>
+            <span>{lang === 'fa' ? 'استخراج اسلاید PDF' : 'PDF Extractor'}</span>
           </button>
 
           <button
@@ -844,7 +844,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
             }`}
           >
             <Globe className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ù¾Ú˜ÙˆÙ‡Ø´ Ø²Ù†Ø¯Ù‡ Ùˆ Ù…Ù†Ø§Ø¨Ø¹ Ø¹Ù„Ù…ÛŒ' : 'Live AI Research'}</span>
+            <span>{lang === 'fa' ? 'پژوهش زنده و منابع علمی' : 'Live AI Research'}</span>
           </button>
 
           <button
@@ -857,7 +857,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
             }`}
           >
             <Code2 className="w-4 h-4 text-emerald-500" />
-            <span>{lang === 'fa' ? 'Ù‚Ø§Ù„Ø¨â€ŒÙ‡Ø§ Ùˆ ØªÙ…Ù¾Ù„Øªâ€ŒÙ‡Ø§' : 'Templates & Presets'}</span>
+            <span>{lang === 'fa' ? 'قالب‌ها و تمپلت‌ها' : 'Templates & Presets'}</span>
           </button>
 
           <button
@@ -870,7 +870,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
             }`}
           >
             <Box className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§ (Û³Ø¨Ø¹Ø¯ÛŒ)' : 'Cantina Pigeon 3D'}</span>
+            <span>{lang === 'fa' ? 'کبوتر کانتینا (۳بعدی)' : 'Cantina Pigeon 3D'}</span>
           </button>
         </div>
       </div>
@@ -883,17 +883,17 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
           <form onSubmit={handleSolveFormula} className="lg:col-span-5 glass-surface rounded-3xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'ÙˆØ±ÙˆØ¯ÛŒ Ù…Ø³Ø¦Ù„Ù‡ Ù…Ù‡Ù†Ø¯Ø³ÛŒ ÛŒØ§ Ø±ÛŒØ§Ø¶ÛŒ' : 'Problem & Equation Input'}
+                {lang === 'fa' ? 'ورودی مسئله مهندسی یا ریاضی' : 'Problem & Equation Input'}
               </h3>
               <select
                 value={solverDomain}
                 onChange={(e) => setSolverDomain(e.target.value)}
                 className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200"
               >
-                <option value="auto">{lang === 'fa' ? 'ØªØ´Ø®ÛŒØµ Ø®ÙˆØ¯Ú©Ø§Ø± Ø­ÙˆØ²Ù‡' : 'Auto-detect Domain'}</option>
-                <option value="calculus">{lang === 'fa' ? 'Ø­Ø³Ø§Ø¨ Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ùˆ Ø§Ù†ØªÚ¯Ø±Ø§Ù„' : 'Calculus & ODE'}</option>
-                <option value="circuits">{lang === 'fa' ? 'ØªØ­Ù„ÛŒÙ„ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ' : 'Circuit Analysis'}</option>
-                <option value="physics">{lang === 'fa' ? 'ÙÛŒØ²ÛŒÚ© Ùˆ Ù…Ú©Ø§Ù†ÛŒÚ© ØªØ­Ù„ÛŒÙ„ÛŒ' : 'Physics & Mechanics'}</option>
+                <option value="auto">{lang === 'fa' ? 'تشخیص خودکار حوزه' : 'Auto-detect Domain'}</option>
+                <option value="calculus">{lang === 'fa' ? 'حساب دیفرانسیل و انتگرال' : 'Calculus & ODE'}</option>
+                <option value="circuits">{lang === 'fa' ? 'تحلیل مدارهای الکتریکی' : 'Circuit Analysis'}</option>
+                <option value="physics">{lang === 'fa' ? 'فیزیک و مکانیک تحلیلی' : 'Physics & Mechanics'}</option>
               </select>
             </div>
 
@@ -916,7 +916,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               onChange={(e) => setSolverProblem(e.target.value)}
               placeholder={
                 lang === 'fa'
-                  ? 'Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ØŒ Ù…Ø¯Ø§Ø± RLC ÛŒØ§ Ù…Ø³Ø¦Ù„Ù‡ ÙÛŒØ²ÛŒÚ© Ø±Ø§ Ø¨Ù†ÙˆÛŒØ³ÛŒØ¯...'
+                  ? 'معادله انتگرال، مدار RLC یا مسئله فیزیک را بنویسید...'
                   : 'Enter your calculus equation, circuit problem, or physics derivation...'
               }
               className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 p-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -929,7 +929,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   {solverImage
                     ? solverImage.name
                     : lang === 'fa'
-                    ? 'Ø§ÙØ²ÙˆØ¯Ù† ØªØµÙˆÛŒØ± ÙØ±Ù…ÙˆÙ„ ÛŒØ§ Ù…Ø¯Ø§Ø± (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)'
+                    ? 'افزودن تصویر فرمول یا مدار (اختیاری)'
                     : 'Attach equation/circuit photo (optional)'}
                 </span>
                 <input
@@ -958,8 +958,8 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               {solverLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Calculator className="w-4 h-4" />}
               <span>
                 {solverLoading
-                  ? lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ Ø§Ø³ØªÙ†ØªØ§Ø¬ Ú¯Ø§Ù…â€ŒØ¨Ù‡â€ŒÚ¯Ø§Ù…...' : 'Deriving Step-by-Step...'
-                  : lang === 'fa' ? 'Ø­Ù„ Ú¯Ø§Ù…â€ŒØ¨Ù‡â€ŒÚ¯Ø§Ù… Ø¨Ø§ LaTeX' : 'Solve with Step-by-Step LaTeX'}
+                  ? lang === 'fa' ? 'در حال استنتاج گام‌به‌گام...' : 'Deriving Step-by-Step...'
+                  : lang === 'fa' ? 'حل گام‌به‌گام با LaTeX' : 'Solve with Step-by-Step LaTeX'}
               </span>
             </button>
 
@@ -976,11 +976,11 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               <div className="h-full min-h-[360px] flex flex-col items-center justify-center text-center space-y-3 text-slate-500 dark:text-slate-400">
                 <Calculator className="w-10 h-10 text-sky-500/70" />
                 <h4 className="text-base font-bold text-slate-800 dark:text-slate-200">
-                  {lang === 'fa' ? 'Ø¢Ù…Ø§Ø¯Ù‡ Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ø§Ø«Ø¨Ø§Øª Ú¯Ø§Ù…â€ŒØ¨Ù‡â€ŒÚ¯Ø§Ù…' : 'Ready for Rigorous Derivation'}
+                  {lang === 'fa' ? 'آماده استخراج اثبات گام‌به‌گام' : 'Ready for Rigorous Derivation'}
                 </h4>
                 <p className="text-sm max-w-md">
                   {lang === 'fa'
-                    ? 'Ù…Ø³Ø¦Ù„Ù‡ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯ ÛŒØ§ ÛŒÚ©ÛŒ Ø§Ø² Ù†Ù…ÙˆÙ†Ù‡â€ŒÙ‡Ø§ÛŒ Ø¢Ù…Ø§Ø¯Ù‡ Ø±Ø§ Ø¨Ø±Ú¯Ø²ÛŒÙ†ÛŒØ¯ ØªØ§ ØªÙ…Ø§Ù… Ù…Ø±Ø§Ø­Ù„ Ø­Ù„ Ø¨Ø§ Ø±Ù†Ø¯Ø± Ø¯Ù‚ÛŒÙ‚ KaTeX Ù†Ù…Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ø´ÙˆØ¯.'
+                    ? 'مسئله را وارد کنید یا یکی از نمونه‌های آماده را برگزینید تا تمام مراحل حل با رندر دقیق KaTeX نمایش داده شود.'
                     : 'Enter a problem or pick a preset to inspect every mathematical step rendered with crisp KaTeX typesetting.'}
                 </p>
               </div>
@@ -990,7 +990,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               <div className="h-full min-h-[360px] flex flex-col items-center justify-center space-y-3 text-slate-600 dark:text-slate-300">
                 <Loader2 className="w-8 h-8 animate-spin text-sky-600" />
                 <p className="text-sm font-medium">
-                  {lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ Ø¨Ø±Ø±Ø³ÛŒ Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ØŒ ÙˆØ§Ø­Ø¯Ù‡Ø§ Ùˆ Ø§Ø«Ø¨Ø§Øª Ø¬Ø¨Ø±ÛŒ...' : 'Verifying boundary conditions & algebraic steps...'}
+                  {lang === 'fa' ? 'در حال بررسی شرایط اولیه، واحدها و اثبات جبری...' : 'Verifying boundary conditions & algebraic steps...'}
                 </p>
               </div>
             )}
@@ -1009,7 +1009,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 {solverResult.givenLatex && (
                   <div className="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                     <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block mb-1">
-                      {lang === 'fa' ? 'Ù…Ø¯Ù„ Ø±ÛŒØ§Ø¶ÛŒ Ù…Ø³Ø¦Ù„Ù‡:' : 'Problem Mathematical Formulation:'}
+                      {lang === 'fa' ? 'مدل ریاضی مسئله:' : 'Problem Mathematical Formulation:'}
                     </span>
                     <LatexBlock latex={solverResult.givenLatex} />
                   </div>
@@ -1018,7 +1018,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                      {lang === 'fa' ? 'Ù…Ø±Ø§Ø­Ù„ Ú¯Ø§Ù…â€ŒØ¨Ù‡â€ŒÚ¯Ø§Ù… Ø§Ø³ØªÙ†ØªØ§Ø¬ Ùˆ Ø­Ù„:' : 'Step-by-Step Derivation Steps:'}
+                      {lang === 'fa' ? 'مراحل گام‌به‌گام استنتاج و حل:' : 'Step-by-Step Derivation Steps:'}
                     </h4>
                     <AiGeneratedBadge lang={lang} />
                   </div>
@@ -1029,7 +1029,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                     >
                       <div className="flex items-center gap-2 text-xs font-bold text-sky-600 dark:text-sky-400">
                         <CheckCircle2 className="w-4 h-4" />
-                        <span>{lang === 'fa' ? `Ú¯Ø§Ù… ${st.stepNumber}: ${st.title}` : `Step ${st.stepNumber}: ${st.title}`}</span>
+                        <span>{lang === 'fa' ? `گام ${st.stepNumber}: ${st.title}` : `Step ${st.stepNumber}: ${st.title}`}</span>
                       </div>
                       <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">{st.explanation}</p>
                       {st.latex && (
@@ -1043,7 +1043,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                 <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-950 dark:text-emerald-100 space-y-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                    {lang === 'fa' ? 'Ù¾Ø§Ø³Ø® Ù†Ù‡Ø§ÛŒÛŒ ØªØ­Ù„ÛŒÙ„ÛŒ:' : 'Final Closed-Form Solution:'}
+                    {lang === 'fa' ? 'پاسخ نهایی تحلیلی:' : 'Final Closed-Form Solution:'}
                   </span>
                   <div className="overflow-x-auto py-1">
                     <LatexBlock latex={solverResult.finalAnswerLatex} />
@@ -1053,7 +1053,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 {solverResult.physicalIntuition && (
                   <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
                     <span className="font-bold block mb-1">
-                      {lang === 'fa' ? 'ðŸ’¡ Ø¨ÛŒÙ†Ø´ ÙÛŒØ²ÛŒÚ©ÛŒ Ùˆ ØªÙ„Ù‡ Ø§Ù…ØªØ­Ø§Ù†ÛŒ:' : 'ðŸ’¡ Physical Intuition & Exam Pitfalls:'}
+                      {lang === 'fa' ? '💡 بینش فیزیکی و تله امتحانی:' : '💡 Physical Intuition & Exam Pitfalls:'}
                     </span>
                     <p>{solverResult.physicalIntuition}</p>
                   </div>
@@ -1074,7 +1074,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                     <Box className="w-4 h-4" />
                     <span>
                       {lang === 'fa'
-                        ? 'ØªÙˆØ¶ÛŒØ­ Ù‡Ù…ÙˆÙ† Ù…Ø³Ø¦Ù„Ù‡ Ø¨Ø§ Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§ (Û³Ø¨Ø¹Ø¯ÛŒ)'
+                        ? 'توضیح همون مسئله با کبوتر کانتینا (۳بعدی)'
                         : 'Explain This Problem with 3D Cantina Pigeon'}
                     </span>
                   </button>
@@ -1100,10 +1100,10 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
           {/* Discipline Selector Pills */}
           <div className="flex flex-wrap items-center gap-2 p-2 rounded-2xl glass-surface">
             {[
-              { id: 'control', labelFa: 'Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ú©Ù†ØªØ±Ù„ Ùˆ Ø¨Ø±Ù‚ (Control & Servos)', labelEn: 'Control & Electrical' },
-              { id: 'mechanics', labelFa: 'Ù…Ù‚Ø§ÙˆÙ…Øª Ù…ØµØ§Ù„Ø­ Ùˆ Ø®Ù…Ø´ ØªÛŒØ±Ù‡Ø§ (Beam Mechanics)', labelEn: 'Beam Mechanics' },
-              { id: 'fluids', labelFa: 'Ù…Ú©Ø§Ù†ÛŒÚ© Ø³ÛŒØ§Ù„Ø§Øª Ùˆ Ø§ØµØ·Ú©Ø§Ú© Ù„ÙˆÙ„Ù‡â€ŒÙ‡Ø§ (Fluid Dynamics)', labelEn: 'Fluid Dynamics' },
-              { id: 'algorithms', labelFa: 'Ù‚Ø¶ÛŒÙ‡ Ù…Ø³ØªØ± Ùˆ ØªØ­Ù„ÛŒÙ„ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ… (Algorithms)', labelEn: 'Algorithm Complexity' },
+              { id: 'control', labelFa: 'سیستم‌های کنترل و برق (Control & Servos)', labelEn: 'Control & Electrical' },
+              { id: 'mechanics', labelFa: 'مقاومت مصالح و خمش تیرها (Beam Mechanics)', labelEn: 'Beam Mechanics' },
+              { id: 'fluids', labelFa: 'مکانیک سیالات و اصطکاک لوله‌ها (Fluid Dynamics)', labelEn: 'Fluid Dynamics' },
+              { id: 'algorithms', labelFa: 'قضیه مستر و تحلیل الگوریتم (Algorithms)', labelEn: 'Algorithm Complexity' },
             ].map((disc) => (
               <button
                 key={disc.id}
@@ -1130,7 +1130,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 <div className="flex items-center gap-2">
                   <Sliders className="w-5 h-5 text-sky-500" />
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                    {lang === 'fa' ? 'ØªÙ†Ø¸ÛŒÙ… Ù¾Ø§Ø±Ø§Ù…ØªØ±Ù‡Ø§ÛŒ ÙÛŒØ²ÛŒÚ©ÛŒ Ø³ÛŒØ³ØªÙ…' : 'System Physical Parameters'}
+                    {lang === 'fa' ? 'تنظیم پارامترهای فیزیکی سیستم' : 'System Physical Parameters'}
                   </h3>
                 </div>
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
@@ -1143,7 +1143,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 <div className="space-y-4">
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      <span>{lang === 'fa' ? 'ÙØ±Ú©Ø§Ù†Ø³ Ø·Ø¨ÛŒØ¹ÛŒ (Ï‰_n)' : 'Natural Frequency (omega_n)'}</span>
+                      <span>{lang === 'fa' ? 'فرکانس طبیعی (ω_n)' : 'Natural Frequency (omega_n)'}</span>
                       <span className="font-mono text-sky-600 dark:text-sky-400">{simControlParams.omega_n} rad/s</span>
                     </div>
                     <input
@@ -1159,9 +1159,9 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      <span>{lang === 'fa' ? 'Ø¶Ø±ÛŒØ¨ Ù…ÛŒØ±Ø§ÛŒÛŒ (Î¶)' : 'Damping Ratio (zeta)'}</span>
+                      <span>{lang === 'fa' ? 'ضریب میرایی (ζ)' : 'Damping Ratio (zeta)'}</span>
                       <span className="font-mono text-sky-600 dark:text-sky-400">
-                        {simControlParams.zeta} {simControlParams.zeta < 1 ? '(Ø²ÛŒØ±Ù…ÛŒØ±Ø§)' : '(Ø¨ÛŒØ´â€ŒÙ…ÛŒØ±Ø§)'}
+                        {simControlParams.zeta} {simControlParams.zeta < 1 ? '(زیرمیرا)' : '(بیش‌میرا)'}
                       </span>
                     </div>
                     <input
@@ -1177,7 +1177,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      <span>{lang === 'fa' ? 'Ø¨Ù‡Ø±Ù‡ Ø­Ù„Ù‚Ù‡ Ù¾ÛŒØ´Ø±Ùˆ (K)' : 'DC Loop Gain (K)'}</span>
+                      <span>{lang === 'fa' ? 'بهره حلقه پیشرو (K)' : 'DC Loop Gain (K)'}</span>
                       <span className="font-mono text-sky-600 dark:text-sky-400">{simControlParams.K}</span>
                     </div>
                     <input
@@ -1197,7 +1197,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 <div className="space-y-4">
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      <span>{lang === 'fa' ? 'Ø·ÙˆÙ„ Ø¯Ù‡Ø§Ù†Ù‡ ØªÛŒØ± (L)' : 'Beam Span (L)'}</span>
+                      <span>{lang === 'fa' ? 'طول دهانه تیر (L)' : 'Beam Span (L)'}</span>
                       <span className="font-mono text-sky-600 dark:text-sky-400">{simMechParams.L} m</span>
                     </div>
                     <input
@@ -1213,7 +1213,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      <span>{lang === 'fa' ? 'Ø¨Ø§Ø± Ù…ØªÙ…Ø±Ú©Ø² ÙˆØ§Ø±Ø¯ Ø¨Ø± ØªÛŒØ± (P)' : 'Point Load (P)'}</span>
+                      <span>{lang === 'fa' ? 'بار متمرکز وارد بر تیر (P)' : 'Point Load (P)'}</span>
                       <span className="font-mono text-sky-600 dark:text-sky-400">{simMechParams.P} kN</span>
                     </div>
                     <input
@@ -1229,8 +1229,8 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      <span>{lang === 'fa' ? 'Ù…Ø¯ÙˆÙ„ ÛŒØ§Ù†Ú¯ Ù…ØµØ§Ù„Ø­ (E)' : 'Young Modulus (E)'}</span>
-                      <span className="font-mono text-sky-600 dark:text-sky-400">{simMechParams.E} GPa (ÙÙˆÙ„Ø§Ø¯)</span>
+                      <span>{lang === 'fa' ? 'مدول یانگ مصالح (E)' : 'Young Modulus (E)'}</span>
+                      <span className="font-mono text-sky-600 dark:text-sky-400">{simMechParams.E} GPa (فولاد)</span>
                     </div>
                     <input
                       type="range"
@@ -1249,7 +1249,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 <div className="space-y-4">
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      <span>{lang === 'fa' ? 'Ù‚Ø·Ø± Ù„ÙˆÙ„Ù‡ Ø§Ù†ØªÙ‚Ø§Ù„ (D)' : 'Pipe Diameter (D)'}</span>
+                      <span>{lang === 'fa' ? 'قطر لوله انتقال (D)' : 'Pipe Diameter (D)'}</span>
                       <span className="font-mono text-sky-600 dark:text-sky-400">{simFluidParams.D} m (100 mm)</span>
                     </div>
                     <input
@@ -1265,7 +1265,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      <span>{lang === 'fa' ? 'Ø¯Ø¨ÛŒ Ø­Ø¬Ù…ÛŒ Ø¬Ø±ÛŒØ§Ù† (Q)' : 'Volumetric Flow (Q)'}</span>
+                      <span>{lang === 'fa' ? 'دبی حجمی جریان (Q)' : 'Volumetric Flow (Q)'}</span>
                       <span className="font-mono text-sky-600 dark:text-sky-400">{(simFluidParams.Q * 1000).toFixed(0)} L/s</span>
                     </div>
                     <input
@@ -1285,7 +1285,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 <div className="space-y-4">
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      <span>{lang === 'fa' ? 'ØªØ¹Ø¯Ø§Ø¯ Ø²ÛŒØ±Ù…Ø³Ø¦Ù„Ù‡â€ŒÙ‡Ø§ (a)' : 'Subproblem Count (a)'}</span>
+                      <span>{lang === 'fa' ? 'تعداد زیرمسئله‌ها (a)' : 'Subproblem Count (a)'}</span>
                       <span className="font-mono text-sky-600 dark:text-sky-400">{simAlgoParams.a}</span>
                     </div>
                     <input
@@ -1301,7 +1301,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      <span>{lang === 'fa' ? 'Ø¶Ø±ÛŒØ¨ Ú©Ø§Ù‡Ø´ Ø§Ù†Ø¯Ø§Ø²Ù‡ (b)' : 'Divisor Factor (b)'}</span>
+                      <span>{lang === 'fa' ? 'ضریب کاهش اندازه (b)' : 'Divisor Factor (b)'}</span>
                       <span className="font-mono text-sky-600 dark:text-sky-400">{simAlgoParams.b}</span>
                     </div>
                     <input
@@ -1319,7 +1319,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  {lang === 'fa' ? 'Ù‡Ø¯Ù Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø³ÙØ§Ø±Ø´ÛŒ (Ø§Ø®ØªÛŒØ§Ø±ÛŒ):' : 'Custom Engineering Objective (Optional):'}
+                  {lang === 'fa' ? 'هدف مهندسی سفارشی (اختیاری):' : 'Custom Engineering Objective (Optional):'}
                 </label>
                 <input
                   type="text"
@@ -1327,7 +1327,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   onChange={(e) => setSimUserObjective(e.target.value)}
                   placeholder={
                     lang === 'fa'
-                      ? 'Ù…Ø«Ù„Ø§Ù‹: Ø¨Ø±Ø±Ø³ÛŒ ÙØ±Ø§Ø¬Ù‡Ø´ Ú©Ù…ØªØ± Ø§Ø² Û±Û°Ùª Ø¨Ø§ Ø¬Ø¨Ø±Ø§Ù†â€ŒØ³Ø§Ø² Ù¾ÛŒØ´â€ŒÙØ§Ø²...'
+                      ? 'مثلاً: بررسی فراجهش کمتر از ۱۰٪ با جبران‌ساز پیش‌فاز...'
                       : 'e.g., Target overshoot under 10% with lead compensation...'
                   }
                   className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -1343,8 +1343,8 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 {simLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}
                 <span>
                   {simLoading
-                    ? lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ Ø§Ø¬Ø±Ø§ÛŒ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ø¯Ø± Ú¯ÙˆÚ¯Ù„ Ø§Ø³ØªÙˆØ¯ÛŒÙˆ...' : 'Running Studio Simulation...'
-                    : lang === 'fa' ? 'Ø§Ø¬Ø±Ø§ÛŒ Ø²Ù†Ø¯Ù‡ Ú©Ø¯Ù‡Ø§ÛŒ Ù¾Ø§ÛŒØªÙˆÙ† Ùˆ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ' : 'Run Python Simulation & Plot'}
+                    ? lang === 'fa' ? 'در حال اجرای شبیه‌سازی در گوگل استودیو...' : 'Running Studio Simulation...'
+                    : lang === 'fa' ? 'اجرای زنده کدهای پایتون و شبیه‌سازی' : 'Run Python Simulation & Plot'}
                 </span>
               </button>
 
@@ -1362,7 +1362,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 <div className="min-h-[380px] flex flex-col items-center justify-center space-y-3">
                   <Loader2 className="w-8 h-8 animate-spin text-sky-500" />
                   <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                    {lang === 'fa' ? 'Ø§Ø¬Ø±Ø§ÛŒ Ù…Ø­Ø§Ø³Ø¨Ø§Øª Ù…Ø§ØªØ±ÛŒØ³ÛŒ Ø¨Ø§ SciPy Ùˆ ØªØ±Ø³ÛŒÙ… Ù¾Ø§Ø³Ø® Ø¯ÛŒÙ†Ø§Ù…ÛŒÚ©ÛŒ...' : 'Computing state matrices & plotting dynamic curves...'}
+                    {lang === 'fa' ? 'اجرای محاسبات ماتریسی با SciPy و ترسیم پاسخ دینامیکی...' : 'Computing state matrices & plotting dynamic curves...'}
                   </p>
                 </div>
               )}
@@ -1376,15 +1376,15 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                         {simResult.systemTitle}
                       </h4>
                       <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
-                        Engine: Python 3.12 Â· NumPy Â· SciPy Signal
+                        Engine: Python 3.12 · NumPy · SciPy Signal
                       </p>
                     </div>
 
                     <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 self-start">
                       {[
-                        { id: 'response', labelFa: 'Ù†Ù…ÙˆØ¯Ø§Ø± Ù¾Ø§Ø³Ø®', labelEn: 'Response Curve' },
-                        { id: 'code', labelFa: 'Ú©Ø¯ Ù¾Ø§ÛŒØªÙˆÙ†', labelEn: 'Python Code' },
-                        { id: 'logs', labelFa: 'Ù„Ø§Ú¯ Ø®Ø±ÙˆØ¬ÛŒ', labelEn: 'Execution Log' },
+                        { id: 'response', labelFa: 'نمودار پاسخ', labelEn: 'Response Curve' },
+                        { id: 'code', labelFa: 'کد پایتون', labelEn: 'Python Code' },
+                        { id: 'logs', labelFa: 'لاگ خروجی', labelEn: 'Execution Log' },
                       ].map((tab) => (
                         <button
                           key={tab.id}
@@ -1425,7 +1425,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                       {/* Mathematical Model Card */}
                       <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-2">
                         <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
-                          {lang === 'fa' ? 'Ù…Ø¯Ù„ Ø±ÛŒØ§Ø¶ÛŒ Ùˆ ØªØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ Ø³ÛŒØ³ØªÙ…:' : 'Mathematical Model & Transfer Function:'}
+                          {lang === 'fa' ? 'مدل ریاضی و تابع تبدیل سیستم:' : 'Mathematical Model & Transfer Function:'}
                         </span>
                         <div className="overflow-x-auto">
                           <LatexBlock latex={simResult.transferFunctionOrEquation} />
@@ -1446,7 +1446,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                         <div className="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 space-y-1.5">
                           <div className="flex items-center gap-2 text-xs font-bold text-sky-800 dark:text-sky-300">
                             <ShieldCheck className="w-4 h-4" />
-                            <span>{lang === 'fa' ? 'Ø§Ø±Ø²ÛŒØ§Ø¨ÛŒ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ùˆ Ù‚Ø·Ø¨â€ŒÙ‡Ø§ÛŒ Ø³ÛŒØ³ØªÙ…:' : 'Stability & Poles Analysis:'}</span>
+                            <span>{lang === 'fa' ? 'ارزیابی پایداری و قطب‌های سیستم:' : 'Stability & Poles Analysis:'}</span>
                           </div>
                           <LatexBlock latex={simResult.stabilityAnalysis.polesLatex} />
                           <p className="text-xs text-sky-900 dark:text-sky-200 font-medium mt-1">
@@ -1468,7 +1468,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                           className="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 font-semibold cursor-pointer"
                         >
                           {copiedCode ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                          <span>{copiedCode ? (lang === 'fa' ? 'Ú©Ù¾ÛŒ Ø´Ø¯!' : 'Copied!') : (lang === 'fa' ? 'Ú©Ù¾ÛŒ Ú©Ø¯ Ù¾Ø§ÛŒØªÙˆÙ†' : 'Copy Code')}</span>
+                          <span>{copiedCode ? (lang === 'fa' ? 'کپی شد!' : 'Copied!') : (lang === 'fa' ? 'کپی کد پایتون' : 'Copy Code')}</span>
                         </button>
                       </div>
                       <pre className="p-4 rounded-2xl bg-slate-950 text-slate-200 text-xs font-mono overflow-x-auto border border-slate-800 leading-relaxed max-h-96">
@@ -1491,7 +1491,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   {simResult.engineeringInsights && (
                     <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm text-amber-900 dark:text-amber-200 space-y-1">
                       <span className="font-bold block">
-                        {lang === 'fa' ? 'ðŸ’¡ Ø¨ÛŒÙ†Ø´ ÙÛŒØ²ÛŒÚ©ÛŒ Ùˆ ØªÙˆØµÛŒÙ‡ Ø¨Ù‡ÛŒÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ ØµÙ†Ø¹ØªÛŒ:' : 'ðŸ’¡ Engineering Insights & Optimization:'}
+                        {lang === 'fa' ? '💡 بینش فیزیکی و توصیه بهینه‌سازی صنعتی:' : '💡 Engineering Insights & Optimization:'}
                       </span>
                       <p>{simResult.engineeringInsights}</p>
                       {simResult.practicalRecommendation && (
@@ -1520,7 +1520,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 <div className="flex items-center gap-2">
                   <Network className="w-5 h-5 text-sky-500" />
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                    {lang === 'fa' ? 'Ø§Ù†ØªØ®Ø§Ø¨ ÛŒØ§ Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ø¯ÛŒØ§Ú¯Ø±Ø§Ù… Ù…Ù‡Ù†Ø¯Ø³ÛŒ' : 'Select or Upload Schematic'}
+                    {lang === 'fa' ? 'انتخاب یا بارگذاری دیاگرام مهندسی' : 'Select or Upload Schematic'}
                   </h3>
                 </div>
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">
@@ -1531,14 +1531,14 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               {/* 4 Authentic Engineering Preset Schematics */}
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  {lang === 'fa' ? 'Ø´Ù…Ø§ØªÛŒÚ©â€ŒÙ‡Ø§ÛŒ Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ:' : 'Standard University Schematics:'}
+                  {lang === 'fa' ? 'شماتیک‌های استاندارد دانشگاهی:' : 'Standard University Schematics:'}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
-                    { key: 'mosfet_cs', cat: 'analog_circuit', labelFa: 'ØªÙ‚ÙˆÛŒØªâ€ŒÚ©Ù†Ù†Ø¯Ù‡ Ù…Ø§Ø³ÙØª (CS)', labelEn: 'MOSFET CS Amp' },
-                    { key: 'free_body', cat: 'free_body', labelFa: 'Ø¯ÛŒØ§Ú¯Ø±Ø§Ù… Ø¬Ø³Ù… Ø¢Ø²Ø§Ø¯ ØªÛŒØ± (FBD)', labelEn: 'Beam FBD' },
-                    { key: 'control_block', cat: 'control_block', labelFa: 'Ø³ÛŒØ³ØªÙ… ÙÛŒØ¯Ø¨Ú© Ùˆ Ù„ÛŒØ¯ (Control)', labelEn: 'Lead Feedback' },
-                    { key: 'truss', cat: 'truss_structure', labelFa: 'Ø®Ø±Ù¾Ø§ÛŒ Ø¯ÙˆØ¨Ø¹Ø¯ÛŒ ÙˆØ§Ø±Ù† (Truss)', labelEn: 'Warren Truss' },
+                    { key: 'mosfet_cs', cat: 'analog_circuit', labelFa: 'تقویت‌کننده ماسفت (CS)', labelEn: 'MOSFET CS Amp' },
+                    { key: 'free_body', cat: 'free_body', labelFa: 'دیاگرام جسم آزاد تیر (FBD)', labelEn: 'Beam FBD' },
+                    { key: 'control_block', cat: 'control_block', labelFa: 'سیستم فیدبک و لید (Control)', labelEn: 'Lead Feedback' },
+                    { key: 'truss', cat: 'truss_structure', labelFa: 'خرپای دوبعدی وارن (Truss)', labelEn: 'Warren Truss' },
                   ].map((preset) => (
                     <button
                       key={preset.key}
@@ -1563,7 +1563,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               {/* Custom Image Upload for User's Schematics */}
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  {lang === 'fa' ? 'ÛŒØ§ Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ ØªØµÙˆÛŒØ± Ù…Ø¯Ø§Ø± / Ø¯ÛŒØ§Ú¯Ø±Ø§Ù… Ø®ÙˆØ¯ØªØ§Ù†:' : 'Or upload your circuit/diagram image:'}
+                  {lang === 'fa' ? 'یا بارگذاری تصویر مدار / دیاگرام خودتان:' : 'Or upload your circuit/diagram image:'}
                 </label>
                 <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-3 flex items-center justify-between">
                   <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
@@ -1572,7 +1572,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                       {schematicImage
                         ? schematicImage.name
                         : lang === 'fa'
-                        ? 'Ø§Ù†ØªØ®Ø§Ø¨ ØªØµÙˆÛŒØ± Ù…Ø¯Ø§Ø±ØŒ Ù†Ù‚Ø´Ù‡ ÛŒØ§ Ø¯ÛŒØ§Ú¯Ø±Ø§Ù… (PNG/JPG)'
+                        ? 'انتخاب تصویر مدار، نقشه یا دیاگرام (PNG/JPG)'
                         : 'Choose schematic file (PNG/JPG)'}
                     </span>
                     <input
@@ -1597,7 +1597,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               {/* Inquiry Prompt */}
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  {lang === 'fa' ? 'Ù¾Ø±Ø³Ø´ ÛŒØ§ Ù‡Ø¯Ù ØªØ­Ù„ÛŒÙ„ÛŒ Ø§Ø² Ø§ÛŒÙ† Ø¯ÛŒØ§Ú¯Ø±Ø§Ù…:' : 'Analysis Target / Inquiry:'}
+                  {lang === 'fa' ? 'پرسش یا هدف تحلیلی از این دیاگرام:' : 'Analysis Target / Inquiry:'}
                 </label>
                 <textarea
                   rows={3}
@@ -1605,7 +1605,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   onChange={(e) => setSchematicPrompt(e.target.value)}
                   placeholder={
                     lang === 'fa'
-                      ? 'Ù…Ø«Ù„Ø§Ù‹: Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª KCLØŒ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¨Ù‡Ø±Ù‡ ÙˆÙ„ØªØ§Ú˜ Ø³ÛŒÚ¯Ù†Ø§Ù„ Ú©ÙˆÚ†Ú© Ùˆ Ø¨Ø±Ø±Ø³ÛŒ Ø§Ø«Ø± Ù…ÛŒÙ„Ø±...'
+                      ? 'مثلاً: استخراج معادلات KCL، محاسبه بهره ولتاژ سیگنال کوچک و بررسی اثر میلر...'
                       : 'e.g. Extract KCL equations, compute gain, and check Miller capacitor effect...'
                   }
                   className="w-full px-3 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -1621,8 +1621,8 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 {schematicLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Network className="w-4 h-4" />}
                 <span>
                   {schematicLoading
-                    ? lang === 'fa' ? 'ØªØ­Ù„ÛŒÙ„ Ú†Ù†Ø¯ÙˆØ¬Ù‡ÛŒ Ø¨Ø§ Ø¨ÛŒÙ†Ø§ÛŒÛŒ Ù…Ø§Ø´ÛŒÙ† Ú¯ÙˆÚ¯Ù„ Ø§Ø³ØªÙˆØ¯ÛŒÙˆ...' : 'Analyzing Schematic with Gemini Vision...'
-                    : lang === 'fa' ? 'ØªØ­Ù„ÛŒÙ„ Ú†Ù†Ø¯ÙˆØ¬Ù‡ÛŒ Ù…Ø¯Ø§Ø± Ùˆ Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª' : 'Analyze Schematic & Extract Equations'}
+                    ? lang === 'fa' ? 'تحلیل چندوجهی با بینایی ماشین گوگل استودیو...' : 'Analyzing Schematic with Gemini Vision...'
+                    : lang === 'fa' ? 'تحلیل چندوجهی مدار و استخراج معادلات' : 'Analyze Schematic & Extract Equations'}
                 </span>
               </button>
 
@@ -1640,7 +1640,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 <div className="min-h-[380px] flex flex-col items-center justify-center space-y-3">
                   <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
                   <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                    {lang === 'fa' ? 'ØªØ´Ø®ÛŒØµ Ú¯Ø±Ù‡â€ŒÙ‡Ø§ØŒ Ø§Ù„Ù…Ø§Ù†â€ŒÙ‡Ø§ Ùˆ Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø­Ø§Ù„Øª Ø¨Ø§ Gemini Vision...' : 'Detecting circuit nodes, elements & state equations...'}
+                    {lang === 'fa' ? 'تشخیص گره‌ها، المان‌ها و استخراج معادلات حالت با Gemini Vision...' : 'Detecting circuit nodes, elements & state equations...'}
                   </p>
                 </div>
               )}
@@ -1659,7 +1659,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   {/* Detected Nodes / Loops Chips */}
                   <div className="space-y-2">
                     <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
-                      {lang === 'fa' ? 'Ú¯Ø±Ù‡â€ŒÙ‡Ø§ Ùˆ Ø§Ù„Ù…Ø§Ù†â€ŒÙ‡Ø§ÛŒ Ø´Ù†Ø§Ø³Ø§ÛŒÛŒ Ø´Ø¯Ù‡ Ø¯Ø± Ù†Ù‚Ø´Ù‡:' : 'Identified Schematic Nodes & Components:'}
+                      {lang === 'fa' ? 'گره‌ها و المان‌های شناسایی شده در نقشه:' : 'Identified Schematic Nodes & Components:'}
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {schematicResult.detectedNodesAndLoops.map((node, i) => (
@@ -1676,7 +1676,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   {/* Governing Physical Equations */}
                   <div className="space-y-3">
                     <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                      {lang === 'fa' ? 'Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø­Ø§Ú©Ù… Ø¨Ø± Ù…Ø¯Ø§Ø± (Ù‚ÙˆØ§Ù†ÛŒÙ† ÙÛŒØ²ÛŒÚ©ÛŒ KCL / KVL):' : 'Governing Physical Equations:'}
+                      {lang === 'fa' ? 'معادلات حاکم بر مدار (قوانین فیزیکی KCL / KVL):' : 'Governing Physical Equations:'}
                     </h4>
                     {schematicResult.governingEquations.map((eq, idx) => (
                       <div
@@ -1699,7 +1699,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   {schematicResult.stateSpaceOrTransferFunction && (
                     <div className="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-indigo-950 dark:text-indigo-100 space-y-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-                        {lang === 'fa' ? 'Ø±Ø§Ø¨Ø·Ù‡ ØªØ­Ù„ÛŒÙ„ÛŒ Ù†Ù‡Ø§ÛŒÛŒ / ØªØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ Ø³ÛŒØ³ØªÙ…:' : 'Final Analytical Transfer Function:'}
+                        {lang === 'fa' ? 'رابطه تحلیلی نهایی / تابع تبدیل سیستم:' : 'Final Analytical Transfer Function:'}
                       </span>
                       <LatexBlock latex={schematicResult.stateSpaceOrTransferFunction} />
                     </div>
@@ -1708,7 +1708,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   {/* Step by Step Derivation */}
                   <div className="space-y-3">
                     <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                      {lang === 'fa' ? 'Ù…Ø±Ø§Ø­Ù„ Ø§Ø«Ø¨Ø§Øª Ùˆ Ø­Ù„ Ù…Ø±Ø­Ù„Ù‡â€ŒØ¨Ù‡â€ŒÙ…Ø±Ø­Ù„Ù‡:' : 'Derivation Steps:'}
+                      {lang === 'fa' ? 'مراحل اثبات و حل مرحله‌به‌مرحله:' : 'Derivation Steps:'}
                     </h4>
                     {schematicResult.stepByStepDerivation.map((st) => (
                       <div
@@ -1716,7 +1716,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                         className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40 space-y-1.5"
                       >
                         <span className="text-xs font-bold text-sky-600 dark:text-sky-400">
-                          {lang === 'fa' ? `Ú¯Ø§Ù… ${st.stepNumber}: ${st.title}` : `Step ${st.stepNumber}: ${st.title}`}
+                          {lang === 'fa' ? `گام ${st.stepNumber}: ${st.title}` : `Step ${st.stepNumber}: ${st.title}`}
                         </span>
                         <p className="text-xs text-slate-700 dark:text-slate-300">{st.explanation}</p>
                         <LatexBlock latex={st.latex} />
@@ -1728,7 +1728,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   {schematicResult.designRuleChecks && (
                     <div className="space-y-2">
                       <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
-                        {lang === 'fa' ? 'Ø¨Ø±Ø±Ø³ÛŒ Ù‚ÙˆØ§Ø¹Ø¯ Ø·Ø±Ø§Ø­ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ (Design Rule Check):' : 'Design Rule Checks (DRC):'}
+                        {lang === 'fa' ? 'بررسی قواعد طراحی مهندسی (Design Rule Check):' : 'Design Rule Checks (DRC):'}
                       </span>
                       <div className="space-y-1.5">
                         {schematicResult.designRuleChecks.map((drc, i) => (
@@ -1751,7 +1751,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   {/* Verdict & Optimization */}
                   <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1 text-xs sm:text-sm">
                     <span className="font-bold text-slate-900 dark:text-white block">
-                      {lang === 'fa' ? 'Ø¬Ù…Ø¹â€ŒØ¨Ù†Ø¯ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ Ù¾ÛŒØ´Ù†Ù‡Ø§Ø¯ Ø¨Ù‡ÛŒÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ:' : 'Engineering Verdict & Advice:'}
+                      {lang === 'fa' ? 'جمع‌بندی مهندسی و پیشنهاد بهینه‌سازی:' : 'Engineering Verdict & Advice:'}
                     </span>
                     <p className="text-slate-700 dark:text-slate-300">{schematicResult.finalEngineeringVerdict}</p>
                     {schematicResult.optimizationAdvice && (
@@ -1774,7 +1774,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <form onSubmit={handleAskFeynman} className="lg:col-span-5 glass-surface rounded-3xl p-6 space-y-4">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-              {lang === 'fa' ? 'Ù…ÙÙ‡ÙˆÙ… Ø¹Ù„Ù…ÛŒ Ù…ÙˆØ±Ø¯ Ù†Ø¸Ø± Ø¨Ø±Ø§ÛŒ Ø¯Ø±Ú© Ø´Ù‡ÙˆØ¯ÛŒ' : 'Feynman Conceptual Topic'}
+              {lang === 'fa' ? 'مفهوم علمی مورد نظر برای درک شهودی' : 'Feynman Conceptual Topic'}
             </h3>
 
             <input
@@ -1783,7 +1783,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               onChange={(e) => setFeynmanTopic(e.target.value)}
               placeholder={
                 lang === 'fa'
-                  ? 'Ù…ÙÙ‡ÙˆÙ… Ù¾ÛŒÚ†ÛŒØ¯Ù‡ (Ù…Ø«Ù„Ø§Ù‹ ØªØ§Ù†Ø³ÙˆØ± ØªÙ†Ø´ØŒ ØªØ¨Ø¯ÛŒÙ„ ÙÙˆØ±ÛŒÙ‡ØŒ Ø¢Ù†ØªØ±ÙˆÙ¾ÛŒ...)'
+                  ? 'مفهوم پیچیده (مثلاً تانسور تنش، تبدیل فوریه، آنتروپی...)'
                   : 'Enter complex topic (e.g., Stress tensor, Fourier transform...)'
               }
               className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 p-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -1791,14 +1791,14 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
             <div>
               <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 block mb-2">
-                {lang === 'fa' ? 'Ø³Ø·Ø­ Ø³Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ùˆ ØªÙ…Ø«ÛŒÙ„:' : 'Target Audience Level:'}
+                {lang === 'fa' ? 'سطح ساده‌سازی و تمثیل:' : 'Target Audience Level:'}
               </label>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { id: 'child5', labelFa: 'Ú©ÙˆØ¯Ú© Ûµ Ø³Ø§Ù„Ù‡', labelEn: '5-Year Old' },
-                  { id: 'highschool', labelFa: 'Ø¯Ø¨ÛŒØ±Ø³ØªØ§Ù†', labelEn: 'High School' },
-                  { id: 'undergrad', labelFa: 'Ø¯Ø§Ù†Ø´Ø¬Ùˆ Ú©Ø§Ø±Ø´Ù†Ø§Ø³ÛŒ', labelEn: 'Undergraduate' },
-                  { id: 'researcher', labelFa: 'Ù¾Ú˜ÙˆÙ‡Ø´Ú¯Ø± Ø§Ø±Ø´Ø¯', labelEn: 'Researcher' },
+                  { id: 'child5', labelFa: 'کودک ۵ ساله', labelEn: '5-Year Old' },
+                  { id: 'highschool', labelFa: 'دبیرستان', labelEn: 'High School' },
+                  { id: 'undergrad', labelFa: 'دانشجو کارشناسی', labelEn: 'Undergraduate' },
+                  { id: 'researcher', labelFa: 'پژوهشگر ارشد', labelEn: 'Researcher' },
                 ].map((lvl) => (
                   <button
                     key={lvl.id}
@@ -1824,8 +1824,8 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               {feynmanLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
               <span>
                 {feynmanLoading
-                  ? lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ Ø³Ø§Ø®Øª ØªÙ…Ø«ÛŒÙ„ Ø´Ù‡ÙˆØ¯ÛŒ...' : 'Formulating Intuition...'
-                  : lang === 'fa' ? 'ØªÙˆØ¶ÛŒØ­ Ø¨Ù‡ Ø³Ø¨Ú© ÙØ§ÛŒÙ†Ù…Ù†' : 'Explain with Feynman Method'}
+                  ? lang === 'fa' ? 'در حال ساخت تمثیل شهودی...' : 'Formulating Intuition...'
+                  : lang === 'fa' ? 'توضیح به سبک فاینمن' : 'Explain with Feynman Method'}
               </span>
             </button>
 
@@ -1842,11 +1842,11 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               <div className="h-full min-h-[360px] flex flex-col items-center justify-center text-center space-y-3 text-slate-500 dark:text-slate-400">
                 <Sparkles className="w-10 h-10 text-sky-500/70" />
                 <h4 className="text-base font-bold text-slate-800 dark:text-slate-200">
-                  {lang === 'fa' ? 'ØªÚ©Ù†ÛŒÚ© ÙØ§ÛŒÙ†Ù…Ù†: Ø§Ú¯Ø± Ù†ØªÙˆØ§Ù†ÛŒ Ø³Ø§Ø¯Ù‡ ØªÙˆØ¶ÛŒØ­ Ø¯Ù‡ÛŒØŒ Ø¢Ù† Ø±Ø§ Ù†ÙÙ‡Ù…ÛŒØ¯Ù‡â€ŒØ§ÛŒ' : 'Feynman Technique: Real Understanding is Simple'}
+                  {lang === 'fa' ? 'تکنیک فاینمن: اگر نتوانی ساده توضیح دهی، آن را نفهمیده‌ای' : 'Feynman Technique: Real Understanding is Simple'}
                 </h4>
                 <p className="text-sm max-w-md">
                   {lang === 'fa'
-                    ? 'Ù‡Ø± Ù…ÙÙ‡ÙˆÙ… Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯ ØªØ§ Ø¨Ø§ ØªÙ…Ø«ÛŒÙ„â€ŒÙ‡Ø§ÛŒ Ù…Ù„Ù…ÙˆØ³ Ø²Ù†Ø¯Ú¯ÛŒ ÙˆØ§Ù‚Ø¹ÛŒ Ùˆ Ø¨Ø¯ÙˆÙ† Ø§ØµØ·Ù„Ø§Ø­Ø§Øª Ú¯ÛŒØ¬â€ŒÚ©Ù†Ù†Ø¯Ù‡ ØªØ¨ÛŒÛŒÙ† Ø´ÙˆØ¯.'
+                    ? 'هر مفهوم مهندسی را وارد کنید تا با تمثیل‌های ملموس زندگی واقعی و بدون اصطلاحات گیج‌کننده تبیین شود.'
                     : 'Enter any engineering subject to receive vivid analogies and intuitive explanations stripped of jargon.'}
                 </p>
               </div>
@@ -1856,7 +1856,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               <div className="h-full min-h-[360px] flex flex-col items-center justify-center space-y-3 text-slate-600 dark:text-slate-300">
                 <Loader2 className="w-8 h-8 animate-spin text-sky-600" />
                 <p className="text-sm font-medium">
-                  {lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ ÛŒØ§ÙØªÙ† Ø¨Ù‡ØªØ±ÛŒÙ† ØªÙ…Ø«ÛŒÙ„ ÙÛŒØ²ÛŒÚ©ÛŒ Ùˆ Ø­Ø°Ù Ù¾ÛŒÚ†ÛŒØ¯Ú¯ÛŒâ€ŒÙ‡Ø§ÛŒ ØºÛŒØ±Ø¶Ø±ÙˆØ±ÛŒ...' : 'Finding physical analogies and distilling core principles...'}
+                  {lang === 'fa' ? 'در حال یافتن بهترین تمثیل فیزیکی و حذف پیچیدگی‌های غیرضروری...' : 'Finding physical analogies and distilling core principles...'}
                 </p>
               </div>
             )}
@@ -1871,14 +1871,14 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                 <div className="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 text-sky-950 dark:text-sky-100 space-y-1">
                   <span className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">
-                    {lang === 'fa' ? 'ØªÙ…Ø«ÛŒÙ„ Ú©Ù„ÛŒØ¯ÛŒ (Analogy):' : 'Key Real-World Analogy:'}
+                    {lang === 'fa' ? 'تمثیل کلیدی (Analogy):' : 'Key Real-World Analogy:'}
                   </span>
                   <p className="text-sm sm:text-base font-medium">{feynmanResult.analogy}</p>
                 </div>
 
                 <div className="space-y-2">
                   <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                    {lang === 'fa' ? 'ØªÙˆØ¶ÛŒØ­ Ù…ÙÙ‡ÙˆÙ…ÛŒ Ø¨Ø¯ÙˆÙ† Ø§ØµØ·Ù„Ø§Ø­Ø§Øª Ù¾ÛŒÚ†ÛŒØ¯Ù‡:' : 'Conceptual Explanation:'}
+                    {lang === 'fa' ? 'توضیح مفهومی بدون اصطلاحات پیچیده:' : 'Conceptual Explanation:'}
                   </h4>
                   <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                     {feynmanResult.simpleExplanation}
@@ -1888,7 +1888,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 {feynmanResult.keyFormulaLatex && (
                   <div className="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                     <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block mb-1">
-                      {lang === 'fa' ? 'ÙØ±Ù…ÙˆÙ„ Ø§ØµÙ„ÛŒ Ù…Ø±ØªØ¨Ø·:' : 'Core Associated Formula:'}
+                      {lang === 'fa' ? 'فرمول اصلی مرتبط:' : 'Core Associated Formula:'}
                     </span>
                     <LatexBlock latex={feynmanResult.keyFormulaLatex} />
                   </div>
@@ -1897,7 +1897,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 {feynmanResult.commonMisconception && (
                   <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 text-xs sm:text-sm text-rose-900 dark:text-rose-200">
                     <span className="font-bold block mb-1">
-                      {lang === 'fa' ? 'âš ï¸ Ø¨Ø§ÙˆØ± ØºÙ„Ø· Ù…ØªØ¯Ø§ÙˆÙ„ Ø¨ÛŒÙ† Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒØ§Ù†:' : 'âš ï¸ Common Student Misconception:'}
+                      {lang === 'fa' ? '⚠️ باور غلط متداول بین دانشجویان:' : '⚠️ Common Student Misconception:'}
                     </span>
                     <p>{feynmanResult.commonMisconception}</p>
                   </div>
@@ -1906,7 +1906,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 {feynmanResult.selfCheckQuestion && (
                   <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm text-emerald-900 dark:text-emerald-200">
                     <span className="font-bold block mb-1">
-                      {lang === 'fa' ? 'ðŸŽ¯ Ù¾Ø±Ø³Ø´ Ø®ÙˆØ¯Ø¢Ø²Ù…Ø§ÛŒÛŒ Ø¨Ø±Ø§ÛŒ Ø³Ù†Ø¬Ø´ Ø¯Ø±Ú© Ø¹Ù…ÛŒÙ‚:' : 'ðŸŽ¯ Self-Check Comprehension Question:'}
+                      {lang === 'fa' ? '🎯 پرسش خودآزمایی برای سنجش درک عمیق:' : '🎯 Self-Check Comprehension Question:'}
                     </span>
                     <p>{feynmanResult.selfCheckQuestion}</p>
                   </div>
@@ -1924,7 +1924,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-5 glass-surface rounded-3xl p-6 space-y-4">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-              {lang === 'fa' ? 'Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ø§Ø³Ù„Ø§ÛŒØ¯ ÛŒØ§ Ù…ØªÙ† Ø¬Ø²ÙˆÙ‡' : 'Upload Slides or Paste Notes'}
+              {lang === 'fa' ? 'بارگذاری اسلاید یا متن جزوه' : 'Upload Slides or Paste Notes'}
             </h3>
 
             <div
@@ -1950,11 +1950,11 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   {uploadedFile
                     ? `${uploadedFile.name} (${uploadedFile.sizeLabel})`
                     : lang === 'fa'
-                    ? 'ÙØ§ÛŒÙ„ PDFØŒ Ø§Ø³Ù„Ø§ÛŒØ¯ ÛŒØ§ TXT Ø±Ø§ Ø§ÛŒÙ†Ø¬Ø§ Ø¨Ú©Ø´ÛŒØ¯'
+                    ? 'فایل PDF، اسلاید یا TXT را اینجا بکشید'
                     : 'Drag & drop PDF, slides, or TXT file here'}
                 </span>
                 <span className="text-xs text-slate-500">
-                  {lang === 'fa' ? 'ÛŒØ§ Ø¨Ø±Ø§ÛŒ Ø§Ù†ØªØ®Ø§Ø¨ ÙØ§ÛŒÙ„ Ú©Ù„ÛŒÚ© Ú©Ù†ÛŒØ¯' : 'or click to browse'}
+                  {lang === 'fa' ? 'یا برای انتخاب فایل کلیک کنید' : 'or click to browse'}
                 </span>
                 <input
                   type="file"
@@ -1967,7 +1967,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
-                {lang === 'fa' ? 'ÛŒØ§ Ù…ØªÙ† Ø¬Ø²ÙˆÙ‡ Ø±Ø§ Ù…Ø³ØªÙ‚ÛŒÙ… Ù¾ÛŒØ³Øª Ú©Ù†ÛŒØ¯:' : 'Or paste lecture text directly:'}
+                {lang === 'fa' ? 'یا متن جزوه را مستقیم پیست کنید:' : 'Or paste lecture text directly:'}
               </label>
               <textarea
                 rows={4}
@@ -1975,7 +1975,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 onChange={(e) => setPastedNotes(e.target.value)}
                 placeholder={
                   lang === 'fa'
-                    ? 'Ù…ØªÙ† Ø§Ø³Ù„Ø§ÛŒØ¯Ù‡Ø§ ÛŒØ§ Ø¬Ø²ÙˆÙ‡ Ø¯Ø±Ø³ÛŒ Ø±Ø§ Ø§ÛŒÙ†Ø¬Ø§ Ù‚Ø±Ø§Ø± Ø¯Ù‡ÛŒØ¯...'
+                    ? 'متن اسلایدها یا جزوه درسی را اینجا قرار دهید...'
                     : 'Paste slide transcripts or notes here...'
                 }
                 className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 p-3 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -1991,8 +1991,8 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               {pdfLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Layers className="w-4 h-4" />}
               <span>
                 {pdfLoading
-                  ? lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ø§Ø³Ù„Ø§ÛŒØ¯ Ùˆ Ø³Ø§Ø®Øª ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øª...' : 'Extracting Slides & Generating Cards...'
-                  : lang === 'fa' ? 'Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ø®Ù„Ø§ØµÙ‡ØŒ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ Ùˆ Ø³ÙˆØ§Ù„Ø§Øª' : 'Extract Summary, Formulas & Exam QA'}
+                  ? lang === 'fa' ? 'در حال استخراج اسلاید و ساخت فلش‌کارت...' : 'Extracting Slides & Generating Cards...'
+                  : lang === 'fa' ? 'استخراج خلاصه، فرمول‌ها و سوالات' : 'Extract Summary, Formulas & Exam QA'}
               </span>
             </button>
 
@@ -2009,11 +2009,11 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               <div className="h-full min-h-[360px] flex flex-col items-center justify-center text-center space-y-3 text-slate-500 dark:text-slate-400">
                 <FileUp className="w-10 h-10 text-sky-500/70" />
                 <h4 className="text-base font-bold text-slate-800 dark:text-slate-200">
-                  {lang === 'fa' ? 'Ø¢Ù…Ø§Ø¯Ù‡ Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ø®ÙˆØ¯Ú©Ø§Ø± Ø§Ø³Ù„Ø§ÛŒØ¯Ù‡Ø§ÛŒ Ø¯Ø±Ø³ÛŒ' : 'Ready to Extract Lecture Slides'}
+                  {lang === 'fa' ? 'آماده استخراج خودکار اسلایدهای درسی' : 'Ready to Extract Lecture Slides'}
                 </h4>
                 <p className="text-sm max-w-md">
                   {lang === 'fa'
-                    ? 'ÙØ§ÛŒÙ„ Ø§Ø³Ù„Ø§ÛŒØ¯ Ø¯Ø±Ø³ Ø±Ø§ Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ú©Ù†ÛŒØ¯ ØªØ§ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø®Ù„Ø§ØµÙ‡ Ù…ÙÙ‡ÙˆÙ…ÛŒØŒ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ú©Ù„ÛŒØ¯ÛŒØŒ ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øªâ€ŒÙ‡Ø§ Ùˆ Ù†Ù…ÙˆÙ†Ù‡ Ø³ÙˆØ§Ù„Ø§Øª Ø§Ù…ØªØ­Ø§Ù†ÛŒ Ø±Ø§ Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ú©Ù†Ø¯.'
+                    ? 'فایل اسلاید درس را بارگذاری کنید تا هوش مصنوعی خلاصه مفهومی، فرمول‌های کلیدی، فلش‌کارت‌ها و نمونه سوالات امتحانی را استخراج کند.'
                     : 'Upload your lecture slide deck to automatically extract key concepts, formulas, active-recall flashcards, and exam questions.'}
                 </p>
               </div>
@@ -2023,7 +2023,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               <div className="h-full min-h-[360px] flex flex-col items-center justify-center space-y-3 text-slate-600 dark:text-slate-300">
                 <Loader2 className="w-8 h-8 animate-spin text-sky-600" />
                 <p className="text-sm font-medium">
-                  {lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ ØªØ­Ù„ÛŒÙ„ Ù…ØªÙ† Ø§Ø³Ù„Ø§ÛŒØ¯Ù‡Ø§ Ùˆ Ø§Ø³ØªØ®Ø±Ø§Ø¬ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ Ùˆ Ø³ÙˆØ§Ù„Ø§Øª...' : 'Parsing slides, isolating mathematical expressions and synthesizing flashcards...'}
+                  {lang === 'fa' ? 'در حال تحلیل متن اسلایدها و استخراج فرمول‌ها و سوالات...' : 'Parsing slides, isolating mathematical expressions and synthesizing flashcards...'}
                 </p>
               </div>
             )}
@@ -2039,9 +2039,9 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                   <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 self-start">
                     {[
-                      { id: 'summary', labelFa: 'Ø®Ù„Ø§ØµÙ‡ Ùˆ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§', labelEn: 'Summary & Formulas' },
-                      { id: 'flashcards', labelFa: `ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øªâ€ŒÙ‡Ø§ (${pdfResult.flashcards.length})`, labelEn: `Cards (${pdfResult.flashcards.length})` },
-                      { id: 'exam', labelFa: `Ù†Ù…ÙˆÙ†Ù‡ Ø³ÙˆØ§Ù„ (${pdfResult.examQuestions.length})`, labelEn: `Exam (${pdfResult.examQuestions.length})` },
+                      { id: 'summary', labelFa: 'خلاصه و فرمول‌ها', labelEn: 'Summary & Formulas' },
+                      { id: 'flashcards', labelFa: `فلش‌کارت‌ها (${pdfResult.flashcards.length})`, labelEn: `Cards (${pdfResult.flashcards.length})` },
+                      { id: 'exam', labelFa: `نمونه سوال (${pdfResult.examQuestions.length})`, labelEn: `Exam (${pdfResult.examQuestions.length})` },
                     ].map((tab) => (
                       <button
                         key={tab.id}
@@ -2067,7 +2067,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                     <div className="space-y-2">
                       <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
-                        {lang === 'fa' ? 'Ù…ÙØ§Ù‡ÛŒÙ… Ú©Ù„ÛŒØ¯ÛŒ Ø§Ø³ØªØ®Ø±Ø§Ø¬â€ŒØ´Ø¯Ù‡:' : 'Extracted Key Concepts:'}
+                        {lang === 'fa' ? 'مفاهیم کلیدی استخراج‌شده:' : 'Extracted Key Concepts:'}
                       </span>
                       <div className="flex flex-wrap gap-2">
                         {pdfResult.keyConcepts.map((kc, i) => (
@@ -2083,7 +2083,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                     <div className="space-y-2">
                       <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
-                        {lang === 'fa' ? 'ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ù…Ù‡Ù… Ø§ÛŒÙ† Ø¬Ù„Ø³Ù‡:' : 'Essential Formulas:'}
+                        {lang === 'fa' ? 'فرمول‌های مهم این جلسه:' : 'Essential Formulas:'}
                       </span>
                       <div className="grid grid-cols-1 gap-2.5">
                         {pdfResult.keyFormulas.map((kf, i) => (
@@ -2104,7 +2104,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-slate-500 dark:text-slate-400">
-                        {lang === 'fa' ? 'ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯ Ø¢Ø²Ù…ÙˆÙ† ÙØ¹Ø§Ù„' : 'Active Recall Study Flashcards'}
+                        {lang === 'fa' ? 'فلش‌کارت‌های استاندارد آزمون فعال' : 'Active Recall Study Flashcards'}
                       </span>
                       <button
                         type="button"
@@ -2112,15 +2112,15 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition-colors cursor-pointer"
                       >
                         <Layers className="w-3.5 h-3.5" />
-                        <span>{lang === 'fa' ? 'Ø§Ù†ØªÙ‚Ø§Ù„ Ø¨Ù‡ Ø¬Ø¹Ø¨Ù‡ Ù„Ø§ÛŒØªÙ†Ø±' : 'Export to Leitner Box'}</span>
+                        <span>{lang === 'fa' ? 'انتقال به جعبه لایتنر' : 'Export to Leitner Box'}</span>
                       </button>
                     </div>
 
                     {importedFlashcardsBanner && (
                       <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-200 font-medium">
                         {lang === 'fa'
-                          ? 'âœ“ ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øªâ€ŒÙ‡Ø§ Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø¨Ù‡ Ø¬Ø¹Ø¨Ù‡ Ù„Ø§ÛŒØªÙ†Ø± Ø´Ù…Ø§ Ø§ÙØ²ÙˆØ¯Ù‡ Ø´Ø¯Ù†Ø¯!'
-                          : 'âœ“ Flashcards successfully imported into your Leitner Box!'}
+                          ? '✓ فلش‌کارت‌ها با موفقیت به جعبه لایتنر شما افزوده شدند!'
+                          : '✓ Flashcards successfully imported into your Leitner Box!'}
                       </div>
                     )}
 
@@ -2132,7 +2132,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                         >
                           <div>
                             <span className="text-[10px] font-bold text-sky-600 dark:text-sky-400 block mb-1">
-                              {lang === 'fa' ? `Ú©Ø§Ø±Øª ${i + 1}` : `Card ${i + 1}`}
+                              {lang === 'fa' ? `کارت ${i + 1}` : `Card ${i + 1}`}
                             </span>
                             <p className="text-xs font-semibold text-slate-900 dark:text-white">{fc.front}</p>
                           </div>
@@ -2158,7 +2158,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                         <div key={idx} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 p-4 space-y-2.5">
                           <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                             <span>
-                              {lang === 'fa' ? `Ø³ÙˆØ§Ù„ ${idx + 1}` : `Question ${idx + 1}`} Â· {eq.difficulty}
+                              {lang === 'fa' ? `سوال ${idx + 1}` : `Question ${idx + 1}`} · {eq.difficulty}
                             </span>
                             <button
                               type="button"
@@ -2166,7 +2166,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                               className="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 font-semibold cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
-                              <span>{shown ? (lang === 'fa' ? 'Ù¾Ù†Ù‡Ø§Ù† Ú©Ø±Ø¯Ù† Ù¾Ø§Ø³Ø®' : 'Hide Answer') : (lang === 'fa' ? 'Ù†Ù…Ø§ÛŒØ´ Ù¾Ø§Ø³Ø® ØªØ´Ø±ÛŒØ­ÛŒ' : 'Reveal Answer')}</span>
+                              <span>{shown ? (lang === 'fa' ? 'پنهان کردن پاسخ' : 'Hide Answer') : (lang === 'fa' ? 'نمایش پاسخ تشریحی' : 'Reveal Answer')}</span>
                             </button>
                           </div>
                           <p className="text-sm font-semibold text-slate-900 dark:text-white">{eq.question}</p>
@@ -2198,13 +2198,13 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   <Globe className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                   <span>
                     {lang === 'fa'
-                      ? 'Ø¬Ø³ØªØ¬ÙˆÛŒ Ø²Ù†Ø¯Ù‡ Ø¯Ø± Ù…Ù†Ø§Ø¨Ø¹ Ø¹Ù„Ù…ÛŒ Ø¬Ù‡Ø§Ù†ÛŒ + Ø¬Ù…Ø¹â€ŒØ¨Ù†Ø¯ÛŒ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ'
+                      ? 'جستجوی زنده در منابع علمی جهانی + جمع‌بندی هوش مصنوعی'
                       : 'Live Global Academic Search + AI Synthesis'}
                   </span>
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                   {lang === 'fa'
-                    ? 'Ù…ØªØµÙ„ Ø¨Ù‡ API Ø²Ù†Ø¯Ù‡ OpenAlex (Û²ÛµÛ°+ Ù…ÛŒÙ„ÛŒÙˆÙ† Ø§Ø«Ø±)ØŒ CrossrefØŒ ÙˆÛŒÚ©ÛŒâ€ŒÙ¾Ø¯ÛŒØ§ Ùˆ Û±Û² Ù¾Ø§ÛŒÚ¯Ø§Ù‡ Ù…Ø¹ØªØ¨Ø± Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ (arXiv, MIT OCW, Semantic Scholar, DOAJ, CORE, PubMed).'
+                    ? 'متصل به API زنده OpenAlex (۲۵۰+ میلیون اثر)، Crossref، ویکی‌پدیا و ۱۲ پایگاه معتبر دانشگاهی (arXiv, MIT OCW, Semantic Scholar, DOAJ, CORE, PubMed).'
                     : 'Connected live to OpenAlex (250M+ works), Crossref, Wikipedia, and 12 global academic repositories.'}
                 </p>
               </div>
@@ -2218,7 +2218,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   type="text"
                   value={researchQuery}
                   onChange={(e) => setResearchQuery(e.target.value)}
-                  placeholder={lang === 'fa' ? 'Ù…ÙˆØ¶ÙˆØ¹ Ø¹Ù„Ù…ÛŒØŒ Ù†Ø§Ù… Ø¯Ø±Ø³ ÛŒØ§ Ú©Ù„ÛŒØ¯ÙˆØ§Ú˜Ù‡ Ø§Ù†Ú¯Ù„ÛŒØ³ÛŒ/ÙØ§Ø±Ø³ÛŒ...' : 'Enter engineering topic, theorem, or paper keyword...'}
+                  placeholder={lang === 'fa' ? 'موضوع علمی، نام درس یا کلیدواژه انگلیسی/فارسی...' : 'Enter engineering topic, theorem, or paper keyword...'}
                   className="w-full ps-10 pe-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                 />
               </div>
@@ -2228,7 +2228,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 className="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-sm shrink-0"
               >
                 {researchLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                <span>{researchLoading ? (lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ Ø¬Ø³ØªØ¬Ùˆ Ùˆ ØªØ­Ù„ÛŒÙ„...' : 'Searching & Synthesizing...') : (lang === 'fa' ? 'Ø¬Ø³ØªØ¬Ùˆ Ùˆ Ø®Ù„Ø§ØµÙ‡â€ŒØ³Ø§Ø²ÛŒ AI' : 'Search & Synthesize')}</span>
+                <span>{researchLoading ? (lang === 'fa' ? 'در حال جستجو و تحلیل...' : 'Searching & Synthesizing...') : (lang === 'fa' ? 'جستجو و خلاصه‌سازی AI' : 'Search & Synthesize')}</span>
               </button>
             </div>
 
@@ -2254,7 +2254,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 </h4>
                 {researchData && (
                   <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                    {researchData.sourcesQueried.join(' Â· ')}
+                    {researchData.sourcesQueried.join(' · ')}
                   </span>
                 )}
               </div>
@@ -2269,7 +2269,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-4 space-y-2">
                   <div className="text-xs font-bold text-slate-900 dark:text-white">
-                    {lang === 'fa' ? 'ÛŒØ§ÙØªÙ‡â€ŒÙ‡Ø§ÛŒ Ú©Ù„ÛŒØ¯ÛŒ Ù¾Ú˜ÙˆÙ‡Ø´ÛŒ' : 'Key Research Findings'}
+                    {lang === 'fa' ? 'یافته‌های کلیدی پژوهشی' : 'Key Research Findings'}
                   </div>
                   <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 list-disc ps-4">
                     {researchSynthesis.keyFindings.map((item, i) => (
@@ -2279,7 +2279,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 </div>
                 <div className="rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-4 space-y-2">
                   <div className="text-xs font-bold text-slate-900 dark:text-white">
-                    {lang === 'fa' ? 'Ù†Ù‚Ø´Ù‡ Ø±Ø§Ù‡ Ù¾ÛŒØ´Ù†Ù‡Ø§Ø¯ÛŒ Ù…Ø·Ø§Ù„Ø¹Ù‡' : 'Recommended Study Roadmap'}
+                    {lang === 'fa' ? 'نقشه راه پیشنهادی مطالعه' : 'Recommended Study Roadmap'}
                   </div>
                   <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 list-disc ps-4">
                     {researchSynthesis.studyRoadmap.map((step, i) => (
@@ -2297,7 +2297,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 <div className="glass-surface rounded-2xl p-5 space-y-2 border-indigo-200/80 dark:border-indigo-800/60">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-extrabold text-indigo-800 dark:text-indigo-300">
-                      ðŸ“š Wikipedia: {researchData.wikiSummary.title}
+                      📚 Wikipedia: {researchData.wikiSummary.title}
                     </span>
                     <a
                       href={researchData.wikiSummary.url}
@@ -2305,7 +2305,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                       rel="noreferrer"
                       className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1"
                     >
-                      <span>{lang === 'fa' ? 'Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ø¯Ø± ÙˆÛŒÚ©ÛŒâ€ŒÙ¾Ø¯ÛŒØ§' : 'Open Wikipedia'}</span>
+                      <span>{lang === 'fa' ? 'مشاهده در ویکی‌پدیا' : 'Open Wikipedia'}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
@@ -2325,7 +2325,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                             {paper.source}
                           </span>
                           <span className="font-mono text-slate-500 dark:text-slate-400">
-                            {paper.year || 'â€”'} Â· {paper.citedByCount} {lang === 'fa' ? 'Ø§Ø³ØªÙ†Ø§Ø¯' : 'citations'}
+                            {paper.year || '—'} · {paper.citedByCount} {lang === 'fa' ? 'استناد' : 'citations'}
                           </span>
                         </div>
                         <h5 className="text-sm font-bold text-slate-900 dark:text-white leading-snug" dir="ltr">
@@ -2350,8 +2350,8 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                           className="flex-1 text-center px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
                         >
                           {paper.openAccessPdfUrl
-                            ? lang === 'fa' ? 'Ø¯Ø§Ù†Ù„ÙˆØ¯ PDF Ø¢Ø²Ø§Ø¯' : 'Open Access PDF'
-                            : lang === 'fa' ? 'Ø¨Ø§Ø² Ú©Ø±Ø¯Ù† Ù…Ù†Ø¨Ø¹' : 'Open Source'}
+                            ? lang === 'fa' ? 'دانلود PDF آزاد' : 'Open Access PDF'
+                            : lang === 'fa' ? 'باز کردن منبع' : 'Open Source'}
                         </a>
                         {paper.doi && (
                           <a
@@ -2374,7 +2374,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
           {/* Direct 12-Platform Academic Connectors */}
           <div className="glass-surface rounded-3xl p-5 space-y-3">
             <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-              {lang === 'fa' ? 'Ø§ØªØµØ§Ù„ Ù…Ø³ØªÙ‚ÛŒÙ… Ø¨Ù‡ Û±Û² Ù¾Ø§ÛŒÚ¯Ø§Ù‡ Ø¹Ù„Ù…ÛŒ Ùˆ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ø¬Ù‡Ø§Ù†ÛŒ' : 'Direct Connectors to 12 Global Academic Repositories'}
+              {lang === 'fa' ? 'اتصال مستقیم به ۱۲ پایگاه علمی و دانشگاهی جهانی' : 'Direct Connectors to 12 Global Academic Repositories'}
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
               {ACADEMIC_PLATFORMS.map((plat) => (
@@ -2425,7 +2425,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               caption={
                 pigeonResult?.openingQuip ||
                 (lang === 'fa'
-                  ? 'Ù…Ø³Ø¦Ù„Ù‡ Ø±Ùˆ Ø¨Ù†ÙˆÛŒØ³ ØªØ§ Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§ Ø¨Ù‡ ØµÙˆØ±Øª ÙˆÛŒØ¯ÛŒÙˆÛŒ Û³Ø¨Ø¹Ø¯ÛŒ Ø¨Ø±Ø§Øª ØªÙˆØ¶ÛŒØ­Ø´ Ø¨Ø¯Ù‡!'
+                  ? 'مسئله رو بنویس تا کبوتر کانتینا به صورت ویدیوی ۳بعدی برات توضیحش بده!'
                   : 'Enter any problem and 3D Cantina Pigeon will explain it in video mode!')
               }
             />
@@ -2439,7 +2439,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
             >
               <div className="flex items-center justify-between gap-2">
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                  {lang === 'fa' ? 'Ù…Ø³Ø¦Ù„Ù‡â€ŒØ§ÛŒ Ú©Ù‡ Ù…ÛŒâ€ŒØ®ÙˆØ§ÛŒ Ú©Ø¨ÙˆØªØ± ØªÙˆØ¶ÛŒØ­ Ø¨Ø¯Ù‡:' : 'Problem for Cantina Pigeon to Explain:'}
+                  {lang === 'fa' ? 'مسئله‌ای که می‌خوای کبوتر توضیح بده:' : 'Problem for Cantina Pigeon to Explain:'}
                 </label>
                 {solverProblem.trim() && (
                   <button
@@ -2447,7 +2447,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                     onClick={() => setPigeonProblem(solverProblem)}
                     className="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
                   >
-                    {lang === 'fa' ? 'Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Ù‡Ù…ÙˆÙ† Ù…Ø³Ø¦Ù„Ù‡ Ø­Ù„â€ŒÚ©Ù†' : 'Use Solver Problem'}
+                    {lang === 'fa' ? 'استفاده از همون مسئله حل‌کن' : 'Use Solver Problem'}
                   </button>
                 )}
               </div>
@@ -2458,7 +2458,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 onChange={(e) => setPigeonProblem(e.target.value)}
                 placeholder={
                   lang === 'fa'
-                    ? 'ØµÙˆØ±Øª Ù…Ø³Ø¦Ù„Ù‡ØŒ ÙØ±Ù…ÙˆÙ„ ÛŒØ§ Ø³ÙˆØ§Ù„ Ø§Ù…ØªØ­Ø§Ù†ÛŒ Ø±Ùˆ Ø§ÛŒÙ†Ø¬Ø§ Ø¨Ù†ÙˆÛŒØ³...'
+                    ? 'صورت مسئله، فرمول یا سوال امتحانی رو اینجا بنویس...'
                     : 'Paste your engineering or math problem here...'
                 }
                 className="w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -2473,10 +2473,10 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 <span>
                   {pigeonLoading
                     ? lang === 'fa'
-                      ? 'Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§ Ø¯Ø§Ø±Ù‡ ÙÚ©Ø± Ù…ÛŒâ€ŒÚ©Ù†Ù‡...'
+                      ? 'کبوتر کانتینا داره فکر می‌کنه...'
                       : 'Cantina Pigeon is thinking...'
                     : lang === 'fa'
-                    ? 'ØªÙˆØ¶ÛŒØ­ Ø¨Ø¯Ù‡ Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§!'
+                    ? 'توضیح بده کبوتر کانتینا!'
                     : 'Explain it, Cantina Pigeon!'}
                 </span>
               </button>
@@ -2497,12 +2497,12 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 <Box className="w-12 h-12 text-sky-500/60" />
                 <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">
                   {lang === 'fa'
-                    ? 'Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Û³Ø¨Ø¹Ø¯ÛŒ Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§ (Cantina Pigeon Meme AI)'
+                    ? 'هوش مصنوعی ۳بعدی کبوتر کانتینا (Cantina Pigeon Meme AI)'
                     : 'Cantina Pigeon 3D Meme AI Tutor'}
                 </h3>
                 <p className="text-xs sm:text-sm max-w-md leading-relaxed">
                   {lang === 'fa'
-                    ? 'Ù…Ø³Ø¦Ù„Ù‡â€ŒØª Ø±Ùˆ Ø³Ù…Øª Ø±Ø§Ø³Øª Ø¨Ù†ÙˆÛŒØ³ (ÛŒØ§ Ø§Ø² ØªØ¨ Ø­Ù„ ÙØ±Ù…ÙˆÙ„ Ø¯Ú©Ù…Ù‡ Â«ØªÙˆØ¶ÛŒØ­ Ù‡Ù…ÙˆÙ† Ù…Ø³Ø¦Ù„Ù‡ Ø¨Ø§ Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§Â» Ø±Ùˆ Ø¨Ø²Ù†) ØªØ§ Ø¨Ø§ Ù„Ø­Ù† Ù…ÛŒÙ… Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§ Ùˆ Ø´Ú©Ù„ Û³Ø¨Ø¹Ø¯ÛŒ Ù…ØªØ­Ø±Ú© Ø¨Ø±Ø§Øª Ú¯Ø§Ù…â€ŒØ¨Ù‡â€ŒÚ¯Ø§Ù… Ø¨Ø§Ø²Ø´ Ú©Ù†Ù‡.'
+                    ? 'مسئله‌ت رو سمت راست بنویس (یا از تب حل فرمول دکمه «توضیح همون مسئله با کبوتر کانتینا» رو بزن) تا با لحن میم کبوتر کانتینا و شکل ۳بعدی متحرک برات گام‌به‌گام بازش کنه.'
                     : 'Enter any problem or click "Explain This Problem" from Formula Solver to get a step-by-step Cantina Pigeon 3D explanation.'}
                 </p>
               </div>
@@ -2512,7 +2512,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
               <div className="h-full min-h-[340px] flex flex-col items-center justify-center gap-3 text-sky-600 dark:text-sky-400">
                 <Loader2 className="w-8 h-8 animate-spin" />
                 <span className="text-sm font-bold">
-                  {lang === 'fa' ? 'Ø¨ÙˆÙ‚ Ø¨ÙˆÙ‚! Ú©Ø¨ÙˆØªØ± Ø¯Ø§Ø±Ù‡ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ Ø±Ùˆ Ù…ÛŒâ€ŒÚ†ÛŒÙ†Ù‡...' : 'Coo-coo! Crunching the equations...'}
+                  {lang === 'fa' ? 'بوق بوق! کبوتر داره فرمول‌ها رو می‌چینه...' : 'Coo-coo! Crunching the equations...'}
                 </span>
               </div>
             )}
@@ -2531,7 +2531,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                   >
                     <Play className="w-3.5 h-3.5" />
                     <span>
-                      {lang === 'fa' ? 'Ù¾Ø®Ø´ Ù…Ø¬Ø¯Ø¯ ÙˆÛŒØ¯ÛŒÙˆ' : 'Replay Video'}
+                      {lang === 'fa' ? 'پخش مجدد ویدیو' : 'Replay Video'}
                     </span>
                   </button>
                 </div>
@@ -2542,7 +2542,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                 <div className="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-1">
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    {lang === 'fa' ? 'Ø®Ù„Ø§ØµÙ‡ Ø³Ø±ÛŒØ¹ Ú©Ø¨ÙˆØªØ±ÛŒ:' : 'Pigeon TL;DR:'}
+                    {lang === 'fa' ? 'خلاصه سریع کبوتری:' : 'Pigeon TL;DR:'}
                   </span>
                   <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
                     {pigeonResult.tldr}
@@ -2574,7 +2574,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
                 {pigeonResult.keyFormulaLatex && (
                   <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-1.5">
                     <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                      {lang === 'fa' ? 'ÙØ±Ù…ÙˆÙ„ Ø·Ù„Ø§ÛŒÛŒ Ù…Ø³Ø¦Ù„Ù‡:' : 'Key Formula:'}
+                      {lang === 'fa' ? 'فرمول طلایی مسئله:' : 'Key Formula:'}
                     </span>
                     <div className="overflow-x-auto">
                       <LatexBlock latex={pigeonResult.keyFormulaLatex} />
@@ -2597,4 +2597,3 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
     </div>
   );
 };
-

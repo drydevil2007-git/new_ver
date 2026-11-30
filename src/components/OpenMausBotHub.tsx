@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useEffect, useState, useRef } from 'react';
 import {
   Bot,
@@ -55,13 +55,13 @@ interface OpenMausBotHubProps {
 }
 
 const AVAILABLE_MODELS: Array<{ id: MausModelId; label: string; provider: string; color: string; desc: string }> = [
-  { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', provider: 'Google DeepMind', color: 'text-blue-400 bg-blue-500/10 border-blue-500/30', desc: 'Ø³Ø±Ø¹Øª ÙÙˆÙ‚â€ŒØ§Ù„Ø¹Ø§Ø¯Ù‡ Ø¨Ø§Ù„Ø§ØŒ Ø¨Ù‡ÛŒÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ Ø´Ø¯Ù‡ Ø¨Ø±Ø§ÛŒ Ø§Ø³ØªØ¯Ù„Ø§Ù„ Ù‡Ù…â€ŒØ²Ù…Ø§Ù† Ùˆ Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ú©Ø¯' },
-  { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro', provider: 'Google DeepMind', color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/30', desc: 'Ø§Ø³ØªØ¯Ù„Ø§Ù„ Ø¹Ù…ÛŒÙ‚ Ú†Ù†Ø¯Ù…Ø±Ø­Ù„Ù‡â€ŒØ§ÛŒØŒ ØªØ­Ù„ÛŒÙ„ Ù…Ø¹Ù…Ø§Ø±ÛŒâ€ŒÙ‡Ø§ÛŒ Ù¾ÛŒÚ†ÛŒØ¯Ù‡ Ùˆ Ù¾Ù†Ø¬Ø±Ù‡ Ø¨Ø§ÙØª Ù…ÛŒÙ„ÛŒÙˆÙ†ÛŒ' },
-  { id: 'claude-3-7-sonnet', label: 'Claude 3.7 Sonnet', provider: 'Anthropic', color: 'text-amber-400 bg-amber-500/10 border-amber-500/30', desc: 'Ø¯Ù‚Øª Ø¨ÛŒâ€ŒÙ†Ø¸ÛŒØ± Ø¯Ø± Ú©Ø¯Ù†ÙˆÛŒØ³ÛŒØŒ Ø¯ÛŒØ¨Ø§Ú¯ Ø®Ø·â€ŒØ¨Ù‡â€ŒØ®Ø· Ùˆ ØªÙÚ©Ø± Ù‡ÛŒØ¨Ø±ÛŒØ¯ÛŒ' },
-  { id: 'gpt-4o', label: 'GPT-4o Codex', provider: 'OpenAI', color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30', desc: 'Ù‡Ù…Ù‡â€ŒÚ©Ø§Ø±Ù‡ØŒ Ù‚Ø¯Ø±ØªÙ…Ù†Ø¯ Ø¯Ø± ØªØ­Ù„ÛŒÙ„ Ø²Ø¨Ø§Ù† Ùˆ Ù…Ø³ØªÙ†Ø¯Ø³Ø§Ø²ÛŒ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§' },
-  { id: 'grok-3', label: 'Grok-3 Sandbox', provider: 'xAI', color: 'text-rose-400 bg-rose-500/10 border-rose-500/30', desc: 'Ø§Ù„Ù‡Ø§Ù…â€ŒØ¨Ø®Ø´ Ù‡Ø³ØªÙ‡ OpenMausBotØŒ Ø§Ø¬Ø±Ø§ÛŒ Ù…Ø³ØªÙ‚ÛŒÙ… Ø´Ù„ Ùˆ ÙÛŒÙ„ØªØ±Ù‡Ø§ÛŒ Ø§Ù…Ù†ÛŒØªÛŒ Ø³Ø®Øªâ€ŒÚ¯ÛŒØ±Ø§Ù†Ù‡' },
-  { id: 'deepseek-r1', label: 'DeepSeek R1', provider: 'DeepSeek AI', color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30', desc: 'Ù…Ø¯Ù„ Ù…ØªÙ†â€ŒØ¨Ø§Ø² ØªÙÚ©Ø± Ùˆ Ø­Ù„ Ù…Ø³Ø§Ø¦Ù„ Ø±ÛŒØ§Ø¶ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒØŒ Ø§Ø«Ø¨Ø§Øª ÙØ±Ù…ÙˆÙ„ Ùˆ Ù…Ù†Ø·Ù‚' },
-  { id: 'ollama-local', label: 'Ollama (Local Host)', provider: 'Self-Hosted (Local)', color: 'text-slate-300 bg-slate-500/10 border-slate-500/30', desc: 'Ø§Ø¬Ø±Ø§ÛŒ Û±Û°Û°Ùª Ù…Ø­Ù„ÛŒ Ùˆ Ø¢ÙÙ„Ø§ÛŒÙ† Ø±ÙˆÛŒ Ø³ÛŒØ³ØªÙ… Ø´Ù…Ø§ Ø¨Ø¯ÙˆÙ† Ø§Ø±Ø³Ø§Ù„ Ø¯Ø§Ø¯Ù‡ Ø¨Ù‡ Ø§ÛŒÙ†ØªØ±Ù†Øª' },
+  { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', provider: 'Google DeepMind', color: 'text-blue-400 bg-blue-500/10 border-blue-500/30', desc: 'سرعت فوق‌العاده بالا، بهینه‌سازی شده برای استدلال هم‌زمان و استخراج کد' },
+  { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro', provider: 'Google DeepMind', color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/30', desc: 'استدلال عمیق چندمرحله‌ای، تحلیل معماری‌های پیچیده و پنجره بافت میلیونی' },
+  { id: 'claude-3-7-sonnet', label: 'Claude 3.7 Sonnet', provider: 'Anthropic', color: 'text-amber-400 bg-amber-500/10 border-amber-500/30', desc: 'دقت بی‌نظیر در کدنویسی، دیباگ خط‌به‌خط و تفکر هیبریدی' },
+  { id: 'gpt-4o', label: 'GPT-4o Codex', provider: 'OpenAI', color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30', desc: 'همه‌کاره، قدرتمند در تحلیل زبان و مستندسازی سیستم‌ها' },
+  { id: 'grok-3', label: 'Grok-3 Sandbox', provider: 'xAI', color: 'text-rose-400 bg-rose-500/10 border-rose-500/30', desc: 'الهام‌بخش هسته OpenMausBot، اجرای مستقیم شل و فیلترهای امنیتی سخت‌گیرانه' },
+  { id: 'deepseek-r1', label: 'DeepSeek R1', provider: 'DeepSeek AI', color: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30', desc: 'مدل متن‌باز تفکر و حل مسائل ریاضی مهندسی، اثبات فرمول و منطق' },
+  { id: 'ollama-local', label: 'Ollama (Local Host)', provider: 'Self-Hosted (Local)', color: 'text-slate-300 bg-slate-500/10 border-slate-500/30', desc: 'اجرای ۱۰۰٪ محلی و آفلاین روی سیستم شما بدون ارسال داده به اینترنت' },
 ];
 
 export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate }) => {
@@ -167,7 +167,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
       targetId: activeTargetId,
       sender: 'user',
       content: textToSend,
-      timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
+      timestamp: 'هم‌اکنون',
     };
     setMessages((prev) => [...prev, userMsg]);
 
@@ -210,10 +210,10 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
         targetId: activeTargetId,
         sender: 'bot',
         botId: currentBot?.id || 'maus-architect',
-        botName: currentBot?.name || 'Ù…ÙˆØ³ Ø¢Ø±Ú©ÛŒØªÚ©Øª',
-        botAvatar: currentBot?.avatar || 'ðŸ“',
-        content: `Ø¯Ø±Ø®ÙˆØ§Ø³Øª Â«${textToSend}Â» Ø¯Ø± Ø³Ù†Ø¯Ø¨Ø§Ú©Ø³ VM Ø¨Ø±Ø±Ø³ÛŒ Ùˆ Ù¾Ø±Ø¯Ø§Ø²Ø´ Ú¯Ø±Ø¯ÛŒØ¯. ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ø³Ø±ÙˆØ± Ø¨Ø±Ø§ÛŒ Ø§Ø³ØªÙ†ØªØ§Ø¬ Ø¨Ø§ Ù…Ø¯Ù„ ${currentBot?.model || 'Gemini'} Ù¾Ø§ÛŒØ¯Ø§Ø± Ø§Ø³Øª.`,
-        timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
+        botName: currentBot?.name || 'موس آرکیتکت',
+        botAvatar: currentBot?.avatar || '📐',
+        content: `درخواست «${textToSend}» در سندباکس VM بررسی و پردازش گردید. تنظیمات سرور برای استنتاج با مدل ${currentBot?.model || 'Gemini'} پایدار است.`,
+        timestamp: 'هم‌اکنون',
         modelUsed: currentBot?.model,
       };
       setMessages((prev) => [...prev, fallbackBotMsg]);
@@ -309,7 +309,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: newBotName,
-          role: newBotRole || 'Ø¯Ø³ØªÛŒØ§Ø± Ø®ÙˆØ¯Ú©Ø§Ø± ØªØ®ØµØµÛŒ',
+          role: newBotRole || 'دستیار خودکار تخصصی',
           model: newBotModel,
           systemPrompt: newBotPrompt || 'You are an autonomous AI agent running in your own isolated VM.',
         }),
@@ -343,7 +343,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           title: newRoomTitle,
-          description: newRoomDesc || 'Ø§ØªØ§Ù‚ Ù‡Ù…Ú©Ø§Ø±ÛŒ Ú†Ù†Ø¯Ø±Ø¨Ø§ØªÙ‡ Ø¬Ù‡Øª Ø­Ù„ Ù…Ø³Ø§Ø¦Ù„ Ùˆ ØªÙˆØ³Ø¹Ù‡ Ú©Ø¯',
+          description: newRoomDesc || 'اتاق همکاری چندرباته جهت حل مسائل و توسعه کد',
           memberBotIds: newRoomSelectedBots.length > 0 ? newRoomSelectedBots : [bots[0]?.id || 'maus-architect'],
         }),
       });
@@ -375,9 +375,9 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-8 text-center bg-slate-950 text-slate-100">
         <Loader2 className="w-12 h-12 text-cyan-400 animate-spin mb-4" />
-        <h3 className="text-xl font-bold mb-2">Ø¯Ø± Ø­Ø§Ù„ Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ù‡Ø§Ø¨ Ú†Ù†Ø¯Ø±Ø¨Ø§ØªÙ‡ OpenMausBot...</h3>
+        <h3 className="text-xl font-bold mb-2">در حال بارگذاری هاب چندرباته OpenMausBot...</h3>
         <p className="text-sm text-slate-400 max-w-md">
-          Ø±Ø§Ù‡â€ŒØ§Ù†Ø¯Ø§Ø²ÛŒ Ù…Ø­ÛŒØ·â€ŒÙ‡Ø§ÛŒ Ø³Ù†Ø¯Ø¨Ø§Ú©Ø³ Ø§ÛŒØ²ÙˆÙ„Ù‡ØŒ Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ ÙÙ„ÛŒØª Ù…Ø¯Ù„â€ŒÙ‡Ø§ (Gemini 2.5, Claude 3.7, Grok, DeepSeek) Ùˆ Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ø§Ù…Ù†ÛŒØªÛŒ
+          راه‌اندازی محیط‌های سندباکس ایزوله، بارگذاری فلیت مدل‌ها (Gemini 2.5, Claude 3.7, Grok, DeepSeek) و کارت‌های امنیتی
         </p>
       </div>
     );
@@ -393,7 +393,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
             <span className="font-semibold text-cyan-300">OpenMausBot Runtime Active</span>
             <span className="text-slate-400 hidden sm:inline">|</span>
             <span className="text-slate-400 hidden sm:inline">
-              Ø§Ù„Ù‡Ø§Ù…â€ŒÚ¯Ø±ÙØªÙ‡ Ø§Ø² Ù¾Ø±ÙˆÚ˜Ù‡ Ù…ØªÙ†â€ŒØ¨Ø§Ø² Grok Bot â€” ØªÛŒÙ… Ø¨Ø§Øªâ€ŒÙ‡Ø§ÛŒ Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø¨Ø§ Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ± Ø§ÛŒØ²ÙˆÙ„Ù‡ Ø§Ø®ØªØµØ§ØµÛŒ
+              الهام‌گرفته از پروژه متن‌باز Grok Bot — تیم بات‌های هوشمند با کامپیوتر ایزوله اختصاصی
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -404,11 +404,11 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span>Ù…Ø®Ø²Ù† Ú¯ÛŒØªâ€ŒÙ‡Ø§Ø¨ Ù…ØªÙ†â€ŒØ¨Ø§Ø²</span>
+              <span>مخزن گیت‌هاب متن‌باز</span>
             </a>
             <div className="flex items-center gap-1.5 bg-cyan-950/60 border border-cyan-800/40 rounded-md px-2.5 py-1 text-cyan-300">
               <Download className="w-3.5 h-3.5" />
-              <span>Ù†Ø³Ø®Ù‡ Ø¯Ø³Ú©ØªØ§Ù¾: macOS / Windows</span>
+              <span>نسخه دسکتاپ: macOS / Windows</span>
             </div>
           </div>
         </div>
@@ -425,15 +425,15 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
             <div>
               <div className="flex items-center gap-2.5 mb-2">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/20">
-                  ðŸ­
+                  🐭
                 </div>
                 <div>
                   <h1 className="text-2xl font-black bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400 bg-clip-text text-transparent">
-                    {isFa ? 'Ù‡Ø§Ø¨ Ø¨Ø§Øªâ€ŒÙ‡Ø§ÛŒ Ø®ÙˆØ¯Ú¯Ø±Ø¯Ø§Ù† OpenMausBot' : 'OpenMausBot Autonomous Fleet Hub'}
+                    {isFa ? 'هاب بات‌های خودگردان OpenMausBot' : 'OpenMausBot Autonomous Fleet Hub'}
                   </h1>
                   <p className="text-xs text-slate-400">
                     {isFa
-                      ? 'ØªÛŒÙ… Ú©Ø§Ù…Ù„ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø´Ù…Ø§ Ø¯Ø± Ù‚Ø§Ù„Ø¨ ÛŒÚ© Ù¾ÛŒØ§Ù…â€ŒØ±Ø³Ø§Ù† Ù¾ÛŒØ´Ø±ÙØªÙ‡: Ù‡Ø± Ø¨Ø§Øª ÛŒÚ© Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ± Ø¯Ø§Ø±Ø¯ØŒ Ù…Ø¬ÙˆØ²Ù‡Ø§ Ø¨Ø§ Ú©Ø§Ø±Øª ØªØ§ÛŒÛŒØ¯ Ú©Ù†ØªØ±Ù„ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯ Ùˆ Ù…Ø¯Ù„â€ŒÙ‡Ø§ Ø¨Ù‡ Ø¯Ù„Ø®ÙˆØ§Ù‡ ØªØ¹ÙˆÛŒØ¶ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.'
+                      ? 'تیم کامل هوش مصنوعی شما در قالب یک پیام‌رسان پیشرفته: هر بات یک کامپیوتر دارد، مجوزها با کارت تایید کنترل می‌شوند و مدل‌ها به دلخواه تعویض می‌شوند.'
                       : 'Your team of AI bots in a chat app. Every bot gets a computer, actions require approval cards, and models are fully interchangeable.'}
                   </p>
                 </div>
@@ -444,17 +444,17 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
             <div className="flex items-center gap-3 self-start md:self-auto flex-wrap">
               <div className="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center gap-2 text-xs">
                 <Bot className="w-4 h-4 text-cyan-400" />
-                <span className="text-slate-400">{isFa ? 'ØªØ¹Ø¯Ø§Ø¯ Ø¨Ø§Øªâ€ŒÙ‡Ø§:' : 'Bots:'}</span>
+                <span className="text-slate-400">{isFa ? 'تعداد بات‌ها:' : 'Bots:'}</span>
                 <span className="font-bold text-white">{bots.length}</span>
               </div>
               <div className="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center gap-2 text-xs">
                 <Hash className="w-4 h-4 text-blue-400" />
-                <span className="text-slate-400">{isFa ? 'Ø§ØªØ§Ù‚â€ŒÙ‡Ø§ÛŒ ØªÛŒÙ…ÛŒ:' : 'Rooms:'}</span>
+                <span className="text-slate-400">{isFa ? 'اتاق‌های تیمی:' : 'Rooms:'}</span>
                 <span className="font-bold text-white">{rooms.length}</span>
               </div>
               <div className="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center gap-2 text-xs">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span className="text-slate-400">{isFa ? 'ØªØ£ÛŒÛŒØ¯ÛŒÙ‡â€ŒÙ‡Ø§ÛŒ Ù…Ø¹Ù„Ù‚:' : 'Pending Approvals:'}</span>
+                <span className="text-slate-400">{isFa ? 'تأییدیه‌های معلق:' : 'Pending Approvals:'}</span>
                 <span className={`font-bold ${pendingApprovalsCount > 0 ? 'text-amber-400 animate-pulse' : 'text-emerald-400'}`}>
                   {pendingApprovalsCount}
                 </span>
@@ -471,24 +471,24 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
               {/* Sidebar Header & Action Buttons */}
               <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-800">
                 <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                  {isFa ? 'Ù…Ø®Ø§Ø·Ø¨ÛŒÙ† Ùˆ Ø§ØªØ§Ù‚â€ŒÙ‡Ø§' : 'Contacts & Rooms'}
+                  {isFa ? 'مخاطبین و اتاق‌ها' : 'Contacts & Rooms'}
                 </span>
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => setShowNewBotModal(true)}
-                    title={isFa ? 'Ø³Ø§Ø®Øª Ø¨Ø§Øª Ø¬Ø¯ÛŒØ¯' : 'New Bot'}
+                    title={isFa ? 'ساخت بات جدید' : 'New Bot'}
                     className="p-1.5 rounded-lg bg-cyan-600/20 text-cyan-400 hover:bg-cyan-600/40 border border-cyan-500/30 transition-all text-xs flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    <span>{isFa ? 'Ø¨Ø§Øª' : 'Bot'}</span>
+                    <span>{isFa ? 'بات' : 'Bot'}</span>
                   </button>
                   <button
                     onClick={() => setShowNewRoomModal(true)}
-                    title={isFa ? 'Ø³Ø§Ø®Øª Ø§ØªØ§Ù‚ ØªÛŒÙ…ÛŒ' : 'New Room'}
+                    title={isFa ? 'ساخت اتاق تیمی' : 'New Room'}
                     className="p-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600/40 border border-blue-500/30 transition-all text-xs flex items-center gap-1"
                   >
                     <Hash className="w-3.5 h-3.5" />
-                    <span>{isFa ? 'Ø§ØªØ§Ù‚' : 'Room'}</span>
+                    <span>{isFa ? 'اتاق' : 'Room'}</span>
                   </button>
                 </div>
               </div>
@@ -499,7 +499,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                 <div>
                   <div className="text-[11px] font-semibold text-slate-400 mb-1.5 flex items-center gap-1 px-1">
                     <Users className="w-3 h-3 text-blue-400" />
-                    <span>{isFa ? 'Ø§ØªØ§Ù‚â€ŒÙ‡Ø§ÛŒ Ú¯ÙØªÚ¯ÙˆÛŒ Ú†Ù†Ø¯Ø±Ø¨Ø§ØªÙ‡' : 'Multi-Bot Rooms'}</span>
+                    <span>{isFa ? 'اتاق‌های گفتگوی چندرباته' : 'Multi-Bot Rooms'}</span>
                   </div>
                   <div className="space-y-1">
                     {rooms.map((room) => {
@@ -521,7 +521,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between">
                               <span className="font-semibold text-xs truncate">{room.title}</span>
-                              <span className="text-[10px] text-slate-500">{room.memberBotIds.length} Ø±Ø¨Ø§Øª</span>
+                              <span className="text-[10px] text-slate-500">{room.memberBotIds.length} ربات</span>
                             </div>
                             <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">{room.description}</p>
                           </div>
@@ -535,7 +535,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                 <div>
                   <div className="text-[11px] font-semibold text-slate-400 mb-1.5 flex items-center gap-1 px-1">
                     <Bot className="w-3 h-3 text-cyan-400" />
-                    <span>{isFa ? 'ÙÙ„ÛŒØª Ø±Ø¨Ø§Øªâ€ŒÙ‡Ø§ÛŒ Ù‡ÙˆØ´Ù…Ù†Ø¯' : 'Agent Fleet'}</span>
+                    <span>{isFa ? 'فلیت ربات‌های هوشمند' : 'Agent Fleet'}</span>
                   </div>
                   <div className="space-y-1">
                     {bots.map((bot) => {
@@ -574,7 +574,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                               <span className="font-semibold text-xs truncate">{bot.name}</span>
                               {hasPendingAppr && (
                                 <span className="bg-amber-500/20 text-amber-300 text-[9px] px-1.5 py-0.5 rounded-full border border-amber-500/30">
-                                  ØªØ§ÛŒÛŒØ¯ Ù…Ø¹Ù„Ù‚
+                                  تایید معلق
                                 </span>
                               )}
                             </div>
@@ -613,7 +613,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
               <div className="p-3.5 border-b border-slate-800 bg-slate-900/95 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-xl border border-slate-700 shrink-0">
-                    {activeType === 'room' ? currentRoom?.icon || 'ðŸ’¬' : currentBot?.avatar || 'ðŸ¤–'}
+                    {activeType === 'room' ? currentRoom?.icon || '💬' : currentBot?.avatar || '🤖'}
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -621,7 +621,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                         {activeType === 'room' ? currentRoom?.title : currentBot?.name}
                       </h3>
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                        {isFa ? 'Ø¢Ù†Ù„Ø§ÛŒÙ†' : 'Online'}
+                        {isFa ? 'آنلاین' : 'Online'}
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-400 truncate">
@@ -641,7 +641,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                     {/* Model Dropdown */}
                     <div className="absolute left-0 top-full mt-1 w-64 p-2 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl z-30 hidden group-hover:block space-y-1">
                       <div className="text-[10px] font-bold text-slate-400 px-2 py-1">
-                        {isFa ? 'ØªØºÛŒÛŒØ± Ù…Ø¯Ù„ ÙØ¹Ø§Ù„ Ø§ÛŒÙ† Ø¨Ø§Øª:' : 'Switch Model:'}
+                        {isFa ? 'تغییر مدل فعال این بات:' : 'Switch Model:'}
                       </div>
                       {AVAILABLE_MODELS.map((m) => (
                         <button
@@ -670,10 +670,10 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                 {filteredMessages.length === 0 ? (
                   <div className="h-full flex flex-col items-center justify-center text-center text-slate-500 p-6">
                     <Bot className="w-12 h-12 text-slate-600 mb-2 stroke-[1.5]" />
-                    <p className="text-sm font-semibold">{isFa ? 'Ú¯ÙØªÚ¯ÙˆÛŒÛŒ Ø´Ø±ÙˆØ¹ Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª' : 'No messages yet'}</p>
+                    <p className="text-sm font-semibold">{isFa ? 'گفتگویی شروع نشده است' : 'No messages yet'}</p>
                     <p className="text-xs text-slate-500 max-w-xs mt-1">
                       {isFa
-                        ? 'Ù¾ÛŒØ§Ù…ÛŒ Ø¨ÙØ±Ø³ØªÛŒØ¯ØŒ Ø¯Ø³ØªÙˆØ±ÛŒ Ø¨Ø±Ø§ÛŒ Ø§Ø¬Ø±Ø§ Ø¨Ù†ÙˆÛŒØ³ÛŒØ¯ ÛŒØ§ ÛŒÚ© ÙˆØ¸ÛŒÙÙ‡ Ú©Ø¯Ù†ÙˆÛŒØ³ÛŒ Ù…Ø­ÙˆÙ„ Ú©Ù†ÛŒØ¯.'
+                        ? 'پیامی بفرستید، دستوری برای اجرا بنویسید یا یک وظیفه کدنویسی محول کنید.'
                         : 'Send a prompt or task to run inside this bot sandbox.'}
                     </p>
                   </div>
@@ -699,14 +699,14 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                       >
                         {!isUser && (
                           <div className="w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center text-base border border-slate-700 shrink-0 mt-0.5">
-                            {msg.botAvatar || 'ðŸ¤–'}
+                            {msg.botAvatar || '🤖'}
                           </div>
                         )}
 
                         <div className={`max-w-[85%] flex flex-col ${isUser ? 'items-end' : 'items-start'}`}>
                           <div className="flex items-center gap-2 mb-1 px-1">
                             <span className="text-[11px] font-semibold text-slate-400">
-                              {isUser ? (isFa ? 'Ø´Ù…Ø§' : 'You') : msg.botName || 'MausBot'}
+                              {isUser ? (isFa ? 'شما' : 'You') : msg.botName || 'MausBot'}
                             </span>
                             {msg.modelUsed && (
                               <span className="text-[9px] px-1.5 py-0.2 rounded bg-slate-800 text-cyan-400 font-mono">
@@ -732,7 +732,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                                   <div className="flex items-center gap-1.5">
                                     <ShieldCheck className="w-4 h-4 text-amber-400" />
                                     <span className="font-bold text-[11px] text-amber-300">
-                                      {isFa ? 'Ú©Ø§Ø±Øª ØªØ£ÛŒÛŒØ¯ Ø§Ù…Ù†ÛŒØªÛŒ (Approval Card)' : 'Permission Approval Card'}
+                                      {isFa ? 'کارت تأیید امنیتی (Approval Card)' : 'Permission Approval Card'}
                                     </span>
                                   </div>
                                   <span
@@ -767,14 +767,14 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                                         className="flex-1 py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md shadow-emerald-900/30"
                                       >
                                         <CheckCircle2 className="w-3.5 h-3.5" />
-                                        <span>{isFa ? 'Ø§Ø¬Ø§Ø²Ù‡ Ø¯Ø§Ø¯Ù† (Allow)' : 'Allow'}</span>
+                                        <span>{isFa ? 'اجازه دادن (Allow)' : 'Allow'}</span>
                                       </button>
                                       <button
                                         onClick={() => handleDecideApproval(msg.approvalCard!.id, 'deny')}
                                         className="flex-1 py-1.5 px-3 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
                                       >
                                         <XCircle className="w-3.5 h-3.5" />
-                                        <span>{isFa ? 'Ø±Ø¯ Ú©Ø±Ø¯Ù† (Deny)' : 'Deny'}</span>
+                                        <span>{isFa ? 'رد کردن (Deny)' : 'Deny'}</span>
                                       </button>
                                     </>
                                   ) : (
@@ -788,12 +788,12 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                                       {msg.approvalCard.status === 'allowed' ? (
                                         <>
                                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                                          <span>{isFa ? 'Ø¯Ø³ØªÙˆØ± ØªØ§ÛŒÛŒØ¯ Ùˆ Ø§Ø¬Ø±Ø§ Ø´Ø¯' : 'Approved & Executed'}</span>
+                                          <span>{isFa ? 'دستور تایید و اجرا شد' : 'Approved & Executed'}</span>
                                         </>
                                       ) : (
                                         <>
                                           <XCircle className="w-3.5 h-3.5 text-rose-400" />
-                                          <span>{isFa ? 'Ø¯Ø±Ø®ÙˆØ§Ø³Øª ØªÙˆØ³Ø· Ú©Ø§Ø±Ø¨Ø± Ø±Ø¯ Ø´Ø¯' : 'Denied by User'}</span>
+                                          <span>{isFa ? 'درخواست توسط کاربر رد شد' : 'Denied by User'}</span>
                                         </>
                                       )}
                                     </div>
@@ -813,24 +813,24 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
               <div className="p-3 border-t border-slate-800 bg-slate-900/95 space-y-2">
                 {/* Quick Prompts Rail */}
                 <div className="flex items-center gap-2 overflow-x-auto pb-1 text-[11px] no-scrollbar">
-                  <span className="text-slate-500 shrink-0">{isFa ? 'Ù¾ÛŒØ´Ù†Ù‡Ø§Ø¯:' : 'Suggested:'}</span>
+                  <span className="text-slate-500 shrink-0">{isFa ? 'پیشنهاد:' : 'Suggested:'}</span>
                   <button
-                    onClick={() => handleSendMessage('ØªØ³Øªâ€ŒÙ‡Ø§ÛŒ ÙˆØ§Ø­Ø¯ Ø®ÙˆØ¯Ú©Ø§Ø± Ù¾Ø±ÙˆÚ˜Ù‡ Ø±Ø§ Ø§Ø¬Ø±Ø§ Ú©Ù† Ùˆ Ù†ØªÛŒØ¬Ù‡ Ø±Ø§ Ú¯Ø²Ø§Ø±Ø´ Ø¨Ø¯Ù‡.')}
+                    onClick={() => handleSendMessage('تست‌های واحد خودکار پروژه را اجرا کن و نتیجه را گزارش بده.')}
                     className="shrink-0 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors"
                   >
-                    âš¡ Ø§Ø¬Ø±Ø§ÛŒ ØªØ³Øª Ø®ÙˆØ¯Ú©Ø§Ø±
+                    ⚡ اجرای تست خودکار
                   </button>
                   <button
-                    onClick={() => handleSendMessage('Ù…Ø¹Ù…Ø§Ø±ÛŒ Ø³ÛŒØ³ØªÙ… Ùˆ Ú©Ø§Ù†ØªÛŒÙ†Ø±Ù‡Ø§ÛŒ Ø¯Ø§Ú©Ø± Ø±Ø§ Ø¨Ø±Ø±Ø³ÛŒ Ùˆ Ø¨Ù‡ÛŒÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ Ú©Ù†.')}
+                    onClick={() => handleSendMessage('معماری سیستم و کانتینرهای داکر را بررسی و بهینه‌سازی کن.')}
                     className="shrink-0 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors"
                   >
-                    ðŸ“ Ø¨Ø±Ø±Ø³ÛŒ Ù…Ø¹Ù…Ø§Ø±ÛŒ Ùˆ Ø¯Ø§Ú©Ø±
+                    📐 بررسی معماری و داکر
                   </button>
                   <button
-                    onClick={() => handleSendMessage('Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ùˆ ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ Ù…Ø¯Ø§Ø± RLC Ø±Ø§ Ú¯Ø§Ù…â€ŒØ¨Ù‡â€ŒÚ¯Ø§Ù… Ø¨Ø§ LaTeX Ø­Ù„ Ú©Ù†.')}
+                    onClick={() => handleSendMessage('انتگرال و تبدیل لاپلاس مدار RLC را گام‌به‌گام با LaTeX حل کن.')}
                     className="shrink-0 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors"
                   >
-                    ðŸ§® Ø­Ù„ ØªØ­Ù„ÛŒÙ„ÛŒ ÙØ±Ù…ÙˆÙ„
+                    🧮 حل تحلیلی فرمول
                   </button>
                 </div>
 
@@ -849,10 +849,10 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                     placeholder={
                       activeType === 'room'
                         ? isFa
-                          ? `Ø§Ø±Ø³Ø§Ù„ Ù¾ÛŒØ§Ù… Ø¯Ø± ${currentRoom?.title || 'Ø§ØªØ§Ù‚'} (Ø¨Ø±Ø§ÛŒ Ù†Ø§Ù…ÛŒØ¯Ù† Ø¨Ø§Øª Ø§Ø² @ Ø§Ø³ØªÙØ§Ø¯Ù‡ Ú©Ù†ÛŒØ¯)...`
+                          ? `ارسال پیام در ${currentRoom?.title || 'اتاق'} (برای نامیدن بات از @ استفاده کنید)...`
                           : `Message room (use @bot to target)...`
                         : isFa
-                        ? `Ú¯ÙØªÚ¯Ùˆ ÛŒØ§ Ø¯Ø³ØªÙˆØ± Ø¨Ù‡ ${currentBot?.name || 'Ø¨Ø§Øª'}...`
+                        ? `گفتگو یا دستور به ${currentBot?.name || 'بات'}...`
                         : `Message ${currentBot?.name || 'bot'}...`
                     }
                     className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
@@ -884,7 +884,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                     }`}
                   >
                     <Monitor className="w-3.5 h-3.5" />
-                    <span>{isFa ? 'Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ± Ø¨Ø§Øª (VM)' : 'Bot Computer'}</span>
+                    <span>{isFa ? 'کامپیوتر بات (VM)' : 'Bot Computer'}</span>
                   </button>
                   <button
                     onClick={() => setRightPanelTab('approvals')}
@@ -895,7 +895,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                     }`}
                   >
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>{isFa ? 'Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ ØªØ§ÛŒÛŒØ¯' : 'Approvals'}</span>
+                    <span>{isFa ? 'کارت‌های تایید' : 'Approvals'}</span>
                     {pendingApprovalsCount > 0 && (
                       <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
                     )}
@@ -909,7 +909,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                     }`}
                   >
                     <Sliders className="w-3.5 h-3.5" />
-                    <span>{isFa ? 'ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ùˆ Ù¾Ø±Ø§Ù…Ù¾Øª' : 'Specs'}</span>
+                    <span>{isFa ? 'تنظیمات و پرامپت' : 'Specs'}</span>
                   </button>
                 </div>
               </div>
@@ -958,7 +958,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                   <div className="flex items-center justify-between text-xs bg-slate-950/60 p-2.5 rounded-xl border border-slate-850">
                     <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
                       <Activity className="w-3.5 h-3.5 text-cyan-400" />
-                      <span>{isFa ? 'Ù¾ÙˆØ±Øªâ€ŒÙ‡Ø§ÛŒ Ø¨Ø§Ø²:' : 'Ports:'}</span>
+                      <span>{isFa ? 'پورت‌های باز:' : 'Ports:'}</span>
                       <span className="font-mono text-white">
                         {currentBot?.vm?.openPorts?.join(', ') || '3000, 8080'}
                       </span>
@@ -976,7 +976,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                         <span>~/workspace/ ({currentBot?.name})</span>
                       </span>
                       <span className="text-[10px] text-slate-500">
-                        {currentBot?.vm?.workspaceFiles?.length || 0} ÙØ§ÛŒÙ„
+                        {currentBot?.vm?.workspaceFiles?.length || 0} فایل
                       </span>
                     </div>
                     <div className="bg-slate-950 rounded-xl border border-slate-850 p-2 divide-y divide-slate-850 text-xs">
@@ -997,7 +997,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                     <div className="text-[11px] font-semibold text-slate-400 mb-1.5 flex items-center justify-between">
                       <span className="flex items-center gap-1">
                         <Terminal className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>{isFa ? 'ØªØ±Ù…ÛŒÙ†Ø§Ù„ Ø²Ù†Ø¯Ù‡ Ù…Ø§Ø´ÛŒÙ† Ù…Ø¬Ø§Ø²ÛŒ' : 'Live VM Terminal'}</span>
+                        <span>{isFa ? 'ترمینال زنده ماشین مجازی' : 'Live VM Terminal'}</span>
                       </span>
                       <span className="text-[10px] font-mono text-emerald-400">tty1 (bash)</span>
                     </div>
@@ -1051,13 +1051,13 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
               {rightPanelTab === 'approvals' && (
                 <div className="flex-1 p-3.5 overflow-y-auto space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-800 text-xs">
-                    <span className="font-bold text-slate-300">{isFa ? 'ÙÙ‡Ø±Ø³Øª Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ù…Ø¬ÙˆØ² Ø§Ù…Ù†ÛŒØªÛŒ' : 'Security Approval Cards'}</span>
-                    <span className="text-[10px] text-slate-500">{approvals.length} Ú©Ø§Ø±Øª</span>
+                    <span className="font-bold text-slate-300">{isFa ? 'فهرست کارت‌های مجوز امنیتی' : 'Security Approval Cards'}</span>
+                    <span className="text-[10px] text-slate-500">{approvals.length} کارت</span>
                   </div>
 
                   {approvals.length === 0 ? (
                     <div className="text-center py-12 text-slate-500 text-xs">
-                      {isFa ? 'Ù‡ÛŒÚ† Ú©Ø§Ø±Øª Ù…Ø¬ÙˆØ²ÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.' : 'No approval cards found.'}
+                      {isFa ? 'هیچ کارت مجوزی ثبت نشده است.' : 'No approval cards found.'}
                     </div>
                   ) : (
                     approvals.map((appr) => (
@@ -1096,13 +1096,13 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                               onClick={() => handleDecideApproval(appr.id, 'allow')}
                               className="flex-1 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs"
                             >
-                              {isFa ? 'ØªØ§ÛŒÛŒØ¯ (Allow)' : 'Allow'}
+                              {isFa ? 'تایید (Allow)' : 'Allow'}
                             </button>
                             <button
                               onClick={() => handleDecideApproval(appr.id, 'deny')}
                               className="flex-1 py-1 rounded bg-rose-600/80 hover:bg-rose-500 text-white font-semibold text-xs"
                             >
-                              {isFa ? 'Ø±Ø¯ (Deny)' : 'Deny'}
+                              {isFa ? 'رد (Deny)' : 'Deny'}
                             </button>
                           </div>
                         )}
@@ -1116,14 +1116,14 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
               {rightPanelTab === 'specs' && (
                 <div className="flex-1 p-3.5 overflow-y-auto space-y-4 text-xs">
                   <div>
-                    <span className="text-slate-400 font-semibold block mb-1">{isFa ? 'Ù†Ù‚Ø´ Ùˆ ØªØ®ØµØµ:' : 'Role:'}</span>
+                    <span className="text-slate-400 font-semibold block mb-1">{isFa ? 'نقش و تخصص:' : 'Role:'}</span>
                     <p className="text-slate-200 bg-slate-950 p-2.5 rounded-xl border border-slate-800">
                       {currentBot?.role}
                     </p>
                   </div>
 
                   <div>
-                    <span className="text-slate-400 font-semibold block mb-1">{isFa ? 'Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒâ€ŒÙ‡Ø§ Ùˆ Ø¨Ø±Ú†Ø³Ø¨â€ŒÙ‡Ø§:' : 'Tags:'}</span>
+                    <span className="text-slate-400 font-semibold block mb-1">{isFa ? 'دسته‌بندی‌ها و برچسب‌ها:' : 'Tags:'}</span>
                     <div className="flex flex-wrap gap-1.5">
                       {currentBot?.tags?.map((t, idx) => (
                         <span key={idx} className="px-2 py-0.5 rounded-md bg-slate-800 text-cyan-300 text-[10px] border border-slate-700">
@@ -1134,19 +1134,19 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                   </div>
 
                   <div>
-                    <span className="text-slate-400 font-semibold block mb-1">{isFa ? 'Ù¾Ø±Ø§Ù…Ù¾Øª Ø³ÛŒØ³ØªÙ…ÛŒ:' : 'System Prompt:'}</span>
+                    <span className="text-slate-400 font-semibold block mb-1">{isFa ? 'پرامپت سیستمی:' : 'System Prompt:'}</span>
                     <div className="bg-black p-3 rounded-xl border border-slate-800 text-slate-300 font-mono text-[10px] whitespace-pre-wrap leading-relaxed max-h-48 overflow-y-auto" dir="ltr">
                       {currentBot?.systemPrompt}
                     </div>
                   </div>
 
                   <div className="pt-2 border-t border-slate-800">
-                    <span className="text-slate-400 font-semibold block mb-1">{isFa ? 'ÙˆÛŒÚ˜Ú¯ÛŒâ€ŒÙ‡Ø§ÛŒ Ù…Ø¹Ù…Ø§Ø±ÛŒ OpenMausBot:' : 'Architecture Highlights:'}</span>
+                    <span className="text-slate-400 font-semibold block mb-1">{isFa ? 'ویژگی‌های معماری OpenMausBot:' : 'Architecture Highlights:'}</span>
                     <ul className="list-disc list-inside space-y-1 text-slate-400 text-[11px]">
-                      <li>Ø³Ù†Ø¯Ø¨Ø§Ú©Ø³ Ù…Ø­ØµÙˆØ± Ú©Ø§Ù†ØªÛŒÙ†Ø±ÛŒ Ø¨Ø±Ø§ÛŒ Ù‡Ø± Ø¨Ø§Øª</li>
-                      <li>Ø±Ù‡Ú¯ÛŒØ±ÛŒ ØªÙ…Ø§Ù… ØªÙ…Ø§Ø³â€ŒÙ‡Ø§ÛŒ Ø³ÛŒØ³ØªÙ…ÛŒ Ùˆ ÙØ±Ù…Ø§Ù†â€ŒÙ‡Ø§ÛŒ Ø´Ù„</li>
-                      <li>Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ ØªØ§ÛŒÛŒØ¯ Ø¯Ùˆ Ù…Ø±Ø­Ù„Ù‡â€ŒØ§ÛŒ (Human-in-the-loop)</li>
-                      <li>Ø³Ø§Ø²Ú¯Ø§Ø±ÛŒ Ø¨Ø§ Ø§Ù†ÙˆØ§Ø¹ Ù…Ø¯Ù„â€ŒÙ‡Ø§ÛŒ Ù…Ø­Ù„ÛŒ Ùˆ Ø§Ø¨Ø±ÛŒ</li>
+                      <li>سندباکس محصور کانتینری برای هر بات</li>
+                      <li>رهگیری تمام تماس‌های سیستمی و فرمان‌های شل</li>
+                      <li>کارت‌های تایید دو مرحله‌ای (Human-in-the-loop)</li>
+                      <li>سازگاری با انواع مدل‌های محلی و ابری</li>
                     </ul>
                   </div>
                 </div>
@@ -1163,7 +1163,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <div className="flex items-center gap-2">
                 <Bot className="w-5 h-5 text-cyan-400" />
-                <h3 className="font-bold text-white text-sm">{isFa ? 'Ø³Ø§Ø®Øª Ø¨Ø§Øª Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø¬Ø¯ÛŒØ¯' : 'Create New Bot'}</h3>
+                <h3 className="font-bold text-white text-sm">{isFa ? 'ساخت بات هوشمند جدید' : 'Create New Bot'}</h3>
               </div>
               <button onClick={() => setShowNewBotModal(false)} className="text-slate-400 hover:text-white">
                 <XCircle className="w-5 h-5" />
@@ -1172,7 +1172,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
 
             <form onSubmit={handleCreateBot} className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'Ù†Ø§Ù… Ø¨Ø§Øª:' : 'Bot Name:'}</label>
+                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'نام بات:' : 'Bot Name:'}</label>
                 <input
                   type="text"
                   required
@@ -1184,18 +1184,18 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
               </div>
 
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'Ù†Ù‚Ø´ ÛŒØ§ Ù…Ø£Ù…ÙˆØ±ÛŒØª:' : 'Role:'}</label>
+                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'نقش یا مأموریت:' : 'Role:'}</label>
                 <input
                   type="text"
                   value={newBotRole}
                   onChange={(e) => setNewBotRole(e.target.value)}
-                  placeholder={isFa ? 'ØªØ­Ù„ÛŒÙ„ Ø³ÛŒÚ¯Ù†Ø§Ù„ Ùˆ ÙÛŒÙ„ØªØ±Ù‡Ø§ÛŒ Ø¯ÛŒØ¬ÛŒØªØ§Ù„' : 'DSP Engineer'}
+                  placeholder={isFa ? 'تحلیل سیگنال و فیلترهای دیجیتال' : 'DSP Engineer'}
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-500"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'Ù…Ø¯Ù„ Ù¾ÛŒØ´â€ŒÙØ±Ø¶:' : 'Default Model:'}</label>
+                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'مدل پیش‌فرض:' : 'Default Model:'}</label>
                 <select
                   value={newBotModel}
                   onChange={(e) => setNewBotModel(e.target.value as MausModelId)}
@@ -1210,7 +1210,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
               </div>
 
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'Ø¯Ø³ØªÙˆØ±Ø§Ù„Ø¹Ù…Ù„ Ø³ÛŒØ³ØªÙ…ÛŒ:' : 'System Prompt:'}</label>
+                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'دستورالعمل سیستمی:' : 'System Prompt:'}</label>
                 <textarea
                   rows={3}
                   value={newBotPrompt}
@@ -1226,13 +1226,13 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                   onClick={() => setShowNewBotModal(false)}
                   className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700"
                 >
-                  {isFa ? 'Ø§Ù†ØµØ±Ø§Ù' : 'Cancel'}
+                  {isFa ? 'انصراف' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
                   className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold shadow-md shadow-cyan-900/30"
                 >
-                  {isFa ? 'Ø³Ø§Ø®Øª Ùˆ Ø±Ø§Ù‡â€ŒØ§Ù†Ø¯Ø§Ø²ÛŒ VM' : 'Deploy Bot'}
+                  {isFa ? 'ساخت و راه‌اندازی VM' : 'Deploy Bot'}
                 </button>
               </div>
             </form>
@@ -1247,7 +1247,7 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <div className="flex items-center gap-2">
                 <Hash className="w-5 h-5 text-blue-400" />
-                <h3 className="font-bold text-white text-sm">{isFa ? 'Ø³Ø§Ø®Øª Ø§ØªØ§Ù‚ Ú†Ù†Ø¯Ø±Ø¨Ø§ØªÙ‡' : 'Create Collaborative Room'}</h3>
+                <h3 className="font-bold text-white text-sm">{isFa ? 'ساخت اتاق چندرباته' : 'Create Collaborative Room'}</h3>
               </div>
               <button onClick={() => setShowNewRoomModal(false)} className="text-slate-400 hover:text-white">
                 <XCircle className="w-5 h-5" />
@@ -1256,30 +1256,30 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
 
             <form onSubmit={handleCreateRoom} className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'Ù†Ø§Ù… Ø§ØªØ§Ù‚:' : 'Room Title:'}</label>
+                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'نام اتاق:' : 'Room Title:'}</label>
                 <input
                   type="text"
                   required
                   value={newRoomTitle}
                   onChange={(e) => setNewRoomTitle(e.target.value)}
-                  placeholder="e.g. Ø§ØªØ§Ù‚ Ù¾Ø±ÙˆÚ˜Ù‡ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ"
+                  placeholder="e.g. اتاق پروژه هوش مصنوعی"
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-500"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'ØªÙˆØ¶ÛŒØ­Ø§Øª Ø§ØªØ§Ù‚:' : 'Description:'}</label>
+                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'توضیحات اتاق:' : 'Description:'}</label>
                 <input
                   type="text"
                   value={newRoomDesc}
                   onChange={(e) => setNewRoomDesc(e.target.value)}
-                  placeholder={isFa ? 'Ù‡Ù…Ú©Ø§Ø±ÛŒ ØªÛŒÙ…ÛŒ Ø¨Ø±Ø§ÛŒ ØªÙˆØ³Ø¹Ù‡ Ùˆ Ø¯ÛŒÙ¾Ù„ÙˆÛŒ Ú©Ø¯Ù‡Ø§' : 'Multi-agent room'}
+                  placeholder={isFa ? 'همکاری تیمی برای توسعه و دیپلوی کدها' : 'Multi-agent room'}
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-cyan-500"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'Ø§Ù†ØªØ®Ø§Ø¨ Ø¨Ø§Øªâ€ŒÙ‡Ø§ÛŒ Ø¹Ø¶Ùˆ:' : 'Member Bots:'}</label>
+                <label className="block text-slate-400 font-semibold mb-1">{isFa ? 'انتخاب بات‌های عضو:' : 'Member Bots:'}</label>
                 <div className="space-y-1.5 max-h-36 overflow-y-auto p-2 bg-slate-950 rounded-xl border border-slate-800">
                   {bots.map((b) => {
                     const checked = newRoomSelectedBots.includes(b.id);
@@ -1315,13 +1315,13 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
                   onClick={() => setShowNewRoomModal(false)}
                   className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700"
                 >
-                  {isFa ? 'Ø§Ù†ØµØ±Ø§Ù' : 'Cancel'}
+                  {isFa ? 'انصراف' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
                   className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-md shadow-blue-900/30"
                 >
-                  {isFa ? 'ØªØ´Ú©ÛŒÙ„ Ø§ØªØ§Ù‚ ØªÛŒÙ…ÛŒ' : 'Create Room'}
+                  {isFa ? 'تشکیل اتاق تیمی' : 'Create Room'}
                 </button>
               </div>
             </form>
@@ -1331,4 +1331,3 @@ export const OpenMausBotHub: React.FC<OpenMausBotHubProps> = ({ lang, onNavigate
     </div>
   );
 };
-

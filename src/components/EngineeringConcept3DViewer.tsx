@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -157,35 +157,35 @@ interface ModelSpec {
 const MODEL_SPECS: Record<Concept3DModelType, ModelSpec> = {
   electromagnetic: {
     id: 'electromagnetic',
-    titleFa: 'Ø³ÛŒÙ…â€ŒÙ¾ÛŒÚ† Ø§Ù„Ú©ØªØ±ÙˆÙ…ØºÙ†Ø§Ø·ÛŒØ³ÛŒ Ùˆ Ù†ÛŒØ±ÙˆÛŒ Ù„ÙˆØ±Ù†ØªØ³',
+    titleFa: 'سیم‌پیچ الکترومغناطیسی و نیروی لورنتس',
     titleEn: 'Electromagnetic Solenoid & Lorentz Force',
-    subtitleFa: 'Ø§Ù„Ù‚Ø§ÛŒ Ù…ÛŒØ¯Ø§Ù† Ù…ØºÙ†Ø§Ø·ÛŒØ³ÛŒ Ø¯Ø± Ø³ÛŒÙ…â€ŒÙ¾ÛŒÚ† Ù…Ø³ Ùˆ Ø§Ù†Ø­Ø±Ø§Ù Ø°Ø±Ø§Øª Ø¨Ø§Ø±Ø¯Ø§Ø±',
-    subtitleEn: 'Magnetic flux loops & Lorentz deflection F = q(v Ã— B)',
+    subtitleFa: 'القای میدان مغناطیسی در سیم‌پیچ مس و انحراف ذرات باردار',
+    subtitleEn: 'Magnetic flux loops & Lorentz deflection F = q(v × B)',
     hotspots: [
       {
         id: 'em-coil',
-        labelFa: 'Ø³ÛŒÙ…â€ŒÙ¾ÛŒÚ† Ù…Ø³ (Solenoid)',
+        labelFa: 'سیم‌پیچ مس (Solenoid)',
         labelEn: 'Copper Solenoid Coil',
-        detailFa: 'Ø¹Ø¨ÙˆØ± Ø¬Ø±ÛŒØ§Ù† Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ I Ø§Ø² Ø­Ù„Ù‚Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ø³ Ù…ÛŒØ¯Ø§Ù† Ù…ØºÙ†Ø§Ø·ÛŒØ³ÛŒ ÛŒÚ©Ù†ÙˆØ§Ø®Øª B = Î¼â‚€nI Ø¯Ø± Ù…Ø­ÙˆØ± Ù…Ø±Ú©Ø²ÛŒ ØªÙˆÙ„ÛŒØ¯ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
-        detailEn: 'Current I through N copper windings generates uniform axial flux density B = Î¼â‚€nI inside the bore.',
+        detailFa: 'عبور جریان الکتریکی I از حلقه‌های مس میدان مغناطیسی یکنواخت B = μ₀nI در محور مرکزی تولید می‌کند.',
+        detailEn: 'Current I through N copper windings generates uniform axial flux density B = μ₀nI inside the bore.',
         formula: 'B = \\mu_0 \\frac{N}{L} I',
         worldPos: [0, 1.05, 0],
       },
       {
         id: 'em-lorentz',
-        labelFa: 'Ø¨Ø±Ø¯Ø§Ø± Ù†ÛŒØ±ÙˆÛŒ Ù„ÙˆØ±Ù†ØªØ³',
+        labelFa: 'بردار نیروی لورنتس',
         labelEn: 'Lorentz Force Vector',
-        detailFa: 'Ø°Ø±Ù‡ Ø¨Ø§Ø±Ø¯Ø§Ø± Ù…ØªØ­Ø±Ú© Ø¨Ø§ Ø³Ø±Ø¹Øª v Ø¹Ù…ÙˆØ¯ Ø¨Ø± Ù…ÛŒØ¯Ø§Ù† B Ù†ÛŒØ±ÙˆÛŒ F = q(v Ã— B) Ø±Ø§ ØªØ¬Ø±Ø¨Ù‡ Ú©Ø±Ø¯Ù‡ Ùˆ Ù…Ø³ÛŒØ± Ù…Ø§Ø±Ù¾ÛŒÚ†ÛŒ Ù…ÛŒâ€ŒÚ¯ÛŒØ±Ø¯.',
-        detailEn: 'Moving charge q at velocity v perpendicular to B curves continuously under F = q(v Ã— B).',
+        detailFa: 'ذره باردار متحرک با سرعت v عمود بر میدان B نیروی F = q(v × B) را تجربه کرده و مسیر مارپیچی می‌گیرد.',
+        detailEn: 'Moving charge q at velocity v perpendicular to B curves continuously under F = q(v × B).',
         formula: '\\mathbf{F} = q(\\mathbf{v} \\times \\mathbf{B})',
         worldPos: [1.5, 0.35, 0.6],
       },
       {
         id: 'em-flux',
-        labelFa: 'Ø­Ù„Ù‚Ù‡ Ø´Ø§Ø± Ù…ØºÙ†Ø§Ø·ÛŒØ³ÛŒ',
+        labelFa: 'حلقه شار مغناطیسی',
         labelEn: 'Magnetic Flux Loops',
-        detailFa: 'Ø®Ø·ÙˆØ· Ø¨Ø³ØªÙ‡ Ù…ÛŒØ¯Ø§Ù† Ù…ØºÙ†Ø§Ø·ÛŒØ³ÛŒ Ø§Ø² Ù‚Ø·Ø¨ Ø´Ù…Ø§Ù„ (N) Ø®Ø§Ø±Ø¬ Ùˆ Ø¨Ù‡ Ù‚Ø·Ø¨ Ø¬Ù†ÙˆØ¨ (S) Ø¨Ø§Ø²Ù…ÛŒâ€ŒÚ¯Ø±Ø¯Ù†Ø¯ (âˆ‡Â·B = 0).',
-        detailEn: 'Closed magnetic field loops emerge from North and return to South because monopoles do not exist (âˆ‡Â·B = 0).',
+        detailFa: 'خطوط بسته میدان مغناطیسی از قطب شمال (N) خارج و به قطب جنوب (S) بازمی‌گردند (∇·B = 0).',
+        detailEn: 'Closed magnetic field loops emerge from North and return to South because monopoles do not exist (∇·B = 0).',
         formula: '\\nabla \\cdot \\mathbf{B} = 0, \\quad \\Phi_B = \\iint \\mathbf{B}\\cdot d\\mathbf{A}',
         worldPos: [-1.4, 0.85, 0],
       },
@@ -193,34 +193,34 @@ const MODEL_SPECS: Record<Concept3DModelType, ModelSpec> = {
   },
   mechanical_piston: {
     id: 'mechanical_piston',
-    titleFa: 'ØªÛŒØ± Ø®Ù…Ø´ÛŒ ØªØ­Øª ØªÙ†Ø´ Ùˆ Ù…Ú©Ø§Ù†ÛŒØ²Ù… Ù¾ÛŒØ³ØªÙˆÙ† Ù…ÙˆØªÙˆØ±',
+    titleFa: 'تیر خمشی تحت تنش و مکانیزم پیستون موتور',
     titleEn: 'Stressed Cantilever Beam & Engine Piston Crank',
-    subtitleFa: 'ØªØ±Ú©ÛŒØ¨ Ø³ÛŒÙ†Ù…Ø§ØªÛŒÚ© Ù„Ù†Ú¯-Ù„ØºØ²Ù†Ø¯Ù‡ Ù…ÙˆØªÙˆØ± Ùˆ Ú¯Ø±Ø§Ø¯ÛŒØ§Ù† ØªÙ†Ø´ Ø®Ù…Ø´ÛŒ Ø³Ø§Ø²Ù‡',
-    subtitleEn: 'Crank-slider piston kinematics paired with beam bending stress Ïƒ = My/I',
+    subtitleFa: 'ترکیب سینماتیک لنگ-لغزنده موتور و گرادیان تنش خمشی سازه',
+    subtitleEn: 'Crank-slider piston kinematics paired with beam bending stress σ = My/I',
     hotspots: [
       {
         id: 'me-piston',
-        labelFa: 'Ù¾ÛŒØ³ØªÙˆÙ† Ùˆ Ø±ÛŒÙ†Ú¯â€ŒÙ‡Ø§ÛŒ ØªØ±Ø§Ú©Ù…',
+        labelFa: 'پیستون و رینگ‌های تراکم',
         labelEn: 'Piston Crown & Rings',
-        detailFa: 'ÙØ´Ø§Ø± Ú¯Ø§Ø² Ø¯Ø§Øº Ø¯Ø±ÙˆÙ† Ø³ÛŒÙ„Ù†Ø¯Ø± Ø¨Ù‡ ØªØ§Ø¬ Ù¾ÛŒØ³ØªÙˆÙ† Ù†ÛŒØ±Ùˆ ÙˆØ§Ø±Ø¯ Ú©Ø±Ø¯Ù‡ Ùˆ Ú©Ø§Ø± Ú†Ø±Ø®Ù‡â€ŒØ§ÛŒ âˆ®P dV ØªÙˆÙ„ÛŒØ¯ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
-        detailEn: 'Combustion pressure pushes the piston crown inside the honed sleeve to extract cyclic work âˆ®P dV.',
+        detailFa: 'فشار گاز داغ درون سیلندر به تاج پیستون نیرو وارد کرده و کار چرخه‌ای ∮P dV تولید می‌کند.',
+        detailEn: 'Combustion pressure pushes the piston crown inside the honed sleeve to extract cyclic work ∮P dV.',
         formula: 'W_{\\text{cycle}} = \\oint P\\,dV',
         worldPos: [-1.15, 0.85, 0],
       },
       {
         id: 'me-crank',
-        labelFa: 'Ø´Ø§ØªÙˆÙ† Ùˆ Ù…ÛŒÙ„â€ŒÙ„Ù†Ú¯',
+        labelFa: 'شاتون و میل‌لنگ',
         labelEn: 'Connecting Rod & Crank',
-        detailFa: 'Ø´Ø§ØªÙˆÙ† Ø­Ø±Ú©Øª Ø®Ø·ÛŒ Ø±ÙØªâ€ŒÙˆØ¨Ø±Ú¯Ø´ØªÛŒ Ù¾ÛŒØ³ØªÙˆÙ† Ø±Ø§ Ø¨Ù‡ Ú¯Ø´ØªØ§ÙˆØ± Ø¯ÙˆØ±Ø§Ù†ÛŒ Ï„ Ø±ÙˆÛŒ Ù…Ø­ÙˆØ± Ù…ÛŒÙ„â€ŒÙ„Ù†Ú¯ ØªØ¨Ø¯ÛŒÙ„ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
-        detailEn: 'The connecting rod converts reciprocating piston motion into continuous shaft torque Ï„.',
+        detailFa: 'شاتون حرکت خطی رفت‌وبرگشتی پیستون را به گشتاور دورانی τ روی محور میل‌لنگ تبدیل می‌کند.',
+        detailEn: 'The connecting rod converts reciprocating piston motion into continuous shaft torque τ.',
         formula: '\\tau = r F \\sin(\\theta + \\beta)',
         worldPos: [-1.15, -0.85, 0.25],
       },
       {
         id: 'me-beam',
-        labelFa: 'ØªÛŒØ± ØªØ­Øª ØªÙ†Ø´ Ø®Ù…Ø´ÛŒ',
+        labelFa: 'تیر تحت تنش خمشی',
         labelEn: 'Cantilever Bending Stress',
-        detailFa: 'Ø¯Ø± ØªÚ©ÛŒÙ‡â€ŒÚ¯Ø§Ù‡ Ú¯ÛŒØ±Ø¯Ø§Ø± Ø¨ÛŒØ´ØªØ±ÛŒÙ† Ù„Ù†Ú¯Ø± Ø®Ù…Ø´ÛŒ Ø±Ø® Ù…ÛŒâ€ŒØ¯Ù‡Ø¯Ø› Ø§Ù„ÛŒØ§Ù Ø¨Ø§Ù„Ø§ ØªØ­Øª Ú©Ø´Ø´ (Ù‚Ø±Ù…Ø²) Ùˆ Ù¾Ø§ÛŒÛŒÙ† ØªØ­Øª ÙØ´Ø§Ø±Ù†Ø¯.',
+        detailFa: 'در تکیه‌گاه گیردار بیشترین لنگر خمشی رخ می‌دهد؛ الیاف بالا تحت کشش (قرمز) و پایین تحت فشارند.',
         detailEn: 'Peak bending stress concentrates near the fixed root where top fibers experience tension and bottom fibers compression.',
         formula: '\\sigma_{\\max} = \\frac{M c}{I}, \\quad \\delta_{\\text{tip}} = \\frac{P L^3}{3EI}',
         worldPos: [1.55, 0.35, 0],
@@ -229,34 +229,34 @@ const MODEL_SPECS: Record<Concept3DModelType, ModelSpec> = {
   },
   neural_network: {
     id: 'neural_network',
-    titleFa: 'Ø´Ø¨Ú©Ù‡ Ø¹ØµØ¨ÛŒ Ú†Ù†Ø¯Ù„Ø§ÛŒÙ‡ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ Ùˆ Ø§Ù†ØªØ´Ø§Ø± Ø®Ø·Ø§',
+    titleFa: 'شبکه عصبی چندلایه سه‌بعدی و انتشار خطا',
     titleEn: '3D Multi-Layer Neural Network & Backprop',
-    subtitleFa: 'Ù…Ø¹Ù…Ø§Ø±ÛŒ Û´ Ù„Ø§ÛŒÙ‡ Ø¨Ø§ Ù¾Ø§Ù„Ø³â€ŒÙ‡Ø§ÛŒ Ù¾ÛŒØ´â€ŒØ±Ùˆ (Forward) Ùˆ Ú¯Ø±Ø§Ø¯ÛŒØ§Ù† Ù¾Ø³â€ŒØ§Ù†ØªØ´Ø§Ø±',
+    subtitleFa: 'معماری ۴ لایه با پالس‌های پیش‌رو (Forward) و گرادیان پس‌انتشار',
     subtitleEn: '4-layer spatial topology with forward activations and backprop pulses',
     hotspots: [
       {
         id: 'nn-input',
-        labelFa: 'Ù„Ø§ÛŒÙ‡ ÙˆØ±ÙˆØ¯ÛŒ (Embeddings)',
+        labelFa: 'لایه ورودی (Embeddings)',
         labelEn: 'Input Feature Layer',
-        detailFa: 'Ø¨Ø±Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø¯Ø§Ø¯Ù‡ Ø®Ø§Ù… Ù†Ø±Ù…Ø§Ù„â€ŒØ³Ø§Ø²ÛŒâ€ŒØ´Ø¯Ù‡ ÙˆØ§Ø±Ø¯ Ù„Ø§ÛŒÙ‡ Ù†Ø®Ø³Øª Ø´Ø¯Ù‡ Ùˆ Ø¨Ø§ Ù…Ø§ØªØ±ÛŒØ³ ÙˆØ²Ù† Wâ½Â¹â¾ ØªØ±Ú©ÛŒØ¨ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.',
-        detailEn: 'Normalized feature vectors enter layer 0 and project linearly via learned weight matrix Wâ½Â¹â¾.',
+        detailFa: 'بردارهای داده خام نرمال‌سازی‌شده وارد لایه نخست شده و با ماتریس وزن W⁽¹⁾ ترکیب می‌شوند.',
+        detailEn: 'Normalized feature vectors enter layer 0 and project linearly via learned weight matrix W⁽¹⁾.',
         formula: '\\mathbf{z}^{(1)} = W^{(1)}\\mathbf{x} + \\mathbf{b}^{(1)}',
         worldPos: [-2.1, 0.9, 0],
       },
       {
         id: 'nn-hidden',
-        labelFa: 'Ù„Ø§ÛŒÙ‡â€ŒÙ‡Ø§ÛŒ Ù¾Ù†Ù‡Ø§Ù† Ùˆ ÙˆØ²Ù†â€ŒÙ‡Ø§',
+        labelFa: 'لایه‌های پنهان و وزن‌ها',
         labelEn: 'Hidden Layers & Weights',
-        detailFa: 'Ù‡Ø± Ù†ÙˆØ±ÙˆÙ† Ù¾Ø³ Ø§Ø² Ø¬Ù…Ø¹ ÙˆØ²Ù†â€ŒØ¯Ø§Ø±ØŒ ØªØ§Ø¨Ø¹ ØºÛŒØ±Ø®Ø·ÛŒ ReLU/GELU Ø±Ø§ Ø§Ø¹Ù…Ø§Ù„ Ù…ÛŒâ€ŒÚ©Ù†Ø¯ ØªØ§ Ø§Ù„Ú¯ÙˆÙ‡Ø§ÛŒ Ù¾ÛŒÚ†ÛŒØ¯Ù‡ ØªÙÚ©ÛŒÚ© Ø´ÙˆÙ†Ø¯.',
+        detailFa: 'هر نورون پس از جمع وزن‌دار، تابع غیرخطی ReLU/GELU را اعمال می‌کند تا الگوهای پیچیده تفکیک شوند.',
         detailEn: 'Each hidden neuron applies nonlinear activation ReLU(z) so the network separates non-linear manifolds.',
         formula: '\\mathbf{a}^{(l)} = \\sigma\\left(W^{(l)}\\mathbf{a}^{(l-1)} + \\mathbf{b}^{(l)}\\right)',
         worldPos: [-0.3, 1.15, 0.2],
       },
       {
         id: 'nn-output',
-        labelFa: 'Ù„Ø§ÛŒÙ‡ Ø®Ø±ÙˆØ¬ÛŒ Ùˆ Ù¾Ø³â€ŒØ§Ù†ØªØ´Ø§Ø±',
+        labelFa: 'لایه خروجی و پس‌انتشار',
         labelEn: 'Softmax Output & Gradients',
-        detailFa: 'Ù¾Ø§Ù„Ø³â€ŒÙ‡Ø§ÛŒ Ø·Ù„Ø§ÛŒÛŒ Ø®Ø·Ø§ÛŒ Ø¢Ù†ØªØ±ÙˆÙ¾ÛŒ Ù…ØªÙ‚Ø§Ø·Ø¹ Ø±Ø§ Ø§Ø² Ø®Ø±ÙˆØ¬ÛŒ Ø¨Ù‡ Ø¹Ù‚Ø¨ Ø¨Ø§Ø²Ú¯Ø±Ø¯Ø§Ù†Ø¯Ù‡ Ùˆ ÙˆØ²Ù†â€ŒÙ‡Ø§ Ø±Ø§ Ø§ØµÙ„Ø§Ø­ Ù…ÛŒâ€ŒÚ©Ù†Ù†Ø¯.',
+        detailFa: 'پالس‌های طلایی خطای آنتروپی متقاطع را از خروجی به عقب بازگردانده و وزن‌ها را اصلاح می‌کنند.',
         detailEn: 'Amber backward pulses propagate loss gradients via the chain rule to update every synaptic weight.',
         formula: '\\Delta W^{(l)} = -\\eta \\frac{\\partial \\mathcal{L}}{\\partial W^{(l)}}',
         worldPos: [2.05, 0.7, 0],
@@ -265,34 +265,34 @@ const MODEL_SPECS: Record<Concept3DModelType, ModelSpec> = {
   },
   crystal_lattice: {
     id: 'crystal_lattice',
-    titleFa: 'Ø³Ø§Ø®ØªØ§Ø± Ø´Ø¨Ú©Ù‡ Ø¨Ù„ÙˆØ±ÛŒ Ù…Ú©Ø¹Ø¨ÛŒ (FCC) Ùˆ ØµÙØ­Ù‡ Ø¨Ø±Ø§Ú¯',
+    titleFa: 'ساختار شبکه بلوری مکعبی (FCC) و صفحه براگ',
     titleEn: '3D Crystal Lattice Structure (FCC) & Bragg Plane',
-    subtitleFa: 'Ú†ÛŒØ¯Ù…Ø§Ù† Ø§ØªÙ…â€ŒÙ‡Ø§ÛŒ ÙˆØ¬Ù‡ÛŒ-Ù…Ø±Ú©Ø²ÛŒØŒ Ù¾ÛŒÙˆÙ†Ø¯Ù‡Ø§ÛŒ ÛŒÙˆÙ†ÛŒ/ÙÙ„Ø²ÛŒ Ùˆ ØµÙØ­Ù‡ Ù¾Ø±Ø§Ø´ Ø§Ø´Ø¹Ù‡ Ø§ÛŒÚ©Ø³',
+    subtitleFa: 'چیدمان اتم‌های وجهی-مرکزی، پیوندهای یونی/فلزی و صفحه پراش اشعه ایکس',
     subtitleEn: 'Face-centered atomic packing, bond struts, and X-ray diffraction plane',
     hotspots: [
       {
         id: 'cr-atoms',
-        labelFa: 'Ø§ØªÙ…â€ŒÙ‡Ø§ÛŒ Ú¯ÙˆØ´Ù‡ Ùˆ Ù…Ø±Ú©Ø² ÙˆØ¬Ù‡',
+        labelFa: 'اتم‌های گوشه و مرکز وجه',
         labelEn: 'Corner & Face-Centered Atoms',
-        detailFa: 'Ø¯Ø± Ø´Ø¨Ú©Ù‡ FCC Ù‡Ø± Ø³Ù„ÙˆÙ„ ÙˆØ§Ø­Ø¯ Ù…Ø¹Ø§Ø¯Ù„ Û´ Ø§ØªÙ… Ø¯Ø§Ø±Ø¯ Ùˆ Ø¹Ø¯Ø¯ Ù‡Ù…Ø³Ø§ÛŒÚ¯ÛŒ Û±Û² Ø¨ÛŒØ´ØªØ±ÛŒÙ† ØªØ±Ø§Ú©Ù… Ø§ØªÙ…ÛŒ (Û·Û´Ùª) Ø±Ø§ Ù…ÛŒâ€ŒØ³Ø§Ø²Ø¯.',
+        detailFa: 'در شبکه FCC هر سلول واحد معادل ۴ اتم دارد و عدد همسایگی ۱۲ بیشترین تراکم اتمی (۷۴٪) را می‌سازد.',
         detailEn: 'Each FCC unit cell holds 4 net atoms with coordination number 12 and 74% maximum packing density.',
         formula: 'a\\sqrt{2} = 4R, \\quad \\text{APF} = 0.74',
         worldPos: [0.95, 0.95, 0.95],
       },
       {
         id: 'cr-plane',
-        labelFa: 'ØµÙØ­Ù‡ Ù¾Ø±Ø§Ø´ Ø¨Ø±Ø§Ú¯ (111)',
+        labelFa: 'صفحه پراش براگ (111)',
         labelEn: 'Bragg Diffraction Plane (111)',
-        detailFa: 'ØµÙØ­Ø§Øª ÙØ´Ø±Ø¯Ù‡ Ø§ØªÙ…ÛŒ Ø¨Ø§ ÙØ§ØµÙ„Ù‡ d Ù¾Ø±ØªÙˆ Ø§ÛŒÚ©Ø³ Ø±Ø§ Ø¯Ø± Ø²Ø§ÙˆÛŒÙ‡ ØªØ¯Ø§Ø®Ù„ Ø³Ø§Ø²Ù†Ø¯Ù‡ Î¸ Ø¨Ø§Ø²ØªØ§Ø¨ Ù…ÛŒâ€ŒØ¯Ù‡Ù†Ø¯.',
-        detailEn: 'Close-packed crystal planes spaced by d produce constructive X-ray diffraction peaks at angle Î¸.',
+        detailFa: 'صفحات فشرده اتمی با فاصله d پرتو ایکس را در زاویه تداخل سازنده θ بازتاب می‌دهند.',
+        detailEn: 'Close-packed crystal planes spaced by d produce constructive X-ray diffraction peaks at angle θ.',
         formula: 'n\\lambda = 2d_{hkl}\\sin\\theta',
         worldPos: [0, 0.35, 0],
       },
       {
         id: 'cr-interstitial',
-        labelFa: 'Ø­ÙØ±Ù‡ Ù‡Ø´Øªâ€ŒÙˆØ¬Ù‡ÛŒ Ù…Ø±Ú©Ø²ÛŒ',
+        labelFa: 'حفره هشت‌وجهی مرکزی',
         labelEn: 'Octahedral Interstitial Site',
-        detailFa: 'ÙØ¶Ø§ÛŒ Ø®Ø§Ù„ÛŒ Ù…Ø±Ú©Ø² Ù…Ú©Ø¹Ø¨ Ù…Ø­Ù„ Ø§Ø³ØªÙ‚Ø±Ø§Ø± Ø§ØªÙ…â€ŒÙ‡Ø§ÛŒ Ø¢Ù„ÛŒØ§Ú˜ÛŒ Ú©ÙˆÚ†Ú© Ù…Ø§Ù†Ù†Ø¯ Ú©Ø±Ø¨Ù† Ø¯Ø± ÙÙˆÙ„Ø§Ø¯ Ø²Ù†Ú¯â€ŒÙ†Ø²Ù† Ø¢Ø³ØªÙ†ÛŒØªÛŒ Ø§Ø³Øª.',
+        detailFa: 'فضای خالی مرکز مکعب محل استقرار اتم‌های آلیاژی کوچک مانند کربن در فولاد زنگ‌نزن آستنیتی است.',
         detailEn: 'The central octahedral void hosts small solute atoms like carbon in austenitic steel alloys.',
         formula: 'r_{\\text{void}} = 0.414\\,R_{\\text{host}}',
         worldPos: [0, -0.1, 0.25],
@@ -301,34 +301,34 @@ const MODEL_SPECS: Record<Concept3DModelType, ModelSpec> = {
   },
   nuclear_reactor: {
     id: 'nuclear_reactor',
-    titleFa: 'Ø±Ø§Ú©ØªÙˆØ± Ø¢Ø¨ ØªØ­Øª ÙØ´Ø§Ø± (PWR) Ùˆ Ø²Ù†Ø¬ÛŒØ±Ù‡ Ø´Ú©Ø§ÙØª',
+    titleFa: 'راکتور آب تحت فشار (PWR) و زنجیره شکافت',
     titleEn: 'Pressurized Water Reactor (PWR) Core & Fission Chain',
-    subtitleFa: 'Ù…Ø®Ø²Ù† ØªØ­Øª ÙØ´Ø§Ø±ØŒ Ù…ÛŒÙ„Ù‡â€ŒÙ‡Ø§ÛŒ Ø³ÙˆØ®Øª Ø§ÙˆØ±Ø§Ù†ÛŒÙˆÙ…ØŒ Ù…ÛŒÙ„Ù‡â€ŒÙ‡Ø§ÛŒ Ú©Ù†ØªØ±Ù„ Ø¨ÙˆØ± Ùˆ ØªØ§Ø¨Ø´ Ú†Ø±Ù†Ú©ÙˆÙ',
-    subtitleEn: 'Pressure vessel, UOâ‚‚ fuel assembly, boron control rods & Cherenkov core glow',
+    subtitleFa: 'مخزن تحت فشار، میله‌های سوخت اورانیوم، میله‌های کنترل بور و تابش چرنکوف',
+    subtitleEn: 'Pressure vessel, UO₂ fuel assembly, boron control rods & Cherenkov core glow',
     hotspots: [
       {
         id: 'nuc-core',
-        labelFa: 'Ù‚Ù„Ø¨ Ø±Ø§Ú©ØªÙˆØ± Ùˆ Ù…Ø¬ØªÙ…Ø¹ Ø³ÙˆØ®Øª UOâ‚‚',
-        labelEn: 'UOâ‚‚ Fuel Bundle & Cherenkov Core',
-        detailFa: 'Ø´Ú©Ø§ÙØª Ù‡Ø³ØªÙ‡â€ŒÙ‡Ø§ÛŒ Ø§ÙˆØ±Ø§Ù†ÛŒÙˆÙ…-Û²Û³Ûµ ØªÙˆØ³Ø· Ù†ÙˆØªØ±ÙˆÙ†â€ŒÙ‡Ø§ÛŒ Ø­Ø±Ø§Ø±ØªÛŒ Ø§Ù†Ø±Ú˜ÛŒ Ø­Ø¯ÙˆØ¯ Û²Û°Û° Ù…Ú¯Ø§Ø§Ù„Ú©ØªØ±ÙˆÙ†â€ŒÙˆÙ„Øª Ø¨Ù‡ Ø§Ø²Ø§ÛŒ Ù‡Ø± Ø´Ú©Ø§ÙØª Ø¢Ø²Ø§Ø¯ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+        labelFa: 'قلب راکتور و مجتمع سوخت UO₂',
+        labelEn: 'UO₂ Fuel Bundle & Cherenkov Core',
+        detailFa: 'شکافت هسته‌های اورانیوم-۲۳۵ توسط نوترون‌های حرارتی انرژی حدود ۲۰۰ مگاالکترون‌ولت به ازای هر شکافت آزاد می‌کند.',
         detailEn: 'Thermal neutron fission of U-235 releases ~200 MeV per event while moderating water glows with Cherenkov radiation.',
         formula: 'k_{\\text{eff}} = \\frac{\\nu \\Sigma_f}{\\Sigma_a + D B_g^2} = 1',
         worldPos: [0, -0.25, 0.85],
       },
       {
         id: 'nuc-control',
-        labelFa: 'Ù…ÛŒÙ„Ù‡â€ŒÙ‡Ø§ÛŒ Ú©Ù†ØªØ±Ù„ Ø¬Ø§Ø°Ø¨ Ù†ÙˆØªØ±ÙˆÙ† (Ø¨ÙˆØ±/Ú©Ø§Ø¯Ù…ÛŒÙ…)',
+        labelFa: 'میله‌های کنترل جاذب نوترون (بور/کادمیم)',
         labelEn: 'Boron-Carbide Control Rods',
-        detailFa: 'Ø­Ø±Ú©Øª Ø¹Ù…ÙˆØ¯ÛŒ Ù…ÛŒÙ„Ù‡â€ŒÙ‡Ø§ÛŒ Ø¬Ø§Ø°Ø¨ Ù†ÙˆØªØ±ÙˆÙ† Ø±Ø§Ú©ØªÛŒÙˆÛŒØªÙ‡ Ï Ø±Ø§ ØªÙ†Ø¸ÛŒÙ… Ú©Ø±Ø¯Ù‡ Ùˆ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ø¨Ø­Ø±Ø§Ù†ÛŒ Ø±Ø§Ú©ØªÙˆØ± Ø±Ø§ ØªØ¶Ù…ÛŒÙ† Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
-        detailEn: 'Vertical insertion of neutron-absorbing rods regulates reactivity Ï and ensures safe criticality control.',
+        detailFa: 'حرکت عمودی میله‌های جاذب نوترون راکتیویته ρ را تنظیم کرده و پایداری بحرانی راکتور را تضمین می‌کند.',
+        detailEn: 'Vertical insertion of neutron-absorbing rods regulates reactivity ρ and ensures safe criticality control.',
         formula: '\\rho = \\frac{k_{\\text{eff}} - 1}{k_{\\text{eff}}}, \\quad \\frac{dn}{dt} = \\frac{\\rho - \\beta}{\\Lambda}n + \\sum \\lambda_i C_i',
         worldPos: [0, 1.35, 0],
       },
       {
         id: 'nuc-coolant',
-        labelFa: 'Ù…Ø¯Ø§Ø± Ø®Ù†Ú©â€ŒÚ©Ù†Ù†Ø¯Ù‡ Ø§ÙˆÙ„ÛŒÙ‡ ØªØ­Øª ÙØ´Ø§Ø±',
+        labelFa: 'مدار خنک‌کننده اولیه تحت فشار',
         labelEn: 'Primary Pressurized Coolant Loop',
-        detailFa: 'Ø¢Ø¨ ØªØ­Øª ÙØ´Ø§Ø± Û±ÛµÛµ Ø§ØªÙ…Ø³ÙØ± Ø­Ø±Ø§Ø±Øª Ù‚Ù„Ø¨ Ø±Ø§ Ø¨Ø¯ÙˆÙ† Ø¬ÙˆØ´Ø´ Ø¨Ù‡ Ù…ÙˆÙ„Ø¯ Ø¨Ø®Ø§Ø± Ù…Ù†ØªÙ‚Ù„ Ú©Ø±Ø¯Ù‡ Ùˆ Ø¨Ù‡ ØªÙˆØ±Ø¨ÛŒÙ† Ù†ÛŒØ±ÙˆÚ¯Ø§Ù‡ Ù…ÛŒâ€ŒØ±Ø³Ø§Ù†Ø¯.',
+        detailFa: 'آب تحت فشار ۱۵۵ اتمسفر حرارت قلب را بدون جوشش به مولد بخار منتقل کرده و به توربین نیروگاه می‌رساند.',
         detailEn: 'Pressurized water at 15.5 MPa carries core thermal power to the steam generator without bulk boiling.',
         formula: '\\dot{Q}_{\\text{th}} = \\dot{m}\\, c_p (T_{\\text{hot}} - T_{\\text{cold}})',
         worldPos: [1.55, 0.2, 0],
@@ -337,34 +337,34 @@ const MODEL_SPECS: Record<Concept3DModelType, ModelSpec> = {
   },
   geopolitical_globe: {
     id: 'geopolitical_globe',
-    titleFa: 'Ú©Ø±Ù‡ Ú˜Ø¦ÙˆÙ¾Ù„ÛŒØªÛŒÚ©ØŒ Ù…ÙˆØ§Ø²Ù†Ù‡ Ù‚Ø¯Ø±Øª Ùˆ Ø§Ø¦ØªÙ„Ø§Ùâ€ŒÙ‡Ø§ÛŒ Ø¨ÛŒÙ†â€ŒØ§Ù„Ù…Ù„Ù„ÛŒ',
+    titleFa: 'کره ژئوپلیتیک، موازنه قدرت و ائتلاف‌های بین‌المللی',
     titleEn: 'Geopolitical Globe, Balance of Power & Diplomacy Network',
-    subtitleFa: 'Ù‚Ø·Ø¨â€ŒÙ‡Ø§ÛŒ Ù‚Ø¯Ø±ØªØŒ Ú©Ø±ÛŒØ¯ÙˆØ±Ù‡Ø§ÛŒ Ø¯ÛŒÙ¾Ù„Ù…Ø§ØªÛŒÚ© Ùˆ ØªØ¹Ø§Ø¯Ù„ Ø±Ø§Ù‡Ø¨Ø±Ø¯ÛŒ Ø¯Ø± Ø±ÙˆØ§Ø¨Ø· Ø¨ÛŒÙ†â€ŒØ§Ù„Ù…Ù„Ù„ Ùˆ Ø§Ù‚ØªØµØ§Ø¯ Ø³ÛŒØ§Ø³ÛŒ',
+    subtitleFa: 'قطب‌های قدرت، کریدورهای دیپلماتیک و تعادل راهبردی در روابط بین‌الملل و اقتصاد سیاسی',
     subtitleEn: 'Power poles, diplomatic corridors, trade arcs & strategic equilibrium in IR',
     hotspots: [
       {
         id: 'geo-poles',
-        labelFa: 'Ù‚Ø·Ø¨â€ŒÙ‡Ø§ÛŒ Ù‚Ø¯Ø±Øª Ùˆ Ø­Ø§Ú©Ù…ÛŒØª Ù…Ù„ÛŒ',
+        labelFa: 'قطب‌های قدرت و حاکمیت ملی',
         labelEn: 'Sovereign Power Poles',
-        detailFa: 'Ø¯Ø± Ù†Ø¸Ø§Ù… Ø¨ÛŒÙ†â€ŒØ§Ù„Ù…Ù„Ù„ Ú†Ù†Ø¯Ù‚Ø·Ø¨ÛŒØŒ ØªÙˆØ²ÛŒØ¹ ØªÙˆØ§Ù† Ø§Ù‚ØªØµØ§Ø¯ÛŒØŒ Ù†Ø¸Ø§Ù…ÛŒ Ùˆ Ù†Ø±Ù… Ù…ÛŒØ§Ù† Ø¨Ø§Ø²ÛŒÚ¯Ø±Ø§Ù† Ø§ØµÙ„ÛŒ Ø³Ø§Ø®ØªØ§Ø± Ù…ÙˆØ§Ø²Ù†Ù‡ Ù‚Ø¯Ø±Øª Ø±Ø§ ØªØ¹ÛŒÛŒÙ† Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+        detailFa: 'در نظام بین‌الملل چندقطبی، توزیع توان اقتصادی، نظامی و نرم میان بازیگران اصلی ساختار موازنه قدرت را تعیین می‌کند.',
         detailEn: 'In a multipolar international system, the distribution of material and soft capabilities shapes strategic stability.',
         formula: 'P_i = \\alpha \\cdot \\text{GDP}_i + \\beta \\cdot \\text{Cap}_i + \\gamma \\cdot \\text{SoftPower}_i',
         worldPos: [0.95, 0.82, 0.72],
       },
       {
         id: 'geo-arcs',
-        labelFa: 'Ú©Ø±ÛŒØ¯ÙˆØ±Ù‡Ø§ÛŒ Ø¯ÛŒÙ¾Ù„Ù…Ø§Ø³ÛŒ Ùˆ ØªØ¬Ø§Ø±Øª',
+        labelFa: 'کریدورهای دیپلماسی و تجارت',
         labelEn: 'Treaty & Trade Corridors',
-        detailFa: 'ÙˆØ§Ø¨Ø³ØªÚ¯ÛŒ Ù…ØªÙ‚Ø§Ø¨Ù„ Ø§Ù‚ØªØµØ§Ø¯ÛŒ Ùˆ Ù…Ø¹Ø§Ù‡Ø¯Ø§Øª Ú†Ù†Ø¯Ø¬Ø§Ù†Ø¨Ù‡ Ù‡Ø²ÛŒÙ†Ù‡ ØªØ¹Ø§Ø±Ø¶ Ø±Ø§ Ø§ÙØ²Ø§ÛŒØ´ Ø¯Ø§Ø¯Ù‡ Ùˆ Ù‡Ù…Ú©Ø§Ø±ÛŒ Ù†Ù‡Ø§Ø¯ÛŒ Ø±Ø§ ØªÙ‚ÙˆÛŒØª Ù…ÛŒâ€ŒÚ©Ù†Ù†Ø¯.',
+        detailFa: 'وابستگی متقابل اقتصادی و معاهدات چندجانبه هزینه تعارض را افزایش داده و همکاری نهادی را تقویت می‌کنند.',
         detailEn: 'Complex interdependence and multilateral treaties raise conflict costs and foster institutional cooperation.',
         formula: 'U_i(a_i^*, a_{-i}^*) \\ge U_i(a_i, a_{-i}^*) \\quad \\forall i',
         worldPos: [-1.15, 0.45, 0.65],
       },
       {
         id: 'geo-rings',
-        labelFa: 'Ø±Ú˜ÛŒÙ…â€ŒÙ‡Ø§ÛŒ Ø­Ù‚ÙˆÙ‚ÛŒ Ùˆ Ù†Ù‡Ø§Ø¯Ù‡Ø§ÛŒ Ø¨ÛŒÙ†â€ŒØ§Ù„Ù…Ù„Ù„ÛŒ',
+        labelFa: 'رژیم‌های حقوقی و نهادهای بین‌المللی',
         labelEn: 'International Law & Regimes',
-        detailFa: 'Ù…Ù†Ø´ÙˆØ± Ø³Ø§Ø²Ù…Ø§Ù† Ù…Ù„Ù„ØŒ Ù…Ø¹Ø§Ù‡Ø¯Ø§Øª Ø­Ù‚ÙˆÙ‚ÛŒ Ùˆ Ù‡Ù†Ø¬Ø§Ø±Ù‡Ø§ÛŒ Ø¨ÛŒÙ†â€ŒØ§Ù„Ù…Ù„Ù„ÛŒ Ú†Ø§Ø±Ú†ÙˆØ¨ Ø­Ù„â€ŒÙˆÙØµÙ„ Ù…Ø³Ø§Ù„Ù…Øªâ€ŒØ¢Ù…ÛŒØ² Ø§Ø®ØªÙ„Ø§ÙØ§Øª Ø¯ÙˆÙ„Øªâ€ŒÙ‡Ø§ Ù‡Ø³ØªÙ†Ø¯.',
+        detailFa: 'منشور سازمان ملل، معاهدات حقوقی و هنجارهای بین‌المللی چارچوب حل‌وفصل مسالمت‌آمیز اختلافات دولت‌ها هستند.',
         detailEn: 'The UN Charter, international treaties, and legal norms frame peaceful dispute resolution among states.',
         formula: '\\text{Legitimacy} = f(\\text{Rule of Law},\\, \\text{Representation},\\, \\text{Accountability})',
         worldPos: [0, -1.2, 0.85],
@@ -373,34 +373,34 @@ const MODEL_SPECS: Record<Concept3DModelType, ModelSpec> = {
   },
   wave_surface: {
     id: 'wave_surface',
-    titleFa: 'Ø³Ø·Ø­ Ù…ÙˆØ¬ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒØŒ Ú¯Ø±Ø§Ø¯ÛŒØ§Ù† Ùˆ ØªØ¨Ø¯ÛŒÙ„ ÙÙˆØ±ÛŒÙ‡',
+    titleFa: 'سطح موج سه‌بعدی، گرادیان و تبدیل فوریه',
     titleEn: '3D Wave Surface, Gradients & Fourier Field',
-    subtitleFa: 'Ù†Ù…Ø§ÛŒØ´ ØªØ¹Ø§Ù…Ù„ÛŒ ØªÙˆØ§Ø¨Ø¹ Ú†Ù†Ø¯Ù…ØªØºÛŒØ±Ù‡ z = f(x, y, t)ØŒ Ø§Ù…ÙˆØ§Ø¬ Ø§ÛŒØ³ØªØ§Ø¯Ù‡ Ùˆ Ù‚Ù„Ù‡â€ŒÙ‡Ø§ÛŒ Ø§Ú©Ø³ØªØ±Ù…Ù…',
+    subtitleFa: 'نمایش تعاملی توابع چندمتغیره z = f(x, y, t)، امواج ایستاده و قله‌های اکسترمم',
     subtitleEn: 'Interactive multivariable surface z = f(x, y, t), standing waves & extrema',
     hotspots: [
       {
         id: 'wv-crest',
-        labelFa: 'Ù‚Ù„Ù‡ Ù…ÙˆØ¬ Ùˆ Ù…Ø§Ú©Ø²ÛŒÙ…Ù… Ù…ÙˆØ¶Ø¹ÛŒ (âˆ‡f = 0)',
-        labelEn: 'Wave Crest & Local Extremum (âˆ‡f = 0)',
-        detailFa: 'Ø¯Ø± Ù†Ù‚Ø§Ø· Ø§Ú©Ø³ØªØ±Ù…Ù… Ø³Ø·Ø­ØŒ Ø¨Ø±Ø¯Ø§Ø± Ú¯Ø±Ø§Ø¯ÛŒØ§Ù† ØµÙØ± Ø§Ø³Øª Ùˆ Ø¹Ù„Ø§Ù…Øª Ø¯ØªØ±Ù…ÛŒÙ†Ø§Ù† Ù…Ø§ØªØ±ÛŒØ³ Ù‡Ø³ÛŒÙ† Ù†ÙˆØ¹ Ù…Ø§Ú©Ø²ÛŒÙ…Ù… ÛŒØ§ Ù†Ù‚Ø·Ù‡ Ø²ÛŒÙ†ÛŒ Ø±Ø§ Ù…Ø´Ø®Øµ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
-        detailEn: 'At local extrema the gradient vanishes (âˆ‡f = 0) and the Hessian determinant classifies peaks vs. saddle points.',
+        labelFa: 'قله موج و ماکزیمم موضعی (∇f = 0)',
+        labelEn: 'Wave Crest & Local Extremum (∇f = 0)',
+        detailFa: 'در نقاط اکسترمم سطح، بردار گرادیان صفر است و علامت دترمینان ماتریس هسین نوع ماکزیمم یا نقطه زینی را مشخص می‌کند.',
+        detailEn: 'At local extrema the gradient vanishes (∇f = 0) and the Hessian determinant classifies peaks vs. saddle points.',
         formula: '\nabla f(x,y) = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right) = \mathbf{0}',
         worldPos: [0, 1.15, 0],
       },
       {
         id: 'wv-prop',
-        labelFa: 'Ø¬Ø¨Ù‡Ù‡ Ù…ÙˆØ¬ Ùˆ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ø¬Ø²Ø¦ÛŒ',
+        labelFa: 'جبهه موج و معادله دیفرانسیل جزئی',
         labelEn: 'Wavefront & PDE Propagation',
-        detailFa: 'Ø§Ù†ØªØ´Ø§Ø± Ù†ÙˆØ³Ø§Ù† Ø¯Ø± ÙØ¶Ø§ Ùˆ Ø²Ù…Ø§Ù† Ø§Ø² Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù…ÙˆØ¬ Ù¾ÛŒØ±ÙˆÛŒ Ù…ÛŒâ€ŒÚ©Ù†Ø¯ Ú©Ù‡ Ø´ØªØ§Ø¨ Ø¹Ù…ÙˆØ¯ÛŒ Ø±Ø§ Ø¨Ø§ Ù„Ø§Ù¾Ù„Ø§Ø³ÛŒÙ† Ù…Ú©Ø§Ù†ÛŒ Ù¾ÛŒÙˆÙ†Ø¯ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯.',
+        detailFa: 'انتشار نوسان در فضا و زمان از معادله موج پیروی می‌کند که شتاب عمودی را با لاپلاسین مکانی پیوند می‌دهد.',
         detailEn: 'Spatiotemporal oscillation obeys the wave PDE linking vertical acceleration to the spatial Laplacian.',
         formula: '\frac{\partial^2 u}{\partial t^2} = c^2 \nabla^2 u',
         worldPos: [1.35, 0.35, 0.65],
       },
       {
         id: 'wv-grad',
-        labelFa: 'Ø´ÛŒØ¨ Ø¨ÛŒØ´ÛŒÙ†Ù‡ Ùˆ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø³Ø·Ø­ÛŒ',
+        labelFa: 'شیب بیشینه و انتگرال سطحی',
         labelEn: 'Steepest Ascent & Surface Integral',
-        detailFa: 'Ø­Ø¬Ù… Ø²ÛŒØ± Ø³Ø·Ø­ Ø¨Ø§ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø¯ÙˆÚ¯Ø§Ù†Ù‡ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯ Ùˆ Ø¨Ø±Ø¯Ø§Ø± Ù†Ø±Ù…Ø§Ù„ Ø¬Ù‡Øª Ø´Ø§Ø± Ø¹Ø¨ÙˆØ±ÛŒ Ø§Ø² Ø³Ø·Ø­ Ø±Ø§ ØªØ¹ÛŒÛŒÙ† Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+        detailFa: 'حجم زیر سطح با انتگرال دوگانه محاسبه می‌شود و بردار نرمال جهت شار عبوری از سطح را تعیین می‌کند.',
         detailEn: 'Volume beneath the manifold integrates via double integrals while normal vectors define outward flux.',
         formula: 'V = \iint_D f(x,y)\,dA, \quad \Phi = \iint_\Sigma \mathbf{F}\cdot d\mathbf{S}',
         worldPos: [-1.35, 0.25, -0.55],
@@ -409,34 +409,34 @@ const MODEL_SPECS: Record<Concept3DModelType, ModelSpec> = {
   },
   dna_helix: {
     id: 'dna_helix',
-    titleFa: 'Ù…Ø§Ø±Ù¾ÛŒÚ† Ø¯ÙˆÚ¯Ø§Ù†Ù‡ DNA Ùˆ Ø³Ø§Ø®ØªØ§Ø± Ù…ÙˆÙ„Ú©ÙˆÙ„ÛŒ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ',
+    titleFa: 'مارپیچ دوگانه DNA و ساختار مولکولی سه‌بعدی',
     titleEn: '3D Double-Helix DNA & Molecular Structure',
-    subtitleFa: 'Ø±Ø´ØªÙ‡â€ŒÙ‡Ø§ÛŒ Ù‚Ù†Ø¯-ÙØ³ÙØ§Øª Ù†Ø§Ù‡Ù…Ø³ÙˆØŒ Ø¬ÙØªâ€ŒØ¨Ø§Ø²Ù‡Ø§ÛŒ Ù…Ú©Ù…Ù„ (A-T / G-C) Ùˆ Ù¾ÛŒÙˆÙ†Ø¯Ù‡Ø§ÛŒ Ù‡ÛŒØ¯Ø±ÙˆÚ˜Ù†ÛŒ',
+    subtitleFa: 'رشته‌های قند-فسفات ناهمسو، جفت‌بازهای مکمل (A-T / G-C) و پیوندهای هیدروژنی',
     subtitleEn: 'Antiparallel sugar-phosphate backbones, complementary base pairs & hydrogen bonds',
     hotspots: [
       {
         id: 'dna-backbone',
-        labelFa: 'Ø³ØªÙˆÙ† ÙÙ‚Ø±Ø§Øª Ù‚Ù†Ø¯-ÙØ³ÙØ§Øª (5â€² â†’ 3â€²)',
-        labelEn: 'Sugar-Phosphate Backbone (5â€² â†’ 3â€²)',
-        detailFa: 'Ø¯Ùˆ Ø±Ø´ØªÙ‡ Ù…Ø§Ø±Ù¾ÛŒÚ† Ø¯Ø± Ø¬Ù‡Øªâ€ŒÙ‡Ø§ÛŒ Ù…Ø®Ø§Ù„Ù (Antiparallel) Ø¨Ø§ Ù¾ÛŒÙˆÙ†Ø¯Ù‡Ø§ÛŒ ÙØ³ÙÙˆØ¯ÛŒâ€ŒØ§Ø³ØªØ± Ø§Ø³ØªØ­Ú©Ø§Ù… Ø³Ø§Ø®ØªØ§Ø± Ú˜Ù†ØªÛŒÚ©ÛŒ Ø±Ø§ Ø­ÙØ¸ Ù…ÛŒâ€ŒÚ©Ù†Ù†Ø¯.',
+        labelFa: 'ستون فقرات قند-فسفات (5′ → 3′)',
+        labelEn: 'Sugar-Phosphate Backbone (5′ → 3′)',
+        detailFa: 'دو رشته مارپیچ در جهت‌های مخالف (Antiparallel) با پیوندهای فسفودی‌استر استحکام ساختار ژنتیکی را حفظ می‌کنند.',
         detailEn: 'Two antiparallel helical strands linked by phosphodiester bonds provide structural stability.',
         formula: '\text{Pitch} = 3.4\,\text{nm} \approx 10.5\,\text{bp/turn}',
         worldPos: [0.95, 0.95, 0.25],
       },
       {
         id: 'dna-pairs',
-        labelFa: 'Ø¬ÙØªâ€ŒØ¨Ø§Ø²Ù‡Ø§ÛŒ Ù…Ú©Ù…Ù„ (A=T Ùˆ Gâ‰¡C)',
-        labelEn: 'Complementary Base Pairs (A=T, Gâ‰¡C)',
-        detailFa: 'Ø¢Ø¯Ù†ÛŒÙ† Ø¨Ø§ ØªÛŒÙ…ÛŒÙ† Ø¯Ùˆ Ù¾ÛŒÙˆÙ†Ø¯ Ù‡ÛŒØ¯Ø±ÙˆÚ˜Ù†ÛŒ Ùˆ Ú¯ÙˆØ§Ù†ÛŒÙ† Ø¨Ø§ Ø³ÛŒØªÙˆØ²ÛŒÙ† Ø³Ù‡ Ù¾ÛŒÙˆÙ†Ø¯ Ù‡ÛŒØ¯Ø±ÙˆÚ˜Ù†ÛŒ ØªØ´Ú©ÛŒÙ„ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯ Ú©Ù‡ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ø­Ø±Ø§Ø±ØªÛŒ Ø±Ø§ ØªØ¹ÛŒÛŒÙ† Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+        labelFa: 'جفت‌بازهای مکمل (A=T و G≡C)',
+        labelEn: 'Complementary Base Pairs (A=T, G≡C)',
+        detailFa: 'آدنین با تیمین دو پیوند هیدروژنی و گوانین با سیتوزین سه پیوند هیدروژنی تشکیل می‌دهد که پایداری حرارتی را تعیین می‌کند.',
         detailEn: 'Adenine pairs with Thymine via 2 H-bonds and Guanine with Cytosine via 3 H-bonds, setting melting temperature.',
         formula: 'T_m \approx 64.9 + 41\frac{yG + zC - 16.4}{N}',
         worldPos: [0, 0.15, 0.75],
       },
       {
         id: 'dna-groove',
-        labelFa: 'Ø´ÛŒØ§Ø± Ø¨Ø²Ø±Ú¯ Ùˆ Ø¬Ø§ÛŒÚ¯Ø§Ù‡ Ø§ØªØµØ§Ù„ Ø¢Ù†Ø²ÛŒÙ…',
+        labelFa: 'شیار بزرگ و جایگاه اتصال آنزیم',
         labelEn: 'Major Groove & Protein Binding Site',
-        detailFa: 'Ø´ÛŒØ§Ø± Ø¨Ø²Ø±Ú¯ Ø¯Ø³ØªØ±Ø³ÛŒ Ù¾Ø±ÙˆØªØ¦ÛŒÙ†â€ŒÙ‡Ø§ÛŒ ØªÙ†Ø¸ÛŒÙ…ÛŒ Ùˆ Ø¯Ø§Ø±ÙˆÙ‡Ø§ÛŒ Ù‡Ø¯ÙÙ…Ù†Ø¯ Ø±Ø§ Ø¨Ø±Ø§ÛŒ Ø®ÙˆØ§Ù†Ø´ ØªÙˆØ§Ù„ÛŒ Ø¨Ø¯ÙˆÙ† Ø¨Ø§Ø² Ú©Ø±Ø¯Ù† Ú©Ø§Ù…Ù„ Ù…Ø§Ø±Ù¾ÛŒÚ† ÙØ±Ø§Ù‡Ù… Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+        detailFa: 'شیار بزرگ دسترسی پروتئین‌های تنظیمی و داروهای هدفمند را برای خوانش توالی بدون باز کردن کامل مارپیچ فراهم می‌کند.',
         detailEn: 'The major groove exposes chemical signatures allowing transcription factors and targeted ligands to bind.',
         formula: '\Delta G = \Delta H - T\Delta S = -RT\ln K_{\text{eq}}',
         worldPos: [-0.95, -0.75, 0.35],
@@ -1659,7 +1659,7 @@ export const EngineeringConcept3DViewer: React.FC<EngineeringConcept3DViewerProp
           </p>
           <div className="rounded-xl bg-white/80 dark:bg-slate-950/60 border border-sky-200/60 dark:border-slate-800 px-3.5 py-2.5 text-xs text-slate-700 dark:text-slate-300">
             <strong className="text-sky-700 dark:text-sky-400 me-1">
-              {lang === 'fa' ? 'ðŸŽ¯ Ù…Ø«Ø§Ù„ Ø¹Ù…Ù„ÛŒ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ:' : 'ðŸŽ¯ Interactive 3D Example:'}
+              {lang === 'fa' ? '🎯 مثال عملی سه‌بعدی:' : '🎯 Interactive 3D Example:'}
             </strong>
             {lang === 'fa' ? courseExample.scenarioFa : courseExample.scenarioEn}
           </div>
@@ -1682,14 +1682,14 @@ export const EngineeringConcept3DViewer: React.FC<EngineeringConcept3DViewerProp
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                {ms.id === 'electromagnetic' && (lang === 'fa' ? 'Ø§Ù„Ú©ØªØ±ÙˆÙ…ØºÙ†Ø§Ø·ÛŒØ³ Ùˆ Ù„ÙˆØ±Ù†ØªØ³' : 'EM Coil & Lorentz')}
-                {ms.id === 'mechanical_piston' && (lang === 'fa' ? 'ØªÛŒØ± ØªÙ†Ø´ + Ù¾ÛŒØ³ØªÙˆÙ† Ù…ÙˆØªÙˆØ±' : 'Beam Stress & Piston')}
-                {ms.id === 'neural_network' && (lang === 'fa' ? 'Ø´Ø¨Ú©Ù‡ Ø¹ØµØ¨ÛŒ Ú†Ù†Ø¯Ù„Ø§ÛŒÙ‡' : '3D Neural Network')}
-                {ms.id === 'crystal_lattice' && (lang === 'fa' ? 'Ø´Ø¨Ú©Ù‡ Ø¨Ù„ÙˆØ±ÛŒ Ú©Ø±ÛŒØ³ØªØ§Ù„' : 'Crystal Lattice')}
-                {ms.id === 'nuclear_reactor' && (lang === 'fa' ? 'Ø±Ø§Ú©ØªÙˆØ± Ù‡Ø³ØªÙ‡â€ŒØ§ÛŒ PWR' : 'PWR Nuclear Reactor')}
-                {ms.id === 'geopolitical_globe' && (lang === 'fa' ? 'Ú©Ø±Ù‡ Ú˜Ø¦ÙˆÙ¾Ù„ÛŒØªÛŒÚ© Ùˆ Ø¯ÛŒÙ¾Ù„Ù…Ø§Ø³ÛŒ' : 'Geopolitical Globe')}
-                {ms.id === 'wave_surface' && (lang === 'fa' ? 'Ø³Ø·Ø­ Ù…ÙˆØ¬ Ùˆ Ø±ÛŒØ§Ø¶ÛŒ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ' : '3D Wave Surface')}
-                {ms.id === 'dna_helix' && (lang === 'fa' ? 'Ù…Ø§Ø±Ù¾ÛŒÚ† DNA Ùˆ Ù…ÙˆÙ„Ú©ÙˆÙ„' : '3D DNA Double Helix')}
+                {ms.id === 'electromagnetic' && (lang === 'fa' ? 'الکترومغناطیس و لورنتس' : 'EM Coil & Lorentz')}
+                {ms.id === 'mechanical_piston' && (lang === 'fa' ? 'تیر تنش + پیستون موتور' : 'Beam Stress & Piston')}
+                {ms.id === 'neural_network' && (lang === 'fa' ? 'شبکه عصبی چندلایه' : '3D Neural Network')}
+                {ms.id === 'crystal_lattice' && (lang === 'fa' ? 'شبکه بلوری کریستال' : 'Crystal Lattice')}
+                {ms.id === 'nuclear_reactor' && (lang === 'fa' ? 'راکتور هسته‌ای PWR' : 'PWR Nuclear Reactor')}
+                {ms.id === 'geopolitical_globe' && (lang === 'fa' ? 'کره ژئوپلیتیک و دیپلماسی' : 'Geopolitical Globe')}
+                {ms.id === 'wave_surface' && (lang === 'fa' ? 'سطح موج و ریاضی سه‌بعدی' : '3D Wave Surface')}
+                {ms.id === 'dna_helix' && (lang === 'fa' ? 'مارپیچ DNA و مولکول' : '3D DNA Double Helix')}
               </button>
             );
           })}
@@ -1726,7 +1726,7 @@ export const EngineeringConcept3DViewer: React.FC<EngineeringConcept3DViewerProp
         <button
           type="button"
           onClick={() => setIsFullscreen((fs) => !fs)}
-          title={isFullscreen ? (lang === 'fa' ? 'Ø®Ø±ÙˆØ¬ Ø§Ø² ØªÙ…Ø§Ù…â€ŒØµÙØ­Ù‡ (Esc)' : 'Exit Fullscreen (Esc)') : (lang === 'fa' ? 'Ù†Ù…Ø§ÛŒØ´ ØªÙ…Ø§Ù…â€ŒØµÙØ­Ù‡ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ' : 'Fullscreen 3D View')}
+          title={isFullscreen ? (lang === 'fa' ? 'خروج از تمام‌صفحه (Esc)' : 'Exit Fullscreen (Esc)') : (lang === 'fa' ? 'نمایش تمام‌صفحه سه‌بعدی' : 'Fullscreen 3D View')}
           className="absolute top-3 end-3 z-20 min-h-[36px] min-w-[36px] rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 flex items-center justify-center cursor-pointer transition-colors"
         >
           {isFullscreen ? <Minimize2 className="w-4 h-4 text-sky-400" /> : <Maximize2 className="w-4 h-4" />}
@@ -1762,11 +1762,11 @@ export const EngineeringConcept3DViewer: React.FC<EngineeringConcept3DViewerProp
           <button
             type="button"
             onClick={() => setDockOpen((o) => !o)}
-            title={dockOpen ? (lang === 'fa' ? 'Ø¬Ù…Ø¹ Ú©Ø±Ø¯Ù† Ú©Ù†ØªØ±Ù„â€ŒÙ‡Ø§' : 'Collapse Controls') : (lang === 'fa' ? 'Ù†Ù…Ø§ÛŒØ´ Ú©Ù†ØªØ±Ù„â€ŒÙ‡Ø§' : 'Expand Controls')}
+            title={dockOpen ? (lang === 'fa' ? 'جمع کردن کنترل‌ها' : 'Collapse Controls') : (lang === 'fa' ? 'نمایش کنترل‌ها' : 'Expand Controls')}
             className="min-h-[34px] px-2 rounded-lg hover:bg-slate-800 text-[11px] font-semibold text-slate-300 flex items-center gap-1 cursor-pointer whitespace-nowrap"
           >
             {dockOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
-            {!dockOpen && <span>{lang === 'fa' ? 'Ú©Ù†ØªØ±Ù„â€ŒÙ‡Ø§' : 'Controls'}</span>}
+            {!dockOpen && <span>{lang === 'fa' ? 'کنترل‌ها' : 'Controls'}</span>}
           </button>
 
           {dockOpen && (
@@ -1774,7 +1774,7 @@ export const EngineeringConcept3DViewer: React.FC<EngineeringConcept3DViewerProp
               <button
                 type="button"
                 onClick={() => setIsPlaying((p) => !p)}
-                title={isPlaying ? (lang === 'fa' ? 'ØªÙˆÙ‚Ù Ø­Ø±Ú©Øª' : 'Pause') : (lang === 'fa' ? 'Ù¾Ø®Ø´ Ø­Ø±Ú©Øª' : 'Play')}
+                title={isPlaying ? (lang === 'fa' ? 'توقف حرکت' : 'Pause') : (lang === 'fa' ? 'پخش حرکت' : 'Play')}
                 className="min-h-[34px] min-w-[34px] rounded-lg hover:bg-slate-800 flex items-center justify-center cursor-pointer"
               >
                 {isPlaying ? <Pause className="w-3.5 h-3.5 text-sky-400" /> : <Play className="w-3.5 h-3.5 text-emerald-400" />}
@@ -1782,18 +1782,18 @@ export const EngineeringConcept3DViewer: React.FC<EngineeringConcept3DViewerProp
               <button
                 type="button"
                 onClick={() => setAutoRotate((r) => !r)}
-                title={lang === 'fa' ? 'Ú†Ø±Ø®Ø´ Ø®ÙˆØ¯Ú©Ø§Ø± Ø¯ÙˆØ±Ø¨ÛŒÙ†' : 'Auto-orbit'}
+                title={lang === 'fa' ? 'چرخش خودکار دوربین' : 'Auto-orbit'}
                 className={`min-h-[34px] px-2 rounded-lg text-[11px] font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                   autoRotate ? 'bg-sky-600 text-white' : 'hover:bg-slate-800 text-slate-300'
                 }`}
               >
                 <Compass className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">{lang === 'fa' ? 'Ù…Ø¯Ø§Ø±' : 'Orbit'}</span>
+                <span className="hidden sm:inline">{lang === 'fa' ? 'مدار' : 'Orbit'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleZoom(0.84)}
-                title={lang === 'fa' ? 'Ø¨Ø²Ø±Ú¯Ù†Ù…Ø§ÛŒÛŒ' : 'Zoom In'}
+                title={lang === 'fa' ? 'بزرگنمایی' : 'Zoom In'}
                 className="min-h-[34px] min-w-[34px] rounded-lg hover:bg-slate-800 flex items-center justify-center cursor-pointer"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
@@ -1801,7 +1801,7 @@ export const EngineeringConcept3DViewer: React.FC<EngineeringConcept3DViewerProp
               <button
                 type="button"
                 onClick={() => handleZoom(1.18)}
-                title={lang === 'fa' ? 'Ú©ÙˆÚ†Ú©â€ŒÙ†Ù…Ø§ÛŒÛŒ' : 'Zoom Out'}
+                title={lang === 'fa' ? 'کوچک‌نمایی' : 'Zoom Out'}
                 className="min-h-[34px] min-w-[34px] rounded-lg hover:bg-slate-800 flex items-center justify-center cursor-pointer"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
@@ -1809,11 +1809,11 @@ export const EngineeringConcept3DViewer: React.FC<EngineeringConcept3DViewerProp
               <button
                 type="button"
                 onClick={handleResetView}
-                title={lang === 'fa' ? 'Ø¨Ø§Ø²Ù†Ø´Ø§Ù†ÛŒ Ø²Ø§ÙˆÛŒÙ‡ Ø¯ÛŒØ¯' : 'Reset View'}
+                title={lang === 'fa' ? 'بازنشانی زاویه دید' : 'Reset View'}
                 className="min-h-[34px] px-2 rounded-lg hover:bg-slate-800 text-[11px] font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">{lang === 'fa' ? 'Ø±ÛŒØ³Øª' : 'Reset'}</span>
+                <span className="hidden sm:inline">{lang === 'fa' ? 'ریست' : 'Reset'}</span>
               </button>
             </>
           )}
@@ -1850,4 +1850,3 @@ export const EngineeringConcept3DViewer: React.FC<EngineeringConcept3DViewerProp
     </div>
   );
 };
-

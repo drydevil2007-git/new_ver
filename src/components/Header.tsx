@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -112,26 +112,26 @@ export const Header: React.FC<HeaderProps> = ({
   const categories: NavCategory[] = [
     {
       id: 'education',
-      titleFa: 'Ø¢Ù…ÙˆØ²Ø´ Ùˆ Ø¢Ø²Ù…ÙˆÙ†',
+      titleFa: 'آموزش و آزمون',
       titleEn: 'Learning & Exams',
       icon: BookOpen,
       items: [
         {
           id: 'exam-sprint',
-          labelFa: 'Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ø´Ø¨ Ø§Ù…ØªØ­Ø§Ù†',
+          labelFa: 'آمادگی شب امتحان',
           labelEn: 'Exam Sprint',
-          descFa: 'Ù…Ø±ÙˆØ± ÙÙˆÙ‚ ÙØ´Ø±Ø¯Ù‡ØŒ ÙØ±Ù…ÙˆÙ„â€ŒÙ†Ø§Ù…Ù‡ Ùˆ Ù¾ÛŒØ´â€ŒØ¨ÛŒÙ†ÛŒ Ø³ÙˆØ§Ù„Ø§Øª',
+          descFa: 'مرور فوق فشرده، فرمول‌نامه و پیش‌بینی سوالات',
           descEn: 'High-yield exam prep and formula sheets',
           icon: Target,
           iconBg: 'bg-rose-500/10 dark:bg-rose-500/20',
           iconColor: 'text-rose-600 dark:text-rose-400',
-          badge: lang === 'fa' ? 'ÙˆÛŒÚ˜Ù‡' : 'Featured',
+          badge: lang === 'fa' ? 'ویژه' : 'Featured',
         },
         {
           id: 'courses',
-          labelFa: 'Ø¯Ø±ÙˆØ³ Ùˆ Ù†Ù‚Ø´Ù‡â€ŒÙ‡Ø§ÛŒ ÛŒØ§Ø¯Ú¯ÛŒØ±ÛŒ',
+          labelFa: 'دروس و نقشه‌های یادگیری',
           labelEn: 'Courses & Roadmaps',
-          descFa: 'Ú†Ø§Ø±Øª Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒØŒ Ù…Ø¯Ù„â€ŒÙ‡Ø§ÛŒ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ Ùˆ Ø³Ø±ÙØµÙ„â€ŒÙ‡Ø§',
+          descFa: 'چارت دانشگاهی، مدل‌های سه‌بعدی و سرفصل‌ها',
           descEn: 'University syllabi and 3D concept viewers',
           icon: BookOpen,
           iconBg: 'bg-sky-500/10 dark:bg-sky-500/20',
@@ -139,9 +139,9 @@ export const Header: React.FC<HeaderProps> = ({
         },
         {
           id: 'study-deck',
-          labelFa: 'Ø¬Ø¹Ø¨Ù‡ ÛŒØ§Ø¯Ú¯ÛŒØ±ÛŒ Ù„Ø§ÛŒØªÙ†Ø±',
+          labelFa: 'جعبه یادگیری لایتنر',
           labelEn: 'Study Deck & Leitner',
-          descFa: 'Ù…Ø±ÙˆØ± ÙØ§ØµÙ„Ù‡â€ŒØ¯Ø§Ø±ØŒ Ú©ÙˆÛŒÛŒØ²Ù‡Ø§ÛŒ Ø³Ø±ÛŒØ¹ Ùˆ ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øª',
+          descFa: 'مرور فاصله‌دار، کوییزهای سریع و فلش‌کارت',
           descEn: 'Spaced repetition flashcards and quick quizzes',
           icon: Layers,
           iconBg: 'bg-indigo-500/10 dark:bg-indigo-500/20',
@@ -149,9 +149,9 @@ export const Header: React.FC<HeaderProps> = ({
         },
         {
           id: 'articles',
-          labelFa: 'Ú©ØªØ¨ Ùˆ Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ',
+          labelFa: 'کتب و مقالات علمی',
           labelEn: 'Books & Scientific Papers',
-          descFa: 'Ø¢Ø±Ø´ÛŒÙˆ Ù…Ù‚Ø§Ù„Ø§Øª Ù…Ø±Ø¬Ø¹ØŒ Ø±ÙØ±Ù†Ø³â€ŒÙ‡Ø§ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ùˆ Ù†Ú¯Ø§Ø±Ø´',
+          descFa: 'آرشیو مقالات مرجع، رفرنس‌های دانشگاهی و نگارش',
           descEn: 'Open-access papers, reference books and editor',
           icon: FileText,
           iconBg: 'bg-emerald-500/10 dark:bg-emerald-500/20',
@@ -161,34 +161,34 @@ export const Header: React.FC<HeaderProps> = ({
     },
     {
       id: 'ai-suite',
-      titleFa: 'Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±',
+      titleFa: 'هوش مصنوعی دانشیار',
       titleEn: 'DaneshYar AI',
       icon: Sparkles,
       items: [
         {
           id: 'ai-lab',
-          labelFa: 'Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±',
+          labelFa: 'هوش مصنوعی دانشیار',
           labelEn: 'DaneshYar AI Assistant',
-          descFa: 'Ø­Ù„ Ù…Ø³Ø§Ø¦Ù„ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø§ LaTeXØŒ ØªÚ©Ù†ÛŒÚ© ÙØ§ÛŒÙ†Ù…Ù† Ùˆ ØªØ­Ù„ÛŒÙ„ Ø¬Ø²ÙˆØ§Øª',
+          descFa: 'حل مسائل مهندسی با LaTeX، تکنیک فاینمن و تحلیل جزوات',
           descEn: 'Engineering problem solver, Feynman technique & PDF analysis',
           icon: Sparkles,
           iconBg: 'bg-gradient-to-br from-sky-500/20 to-indigo-500/20',
           iconColor: 'text-sky-600 dark:text-sky-400',
-          badge: lang === 'fa' ? 'Ø¯Ø³ØªÛŒØ§Ø± Ù‡ÙˆØ´Ù…Ù†Ø¯' : 'AI Assistant',
+          badge: lang === 'fa' ? 'دستیار هوشمند' : 'AI Assistant',
         },
       ],
     },
     {
       id: 'community-campus',
-      titleFa: 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒÛŒ Ùˆ Ù‡Ù…â€ŒØ¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ',
+      titleFa: 'دانشجویی و هم‌دانشگاهی',
       titleEn: 'Campus & Community',
       icon: Landmark,
       items: [
         {
           id: 'campus',
-          labelFa: 'Ù‡Ù…â€ŒØ¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ',
+          labelFa: 'هم‌دانشگاهی',
           labelEn: 'Campus Voice',
-          descFa: 'Ø´Ø¨Ú©Ù‡ Ø§Ø³Ø§ØªÛŒØ¯ Ùˆ Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒØ§Ù†ØŒ Ø±Ø²ÙˆÙ…Ù‡ Ùˆ Ø§Ø®Ø¨Ø§Ø± Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡',
+          descFa: 'شبکه اساتید و دانشجویان، رزومه و اخبار دانشگاه',
           descEn: 'Academic networking, profs, resume and news',
           icon: GraduationCap,
           iconBg: 'bg-amber-500/10 dark:bg-amber-500/20',
@@ -196,9 +196,9 @@ export const Header: React.FC<HeaderProps> = ({
         },
         {
           id: 'community',
-          labelFa: 'Ú†Øª Ùˆ ØªØ§Ù„Ø§Ø± Ú¯ÙØªÚ¯Ùˆ',
+          labelFa: 'چت و تالار گفتگو',
           labelEn: 'Chat & Community',
-          descFa: 'ØªØ§Ù„Ø§Ø± Ú¯ÙØªÚ¯ÙˆÛŒ Ø²Ù†Ø¯Ù‡ØŒ ØªØ¨Ø§Ø¯Ù„ Ø¬Ø²ÙˆØ§Øª Ùˆ Ø­Ù„ ØªÙ…Ø±ÛŒÙ†',
+          descFa: 'تالار گفتگوی زنده، تبادل جزوات و حل تمرین',
           descEn: 'Real-time discussions and peer notes exchange',
           icon: MessageSquare,
           iconBg: 'bg-emerald-500/10 dark:bg-emerald-500/20',
@@ -206,9 +206,9 @@ export const Header: React.FC<HeaderProps> = ({
         },
         {
           id: 'study-rooms',
-          labelFa: 'Ø§ØªØ§Ù‚ Ù…Ø·Ø§Ù„Ø¹Ù‡ Ù…Ø¬Ø§Ø²ÛŒ',
+          labelFa: 'اتاق مطالعه مجازی',
           labelEn: 'Study Rooms',
-          descFa: 'ØªØ§ÛŒÙ…Ø± Ù¾ÙˆÙ…ÙˆØ¯ÙˆØ±Ùˆ Ú¯Ø±ÙˆÙ‡ÛŒØŒ Ù…ÙˆØ³ÛŒÙ‚ÛŒ ØªÙ…Ø±Ú©Ø² Ùˆ Ù‡Ù…Ù†Ø´ÛŒÙ†ÛŒ Ù…Ø·Ø§Ù„Ø¹Ù‡',
+          descFa: 'تایمر پومودورو گروهی، موسیقی تمرکز و همنشینی مطالعه',
           descEn: 'Collaborative Pomodoro sessions and focus lofi',
           icon: Headphones,
           iconBg: 'bg-teal-500/10 dark:bg-teal-500/20',
@@ -226,9 +226,9 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const roleBadgeLabel = (role: UserSession['role']) => {
-    if (role === 'admin') return lang === 'fa' ? 'ðŸ‘‘ Ù…Ø¯ÛŒØ± Ø§Ø±Ø´Ø¯' : 'ðŸ‘‘ Super Admin';
-    if (role === 'professor') return lang === 'fa' ? 'Ø§Ø³ØªØ§Ø¯' : 'Professor';
-    return lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ø¬Ùˆ' : 'Student';
+    if (role === 'admin') return lang === 'fa' ? '👑 مدیر ارشد' : '👑 Super Admin';
+    if (role === 'professor') return lang === 'fa' ? 'استاد' : 'Professor';
+    return lang === 'fa' ? 'دانشجو' : 'Student';
   };
 
   return (
@@ -238,10 +238,10 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
           <div className="flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-400">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>{lang === 'fa' ? 'Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø± Ø¢Ø²Ø§Ø¯ØŒ Ø¬Ø§Ù…Ø¹Ù‡ Ø¢Ø²Ø§Ø¯' : 'Free Software, Free Society'}</span>
+            <span>{lang === 'fa' ? 'نرم‌افزار آزاد، جامعه آزاد' : 'Free Software, Free Society'}</span>
           </div>
           <div className="flex items-center gap-1 text-slate-600 dark:text-slate-300">
-            <span>{lang === 'fa' ? 'Ø§ÛŒÙ† ÙˆØ¨â€ŒØ³Ø§ÛŒØª ØªÙˆØ³Ø·' : 'Designed by'}</span>
+            <span>{lang === 'fa' ? 'این وب‌سایت توسط' : 'Designed by'}</span>
             <a
               href="#profile/dry_devil"
               onClick={(e) => {
@@ -252,7 +252,7 @@ export const Header: React.FC<HeaderProps> = ({
             >
               dry_devil
             </a>
-            {lang === 'fa' && <span>Ø·Ø±Ø§Ø­ÛŒ Ø´Ø¯Ù‡ Ø§Ø³Øª</span>}
+            {lang === 'fa' && <span>طراحی شده است</span>}
           </div>
         </div>
       </div>
@@ -267,11 +267,11 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
               <GraduationCap className="w-5 h-5" />
             </div>
-            <span>{lang === 'fa' ? 'Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'DaneshYar'}</span>
+            <span>{lang === 'fa' ? 'دانشیار' : 'DaneshYar'}</span>
           </button>
         </div>
 
-        {/* Categorized Navigation Dropdowns (ÙÙ‡Ø±Ø³Øªâ€ŒØ¨Ù†Ø¯ÛŒ Ø³Ø§Ø®ØªØ§Ø±ÛŒØ§ÙØªÙ‡) */}
+        {/* Categorized Navigation Dropdowns (فهرست‌بندی ساختاریافته) */}
         <nav ref={navRef} className="hidden lg:flex items-center gap-1.5 xl:gap-2 text-sm font-medium">
           {/* Direct Home Pill */}
           <button
@@ -283,7 +283,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900'
             }`}
           >
-            {lang === 'fa' ? 'Ø®Ø§Ù†Ù‡' : 'Home'}
+            {lang === 'fa' ? 'خانه' : 'Home'}
           </button>
 
           {/* Group Dropdowns */}
@@ -319,7 +319,7 @@ export const Header: React.FC<HeaderProps> = ({
                       {/* Menu Header with Category Title & Quick Login Access */}
                       <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
                         <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                          {lang === 'fa' ? `ÙÙ‡Ø±Ø³Øª ${cat.titleFa}` : cat.titleEn}
+                          {lang === 'fa' ? `فهرست ${cat.titleFa}` : cat.titleEn}
                         </span>
                         {!user && (
                           <button
@@ -331,7 +331,7 @@ export const Header: React.FC<HeaderProps> = ({
                             className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
                           >
                             <LogIn className="w-3 h-3" />
-                            <span>{lang === 'fa' ? 'ÙˆØ±ÙˆØ¯ Ø¨Ù‡ Ø­Ø³Ø§Ø¨' : 'Sign In'}</span>
+                            <span>{lang === 'fa' ? 'ورود به حساب' : 'Sign In'}</span>
                           </button>
                         )}
                       </div>
@@ -403,11 +403,11 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <Crown className="w-3.5 h-3.5 shrink-0" />
-              <span>{lang === 'fa' ? 'ðŸ‘‘ Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØª' : 'ðŸ‘‘ Admin'}</span>
+              <span>{lang === 'fa' ? '👑 پنل مدیریت' : '👑 Admin'}</span>
             </button>
           )}
 
-          {/* PROMINENT LOGIN BUTTON (ÙˆØ±ÙˆØ¯ Ø¯Ø± Ù†ÙˆØ§Ø± Ù‡Ø¯Ø±) */}
+          {/* PROMINENT LOGIN BUTTON (ورود در نوار هدر) */}
           {!user ? (
             <button
               type="button"
@@ -415,7 +415,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold rounded-xl text-white bg-gradient-to-r from-sky-600 via-indigo-600 to-sky-700 hover:from-sky-500 hover:to-indigo-500 shadow-md shadow-sky-600/20 hover:shadow-sky-600/35 active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer ring-1 ring-white/20"
             >
               <LogIn className="w-4 h-4 shrink-0" />
-              <span>{lang === 'fa' ? 'ÙˆØ±ÙˆØ¯ / Ø«Ø¨Øªâ€ŒÙ†Ø§Ù…' : 'Sign In / Register'}</span>
+              <span>{lang === 'fa' ? 'ورود / ثبت‌نام' : 'Sign In / Register'}</span>
             </button>
           ) : (
             <div ref={profileRef} className="relative">
@@ -504,12 +504,12 @@ export const Header: React.FC<HeaderProps> = ({
                   <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                     <div className="flex items-center gap-2">
                       <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span className="truncate">{user.university} Â· {user.field}</span>
+                      <span className="truncate">{user.university} · {user.field}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       <span>
-                        {lang === 'fa' ? `Ø¹Ø¶ÙˆÛŒØª: ${user.joinedAt}` : `Joined: ${user.joinedAt}`}
+                        {lang === 'fa' ? `عضویت: ${user.joinedAt}` : `Joined: ${user.joinedAt}`}
                       </span>
                     </div>
                   </div>
@@ -524,7 +524,7 @@ export const Header: React.FC<HeaderProps> = ({
                       className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 text-sky-700 dark:text-sky-300 text-xs font-bold transition-colors cursor-pointer border border-sky-500/20"
                     >
                       <User className="w-3.5 h-3.5" />
-                      <span>{lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´ Ù¾Ø±ÙˆÙØ§ÛŒÙ„ Ùˆ Ø¹Ú©Ø³' : 'Edit Profile & Photo'}</span>
+                      <span>{lang === 'fa' ? 'ویرایش پروفایل و عکس' : 'Edit Profile & Photo'}</span>
                     </button>
 
                     {user.role === 'admin' && (
@@ -534,7 +534,7 @@ export const Header: React.FC<HeaderProps> = ({
                         className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-bold transition-colors cursor-pointer"
                       >
                         <Crown className="w-3.5 h-3.5" />
-                        <span>{lang === 'fa' ? 'Ø¨Ø§Ø² Ú©Ø±Ø¯Ù† Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØª' : 'Open Admin Control'}</span>
+                        <span>{lang === 'fa' ? 'باز کردن پنل مدیریت' : 'Open Admin Control'}</span>
                       </button>
                     )}
 
@@ -546,7 +546,7 @@ export const Header: React.FC<HeaderProps> = ({
                       }}
                       className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                     >
-                      {lang === 'fa' ? 'ØªØºÛŒÛŒØ± Ø­Ø³Ø§Ø¨ / Ù¾Ù†Ø¬Ø±Ù‡ ÙˆØ±ÙˆØ¯' : 'Switch Account / Auth'}
+                      {lang === 'fa' ? 'تغییر حساب / پنجره ورود' : 'Switch Account / Auth'}
                     </button>
 
                     <button
@@ -558,7 +558,7 @@ export const Header: React.FC<HeaderProps> = ({
                       className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 text-xs font-bold transition-colors cursor-pointer"
                     >
                       <LogOut className="w-3.5 h-3.5" />
-                      <span>{lang === 'fa' ? 'Ø®Ø±ÙˆØ¬ Ø§Ø² Ø­Ø³Ø§Ø¨ Ú©Ø§Ø±Ø¨Ø±ÛŒ' : 'Logout'}</span>
+                      <span>{lang === 'fa' ? 'خروج از حساب کاربری' : 'Logout'}</span>
                     </button>
                   </div>
                 </div>
@@ -570,18 +570,18 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onLaunchVoiceCoach}
-            title={lang === 'fa' ? 'Ù…Ø±Ø¨ÛŒ ØµÙˆØªÛŒ Ø²Ù†Ø¯Ù‡' : 'Voice Coach'}
+            title={lang === 'fa' ? 'مربی صوتی زنده' : 'Voice Coach'}
             className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-600 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
           >
             <Mic className="w-3.5 h-3.5" />
-            <span className="hidden xl:inline">{lang === 'fa' ? 'Ù…Ø±Ø¨ÛŒ ØµÙˆØªÛŒ Ø²Ù†Ø¯Ù‡' : 'Voice Coach'}</span>
+            <span className="hidden xl:inline">{lang === 'fa' ? 'مربی صوتی زنده' : 'Voice Coach'}</span>
           </button>
 
           {/* Mobile Drawer Hamburger Button */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={lang === 'fa' ? 'ÙÙ‡Ø±Ø³Øª Ù†Ø§ÙˆØ¨Ø±ÛŒ' : 'Toggle navigation'}
+            aria-label={lang === 'fa' ? 'فهرست ناوبری' : 'Toggle navigation'}
             className="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -589,7 +589,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer (ÙÙ‡Ø±Ø³Øªâ€ŒØ¨Ù†Ø¯ÛŒ Ø´Ø¯Ù‡ Ø¨Ø±Ø§ÛŒ Ù…ÙˆØ¨Ø§ÛŒÙ„ Ø¨Ø§ Ø¯Ø³ØªØ±Ø³ÛŒ ÙˆØ±ÙˆØ¯) */}
+      {/* Mobile Navigation Drawer (فهرست‌بندی شده برای موبایل با دسترسی ورود) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -610,7 +610,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-white font-bold text-sm bg-gradient-to-r from-sky-600 to-indigo-600 shadow-md shadow-sky-600/20 cursor-pointer"
               >
                 <LogIn className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'ÙˆØ±ÙˆØ¯ Ø¨Ù‡ Ø­Ø³Ø§Ø¨ Ú©Ø§Ø±Ø¨Ø±ÛŒ / Ø«Ø¨Øªâ€ŒÙ†Ø§Ù…' : 'Sign In / Register'}</span>
+                <span>{lang === 'fa' ? 'ورود به حساب کاربری / ثبت‌نام' : 'Sign In / Register'}</span>
               </button>
             ) : (
               <div className="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
@@ -631,7 +631,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="text-xs font-bold text-slate-800 dark:text-white truncate">{user.name}</div>
-                    <div className="text-[10px] text-sky-600 dark:text-sky-400 font-semibold">{lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´ Ù¾Ø±ÙˆÙØ§ÛŒÙ„ Ùˆ Ø¹Ú©Ø³' : 'Edit Profile & Photo'}</div>
+                    <div className="text-[10px] text-sky-600 dark:text-sky-400 font-semibold">{lang === 'fa' ? 'ویرایش پروفایل و عکس' : 'Edit Profile & Photo'}</div>
                   </div>
                 </button>
                 <button
@@ -658,7 +658,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <LayoutGrid className="w-4 h-4" />
-              <span>{lang === 'fa' ? 'ØµÙØ­Ù‡ Ø§ØµÙ„ÛŒ (Ù†Ù…Ø§ÛŒ Ú©Ù„ÛŒ)' : 'Home Overview'}</span>
+              <span>{lang === 'fa' ? 'صفحه اصلی (نمای کلی)' : 'Home Overview'}</span>
             </button>
 
             {/* Categorized Sections */}
@@ -708,7 +708,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-extrabold text-white bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 rounded-xl cursor-pointer shadow-md"
               >
                 <Crown className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'ðŸ‘‘ Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØª Ø¬Ø§Ù…Ø¹' : 'ðŸ‘‘ Admin Control Center'}</span>
+                <span>{lang === 'fa' ? '👑 پنل مدیریت جامع' : '👑 Admin Control Center'}</span>
               </button>
             )}
 
@@ -721,7 +721,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-sky-600 rounded-xl cursor-pointer"
             >
               <Mic className="w-4 h-4" />
-              <span>{lang === 'fa' ? 'Ø´Ø±ÙˆØ¹ Ù…Ø±Ø¨ÛŒ ØµÙˆØªÛŒ Ø²Ù†Ø¯Ù‡' : 'Start Voice Coach'}</span>
+              <span>{lang === 'fa' ? 'شروع مربی صوتی زنده' : 'Start Voice Coach'}</span>
             </button>
           </motion.div>
         )}
@@ -729,4 +729,3 @@ export const Header: React.FC<HeaderProps> = ({
     </header>
   );
 };
-

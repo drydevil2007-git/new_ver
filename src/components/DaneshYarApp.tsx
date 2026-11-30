@@ -1,5 +1,4 @@
-﻿'use client';
-import '../lib/apiBridge';
+'use client';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -17,13 +16,13 @@ import {
   CheckCircle2,
   X,
 } from 'lucide-react';
-import { Header } from './Header';
-import { OverviewHero } from './OverviewHero';
-import type { LabTab } from './AiEngineeringLab';
-import type { DeckTab } from './StudyDeckHub';
-import type { CourseDetailTab } from './CourseDetailModal';
-import { completeGoogleRedirectSignIn, signOutGoogle } from '../lib/googleAuth';
-import { loadCourseDatabase } from '../lib/courseDatabase';
+import { Header } from '@/components/Header';
+import { OverviewHero } from '@/components/OverviewHero';
+import type { LabTab } from '@/components/AiEngineeringLab';
+import type { DeckTab } from '@/components/StudyDeckHub';
+import type { CourseDetailTab } from '@/components/CourseDetailModal';
+import { completeGoogleRedirectSignIn, signOutGoogle } from '@/lib/googleAuth';
+import { loadCourseDatabase } from '@/lib/courseDatabase';
 import {
   dbSeedOrMerge,
   dbPut,
@@ -31,9 +30,9 @@ import {
   dbPutMany,
   dbGetSetting,
   dbSetSetting,
-} from '../lib/database';
-import { ENGINEERING_COURSES } from '../data/coursesData';
-import { DANESH_REELS, buildReelForCourse } from '../data/reelsAndCourseDetails';
+} from '@/lib/database';
+import { ENGINEERING_COURSES } from '@/data/coursesData';
+import { DANESH_REELS, buildReelForCourse } from '@/data/reelsAndCourseDetails';
 import {
   CourseItem,
   Lang,
@@ -42,71 +41,71 @@ import {
   ReelLesson,
   Theme,
   UserSession,
-} from '../types/app';
+} from '@/types/app';
 
-const ExamSprintHub = lazy(() => import('./ExamSprintHub').then((m) => ({ default: m.ExamSprintHub })));
-const CoursesAndMindMap = lazy(() => import('./CoursesAndMindMap').then((m) => ({ default: m.CoursesAndMindMap })));
-const AiEngineeringLab = lazy(() => import('./AiEngineeringLab').then((m) => ({ default: m.AiEngineeringLab })));
-const StudyDeckHub = lazy(() => import('./StudyDeckHub').then((m) => ({ default: m.StudyDeckHub })));
-const StudyRoomsAndTools = lazy(() => import('./StudyRoomsAndTools').then((m) => ({ default: m.StudyRoomsAndTools })));
-const CommunityAndNotes = lazy(() => import('./CommunityAndNotes').then((m) => ({ default: m.CommunityAndNotes })));
-const CampusVoiceHub = lazy(() => import('./CampusVoiceHub').then((m) => ({ default: m.CampusVoiceHub })));
-const ArticlesHub = lazy(() => import('./ArticlesHub').then((m) => ({ default: m.ArticlesHub })));
-const AdminPanel = lazy(() => import('./AdminPanel').then((m) => ({ default: m.AdminPanel })));
-const DaneshReelsModal = lazy(() => import('./DaneshReelsModal').then((m) => ({ default: m.DaneshReelsModal })));
-const CourseDetailModal = lazy(() => import('./CourseDetailModal').then((m) => ({ default: m.CourseDetailModal })));
-const AuthModal = lazy(() => import('./AuthModal').then((m) => ({ default: m.AuthModal })));
-const ProfileModal = lazy(() => import('./ProfileModal').then((m) => ({ default: m.ProfileModal })));
-const CreatorProfileModal = lazy(() => import('./CreatorProfileModal').then((m) => ({ default: m.CreatorProfileModal })));
+const ExamSprintHub = lazy(() => import('@/components/ExamSprintHub').then((m) => ({ default: m.ExamSprintHub })));
+const CoursesAndMindMap = lazy(() => import('@/components/CoursesAndMindMap').then((m) => ({ default: m.CoursesAndMindMap })));
+const AiEngineeringLab = lazy(() => import('@/components/AiEngineeringLab').then((m) => ({ default: m.AiEngineeringLab })));
+const StudyDeckHub = lazy(() => import('@/components/StudyDeckHub').then((m) => ({ default: m.StudyDeckHub })));
+const StudyRoomsAndTools = lazy(() => import('@/components/StudyRoomsAndTools').then((m) => ({ default: m.StudyRoomsAndTools })));
+const CommunityAndNotes = lazy(() => import('@/components/CommunityAndNotes').then((m) => ({ default: m.CommunityAndNotes })));
+const CampusVoiceHub = lazy(() => import('@/components/CampusVoiceHub').then((m) => ({ default: m.CampusVoiceHub })));
+const ArticlesHub = lazy(() => import('@/components/ArticlesHub').then((m) => ({ default: m.ArticlesHub })));
+const AdminPanel = lazy(() => import('@/components/AdminPanel').then((m) => ({ default: m.AdminPanel })));
+const DaneshReelsModal = lazy(() => import('@/components/DaneshReelsModal').then((m) => ({ default: m.DaneshReelsModal })));
+const CourseDetailModal = lazy(() => import('@/components/CourseDetailModal').then((m) => ({ default: m.CourseDetailModal })));
+const AuthModal = lazy(() => import('@/components/AuthModal').then((m) => ({ default: m.AuthModal })));
+const ProfileModal = lazy(() => import('@/components/ProfileModal').then((m) => ({ default: m.ProfileModal })));
+const CreatorProfileModal = lazy(() => import('@/components/CreatorProfileModal').then((m) => ({ default: m.CreatorProfileModal })));
 
 const INITIAL_FLASHCARDS: LeitnerCard[] = [
   {
     id: 'lc-1',
-    front: 'Ø´Ø±Ø· Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ BIBO Ø¨Ø±Ø§ÛŒ ÛŒÚ© Ø³ÛŒØ³ØªÙ… LTI Ù¾ÛŒÙˆØ³ØªÙ‡ Ø¯Ø± ØµÙØ­Ù‡ Ù…Ø®ØªÙ„Ø· s Ú†ÛŒØ³ØªØŸ',
-    back: 'ØªÙ…Ø§Ù… Ù‚Ø·Ø¨â€ŒÙ‡Ø§ÛŒ ØªØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ Ø³ÛŒØ³ØªÙ… (Ø±ÛŒØ´Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ø®Ø±Ø¬) Ø¨Ø§ÛŒØ¯ Ø§Ú©ÛŒØ¯Ø§Ù‹ Ø¯Ø± Ù†ÛŒÙ…â€ŒØµÙØ­Ù‡ Ú†Ù¾ Ù…Ø­ÙˆØ± Ù…ÙˆÙ‡ÙˆÙ…ÛŒ (Re(s) < 0) Ù‚Ø±Ø§Ø± Ø¯Ø§Ø´ØªÙ‡ Ø¨Ø§Ø´Ù†Ø¯.',
+    front: 'شرط پایداری BIBO برای یک سیستم LTI پیوسته در صفحه مختلط s چیست؟',
+    back: 'تمام قطب‌های تابع تبدیل سیستم (ریشه‌های مخرج) باید اکیداً در نیم‌صفحه چپ محور موهومی (Re(s) < 0) قرار داشته باشند.',
     formulaLatex: '\\text{Re}(p_k) < 0 \\quad \\forall k',
-    hint: 'Ø¬Ø§ÛŒÛŒ Ú©Ù‡ Ù¾Ø§Ø³Ø® Ø¶Ø±Ø¨Ù‡ Ø¨Ù‡ ØµÙØ± Ù…ÛŒÙ„ Ù…ÛŒâ€ŒÚ©Ù†Ø¯',
-    deck: 'EE-341 Â· Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ú©Ù†ØªØ±Ù„',
+    hint: 'جایی که پاسخ ضربه به صفر میل می‌کند',
+    deck: 'EE-341 · سیستم‌های کنترل',
     box: 2,
     lastReviewedAt: Date.now(),
     reviewCount: 2,
   },
   {
     id: 'lc-2',
-    front: 'Ù‚Ø¶ÛŒÙ‡ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ú¯Ø§ÙˆØ³ Ú†Ù‡ Ø±Ø§Ø¨Ø·Ù‡â€ŒØ§ÛŒ Ø¨ÛŒÙ† Ø´Ø§Ø± Ø³Ø·Ø­ÛŒ Ùˆ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø­Ø¬Ù…ÛŒ Ø¨Ø±Ù‚Ø±Ø§Ø± Ù…ÛŒâ€ŒÚ©Ù†Ø¯ØŸ',
-    back: 'Ø´Ø§Ø± Ø®Ø±ÙˆØ¬ÛŒ Ù…ÛŒØ¯Ø§Ù† Ø¨Ø±Ø¯Ø§Ø±ÛŒ F Ø§Ø² ÛŒÚ© Ø³Ø·Ø­ Ø¨Ø³ØªÙ‡ Ø¨Ø±Ø§Ø¨Ø± Ø§Ø³Øª Ø¨Ø§ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø³Ù‡â€ŒÚ¯Ø§Ù†Ù‡ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ F Ø±ÙˆÛŒ Ø­Ø¬Ù… Ù…Ø­ØµÙˆØ±.',
+    front: 'قضیه دیورژانس گاوس چه رابطه‌ای بین شار سطحی و انتگرال حجمی برقرار می‌کند؟',
+    back: 'شار خروجی میدان برداری F از یک سطح بسته برابر است با انتگرال سه‌گانه دیورژانس F روی حجم محصور.',
     formulaLatex: '\\oiint_{\\partial V} \\mathbf{F}\\cdot d\\mathbf{S} = \\iiint_V (\\nabla \\cdot \\mathbf{F})\\,dV',
-    hint: 'ØªØ¹Ù…ÛŒÙ… Ù‚Ø¶ÛŒÙ‡ Ø§Ø³Ø§Ø³ÛŒ Ø­Ø³Ø§Ø¨Ø§Ù† Ø¨Ù‡ Ø³Ù‡â€ŒØ¨Ø¹Ø¯',
-    deck: 'MATH-102 Â· Ø±ÛŒØ§Ø¶ÛŒ Ø¹Ù…ÙˆÙ…ÛŒ Û²',
+    hint: 'تعمیم قضیه اساسی حسابان به سه‌بعد',
+    deck: 'MATH-102 · ریاضی عمومی ۲',
     box: 1,
     lastReviewedAt: Date.now(),
     reviewCount: 0,
   },
   {
     id: 'lc-3',
-    front: 'Ø´Ø±Ø· Ù…ÛŒØ±Ø§ÛŒÛŒ Ø¨Ø­Ø±Ø§Ù†ÛŒ (Critical Damping) Ø¯Ø± Ù…Ø¯Ø§Ø± RLC Ø³Ø±ÛŒ Ú†ÛŒØ³ØªØŸ',
-    back: 'ÙˆÙ‚ØªÛŒ Ø¶Ø±ÛŒØ¨ Ù…ÛŒØ±Ø§ÛŒÛŒ Î± Ø¨Ø±Ø§Ø¨Ø± ÙØ±Ú©Ø§Ù†Ø³ ØªØ´Ø¯ÛŒØ¯ Ø·Ø¨ÛŒØ¹ÛŒ Ï‰â‚€ Ø¨Ø§Ø´Ø¯ØŒ Ø³ÛŒØ³ØªÙ… Ø¨Ø¯ÙˆÙ† Ù†ÙˆØ³Ø§Ù† Ø¯Ø± Ø³Ø±ÛŒØ¹â€ŒØªØ±ÛŒÙ† Ø²Ù…Ø§Ù† Ø¨Ù‡ Ø­Ø§Ù„Øª Ù…Ø§Ù†Ø¯Ú¯Ø§Ø± Ù…ÛŒâ€ŒØ±Ø³Ø¯.',
+    front: 'شرط میرایی بحرانی (Critical Damping) در مدار RLC سری چیست؟',
+    back: 'وقتی ضریب میرایی α برابر فرکانس تشدید طبیعی ω₀ باشد، سیستم بدون نوسان در سریع‌ترین زمان به حالت ماندگار می‌رسد.',
     formulaLatex: '\\alpha = \\frac{R}{2L} = \\omega_0 = \\frac{1}{\\sqrt{LC}}',
-    hint: 'Ø¯Ùˆ Ø±ÛŒØ´Ù‡ Ø­Ù‚ÛŒÙ‚ÛŒ Ø¨Ø±Ø§Ø¨Ø± Ø¯Ø± Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù…Ø´Ø®ØµÙ‡',
-    deck: 'EE-201 Â· Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Û±',
+    hint: 'دو ریشه حقیقی برابر در معادله مشخصه',
+    deck: 'EE-201 · مدارهای الکتریکی ۱',
     box: 1,
     lastReviewedAt: Date.now(),
     reviewCount: 1,
   },
   {
     id: 'lc-4',
-    front: 'Ù¾ÛŒÚ†ÛŒØ¯Ú¯ÛŒ Ø²Ù…Ø§Ù†ÛŒ Ø¬Ø³ØªØ¬ÙˆÛŒ Ú©ÙˆØªØ§Ù‡â€ŒØªØ±ÛŒÙ† Ù…Ø³ÛŒØ± Ø¨Ø§ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ… Ø¯Ø§ÛŒÚ©Ø³ØªØ±Ø§ (Ø¨Ø§ Binary Heap) Ú†Ù‚Ø¯Ø± Ø§Ø³ØªØŸ',
-    back: 'Ø¨Ù‡ Ø§Ø²Ø§ÛŒ V Ø±Ø§Ø³ Ùˆ E ÛŒØ§Ù„ Ø¨Ø§ ÙˆØ²Ù† ØºÛŒØ±Ù…Ù†ÙÛŒØŒ Ù¾ÛŒÚ†ÛŒØ¯Ú¯ÛŒ Ø²Ù…Ø§Ù†ÛŒ Ø¨Ø±Ø§Ø¨Ø± Ø¨Ø§ O((V + E) log V) Ø§Ø³Øª.',
+    front: 'پیچیدگی زمانی جستجوی کوتاه‌ترین مسیر با الگوریتم دایکسترا (با Binary Heap) چقدر است؟',
+    back: 'به ازای V راس و E یال با وزن غیرمنفی، پیچیدگی زمانی برابر با O((V + E) log V) است.',
     formulaLatex: 'T(V,E) = O((V + E)\\log V)',
-    hint: 'Ù‡Ø± ÛŒØ§Ù„ Ø­Ø¯Ø§Ú©Ø«Ø± ÛŒÚ© Ø¹Ù…Ù„ÛŒØ§Øª Decrease-Key Ø¯Ø§Ø±Ø¯',
-    deck: 'CS-301 Â· Ø·Ø±Ø§Ø­ÛŒ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§',
+    hint: 'هر یال حداکثر یک عملیات Decrease-Key دارد',
+    deck: 'CS-301 · طراحی الگوریتم‌ها',
     box: 3,
     lastReviewedAt: Date.now(),
     reviewCount: 4,
   },
 ];
 
-export default function DaneshYarApp() {
+export default function App() {
   const [lang, setLang] = useState<Lang>('fa');
   const [theme, setTheme] = useState<Theme>('light');
   const [activeSection, setActiveSection] = useState<NavSection>('overview');
@@ -202,20 +201,20 @@ export default function DaneshYarApp() {
     if (isNewRegistration) {
       showToast(
         lang === 'fa'
-          ? `ðŸŽ‰ Ù¾Ø±ÙˆÙØ§ÛŒÙ„ Ú©Ø§Ø±Ø¨Ø±ÛŒ ${nextUser.name} Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø³Ø§Ø®ØªÙ‡ Ø´Ø¯! Ø®ÙˆØ´ Ø¢Ù…Ø¯ÛŒØ¯.`
-          : `ðŸŽ‰ User profile created for ${nextUser.name}! Welcome.`
+          ? `🎉 پروفایل کاربری ${nextUser.name} با موفقیت ساخته شد! خوش آمدید.`
+          : `🎉 User profile created for ${nextUser.name}! Welcome.`
       );
       setProfileModalOpen(true);
     } else if (nextUser.role === 'admin') {
       showToast(
         lang === 'fa'
-          ? `ðŸ‘‘ ÙˆØ±ÙˆØ¯ Ù…Ø¯ÛŒØ± Ø§Ø±Ø´Ø¯ Ø³ÛŒØ³ØªÙ… (${nextUser.email}) ÙØ¹Ø§Ù„ Ø´Ø¯.`
-          : `ðŸ‘‘ Signed in as Super Admin (${nextUser.email}).`
+          ? `👑 ورود مدیر ارشد سیستم (${nextUser.email}) فعال شد.`
+          : `👑 Signed in as Super Admin (${nextUser.email}).`
       );
     } else {
       showToast(
         lang === 'fa'
-          ? `Ø®ÙˆØ´ Ø¢Ù…Ø¯ÛŒØ¯ØŒ ${nextUser.name}`
+          ? `خوش آمدید، ${nextUser.name}`
           : `Welcome back, ${nextUser.name}`
       );
     }
@@ -234,8 +233,8 @@ export default function DaneshYarApp() {
             id: `${isAdmin ? 'admin' : 'google'}-${gUser.uid}`,
             name: gUser.name,
             email,
-            university: lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØµÙ†Ø¹ØªÛŒ Ø´Ø±ÛŒÙ' : 'Sharif University',
-            field: isAdmin ? (lang === 'fa' ? 'Ù…Ø¯ÛŒØ±ÛŒØª Ø§Ø±Ø´Ø¯ Ø³ÛŒØ³ØªÙ…' : 'System Administration') : (lang === 'fa' ? 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ Ø¹Ù„ÙˆÙ… Ù¾Ø§ÛŒÙ‡' : 'Engineering'),
+            university: lang === 'fa' ? 'دانشگاه صنعتی شریف' : 'Sharif University',
+            field: isAdmin ? (lang === 'fa' ? 'مدیریت ارشد سیستم' : 'System Administration') : (lang === 'fa' ? 'مهندسی و علوم پایه' : 'Engineering'),
             role: isAdmin ? 'admin' : 'student',
             avatarInitials: initials,
             joinedAt: new Date().toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US'),
@@ -277,7 +276,7 @@ export default function DaneshYarApp() {
     }
     showToast(
       lang === 'fa'
-        ? `Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø§Ø² Ø­Ø³Ø§Ø¨ ${prevName || ''} Ø®Ø§Ø±Ø¬ Ø´Ø¯ÛŒØ¯.`
+        ? `با موفقیت از حساب ${prevName || ''} خارج شدید.`
         : `Signed out cleanly.`
     );
   };
@@ -316,7 +315,7 @@ export default function DaneshYarApp() {
 
     showToast(
       lang === 'fa'
-        ? `Ù¾Ø±ÙˆÙØ§ÛŒÙ„ Ùˆ Ø´Ù†Ø§Ø³Ù‡ Ú©Ø§Ø±Ø¨Ø±ÛŒ ${updatedUser.name} Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ Ø´Ø¯.`
+        ? `پروفایل و شناسه کاربری ${updatedUser.name} با موفقیت به‌روزرسانی شد.`
         : `Profile and avatar updated for ${updatedUser.name}`
     );
   };
@@ -580,11 +579,11 @@ export default function DaneshYarApp() {
   };
 
   const dockItems: Array<{ id: NavSection; icon: React.ComponentType<{ className?: string }>; fa: string; en: string }> = [
-    { id: 'overview', icon: Home, fa: 'Ø®Ø§Ù†Ù‡', en: 'Home' },
-    { id: 'courses', icon: BookOpen, fa: 'Ø¯Ø±ÙˆØ³', en: 'Courses' },
-    { id: 'campus', icon: Landmark, fa: 'Ù‡Ù…â€ŒØ¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ', en: 'Campus' },
-    { id: 'ai-lab', icon: Sparkles, fa: 'Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ', en: 'AI Lab' },
-    { id: 'study-deck', icon: Layers, fa: 'Ø¬Ø¹Ø¨Ù‡ ÛŒØ§Ø¯Ú¯ÛŒØ±ÛŒ', en: 'Study' },
+    { id: 'overview', icon: Home, fa: 'خانه', en: 'Home' },
+    { id: 'courses', icon: BookOpen, fa: 'دروس', en: 'Courses' },
+    { id: 'campus', icon: Landmark, fa: 'هم‌دانشگاهی', en: 'Campus' },
+    { id: 'ai-lab', icon: Sparkles, fa: 'هوش مصنوعی', en: 'AI Lab' },
+    { id: 'study-deck', icon: Layers, fa: 'جعبه یادگیری', en: 'Study' },
   ];
 
   return (
@@ -601,7 +600,7 @@ export default function DaneshYarApp() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-sky-600 focus:text-white"
       >
-        {lang === 'fa' ? 'Ù¾Ø±Ø´ Ø¨Ù‡ Ù…Ø­ØªÙˆØ§ÛŒ Ø§ØµÙ„ÛŒ' : 'Skip to main content'}
+        {lang === 'fa' ? 'پرش به محتوای اصلی' : 'Skip to main content'}
       </a>
       <div className="relative z-10">
         <Header
@@ -632,21 +631,21 @@ export default function DaneshYarApp() {
               onClick={() => setActiveSection('overview')}
               className="hover:text-sky-600 dark:hover:text-sky-400 font-medium cursor-pointer"
             >
-              {lang === 'fa' ? 'Ù†Ù…Ø§ÛŒ Ú©Ù„ÛŒ Ù¾Ù„ØªÙØ±Ù…' : 'Platform Overview'}
+              {lang === 'fa' ? 'نمای کلی پلتفرم' : 'Platform Overview'}
             </button>
             {activeSection !== 'overview' && (
               <>
                 <span aria-hidden="true">/</span>
                 <span className="font-semibold text-slate-800 dark:text-slate-200">
-                  {activeSection === 'exam-sprint' && (lang === 'fa' ? 'ðŸŽ¯ Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø¨Ø±Ø§ÛŒ Ø§Ù…ØªØ­Ø§Ù†' : 'ðŸŽ¯ Smart Exam Readiness Sprint')}
-                  {activeSection === 'courses' && (lang === 'fa' ? 'Ø¯Ø±ÙˆØ³ Ùˆ Ù†Ù‚Ø´Ù‡ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ' : 'Courses & 3D Map')}
-                  {activeSection === 'ai-lab' && (lang === 'fa' ? 'Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ' : 'AI Studio')}
-                  {activeSection === 'articles' && (lang === 'fa' ? 'Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ Ùˆ Ø¢Ù…ÙˆØ²Ø´ÛŒ' : 'Scientific Articles')}
-                  {activeSection === 'study-deck' && (lang === 'fa' ? 'Ø¬Ø¹Ø¨Ù‡ ÛŒØ§Ø¯Ú¯ÛŒØ±ÛŒ Ùˆ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø² Ø¢Ø²Ù…ÙˆÙ†' : 'Study Deck & Exam Simulator')}
-                  {activeSection === 'study-rooms' && (lang === 'fa' ? 'Ø§ØªØ§Ù‚ Ù…Ø·Ø§Ù„Ø¹Ù‡ Ø§Ø´ØªØ±Ø§Ú©ÛŒ' : 'Study Rooms & Tools')}
-                  {activeSection === 'community' && (lang === 'fa' ? 'Ú†Øª Ø¹Ù„Ù…ÛŒØŒ Ø§Ù†Ø¬Ù…Ù† Ùˆ Ø¬Ø²ÙˆØ§Øª' : 'Academic Chat, Forum & Notes')}
-                  {activeSection === 'campus' && (lang === 'fa' ? 'Ù‡Ù…â€ŒØ¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Â· ØµØ¯Ø§ÛŒ Ø¯Ø§Ù†Ø´Ø¬Ùˆ Ùˆ Ø¬Ø§Ù…Ø¹Ù‡' : 'Campus & Society Student Voice')}
-                  {activeSection === 'admin' && (lang === 'fa' ? 'Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØª Ø¬Ø§Ù…Ø¹ Ø§Ø¯Ù…ÛŒÙ†' : 'Comprehensive Admin Panel')}
+                  {activeSection === 'exam-sprint' && (lang === 'fa' ? '🎯 آمادگی هوشمند برای امتحان' : '🎯 Smart Exam Readiness Sprint')}
+                  {activeSection === 'courses' && (lang === 'fa' ? 'دروس و نقشه سه‌بعدی' : 'Courses & 3D Map')}
+                  {activeSection === 'ai-lab' && (lang === 'fa' ? 'آزمایشگاه هوش مصنوعی' : 'AI Studio')}
+                  {activeSection === 'articles' && (lang === 'fa' ? 'مقالات علمی و آموزشی' : 'Scientific Articles')}
+                  {activeSection === 'study-deck' && (lang === 'fa' ? 'جعبه یادگیری و شبیه‌ساز آزمون' : 'Study Deck & Exam Simulator')}
+                  {activeSection === 'study-rooms' && (lang === 'fa' ? 'اتاق مطالعه اشتراکی' : 'Study Rooms & Tools')}
+                  {activeSection === 'community' && (lang === 'fa' ? 'چت علمی، انجمن و جزوات' : 'Academic Chat, Forum & Notes')}
+                  {activeSection === 'campus' && (lang === 'fa' ? 'هم‌دانشگاهی · صدای دانشجو و جامعه' : 'Campus & Society Student Voice')}
+                  {activeSection === 'admin' && (lang === 'fa' ? 'پنل مدیریت جامع ادمین' : 'Comprehensive Admin Panel')}
                 </span>
               </>
             )}
@@ -665,7 +664,7 @@ export default function DaneshYarApp() {
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                ÙØ§Ø±Ø³ÛŒ
+                فارسی
               </button>
               <button
                 type="button"
@@ -684,11 +683,11 @@ export default function DaneshYarApp() {
             <button
               type="button"
               onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-              aria-label={lang === 'fa' ? 'ØªØºÛŒÛŒØ± ØªÙ… Ø±ÙˆØ´Ù† ÛŒØ§ ØªØ§Ø±ÛŒÚ©' : 'Toggle theme'}
+              aria-label={lang === 'fa' ? 'تغییر تم روشن یا تاریک' : 'Toggle theme'}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/75 dark:bg-slate-900/75 backdrop-blur-md text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-400 transition-colors cursor-pointer"
             >
               {theme === 'light' ? <Moon className="w-3.5 h-3.5 text-slate-700" /> : <Sun className="w-3.5 h-3.5 text-amber-400" />}
-              <span>{theme === 'light' ? (lang === 'fa' ? 'Ø­Ø§Ù„Øª Ø´Ø¨' : 'Dark') : (lang === 'fa' ? 'Ø­Ø§Ù„Øª Ø±ÙˆØ²' : 'Light')}</span>
+              <span>{theme === 'light' ? (lang === 'fa' ? 'حالت شب' : 'Dark') : (lang === 'fa' ? 'حالت روز' : 'Light')}</span>
             </button>
           </div>
         </div>
@@ -711,7 +710,7 @@ export default function DaneshYarApp() {
               <button
                 type="button"
                 onClick={() => setAnnouncementDismissed(true)}
-                aria-label={lang === 'fa' ? 'Ø¨Ø³ØªÙ† Ø§Ø¹Ù„Ø§Ù†' : 'Dismiss announcement'}
+                aria-label={lang === 'fa' ? 'بستن اعلان' : 'Dismiss announcement'}
                 className="p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
@@ -722,7 +721,7 @@ export default function DaneshYarApp() {
 
         {/* Main Active View */}
         <main id="main-content" className="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 pb-24 lg:pb-6">
-          <Suspense fallback={<div role="status" aria-live="polite" className="py-24 text-center text-sm text-slate-500">Ø¯Ø± Ø­Ø§Ù„ Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒâ€¦</div>}>
+          <Suspense fallback={<div role="status" aria-live="polite" className="py-24 text-center text-sm text-slate-500">در حال بارگذاری…</div>}>
           {activeSection === 'overview' && (
             <OverviewHero
               lang={lang}
@@ -830,11 +829,11 @@ export default function DaneshYarApp() {
           {activeSection === 'admin' && user?.role !== 'admin' && (
             <div className="glass-surface rounded-3xl p-8 sm:p-12 text-center max-w-lg mx-auto space-y-4">
               <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'Ø¯Ø³ØªØ±Ø³ÛŒ Ù…Ø­Ø¯ÙˆØ¯ Ø¨Ù‡ Ù…Ø¯ÛŒØ±Ø§Ù† Ø³ÛŒØ³ØªÙ…' : 'Authorized Administrator Access Only'}
+                {lang === 'fa' ? 'دسترسی محدود به مدیران سیستم' : 'Authorized Administrator Access Only'}
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300">
                 {lang === 'fa'
-                  ? 'Ø¨Ø±Ø§ÛŒ Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØªØŒ Ù„Ø·ÙØ§Ù‹ Ø¨Ø§ Ø­Ø³Ø§Ø¨ Ú©Ø§Ø±Ø¨Ø±ÛŒ Ù…Ø¯ÛŒØ± Ù…Ø¬Ø§Ø² ÙˆØ§Ø±Ø¯ Ø´ÙˆÛŒØ¯.'
+                  ? 'برای مشاهده پنل مدیریت، لطفاً با حساب کاربری مدیر مجاز وارد شوید.'
                   : 'Please sign in with an authorized administrator account to access this panel.'}
               </p>
               <button
@@ -842,7 +841,7 @@ export default function DaneshYarApp() {
                 onClick={() => setAuthModalOpen(true)}
                 className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø¨Ø§Ø² Ú©Ø±Ø¯Ù† ØµÙØ­Ù‡ ÙˆØ±ÙˆØ¯' : 'Open Sign In'}
+                {lang === 'fa' ? 'باز کردن صفحه ورود' : 'Open Sign In'}
               </button>
             </div>
           )}
@@ -855,29 +854,29 @@ export default function DaneshYarApp() {
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <div>
             {lang === 'fa'
-              ? 'Ø¯Ø§Ù†Ø´ÛŒØ§Ø± (danshyar.ir) â€” Ù¾Ù„ØªÙØ±Ù… Ø¬Ø§Ù…Ø¹ Ø¢Ù…ÙˆØ²Ø´ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ'
-              : 'DaneshYar (danshyar.ir) â€” University & Engineering Education Platform'}
+              ? 'دانشیار (danshyar.ir) — پلتفرم جامع آموزش مهندسی و دانشگاهی'
+              : 'DaneshYar (danshyar.ir) — University & Engineering Education Platform'}
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <a href="/about.html" className="hover:text-slate-900 dark:hover:text-white">
-              {lang === 'fa' ? 'Ø¯Ø±Ø¨Ø§Ø±Ù‡ Ù…Ø§' : 'About'}
+              {lang === 'fa' ? 'درباره ما' : 'About'}
             </a>
             <a href="/privacy.html" className="hover:text-slate-900 dark:hover:text-white">
-              {lang === 'fa' ? 'Ø­Ø±ÛŒÙ… Ø®ØµÙˆØµÛŒ Ùˆ Ø´Ø±Ø§ÛŒØ· Ø§Ø³ØªÙØ§Ø¯Ù‡' : 'Privacy & Terms'}
+              {lang === 'fa' ? 'حریم خصوصی و شرایط استفاده' : 'Privacy & Terms'}
             </a>
             <button
               type="button"
               onClick={() => setActiveSection('courses')}
               className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
-              {lang === 'fa' ? 'Ú©Ø§ØªØ§Ù„ÙˆÚ¯ Ø¯Ø±ÙˆØ³' : 'Courses'}
+              {lang === 'fa' ? 'کاتالوگ دروس' : 'Courses'}
             </button>
             <button
               type="button"
               onClick={() => setActiveSection('articles')}
               className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
-              {lang === 'fa' ? 'Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ' : 'Articles'}
+              {lang === 'fa' ? 'مقالات علمی' : 'Articles'}
             </button>
             <button
               type="button"
@@ -887,28 +886,28 @@ export default function DaneshYarApp() {
               }}
               className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
-              {lang === 'fa' ? 'Ø­Ù„ ÙØ±Ù…ÙˆÙ„ LaTeX' : 'Formula Solver'}
+              {lang === 'fa' ? 'حل فرمول LaTeX' : 'Formula Solver'}
             </button>
             <button
               type="button"
               onClick={() => setActiveSection('community')}
               className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
-              {lang === 'fa' ? 'Ú†Øª Ø¹Ù„Ù…ÛŒ Ùˆ Ø§Ù†Ø¬Ù…Ù†' : 'Chat & Forum'}
+              {lang === 'fa' ? 'چت علمی و انجمن' : 'Chat & Forum'}
             </button>
             <button
               type="button"
               onClick={() => setActiveSection('campus')}
               className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
-              {lang === 'fa' ? 'Ù‡Ù…â€ŒØ¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ' : 'Campus Voice'}
+              {lang === 'fa' ? 'هم‌دانشگاهی' : 'Campus Voice'}
             </button>
             <button
               type="button"
               onClick={() => setActiveSection('ai-lab')}
               className="hover:text-slate-900 dark:hover:text-white cursor-pointer font-semibold text-sky-600 dark:text-sky-400"
             >
-              {lang === 'fa' ? 'âœ¨ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'âœ¨ DaneshYar AI'}
+              {lang === 'fa' ? '✨ هوش مصنوعی دانشیار' : '✨ DaneshYar AI'}
             </button>
             {user?.role === 'admin' && (
               <button
@@ -916,7 +915,7 @@ export default function DaneshYarApp() {
                 onClick={() => setActiveSection('admin')}
                 className="font-semibold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"
               >
-                {lang === 'fa' ? 'ðŸ‘‘ Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØª' : 'ðŸ‘‘ Admin'}
+                {lang === 'fa' ? '👑 پنل مدیریت' : '👑 Admin'}
               </button>
             )}
           </div>
@@ -925,7 +924,7 @@ export default function DaneshYarApp() {
 
       {/* Floating Bottom Navigation Dock (Mobile & Tablet) */}
       <nav
-        aria-label={lang === 'fa' ? 'Ù†Ø§ÙˆØ¨Ø±ÛŒ Ø³Ø±ÛŒØ¹ Ù…ÙˆØ¨Ø§ÛŒÙ„' : 'Mobile quick navigation'}
+        aria-label={lang === 'fa' ? 'ناوبری سریع موبایل' : 'Mobile quick navigation'}
         className="lg:hidden fixed bottom-3 inset-x-3 z-30 glass-surface bg-white/75 dark:bg-slate-900/75 backdrop-blur-2xl rounded-2xl h-16 px-1.5 grid grid-cols-5 items-center border border-white/60 dark:border-white/10 shadow-2xl"
       >
         {dockItems.map((item) => {
@@ -1035,5 +1034,3 @@ export default function DaneshYarApp() {
     </div>
   );
 }
-
-

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Users,
@@ -92,10 +92,10 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
   const [activeRoomId, setActiveRoomId] = useState<string>('room-calculus');
   const [roomState, setRoomState] = useState<StudyRoomState | null>(null);
   const [studentName, setStudentName] = useState<string>(() =>
-    lang === 'fa' ? 'Ø¢Ø±Ù…Ø§Ù† Ø­Ø³ÛŒÙ†ÛŒ' : 'Arman Hosseini'
+    lang === 'fa' ? 'آرمان حسینی' : 'Arman Hosseini'
   );
   const [studentMajor, setStudentMajor] = useState<string>(() =>
-    lang === 'fa' ? 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø±Ù‚' : 'Electrical Eng.'
+    lang === 'fa' ? 'مهندسی برق' : 'Electrical Eng.'
   );
   const [newRoomName, setNewRoomName] = useState('');
   const [newGoalText, setNewGoalText] = useState('');
@@ -327,13 +327,13 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
   }, []);
 
   // ==========================================================================
-  // 3. University GPA (Ù…Ø¹Ø¯Ù„) Calculator (0-20 Iranian & 4.0 Scale)
+  // 3. University GPA (معدل) Calculator (0-20 Iranian & 4.0 Scale)
   // ==========================================================================
   const [gpaCourses, setGpaCourses] = useState<GpaCourseRow[]>([
-    { id: 'c1', name: 'Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„', credits: 3, grade: 18.25 },
-    { id: 'c2', name: 'Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Û±', credits: 3, grade: 17.5 },
-    { id: 'c3', name: 'Ø³Ø§Ø®ØªÙ…Ø§Ù† Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§', credits: 3, grade: 19.0 },
-    { id: 'c4', name: 'Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡ ÙÛŒØ²ÛŒÚ© Û²', credits: 1, grade: 18.5 },
+    { id: 'c1', name: 'معادلات دیفرانسیل', credits: 3, grade: 18.25 },
+    { id: 'c2', name: 'مدارهای الکتریکی ۱', credits: 3, grade: 17.5 },
+    { id: 'c3', name: 'ساختمان داده‌ها', credits: 3, grade: 19.0 },
+    { id: 'c4', name: 'آزمایشگاه فیزیک ۲', credits: 1, grade: 18.5 },
   ]);
   const [prevCredits, setPrevCredits] = useState(42);
   const [prevGpa, setPrevGpa] = useState(16.8);
@@ -358,20 +358,20 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
   const standing = useMemo(() => {
     if (gpaStats.termGpa >= 17) {
       return {
-        label: lang === 'fa' ? 'Ù…Ù…ØªØ§Ø² (Ø§Ù„Ù)' : "Dean's Honor (A)",
+        label: lang === 'fa' ? 'ممتاز (الف)' : "Dean's Honor (A)",
         style: 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800',
         Icon: Award,
       };
     }
     if (gpaStats.termGpa >= 12) {
       return {
-        label: lang === 'fa' ? 'ÙˆØ¶Ø¹ÛŒØª Ø¹Ø§Ø¯ÛŒ Ùˆ Ù‚Ø¨ÙˆÙ„ÛŒ' : 'Good Academic Standing',
+        label: lang === 'fa' ? 'وضعیت عادی و قبولی' : 'Good Academic Standing',
         style: 'text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800',
         Icon: CheckCircle2,
       };
     }
     return {
-      label: lang === 'fa' ? 'Ù‡Ø´Ø¯Ø§Ø± Ù…Ø´Ø±ÙˆØ·ÛŒ (Ø²ÛŒØ± Û±Û²)' : 'Probation Alert (< 12)',
+      label: lang === 'fa' ? 'هشدار مشروطی (زیر ۱۲)' : 'Probation Alert (< 12)',
       style: 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800',
       Icon: AlertTriangle,
     };
@@ -382,11 +382,11 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-            {lang === 'fa' ? 'Ø§ØªØ§Ù‚ Ù…Ø·Ø§Ù„Ø¹Ù‡ Ø§Ø´ØªØ±Ø§Ú©ÛŒ Ùˆ Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒ ØªÙ…Ø±Ú©Ø²' : 'Collaborative Study Rooms & Focus Tools'}
+            {lang === 'fa' ? 'اتاق مطالعه اشتراکی و ابزارهای تمرکز' : 'Collaborative Study Rooms & Focus Tools'}
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
             {lang === 'fa'
-              ? 'Ù…Ø·Ø§Ù„Ø¹Ù‡ Ù‡Ù…â€ŒØ²Ù…Ø§Ù† Ø¨Ø§ Ù¾ÙˆÙ…ÙˆØ¯ÙˆØ±ÙˆÛŒ Ø§Ø´ØªØ±Ø§Ú©ÛŒØŒ ØµØ¯Ø§ÛŒ Ù…Ø­ÛŒØ·ÛŒ ØªÙ…Ø±Ú©Ø² Ùˆ Ù…Ø­Ø§Ø³Ø¨Ù‡â€ŒÚ¯Ø± Ø¯Ù‚ÛŒÙ‚ Ù…Ø¹Ø¯Ù„ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ'
+              ? 'مطالعه هم‌زمان با پومودوروی اشتراکی، صدای محیطی تمرکز و محاسبه‌گر دقیق معدل دانشگاهی'
               : 'Real-time shared study rooms, procedural ambient soundscapes, and university GPA calculator'}
           </p>
         </div>
@@ -402,7 +402,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
             }`}
           >
             <Users className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ø§ØªØ§Ù‚â€ŒÙ‡Ø§ÛŒ Ù…Ø·Ø§Ù„Ø¹Ù‡ Ø²Ù†Ø¯Ù‡' : 'Study Rooms'}</span>
+            <span>{lang === 'fa' ? 'اتاق‌های مطالعه زنده' : 'Study Rooms'}</span>
           </button>
           <button
             type="button"
@@ -414,7 +414,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
             }`}
           >
             <Volume2 className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'ØµØ¯Ø§ÛŒ Ù…Ø­ÛŒØ·ÛŒ ØªÙ…Ø±Ú©Ø²' : 'Ambient Focus'}</span>
+            <span>{lang === 'fa' ? 'صدای محیطی تمرکز' : 'Ambient Focus'}</span>
           </button>
           <button
             type="button"
@@ -426,7 +426,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
             }`}
           >
             <Calculator className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡â€ŒÚ¯Ø± Ù…Ø¹Ø¯Ù„' : 'GPA Calculator'}</span>
+            <span>{lang === 'fa' ? 'محاسبه‌گر معدل' : 'GPA Calculator'}</span>
           </button>
         </div>
       </div>
@@ -442,7 +442,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                    {lang === 'fa' ? 'Ù†Ø§Ù… Ø´Ù…Ø§ Ø¯Ø± Ø§ØªØ§Ù‚' : 'Your Name'}
+                    {lang === 'fa' ? 'نام شما در اتاق' : 'Your Name'}
                   </label>
                   <input
                     type="text"
@@ -453,7 +453,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
                 </div>
                 <div>
                   <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                    {lang === 'fa' ? 'Ø±Ø´ØªÙ‡ ØªØ­ØµÛŒÙ„ÛŒ' : 'Major'}
+                    {lang === 'fa' ? 'رشته تحصیلی' : 'Major'}
                   </label>
                   <input
                     type="text"
@@ -466,7 +466,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
 
               <div className="space-y-2">
                 <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                  {lang === 'fa' ? 'Ø§Ù†ØªØ®Ø§Ø¨ ØªØ§Ù„Ø§Ø± Ù…Ø·Ø§Ù„Ø¹Ù‡' : 'Active Study Rooms'}
+                  {lang === 'fa' ? 'انتخاب تالار مطالعه' : 'Active Study Rooms'}
                 </div>
                 <div className="space-y-1.5">
                   {roomsList.map((r) => {
@@ -499,7 +499,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
                   type="text"
                   value={newRoomName}
                   onChange={(e) => setNewRoomName(e.target.value)}
-                  placeholder={lang === 'fa' ? 'Ø³Ø§Ø®Øª Ø§ØªØ§Ù‚ Ø¬Ø¯ÛŒØ¯...' : 'Create new room...'}
+                  placeholder={lang === 'fa' ? 'ساخت اتاق جدید...' : 'Create new room...'}
                   className="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                 />
                 <button
@@ -507,7 +507,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-semibold cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  <span>{lang === 'fa' ? 'Ø³Ø§Ø®Øª' : 'Create'}</span>
+                  <span>{lang === 'fa' ? 'ساخت' : 'Create'}</span>
                 </button>
               </form>
             </div>
@@ -516,7 +516,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
             <div className="glass-surface rounded-3xl p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                  {lang === 'fa' ? 'Ø§ÙØ±Ø§Ø¯ Ø­Ø§Ø¶Ø± Ø¯Ø± Ø§ØªØ§Ù‚' : 'Active Members'}
+                  {lang === 'fa' ? 'افراد حاضر در اتاق' : 'Active Members'}
                 </h4>
                 <span className="text-xs font-mono tabular-nums text-sky-600 dark:text-sky-400">
                   {roomState?.members.length ?? 1}
@@ -540,10 +540,10 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
               <div className="space-y-1.5">
                 <div className="text-xs font-semibold text-sky-600 dark:text-sky-400">
                   {roomState?.pomodoro.phase === 'break'
-                    ? lang === 'fa' ? 'Ø§Ø³ØªØ±Ø§Ø­Øª Ú©ÙˆØªØ§Ù‡ Ú¯Ø±ÙˆÙ‡ÛŒ' : 'Shared Short Break'
-                    : lang === 'fa' ? 'Ø¬Ù„Ø³Ù‡ ØªÙ…Ø±Ú©Ø² Ø¹Ù…ÛŒÙ‚ Ú¯Ø±ÙˆÙ‡ÛŒ' : 'Shared Focus Session'}
-                  {' Â· '}
-                  {lang === 'fa' ? `Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ ØªÙˆØ³Ø· ${roomState?.pomodoro.updatedBy || 'Ø³ÛŒØ³ØªÙ…'}` : `Synced by ${roomState?.pomodoro.updatedBy || 'Server'}`}
+                    ? lang === 'fa' ? 'استراحت کوتاه گروهی' : 'Shared Short Break'
+                    : lang === 'fa' ? 'جلسه تمرکز عمیق گروهی' : 'Shared Focus Session'}
+                  {' · '}
+                  {lang === 'fa' ? `به‌روزرسانی توسط ${roomState?.pomodoro.updatedBy || 'سیستم'}` : `Synced by ${roomState?.pomodoro.updatedBy || 'Server'}`}
                 </div>
                 <div className="text-4xl sm:text-5xl font-bold font-mono tabular-nums text-slate-900 dark:text-white tracking-tight">
                   {formatClock(roomState?.pomodoro.remainingSec ?? 1500)}
@@ -562,13 +562,13 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold cursor-pointer"
                 >
                   {roomState?.pomodoro.isRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                  <span>{roomState?.pomodoro.isRunning ? (lang === 'fa' ? 'ØªÙˆÙ‚Ù' : 'Pause') : (lang === 'fa' ? 'Ø´Ø±ÙˆØ¹ Ù‡Ù…Ú¯Ø§Ù†ÛŒ' : 'Start Sync')}</span>
+                  <span>{roomState?.pomodoro.isRunning ? (lang === 'fa' ? 'توقف' : 'Pause') : (lang === 'fa' ? 'شروع همگانی' : 'Start Sync')}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => sendRoomEvent({ type: 'timer:action', action: 'reset' })}
                   className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                  title={lang === 'fa' ? 'Ø¨Ø§Ø²Ù†Ø´Ø§Ù†ÛŒ' : 'Reset'}
+                  title={lang === 'fa' ? 'بازنشانی' : 'Reset'}
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
@@ -584,8 +584,8 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
                   className="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   {roomState?.pomodoro.phase === 'focus'
-                    ? lang === 'fa' ? 'ØªØºÛŒÛŒØ± Ø¨Ù‡ Ø§Ø³ØªØ±Ø§Ø­Øª ÛµØ¯' : 'Switch to 5m Break'
-                    : lang === 'fa' ? 'ØªØºÛŒÛŒØ± Ø¨Ù‡ ØªÙ…Ø±Ú©Ø² Û²ÛµØ¯' : 'Switch to 25m Focus'}
+                    ? lang === 'fa' ? 'تغییر به استراحت ۵د' : 'Switch to 5m Break'
+                    : lang === 'fa' ? 'تغییر به تمرکز ۲۵د' : 'Switch to 25m Focus'}
                 </button>
               </div>
             </div>
@@ -596,7 +596,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
               <div className="glass-surface rounded-3xl p-5 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <h4 className="text-base font-bold text-slate-900 dark:text-white">
-                    {lang === 'fa' ? 'Ø§Ù‡Ø¯Ø§Ù Ù…Ø´ØªØ±Ú© Ø§Ù…Ø±ÙˆØ²' : 'Shared Daily Goals'}
+                    {lang === 'fa' ? 'اهداف مشترک امروز' : 'Shared Daily Goals'}
                   </h4>
                   <div className="space-y-2 max-h-[240px] overflow-y-auto">
                     {(roomState?.goals || []).map((g) => (
@@ -642,14 +642,14 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
                     type="text"
                     value={newGoalText}
                     onChange={(e) => setNewGoalText(e.target.value)}
-                    placeholder={lang === 'fa' ? 'Ø§ÙØ²ÙˆØ¯Ù† Ù‡Ø¯Ù Ù…Ø·Ø§Ù„Ø¹Ø§ØªÛŒ...' : 'Add shared study goal...'}
+                    placeholder={lang === 'fa' ? 'افزودن هدف مطالعاتی...' : 'Add shared study goal...'}
                     className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 px-3 py-2 text-xs text-slate-900 dark:text-white"
                   />
                   <button
                     type="submit"
                     className="px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-semibold cursor-pointer"
                   >
-                    {lang === 'fa' ? 'Ø«Ø¨Øª' : 'Add'}
+                    {lang === 'fa' ? 'ثبت' : 'Add'}
                   </button>
                 </form>
               </div>
@@ -659,12 +659,12 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
                 <div className="flex items-center justify-between">
                   <div>
                     <h4 className="text-base font-bold text-slate-900 dark:text-white">
-                      {lang === 'fa' ? 'ØªØ®ØªÙ‡ ÛŒØ§Ø¯Ø¯Ø§Ø´Øª Ù…Ø´ØªØ±Ú© (LaTeX)' : 'Collaborative Scratchpad'}
+                      {lang === 'fa' ? 'تخته یادداشت مشترک (LaTeX)' : 'Collaborative Scratchpad'}
                     </h4>
                     <span className="text-[11px] text-slate-500 dark:text-slate-400">
                       {lang === 'fa'
-                        ? `Ø¢Ø®Ø±ÛŒÙ† ÙˆÛŒØ±Ø§ÛŒØ´: ${roomState?.scratchpad.lastEditedBy || 'â€”'}`
-                        : `Last edit: ${roomState?.scratchpad.lastEditedBy || 'â€”'}`}
+                        ? `آخرین ویرایش: ${roomState?.scratchpad.lastEditedBy || '—'}`
+                        : `Last edit: ${roomState?.scratchpad.lastEditedBy || '—'}`}
                     </span>
                   </div>
                   <button
@@ -673,7 +673,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
                   >
                     {padPreview ? <Edit3 className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                    <span>{padPreview ? (lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´' : 'Edit') : (lang === 'fa' ? 'Ø±Ù†Ø¯Ø± ÙØ±Ù…ÙˆÙ„' : 'Preview')}</span>
+                    <span>{padPreview ? (lang === 'fa' ? 'ویرایش' : 'Edit') : (lang === 'fa' ? 'رندر فرمول' : 'Preview')}</span>
                   </button>
                 </div>
 
@@ -695,7 +695,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
             {/* Room Quick Chat */}
             <div className="glass-surface rounded-3xl p-5 space-y-3">
               <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'Ú¯ÙØªÚ¯ÙˆÛŒ Ø³Ø±ÛŒØ¹ Ø§Ø¹Ø¶Ø§ÛŒ Ø§ØªØ§Ù‚' : 'Room Study Chat'}
+                {lang === 'fa' ? 'گفتگوی سریع اعضای اتاق' : 'Room Study Chat'}
               </h4>
               <div className="space-y-2 max-h-[150px] overflow-y-auto">
                 {(roomState?.chat || []).map((c) => (
@@ -711,7 +711,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
                   type="text"
                   value={chatText}
                   onChange={(e) => setChatText(e.target.value)}
-                  placeholder={lang === 'fa' ? 'Ù¾ÛŒØ§Ù… Ø¨Ø±Ø§ÛŒ Ù‡Ù…â€ŒØ§ØªØ§Ù‚ÛŒâ€ŒÙ‡Ø§...' : 'Message study partners...'}
+                  placeholder={lang === 'fa' ? 'پیام برای هم‌اتاقی‌ها...' : 'Message study partners...'}
                   className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white"
                 />
                 <button
@@ -719,7 +719,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-semibold cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>{lang === 'fa' ? 'Ø§Ø±Ø³Ø§Ù„' : 'Send'}</span>
+                  <span>{lang === 'fa' ? 'ارسال' : 'Send'}</span>
                 </button>
               </form>
             </div>
@@ -735,11 +735,11 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'ØªØ±Ú©ÛŒØ¨â€ŒÚ©Ù†Ù†Ø¯Ù‡ ØµØ¯Ø§ÛŒ Ù…Ø­ÛŒØ·ÛŒ Ø¨Ø±Ø§ÛŒ ØªÙ…Ø±Ú©Ø² Ø¹Ù…ÛŒÙ‚' : 'Procedural Ambient Soundscape Mixer'}
+                {lang === 'fa' ? 'ترکیب‌کننده صدای محیطی برای تمرکز عمیق' : 'Procedural Ambient Soundscape Mixer'}
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
                 {lang === 'fa'
-                  ? 'ØµØ¯Ø§ÛŒ Ø¨Ø§Ø±Ø§Ù†ØŒ Ø³Ú©ÙˆØª Ú¯Ø±Ù… Ú©ØªØ§Ø¨Ø®Ø§Ù†Ù‡ Ùˆ Ø§Ù…ÙˆØ§Ø¬ Ø¢Ù„ÙØ§ÛŒ Û±Û° Ù‡Ø±ØªØ² Ø¨Ø§ Ù…ÙˆØªÙˆØ± ØµÙˆØªÛŒ Ù…Ø±ÙˆØ±Ú¯Ø± Ø¨Ø¯ÙˆÙ† Ù†ÛŒØ§Ø² Ø¨Ù‡ Ø§ÛŒÙ†ØªØ±Ù†Øª.'
+                  ? 'صدای باران، سکوت گرم کتابخانه و امواج آلفای ۱۰ هرتز با موتور صوتی مرورگر بدون نیاز به اینترنت.'
                   : 'Real-time synthesized rain, warm library brown noise, and 10Hz alpha focus waves.'}
               </p>
             </div>
@@ -753,27 +753,27 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
             >
               <VolumeX className="w-4 h-4" />
-              <span>{lang === 'fa' ? 'Ø¨ÛŒâ€ŒØµØ¯Ø§ Ú©Ø±Ø¯Ù† Ù‡Ù…Ù‡' : 'Mute All'}</span>
+              <span>{lang === 'fa' ? 'بی‌صدا کردن همه' : 'Mute All'}</span>
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
-                title: lang === 'fa' ? 'Ø¨Ø§Ø±Ø§Ù† Ù…Ù„Ø§ÛŒÙ… Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡' : 'Soft Studio Rain',
-                desc: lang === 'fa' ? 'ÙÛŒÙ„ØªØ± Ø¨Ø§Ù†Ø¯Ú¯Ø°Ø± Û±Û²Û°Û° Ù‡Ø±ØªØ² Ø¨Ø±Ø§ÛŒ Ø­Ø°Ù Ù†ÙˆÛŒØ² Ø­ÙˆØ§Ø³â€ŒÙ¾Ø±ØªÛŒ' : 'Bandpass acoustic rain masking distractions',
+                title: lang === 'fa' ? 'باران ملایم آزمایشگاه' : 'Soft Studio Rain',
+                desc: lang === 'fa' ? 'فیلتر باندگذر ۱۲۰۰ هرتز برای حذف نویز حواس‌پرتی' : 'Bandpass acoustic rain masking distractions',
                 value: rainVol,
                 onChange: setRainVol,
               },
               {
-                title: lang === 'fa' ? 'ÙØ¶Ø§ÛŒ Ú©ØªØ§Ø¨Ø®Ø§Ù†Ù‡ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡' : 'University Library Ambience',
-                desc: lang === 'fa' ? 'Ù†ÙˆÛŒØ² Ù‚Ù‡ÙˆÙ‡â€ŒØ§ÛŒ Ú¯Ø±Ù… Ùˆ Ø¢Ø±Ø§Ù…â€ŒØ¨Ø®Ø´ Ø¨Ø±Ø§ÛŒ Ù…Ø·Ø§Ù„Ø¹Ù‡ Ø·ÙˆÙ„Ø§Ù†ÛŒ' : 'Warm low-pass brown noise for deep reading',
+                title: lang === 'fa' ? 'فضای کتابخانه دانشگاه' : 'University Library Ambience',
+                desc: lang === 'fa' ? 'نویز قهوه‌ای گرم و آرام‌بخش برای مطالعه طولانی' : 'Warm low-pass brown noise for deep reading',
                 value: libraryVol,
                 onChange: setLibraryVol,
               },
               {
-                title: lang === 'fa' ? 'ÙØ±Ú©Ø§Ù†Ø³ ØªÙ…Ø±Ú©Ø² Ø¢Ù„ÙØ§ (10Hz)' : '10Hz Alpha Focus Wave',
-                desc: lang === 'fa' ? 'ØªÙØ§ÙˆØª ÙØ§Ø² Û²Û°Û° Ùˆ Û²Û±Û° Ù‡Ø±ØªØ² Ø¨Ø±Ø§ÛŒ Ø­Ù„ Ù…Ø³Ø§Ø¦Ù„ Ø±ÛŒØ§Ø¶ÛŒ' : '200/210Hz binaural tone for analytical focus',
+                title: lang === 'fa' ? 'فرکانس تمرکز آلفا (10Hz)' : '10Hz Alpha Focus Wave',
+                desc: lang === 'fa' ? 'تفاوت فاز ۲۰۰ و ۲۱۰ هرتز برای حل مسائل ریاضی' : '200/210Hz binaural tone for analytical focus',
                 value: alphaVol,
                 onChange: setAlphaVol,
               },
@@ -800,27 +800,27 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
       )}
 
       {/* ===================================================================== */}
-      {/* TAB 3: University GPA (Ù…Ø¹Ø¯Ù„) Calculator                               */}
+      {/* TAB 3: University GPA (معدل) Calculator                               */}
       {/* ===================================================================== */}
       {subTab === 'gpa' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 glass-surface rounded-3xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'Ø¯Ø±ÙˆØ³ ØªØ±Ù… Ø¬Ø§Ø±ÛŒ (Ù…Ù‚ÛŒØ§Ø³ Û° ØªØ§ Û²Û°)' : 'Current Semester Courses (0â€“20 Scale)'}
+                {lang === 'fa' ? 'دروس ترم جاری (مقیاس ۰ تا ۲۰)' : 'Current Semester Courses (0–20 Scale)'}
               </h3>
               <button
                 type="button"
                 onClick={() =>
                   setGpaCourses((prev) => [
                     ...prev,
-                    { id: `c-${Date.now()}`, name: lang === 'fa' ? 'Ø¯Ø±Ø³ Ø¬Ø¯ÛŒØ¯' : 'New Course', credits: 3, grade: 16 },
+                    { id: `c-${Date.now()}`, name: lang === 'fa' ? 'درس جدید' : 'New Course', credits: 3, grade: 16 },
                   ])
                 }
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-semibold cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>{lang === 'fa' ? 'Ø§ÙØ²ÙˆØ¯Ù† Ø¯Ø±Ø³' : 'Add Course'}</span>
+                <span>{lang === 'fa' ? 'افزودن درس' : 'Add Course'}</span>
               </button>
             </div>
 
@@ -845,7 +845,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
                         prev.map((r) => (r.id === row.id ? { ...r, credits: Number(e.target.value) } : r))
                       )
                     }
-                    aria-label={lang === 'fa' ? 'ØªØ¹Ø¯Ø§Ø¯ ÙˆØ§Ø­Ø¯' : 'Credits'}
+                    aria-label={lang === 'fa' ? 'تعداد واحد' : 'Credits'}
                     className="col-span-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 px-2.5 py-2 text-xs sm:text-sm font-mono tabular-nums text-center text-slate-900 dark:text-white"
                   />
                   <input
@@ -859,7 +859,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
                         prev.map((r) => (r.id === row.id ? { ...r, grade: Number(e.target.value) } : r))
                       )
                     }
-                    aria-label={lang === 'fa' ? 'Ù†Ù…Ø±Ù‡' : 'Grade'}
+                    aria-label={lang === 'fa' ? 'نمره' : 'Grade'}
                     className="col-span-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 px-2.5 py-2 text-xs sm:text-sm font-mono tabular-nums text-center text-slate-900 dark:text-white"
                   />
                   <button
@@ -876,13 +876,13 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
 
           <div className="lg:col-span-4 glass-surface rounded-3xl p-6 space-y-5">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-              {lang === 'fa' ? 'Ú©Ø§Ø±Ù†Ø§Ù…Ù‡ Ùˆ Ù…Ø¹Ø¯Ù„ Ú©Ù„' : 'GPA & Standing Summary'}
+              {lang === 'fa' ? 'کارنامه و معدل کل' : 'GPA & Standing Summary'}
             </h3>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                  {lang === 'fa' ? 'ÙˆØ§Ø­Ø¯Ù‡Ø§ÛŒ Ú¯Ø°Ø±Ø§Ù†Ø¯Ù‡ Ù‚Ø¨Ù„ÛŒ' : 'Previous Credits'}
+                  {lang === 'fa' ? 'واحدهای گذرانده قبلی' : 'Previous Credits'}
                 </label>
                 <input
                   type="number"
@@ -894,7 +894,7 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
               </div>
               <div>
                 <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                  {lang === 'fa' ? 'Ù…Ø¹Ø¯Ù„ Ú©Ù„ Ù‚Ø¨Ù„ÛŒ' : 'Previous GPA'}
+                  {lang === 'fa' ? 'معدل کل قبلی' : 'Previous GPA'}
                 </label>
                 <input
                   type="number"
@@ -910,19 +910,19 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
 
             <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-slate-600 dark:text-slate-300">{lang === 'fa' ? 'Ù…Ø¹Ø¯Ù„ Ø§ÛŒÙ† ØªØ±Ù…' : 'Term GPA'}</span>
+                <span className="text-xs text-slate-600 dark:text-slate-300">{lang === 'fa' ? 'معدل این ترم' : 'Term GPA'}</span>
                 <span className="text-2xl font-bold font-mono tabular-nums text-sky-600 dark:text-sky-400">
                   {gpaStats.termGpa.toFixed(2)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-xs text-slate-600 dark:text-slate-300">{lang === 'fa' ? 'Ù…Ø¹Ø¯Ù„ Ú©Ù„ ØªØ¬Ù…Ø¹ÛŒ' : 'Cumulative GPA'}</span>
+                <span className="text-xs text-slate-600 dark:text-slate-300">{lang === 'fa' ? 'معدل کل تجمعی' : 'Cumulative GPA'}</span>
                 <span className="text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">
                   {gpaStats.cumulativeGpa.toFixed(2)} / 20
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-xs text-slate-600 dark:text-slate-300">{lang === 'fa' ? 'Ù…Ø¹Ø§Ø¯Ù„ Ø¨ÛŒÙ†â€ŒØ§Ù„Ù…Ù„Ù„ÛŒ (Û´.Û°)' : '4.0 Scale Equivalent'}</span>
+                <span className="text-xs text-slate-600 dark:text-slate-300">{lang === 'fa' ? 'معادل بین‌المللی (۴.۰)' : '4.0 Scale Equivalent'}</span>
                 <span className="text-sm font-bold font-mono tabular-nums text-slate-700 dark:text-slate-200">
                   {gpaStats.gpa4.toFixed(2)} / 4.00
                 </span>
@@ -939,4 +939,3 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
     </div>
   );
 };
-

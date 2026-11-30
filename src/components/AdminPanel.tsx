@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
@@ -181,7 +181,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [formExamSolutionFa, setFormExamSolutionFa] = useState('');
 
   // ============================================================================
-  // Reels Studio State (Ø¯Ø§Ù†Ø´Ø±ÛŒÙ„Ø²)
+  // Reels Studio State (دانشریلز)
   // ============================================================================
   const [reelSearch, setReelSearch] = useState('');
   const [showReelModal, setShowReelModal] = useState(false);
@@ -191,7 +191,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [reelStoryEn, setReelStoryEn] = useState('');
   const [reelTitleFa, setReelTitleFa] = useState('');
   const [reelTitleEn, setReelTitleEn] = useState('');
-  const [reelCategoryFa, setReelCategoryFa] = useState('Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø±Ù‚');
+  const [reelCategoryFa, setReelCategoryFa] = useState('مهندسی برق');
   const [reelCategoryEn, setReelCategoryEn] = useState('Electrical Eng.');
   const [reelFormula, setReelFormula] = useState('E = mc^2');
   const [reelVisualType, setReelVisualType] = useState<ReelVisualType>('oscilloscope');
@@ -243,7 +243,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setReelStoryEn('');
     setReelTitleFa('');
     setReelTitleEn('');
-    setReelCategoryFa('Ù…Ù‡Ù†Ø¯Ø³ÛŒ');
+    setReelCategoryFa('مهندسی');
     setReelCategoryEn('Engineering');
     setReelFormula('F = m \\cdot a');
     setReelVisualType('oscilloscope');
@@ -284,14 +284,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       storyTitleEn: reelStoryEn.trim() || reelTitleEn.trim().slice(0, 18),
       titleFa: reelTitleFa.trim(),
       titleEn: reelTitleEn.trim() || reelTitleFa.trim(),
-      categoryFa: reelCategoryFa.trim() || 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ',
+      categoryFa: reelCategoryFa.trim() || 'مهندسی',
       categoryEn: reelCategoryEn.trim() || 'Engineering',
       fieldId: 'ee-power',
       image: reelImage.trim() || '/src/assets/images/reel_circuits_oscilloscope_1795019066028.jpg',
       ringGradient: editingReel?.ringGradient || 'from-sky-500 via-indigo-500 to-emerald-400',
       visualType: reelVisualType,
       formulaLatex: reelFormula.trim() || 'E = mc^2',
-      feynmanBulletsFa: bulletsFa.length > 0 ? bulletsFa : ['Ù…ÙÙ‡ÙˆÙ… Ú©Ù„ÛŒØ¯ÛŒ Ø¯Ø± Û³Û° Ø«Ø§Ù†ÛŒÙ‡ Ø¨Ø§ Ø´Ù‡ÙˆØ¯ Ù…Ù‡Ù†Ø¯Ø³ÛŒ.'],
+      feynmanBulletsFa: bulletsFa.length > 0 ? bulletsFa : ['مفهوم کلیدی در ۳۰ ثانیه با شهود مهندسی.'],
       feynmanBulletsEn: bulletsEn.length > 0 ? bulletsEn : ['Core engineering intuition in 30 seconds.'],
       narrationFa: reelNarrationFa.trim() || reelTitleFa.trim(),
       narrationEn: reelNarrationEn.trim() || reelTitleEn.trim(),
@@ -302,10 +302,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
     if (editingReel) {
       onUpdateReel?.({ ...payload, id: editingReel.id });
-      notify(`Ø±ÛŒÙ„Ø² Â«${payload.storyTitleFa}Â» Ø¯Ø± Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡ Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ Ø´Ø¯.`, `Reel "${payload.storyTitleEn}" updated in database.`);
+      notify(`ریلز «${payload.storyTitleFa}» در بانک داده به‌روزرسانی شد.`, `Reel "${payload.storyTitleEn}" updated in database.`);
     } else {
       onAddReel?.(payload);
-      notify(`Ø±ÛŒÙ„Ø² Ø¬Ø¯ÛŒØ¯ Â«${payload.storyTitleFa}Â» Ø¨Ù‡ Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡ Ø§Ø¶Ø§ÙÙ‡ Ø´Ø¯.`, `New reel "${payload.storyTitleEn}" added to database.`);
+      notify(`ریلز جدید «${payload.storyTitleFa}» به بانک داده اضافه شد.`, `New reel "${payload.storyTitleEn}" added to database.`);
     }
     setShowReelModal(false);
   };
@@ -320,9 +320,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       a.download = `danshyar-database-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      notify('ÙØ§ÛŒÙ„ Ù¾Ø´ØªÛŒØ¨Ø§Ù† Ú©Ø§Ù…Ù„ Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡ (JSON) Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø´Ø¯.', 'Full JSON database backup downloaded.');
+      notify('فایل پشتیبان کامل بانک داده (JSON) دانلود شد.', 'Full JSON database backup downloaded.');
     } catch {
-      notify('Ø®Ø·Ø§ Ø¯Ø± ØªÙ‡ÛŒÙ‡ Ø®Ø±ÙˆØ¬ÛŒ Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡.', 'Failed to export full database.');
+      notify('خطا در تهیه خروجی بانک داده.', 'Failed to export full database.');
     }
   };
 
@@ -336,9 +336,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       await onDatabaseRestored?.();
       await refreshDatabaseView(selectedStore);
       const total = Object.values(res.importedCounts).reduce((a, b) => a + b, 0);
-      notify(`${total} Ø±Ú©ÙˆØ±Ø¯ Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø¨Ù‡ Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡ ÙˆØ§Ø±Ø¯ Ùˆ Ø§Ø¯ØºØ§Ù… Ø´Ø¯.`, `${total} records imported into database.`);
+      notify(`${total} رکورد با موفقیت به بانک داده وارد و ادغام شد.`, `${total} records imported into database.`);
     } catch (err: any) {
-      notify(err?.message || 'ÙØ§ÛŒÙ„ JSON Ù†Ø§Ù…Ø¹ØªØ¨Ø± Ø§Ø³Øª.', 'Invalid database JSON file.');
+      notify(err?.message || 'فایل JSON نامعتبر است.', 'Invalid database JSON file.');
     } finally {
       e.target.value = '';
     }
@@ -366,7 +366,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   // ============================================================================
   const [aiConfig, setAiConfig] = useState<AiTuningConfig>({
     systemPrompt:
-      'ØªÙˆ Â«Ø¯Ø§Ù†Ø´ÛŒØ§Ø±Â» Ù‡Ø³ØªÛŒØŒ Ø§Ø³ØªØ§Ø¯ Ùˆ Ø¯Ø³ØªÛŒØ§Ø± Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø¢Ù…ÙˆØ²Ø´ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ. Ù…ÙØ§Ù‡ÛŒÙ… Ø±Ø§ Ø¨Ø§ Ø¯Ù‚Øª Ø¹Ù„Ù…ÛŒØŒ Ù…Ø«Ø§Ù„â€ŒÙ‡Ø§ÛŒ Ø´Ù‡ÙˆØ¯ÛŒ Ø±ÙˆØ²Ù…Ø±Ù‡ØŒ Ù¾Ø±Ù‡ÛŒØ² Ø§Ø² Ù¾ÛŒÚ†ÛŒØ¯Ú¯ÛŒ ØºÛŒØ±Ø¶Ø±ÙˆØ±ÛŒ Ùˆ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯ LaTeX Ø¢Ù…ÙˆØ²Ø´ Ø¨Ø¯Ù‡.',
+      'تو «دانشیار» هستی، استاد و دستیار هوشمند آموزش مهندسی دانشگاهی. مفاهیم را با دقت علمی، مثال‌های شهودی روزمره، پرهیز از پیچیدگی غیرضروری و فرمول‌های استاندارد LaTeX آموزش بده.',
     temperature: 0.4,
     feynmanStyle: 'balanced',
     thinkingLevel: 'HIGH',
@@ -459,7 +459,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setFormTitleEn(c.titleEn);
     setFormCredits(c.credits);
     setFormDifficulty(c.difficulty);
-    setFormTopicsFa(c.topicsFa.join('ØŒ '));
+    setFormTopicsFa(c.topicsFa.join('، '));
     setFormTopicsEn(c.topicsEn.join(', '));
     setFormFormula(c.keyFormula);
     setFormFeynmanFa(c.feynmanAnalogyFa || '');
@@ -473,11 +473,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     e.preventDefault();
     if (!formTitleFa.trim() && !formTitleEn.trim()) return;
     const topicsFaArr = formTopicsFa
-      .split(/[,ØŒ]/)
+      .split(/[,،]/)
       .map((t) => t.trim())
       .filter(Boolean);
     const topicsEnArr = formTopicsEn
-      .split(/[,ØŒ]/)
+      .split(/[,،]/)
       .map((t) => t.trim())
       .filter(Boolean);
 
@@ -488,7 +488,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       titleEn: formTitleEn.trim() || formTitleFa.trim(),
       credits: Number(formCredits) || 3,
       difficulty: formDifficulty,
-      topicsFa: topicsFaArr.length > 0 ? topicsFaArr : editingCourse?.topicsFa || ['Ù…Ø¨Ø§Ù†ÛŒ Ù†Ø¸Ø±ÛŒ', 'Ù…Ø³Ø§Ø¦Ù„ Ú©Ø§Ø±Ø¨Ø±Ø¯ÛŒ'],
+      topicsFa: topicsFaArr.length > 0 ? topicsFaArr : editingCourse?.topicsFa || ['مبانی نظری', 'مسائل کاربردی'],
       topicsEn: topicsEnArr.length > 0 ? topicsEnArr : topicsFaArr.length > 0 ? topicsFaArr : editingCourse?.topicsEn || ['Core Theory', 'Applied Problems'],
       keyFormula: formFormula.trim() || editingCourse?.keyFormula || 'f(x) = 0',
       feynmanAnalogyFa: formFeynmanFa.trim() || undefined,
@@ -503,13 +503,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         ...payloadFields,
       });
       notify(
-        `Ø¯Ø±Ø³ ${payloadFields.code} Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª ÙˆÛŒØ±Ø§ÛŒØ´ Ùˆ Ø¯Ø± Ú©Ø§ØªØ§Ù„ÙˆÚ¯ Ø°Ø®ÛŒØ±Ù‡ Ø´Ø¯.`,
+        `درس ${payloadFields.code} با موفقیت ویرایش و در کاتالوگ ذخیره شد.`,
         `Course ${payloadFields.code} updated cleanly.`
       );
     } else {
       onAddCourse(payloadFields);
       notify(
-        `Ø¯Ø±Ø³ Ø¬Ø¯ÛŒØ¯ ${payloadFields.code} Ø¨Ù‡ Ú©Ø§ØªØ§Ù„ÙˆÚ¯ Ø§Ø¶Ø§ÙÙ‡ Ø´Ø¯.`,
+        `درس جدید ${payloadFields.code} به کاتالوگ اضافه شد.`,
         `New course ${payloadFields.code} added to catalog.`
       );
     }
@@ -533,7 +533,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           users: overview.users.map((u) => (u.id === userId ? data.user : u)),
           logs: data.logs || overview.logs,
         });
-        notify(`Ù†Ù‚Ø´ ${data.user.name} Ø¨Ù‡ ${role} ØªØºÛŒÛŒØ± ÛŒØ§ÙØª.`, `Updated role for ${data.user.name} to ${role}.`);
+        notify(`نقش ${data.user.name} به ${role} تغییر یافت.`, `Updated role for ${data.user.name} to ${role}.`);
       }
     } catch {
       // ignore
@@ -556,7 +556,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           logs: data.logs || overview.logs,
         });
         notify(
-          nextStatus === 'active' ? `Ø­Ø³Ø§Ø¨ ${user.name} ÙØ¹Ø§Ù„ Ø´Ø¯.` : `Ø­Ø³Ø§Ø¨ ${user.name} Ù…Ø³Ø¯ÙˆØ¯ Ø´Ø¯.`,
+          nextStatus === 'active' ? `حساب ${user.name} فعال شد.` : `حساب ${user.name} مسدود شد.`,
           `User ${user.name} is now ${nextStatus}.`
         );
       }
@@ -570,8 +570,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       id: `usr-${Date.now()}`,
       name: '',
       email: '',
-      university: 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØµÙ†Ø¹ØªÛŒ Ø´Ø±ÛŒÙ',
-      major: 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ±',
+      university: 'دانشگاه صنعتی شریف',
+      major: 'مهندسی کامپیوتر',
       role: 'Student',
       status: 'active',
       lastActive: new Date().toISOString(),
@@ -602,7 +602,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           users: overview.users.map((u) => (u.id === editingUser.id ? data.user : u)),
           logs: data.logs || overview.logs,
         });
-        notify(`Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ú©Ø§Ø±Ø¨Ø± ${data.user.name} Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ Ø´Ø¯.`, `Saved profile for ${data.user.name}.`);
+        notify(`اطلاعات کاربر ${data.user.name} به‌روزرسانی شد.`, `Saved profile for ${data.user.name}.`);
         setEditingUser(null);
       }
     } catch {
@@ -620,7 +620,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           users: overview.users.filter((u) => u.id !== user.id),
           logs: data.logs || overview.logs,
         });
-        notify(`Ú©Ø§Ø±Ø¨Ø± ${user.name} Ø­Ø°Ù Ø´Ø¯.`, `Removed user ${user.name}.`);
+        notify(`کاربر ${user.name} حذف شد.`, `Removed user ${user.name}.`);
       }
     } catch {
       // ignore
@@ -642,16 +642,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         name: newUserName.trim(),
         email: newUserEmail.trim().toLowerCase(),
         password: '1234',
-        university: 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØµÙ†Ø¹ØªÛŒ Ø´Ø±ÛŒÙ',
-        field: 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ±',
+        university: 'دانشگاه صنعتی شریف',
+        field: 'مهندسی کامپیوتر',
         role: newUserRole === 'Professor' ? 'professor' : newUserRole === 'Admin' ? 'admin' : 'student',
         avatarInitials: newUserName.trim().slice(0, 2).toUpperCase(),
         joinedAt: new Date().toLocaleDateString('fa-IR'),
         photoURL: avatarUrl,
         studentId,
-        bio: 'Ú©Ø§Ø±Ø¨Ø± Ø§ÛŒØ¬Ø§Ø¯ Ø´Ø¯Ù‡ ØªÙˆØ³Ø· Ù¾Ù†Ù„ Ù…Ø¯ÛŒØ±ÛŒØª Ø¯Ø§Ù†Ø´ÛŒØ§Ø±',
-        academicLevel: 'Ú©Ø§Ø±Ø´Ù†Ø§Ø³ÛŒ',
-        semester: 'ØªØ±Ù… Û³',
+        bio: 'کاربر ایجاد شده توسط پنل مدیریت دانشیار',
+        academicLevel: 'کارشناسی',
+        semester: 'ترم ۳',
       };
       if (!list.some((u: any) => u.email.toLowerCase() === newRegUser.email)) {
         localStorage.setItem('daneshyar_registered_users_v1', JSON.stringify([newRegUser, ...list]));
@@ -679,7 +679,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           users: [data.user, ...overview.users],
           logs: data.logs || overview.logs,
         });
-        notify(`Ù¾Ø±ÙˆÙØ§ÛŒÙ„ Ùˆ Ø¯Ø³ØªØ±Ø³ÛŒ Ú©Ø§Ø±Ø¨Ø± ${data.user.name} Ø§ÛŒØ¬Ø§Ø¯ Ø´Ø¯.`, `Created profile for ${data.user.name}.`);
+        notify(`پروفایل و دسترسی کاربر ${data.user.name} ایجاد شد.`, `Created profile for ${data.user.name}.`);
         setNewUserName('');
         setNewUserEmail('');
       }
@@ -704,7 +704,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         setArticles((prev) => prev.map((a) => (a.id === art.id ? data.article : a)));
         if (overview && data.logs) setOverview({ ...overview, logs: data.logs });
         notify(
-          nextStatus === 'published' ? `Ù…Ù‚Ø§Ù„Ù‡ Â«${art.titleFa}Â» Ù…Ù†ØªØ´Ø± Ø´Ø¯.` : `Ù…Ù‚Ø§Ù„Ù‡ Â«${art.titleFa}Â» Ø¨Ù‡ Ù¾ÛŒØ´â€ŒÙ†ÙˆÛŒØ³ Ù…Ù†ØªÙ‚Ù„ Ø´Ø¯.`,
+          nextStatus === 'published' ? `مقاله «${art.titleFa}» منتشر شد.` : `مقاله «${art.titleFa}» به پیش‌نویس منتقل شد.`,
           `Article status set to ${nextStatus}.`
         );
       }
@@ -736,7 +736,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         setArticles((prev) => prev.map((a) => (a.id === editingArticle.id ? data.article : a)));
         if (overview && data.logs) setOverview({ ...overview, logs: data.logs });
         setEditingArticle(null);
-        notify('Ù…Ù‚Ø§Ù„Ù‡ Ø¹Ù„Ù…ÛŒ Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª ÙˆÛŒØ±Ø§ÛŒØ´ Ø´Ø¯.', 'Article updated cleanly.');
+        notify('مقاله علمی با موفقیت ویرایش شد.', 'Article updated cleanly.');
       }
     } catch {
       // ignore
@@ -750,7 +750,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       if (data.ok) {
         setArticles((prev) => prev.filter((a) => a.id !== art.id));
         if (overview && data.logs) setOverview({ ...overview, logs: data.logs });
-        notify(`Ù…Ù‚Ø§Ù„Ù‡ Â«${art.titleFa}Â» Ø­Ø°Ù Ø´Ø¯.`, 'Article deleted.');
+        notify(`مقاله «${art.titleFa}» حذف شد.`, 'Article deleted.');
       }
     } catch {
       // ignore
@@ -770,7 +770,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         setNotes((prev) => prev.map((n) => (n.id === note.id ? data.note : n)));
         if (overview && data.logs) setOverview({ ...overview, logs: data.logs });
         notify(
-          nextStatus === 'published' ? `Ø¬Ø²ÙˆÙ‡ Â«${note.titleFa}Â» Ù…Ù†ØªØ´Ø± Ø´Ø¯.` : `Ø¬Ø²ÙˆÙ‡ Â«${note.titleFa}Â» Ø¨Ù‡ Ù¾ÛŒØ´â€ŒÙ†ÙˆÛŒØ³ Ø±ÙØª.`,
+          nextStatus === 'published' ? `جزوه «${note.titleFa}» منتشر شد.` : `جزوه «${note.titleFa}» به پیش‌نویس رفت.`,
           `Note status set to ${nextStatus}.`
         );
       }
@@ -801,7 +801,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         setNotes((prev) => prev.map((n) => (n.id === editingNote.id ? data.note : n)));
         if (overview && data.logs) setOverview({ ...overview, logs: data.logs });
         setEditingNote(null);
-        notify('Ø¬Ø²ÙˆÙ‡ Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒÛŒ ÙˆÛŒØ±Ø§ÛŒØ´ Ø´Ø¯.', 'Lecture note updated.');
+        notify('جزوه دانشجویی ویرایش شد.', 'Lecture note updated.');
       }
     } catch {
       // ignore
@@ -815,7 +815,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       if (data.ok) {
         setNotes((prev) => prev.filter((n) => n.id !== note.id));
         if (overview && data.logs) setOverview({ ...overview, logs: data.logs });
-        notify(`Ø¬Ø²ÙˆÙ‡ Â«${note.titleFa}Â» Ø­Ø°Ù Ø´Ø¯.`, 'Lecture note deleted.');
+        notify(`جزوه «${note.titleFa}» حذف شد.`, 'Lecture note deleted.');
       }
     } catch {
       // ignore
@@ -852,7 +852,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           setOverview({ ...overview, logs: data.logs });
         }
       }
-      notify('ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ù‡Ø³ØªÙ‡ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ùˆ Ú©Ù„ÛŒØ¯ API Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø°Ø®ÛŒØ±Ù‡ Ø´Ø¯.', 'AI Engine & API configuration saved.');
+      notify('تنظیمات هسته هوش مصنوعی و کلید API با موفقیت ذخیره شد.', 'AI Engine & API configuration saved.');
     } catch {
       // ignore
     } finally {
@@ -861,10 +861,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   };
 
   const popularCourses = [
-    { name: lang === 'fa' ? 'EE-201 Â· Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Û±' : 'EE-201 Â· Electric Circuits I', students: 482 },
-    { name: lang === 'fa' ? 'MATH-201 Â· Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„' : 'MATH-201 Â· Differential Equations', students: 439 },
-    { name: lang === 'fa' ? 'CS-301 Â· Ø·Ø±Ø§Ø­ÛŒ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§' : 'CS-301 Â· Algorithm Design', students: 391 },
-    { name: lang === 'fa' ? 'ME-204 Â· ØªØ±Ù…ÙˆØ¯ÛŒÙ†Ø§Ù…ÛŒÚ© Û± Ùˆ Û²' : 'ME-204 Â· Thermodynamics', students: 318 },
+    { name: lang === 'fa' ? 'EE-201 · مدارهای الکتریکی ۱' : 'EE-201 · Electric Circuits I', students: 482 },
+    { name: lang === 'fa' ? 'MATH-201 · معادلات دیفرانسیل' : 'MATH-201 · Differential Equations', students: 439 },
+    { name: lang === 'fa' ? 'CS-301 · طراحی الگوریتم‌ها' : 'CS-301 · Algorithm Design', students: 391 },
+    { name: lang === 'fa' ? 'ME-204 · ترمودینامیک ۱ و ۲' : 'ME-204 · Thermodynamics', students: 318 },
   ];
 
   const visibleCourseCount = useMemo(
@@ -874,10 +874,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
   const roleLabel = (r: AdminUser['role']) => {
     if (lang === 'en') return r;
-    if (r === 'Admin') return 'Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…';
-    if (r === 'Professor') return 'Ø§Ø³ØªØ§Ø¯';
-    if (r === 'Moderator') return 'Ù†Ø§Ø¸Ø± Ø¹Ù„Ù…ÛŒ';
-    return 'Ø¯Ø§Ù†Ø´Ø¬Ùˆ';
+    if (r === 'Admin') return 'مدیر سیستم';
+    if (r === 'Professor') return 'استاد';
+    if (r === 'Moderator') return 'ناظر علمی';
+    return 'دانشجو';
   };
 
   return (
@@ -901,14 +901,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <span className="font-extrabold text-base tracking-tight text-slate-900 dark:text-white truncate">
-                      {lang === 'fa' ? 'Ø§Ø¯Ù…ÛŒÙ†Ø§ØªÙˆØ± Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'DaneshYar Adminator'}
+                      {lang === 'fa' ? 'ادمیناتور دانشیار' : 'DaneshYar Adminator'}
                     </span>
                     <span className="px-1.5 py-0.5 text-[9px] font-extrabold rounded bg-sky-500/10 text-sky-600 dark:text-sky-400">
                       PRO
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                    {lang === 'fa' ? 'Ø³Ø§Ù…Ø§Ù†Ù‡ Ø¬Ø§Ù…Ø¹ Ú©Ù†ØªØ±Ù„ Ùˆ Ù…Ø¯ÛŒØ±ÛŒØª' : 'Executive Admin Studio'}
+                    {lang === 'fa' ? 'سامانه جامع کنترل و مدیریت' : 'Executive Admin Studio'}
                   </p>
                 </div>
               )}
@@ -917,7 +917,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               type="button"
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
               className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
-              title={sidebarCollapsed ? 'Ú¯Ø³ØªØ±Ø´ Ù…Ù†Ùˆ' : 'Ø¬Ù…Ø¹ Ú©Ø±Ø¯Ù† Ù…Ù†Ùˆ'}
+              title={sidebarCollapsed ? 'گسترش منو' : 'جمع کردن منو'}
             >
               {sidebarCollapsed ? (
                 lang === 'fa' ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />
@@ -929,17 +929,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
           {/* Adminator Navigation Groups */}
           <div className="space-y-4">
-            {/* Group 1: Core / Ø¹Ù…ÙˆÙ…ÛŒ */}
+            {/* Group 1: Core / عمومی */}
             <div className="space-y-1">
               {!sidebarCollapsed && (
                 <div className="px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                  {lang === 'fa' ? 'Ù‡Ø³ØªÙ‡ Ùˆ Ø¢Ù…Ø§Ø±' : 'CORE ANALYTICS'}
+                  {lang === 'fa' ? 'هسته و آمار' : 'CORE ANALYTICS'}
                 </div>
               )}
               <button
                 type="button"
                 onClick={() => setTab('analytics')}
-                title={lang === 'fa' ? 'Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯ ØªØ­Ù„ÛŒÙ„ÛŒ' : 'Analytics Dashboard'}
+                title={lang === 'fa' ? 'داشبورد تحلیلی' : 'Analytics Dashboard'}
                 className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   tab === 'analytics'
                     ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 shadow-xs font-bold border-s-4 border-sky-600'
@@ -948,27 +948,27 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <BarChart3 className="w-4 h-4 shrink-0 text-sky-600 dark:text-sky-400" />
-                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯ ØªØ­Ù„ÛŒÙ„ÛŒ' : 'Analytics'}</span>}
+                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'داشبورد تحلیلی' : 'Analytics'}</span>}
                 </div>
                 {!sidebarCollapsed && (
                   <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                    {lang === 'fa' ? 'Ø²Ù†Ø¯Ù‡' : 'Live'}
+                    {lang === 'fa' ? 'زنده' : 'Live'}
                   </span>
                 )}
               </button>
             </div>
 
-            {/* Group 2: Management / Ù…Ø¯ÛŒØ±ÛŒØª Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ */}
+            {/* Group 2: Management / مدیریت دانشگاهی */}
             <div className="space-y-1">
               {!sidebarCollapsed && (
                 <div className="px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                  {lang === 'fa' ? 'Ù…Ø¯ÛŒØ±ÛŒØª Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ' : 'ACADEMIC MANAGEMENT'}
+                  {lang === 'fa' ? 'مدیریت دانشگاهی' : 'ACADEMIC MANAGEMENT'}
                 </div>
               )}
               <button
                 type="button"
                 onClick={() => setTab('courses')}
-                title={lang === 'fa' ? 'Ø§Ø³ØªÙˆØ¯ÛŒÙˆ Ø¯Ø±ÙˆØ³' : 'Course Studio'}
+                title={lang === 'fa' ? 'استودیو دروس' : 'Course Studio'}
                 className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   tab === 'courses'
                     ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 shadow-xs font-bold border-s-4 border-sky-600'
@@ -977,7 +977,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <BookOpen className="w-4 h-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
-                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'Ø§Ø³ØªÙˆØ¯ÛŒÙˆ Ø¯Ø±ÙˆØ³' : 'Course Studio'}</span>}
+                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'استودیو دروس' : 'Course Studio'}</span>}
                 </div>
                 {!sidebarCollapsed && (
                   <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 font-mono">
@@ -989,7 +989,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setTab('reels')}
-                title={lang === 'fa' ? 'Ø§Ø³ØªÙˆØ¯ÛŒÙˆ Ø¯Ø§Ù†Ø´Ø±ÛŒÙ„Ø²' : 'Reels Studio'}
+                title={lang === 'fa' ? 'استودیو دانشریلز' : 'Reels Studio'}
                 className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   tab === 'reels'
                     ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 shadow-xs font-bold border-s-4 border-sky-600'
@@ -998,7 +998,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <Clapperboard className="w-4 h-4 shrink-0 text-rose-600 dark:text-rose-400" />
-                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'Ø§Ø³ØªÙˆØ¯ÛŒÙˆ Ø¯Ø§Ù†Ø´Ø±ÛŒÙ„Ø²' : 'Reels Studio'}</span>}
+                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'استودیو دانشریلز' : 'Reels Studio'}</span>}
                 </div>
                 {!sidebarCollapsed && (
                   <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 font-mono">
@@ -1010,7 +1010,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setTab('content')}
-                title={lang === 'fa' ? 'Ù…Ø­ØªÙˆØ§ Ùˆ Ù…Ù‚Ø§Ù„Ø§Øª' : 'Articles & Notes'}
+                title={lang === 'fa' ? 'محتوا و مقالات' : 'Articles & Notes'}
                 className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   tab === 'content'
                     ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 shadow-xs font-bold border-s-4 border-sky-600'
@@ -1019,7 +1019,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <Newspaper className="w-4 h-4 shrink-0 text-purple-600 dark:text-purple-400" />
-                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'Ù…Ù‚Ø§Ù„Ø§Øª Ùˆ Ø¬Ø²ÙˆØ§Øª' : 'Articles & Notes'}</span>}
+                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'مقالات و جزوات' : 'Articles & Notes'}</span>}
                 </div>
                 {!sidebarCollapsed && (
                   <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 font-mono">
@@ -1029,17 +1029,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </button>
             </div>
 
-            {/* Group 3: System & Administration / Ø³ÛŒØ³ØªÙ… Ùˆ Ø§Ù…Ù†ÛŒØª */}
+            {/* Group 3: System & Administration / سیستم و امنیت */}
             <div className="space-y-1">
               {!sidebarCollapsed && (
                 <div className="px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                  {lang === 'fa' ? 'Ø³ÛŒØ³ØªÙ… Ùˆ Ø§Ù…Ù†ÛŒØª' : 'SYSTEM & USERS'}
+                  {lang === 'fa' ? 'سیستم و امنیت' : 'SYSTEM & USERS'}
                 </div>
               )}
               <button
                 type="button"
                 onClick={() => setTab('users')}
-                title={lang === 'fa' ? 'Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø§Ù†' : 'User Roles'}
+                title={lang === 'fa' ? 'مدیریت کاربران' : 'User Roles'}
                 className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   tab === 'users'
                     ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 shadow-xs font-bold border-s-4 border-sky-600'
@@ -1048,7 +1048,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <Users className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
-                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø§Ù†' : 'Users & Roles'}</span>}
+                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'مدیریت کاربران' : 'Users & Roles'}</span>}
                 </div>
                 {!sidebarCollapsed && (
                   <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono">
@@ -1060,7 +1060,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setTab('ai-tuning')}
-                title={lang === 'fa' ? 'ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ' : 'AI Engine Tuning'}
+                title={lang === 'fa' ? 'تنظیمات هوش مصنوعی' : 'AI Engine Tuning'}
                 className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   tab === 'ai-tuning'
                     ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 shadow-xs font-bold border-s-4 border-sky-600'
@@ -1069,7 +1069,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <Sliders className="w-4 h-4 shrink-0 text-teal-600 dark:text-teal-400" />
-                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'ØªÙ†Ø¸ÛŒÙ…Ø§Øª AI' : 'AI Engine'}</span>}
+                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'تنظیمات AI' : 'AI Engine'}</span>}
                 </div>
                 {!sidebarCollapsed && (
                   <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-teal-500/10 text-teal-600 dark:text-teal-400">
@@ -1081,7 +1081,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setTab('database')}
-                title={lang === 'fa' ? 'Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡ Ùˆ Ù¾Ø´ØªÛŒØ¨Ø§Ù†' : 'Database & Backup'}
+                title={lang === 'fa' ? 'بانک داده و پشتیبان' : 'Database & Backup'}
                 className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   tab === 'database'
                     ? 'bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 shadow-xs font-bold border-s-4 border-sky-600'
@@ -1090,7 +1090,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <Database className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡ Ø¬Ø§Ù…Ø¹' : 'Database Studio'}</span>}
+                  {!sidebarCollapsed && <span>{lang === 'fa' ? 'بانک داده جامع' : 'Database Studio'}</span>}
                 </div>
                 {!sidebarCollapsed && (
                   <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
@@ -1110,7 +1110,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-xs font-bold transition-all cursor-pointer shadow-xs"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>{lang === 'fa' ? 'Ø®Ø±ÙˆØ¬ÛŒ Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡ (JSON)' : 'Export Database JSON'}</span>
+                <span>{lang === 'fa' ? 'خروجی بانک داده (JSON)' : 'Export Database JSON'}</span>
               </button>
             </div>
           )}
@@ -1132,7 +1132,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             {!sidebarCollapsed && (
               <div className="min-w-0 flex-1">
                 <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                  {currentUser?.name || 'Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…'}
+                  {currentUser?.name || 'مدیر سیستم'}
                 </div>
                 <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
                   {currentUser?.email || 'admin@danshyar.ir'}
@@ -1154,7 +1154,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               type="button"
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
               className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-              title={sidebarCollapsed ? 'Ú¯Ø³ØªØ±Ø´ Ù…Ù†Ùˆ' : 'Ø¬Ù…Ø¹ Ú©Ø±Ø¯Ù† Ù…Ù†Ùˆ'}
+              title={sidebarCollapsed ? 'گسترش منو' : 'جمع کردن منو'}
             >
               <Menu className="w-4 h-4" />
             </button>
@@ -1164,26 +1164,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <span>/</span>
                 <span className="font-semibold text-sky-600 dark:text-sky-400">
                   {tab === 'analytics'
-                    ? lang === 'fa' ? 'Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯ ØªØ­Ù„ÛŒÙ„ÛŒ' : 'Analytics'
+                    ? lang === 'fa' ? 'داشبورد تحلیلی' : 'Analytics'
                     : tab === 'courses'
-                    ? lang === 'fa' ? 'Ø§Ø³ØªÙˆØ¯ÛŒÙˆ Ø¯Ø±ÙˆØ³' : 'Course Studio'
+                    ? lang === 'fa' ? 'استودیو دروس' : 'Course Studio'
                     : tab === 'content'
-                    ? lang === 'fa' ? 'Ù…Ù‚Ø§Ù„Ø§Øª Ùˆ Ø¬Ø²ÙˆØ§Øª' : 'Content & Notes'
+                    ? lang === 'fa' ? 'مقالات و جزوات' : 'Content & Notes'
                     : tab === 'users'
-                    ? lang === 'fa' ? 'Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø§Ù†' : 'Users'
-                    : lang === 'fa' ? 'Ù…ÙˆØªÙˆØ± Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ' : 'AI Engine'}
+                    ? lang === 'fa' ? 'مدیریت کاربران' : 'Users'
+                    : lang === 'fa' ? 'موتور هوش مصنوعی' : 'AI Engine'}
                 </span>
               </div>
               <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
                 {tab === 'analytics'
-                  ? lang === 'fa' ? 'Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯ Ø¬Ø§Ù…Ø¹ Ù†Ø¸Ø§Ø±Øª Ùˆ ØªØ­Ù„ÛŒÙ„ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'Analytics & Real-time Metrics'
+                  ? lang === 'fa' ? 'داشبورد جامع نظارت و تحلیل دانشیار' : 'Analytics & Real-time Metrics'
                   : tab === 'courses'
-                  ? lang === 'fa' ? 'Ø§Ø³ØªÙˆØ¯ÛŒÙˆÛŒ Ø¬Ø§Ù…Ø¹ Ø¯Ø±ÙˆØ³ Ùˆ Ø³Ø±ÙØµÙ„â€ŒÙ‡Ø§' : 'University Courses & Curriculum Studio'
+                  ? lang === 'fa' ? 'استودیوی جامع دروس و سرفصل‌ها' : 'University Courses & Curriculum Studio'
                   : tab === 'content'
-                  ? lang === 'fa' ? 'Ù…ÛŒØ² Ø¨Ø§Ø²Ø¨ÛŒÙ†ÛŒ Ù…Ù‚Ø§Ù„Ø§Øª Ùˆ Ø¬Ø²ÙˆØ§Øª Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒÛŒ' : 'Academic Content & Notes Moderation'
+                  ? lang === 'fa' ? 'میز بازبینی مقالات و جزوات دانشجویی' : 'Academic Content & Notes Moderation'
                   : tab === 'users'
-                  ? lang === 'fa' ? 'Ú©Ù†ØªØ±Ù„ Ú©Ø§Ø±Ø¨Ø±Ø§Ù†ØŒ Ù†Ù‚Ø´â€ŒÙ‡Ø§ Ùˆ Ø¯Ø³ØªØ±Ø³ÛŒâ€ŒÙ‡Ø§' : 'User Management & Role Permissions'
-                  : lang === 'fa' ? 'Ù¾ÛŒÚ©Ø±Ø¨Ù†Ø¯ÛŒ Ù‡Ø³ØªÙ‡ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ùˆ Ù¾Ø±Ø§Ù…Ù¾Øªâ€ŒÙ‡Ø§' : 'AI Core Engine & Prompt Engineering'}
+                  ? lang === 'fa' ? 'کنترل کاربران، نقش‌ها و دسترسی‌ها' : 'User Management & Role Permissions'
+                  : lang === 'fa' ? 'پیکربندی هسته هوش مصنوعی و پرامپت‌ها' : 'AI Core Engine & Prompt Engineering'}
               </h2>
             </div>
           </div>
@@ -1191,7 +1191,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           <div className="flex items-center gap-2">
             <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{lang === 'fa' ? 'Ø³Ø§Ù…Ø§Ù†Ù‡ Ø¢Ù†Ù„Ø§ÛŒÙ†' : 'System Live'}</span>
+              <span>{lang === 'fa' ? 'سامانه آنلاین' : 'System Live'}</span>
             </div>
 
             {tab === 'courses' && (
@@ -1201,7 +1201,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold cursor-pointer shadow-sm transition-all"
               >
                 <Plus className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'Ø¯Ø±Ø³ Ø¬Ø¯ÛŒØ¯' : 'New Course'}</span>
+                <span>{lang === 'fa' ? 'درس جدید' : 'New Course'}</span>
               </button>
             )}
 
@@ -1212,18 +1212,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold cursor-pointer shadow-sm transition-all"
               >
                 <Plus className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'Ú©Ø§Ø±Ø¨Ø± Ø¬Ø¯ÛŒØ¯' : 'New User'}</span>
+                <span>{lang === 'fa' ? 'کاربر جدید' : 'New User'}</span>
               </button>
             )}
 
             <button
               type="button"
               onClick={() => exportCourseDatabaseAsJson()}
-              title={lang === 'fa' ? 'Ø¯Ø±ÛŒØ§ÙØª Ø®Ø±ÙˆØ¬ÛŒ JSON Ø¯ÛŒØªØ§Ø¨ÛŒØ³ Ú©Ø§Ù…Ù„' : 'Export Full JSON DB'}
+              title={lang === 'fa' ? 'دریافت خروجی JSON دیتابیس کامل' : 'Export Full JSON DB'}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-xs font-bold cursor-pointer transition-colors shadow-xs"
             >
               <Download className="w-4 h-4" />
-              <span className="hidden md:inline">{lang === 'fa' ? 'Ø®Ø±ÙˆØ¬ÛŒ JSON' : 'Export JSON'}</span>
+              <span className="hidden md:inline">{lang === 'fa' ? 'خروجی JSON' : 'Export JSON'}</span>
             </button>
           </div>
         </div>
@@ -1232,30 +1232,30 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {
-              label: lang === 'fa' ? 'Ú©Ø§Ø±Ø¨Ø±Ø§Ù† ÙØ¹Ø§Ù„ Ù…Ø§Ù‡Ø§Ù†Ù‡' : 'Monthly Active Users',
+              label: lang === 'fa' ? 'کاربران فعال ماهانه' : 'Monthly Active Users',
               value: (overview?.metrics?.activeUsers ?? 1108).toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US'),
-              sub: lang === 'fa' ? '+Û±Û¸Ùª Ø±Ø´Ø¯' : '+18% growth',
+              sub: lang === 'fa' ? '+۱۸٪ رشد' : '+18% growth',
               icon: Users,
               iconBg: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
             },
             {
-              label: lang === 'fa' ? 'Ø¯Ø±ÙˆØ³ Ø±Ø³Ù…ÛŒ Ú©Ø§ØªØ§Ù„ÙˆÚ¯' : 'Catalog Courses',
+              label: lang === 'fa' ? 'دروس رسمی کاتالوگ' : 'Catalog Courses',
               value: courses.length.toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US'),
-              sub: lang === 'fa' ? `${visibleCourseCount} ÙØ¹Ø§Ù„ Ø¯Ø± Û±Û° Ø¯Ø§Ù†Ø´Ú©Ø¯Ù‡` : `${visibleCourseCount} active in 10 faculties`,
+              sub: lang === 'fa' ? `${visibleCourseCount} فعال در ۱۰ دانشکده` : `${visibleCourseCount} active in 10 faculties`,
               icon: BookOpen,
               iconBg: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
             },
             {
-              label: lang === 'fa' ? 'Ø¬Ø²ÙˆØ§Øª Ùˆ Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ' : 'Notes & Articles',
+              label: lang === 'fa' ? 'جزوات و مقالات علمی' : 'Notes & Articles',
               value: (notes.length + articles.length).toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US'),
-              sub: lang === 'fa' ? 'ØªØ£ÛŒÛŒØ¯Ø´Ø¯Ù‡ Ùˆ ÙØ¹Ø§Ù„' : 'Verified & live',
+              sub: lang === 'fa' ? 'تأییدشده و فعال' : 'Verified & live',
               icon: Newspaper,
               iconBg: 'bg-purple-500/10 text-purple-600 dark:text-purple-400',
             },
             {
-              label: lang === 'fa' ? 'Ø¯Ø±Ø®ÙˆØ§Ø³Øªâ€ŒÙ‡Ø§ÛŒ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ' : 'AI Query Volume',
+              label: lang === 'fa' ? 'درخواست‌های هوش مصنوعی' : 'AI Query Volume',
               value: (overview?.metrics?.totalAiQueries ?? 3493).toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US'),
-              sub: lang === 'fa' ? 'Gemini Pro + ÙØ§ÛŒÙ†Ù…Ù†' : 'Gemini Pro + Feynman',
+              sub: lang === 'fa' ? 'Gemini Pro + فاینمن' : 'Gemini Pro + Feynman',
               icon: Sliders,
               iconBg: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
             },
@@ -1296,7 +1296,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div className="lg:col-span-6 glass-surface rounded-3xl p-6 space-y-4">
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                    {lang === 'fa' ? 'Ù¾Ø±Ø¨Ø§Ø²Ø¯ÛŒØ¯ØªØ±ÛŒÙ† Ø¯Ø±ÙˆØ³ Ù…Ù‡Ù†Ø¯Ø³ÛŒ' : 'Most Popular Engineering Courses'}
+                    {lang === 'fa' ? 'پربازدیدترین دروس مهندسی' : 'Most Popular Engineering Courses'}
                   </h3>
                   <div className="space-y-3.5">
                     {popularCourses.map((pc, i) => {
@@ -1306,7 +1306,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           <div className="flex items-center justify-between text-xs sm:text-sm">
                             <span className="font-semibold text-slate-800 dark:text-slate-100">{pc.name}</span>
                             <span className="font-mono tabular-nums text-slate-500 dark:text-slate-400">
-                              {pc.students} {lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ø¬Ùˆ' : 'students'}
+                              {pc.students} {lang === 'fa' ? 'دانشجو' : 'students'}
                             </span>
                           </div>
                           <div className="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
@@ -1320,15 +1320,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                 <div className="lg:col-span-6 glass-surface rounded-3xl p-6 space-y-4">
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                    {lang === 'fa' ? 'ØªÙˆØ²ÛŒØ¹ Ù…ØµØ±Ù Ù…ÙˆØªÙˆØ±Ù‡Ø§ÛŒ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ' : 'AI Engine Query Volume Breakdown'}
+                    {lang === 'fa' ? 'توزیع مصرف موتورهای هوش مصنوعی' : 'AI Engine Query Volume Breakdown'}
                   </h3>
                   <div className="space-y-3.5">
                     {[
-                      { label: lang === 'fa' ? 'Ø¯Ø³ØªÛŒØ§Ø± ÙØ§ÛŒÙ†Ù…Ù†' : 'Feynman Explainer', val: overview?.aiQueryBreakdown?.feynman ?? 1240 },
-                      { label: lang === 'fa' ? 'Ø­Ù„ ÙØ±Ù…ÙˆÙ„ LaTeX' : 'Formula Solver', val: overview?.aiQueryBreakdown?.formulaSolver ?? 890 },
-                      { label: lang === 'fa' ? 'Ø¢Ø²Ù…ÙˆÙ†â€ŒØ³Ø§Ø² Ù‡ÙˆØ´Ù…Ù†Ø¯' : 'Smart Quiz Simulator', val: overview?.aiQueryBreakdown?.quiz ?? 615 },
-                      { label: lang === 'fa' ? 'Ø±Ø¨Ø§Øª Ú†Øª @Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : '@DaneshYar Chat Bot', val: overview?.aiQueryBreakdown?.chatBot ?? 430 },
-                      { label: lang === 'fa' ? 'Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ø§Ø³Ù„Ø§ÛŒØ¯ PDF' : 'PDF Slide Extractor', val: overview?.aiQueryBreakdown?.pdfExtract ?? 318 },
+                      { label: lang === 'fa' ? 'دستیار فاینمن' : 'Feynman Explainer', val: overview?.aiQueryBreakdown?.feynman ?? 1240 },
+                      { label: lang === 'fa' ? 'حل فرمول LaTeX' : 'Formula Solver', val: overview?.aiQueryBreakdown?.formulaSolver ?? 890 },
+                      { label: lang === 'fa' ? 'آزمون‌ساز هوشمند' : 'Smart Quiz Simulator', val: overview?.aiQueryBreakdown?.quiz ?? 615 },
+                      { label: lang === 'fa' ? 'ربات چت @دانشیار' : '@DaneshYar Chat Bot', val: overview?.aiQueryBreakdown?.chatBot ?? 430 },
+                      { label: lang === 'fa' ? 'استخراج اسلاید PDF' : 'PDF Slide Extractor', val: overview?.aiQueryBreakdown?.pdfExtract ?? 318 },
                     ].map((row, idx) => {
                       const pct = Math.min(100, Math.round((row.val / 1300) * 100));
                       return (
@@ -1363,7 +1363,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 type="text"
                 value={courseSearch}
                 onChange={(e) => setCourseSearch(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ø¬Ø³ØªØ¬ÙˆÛŒ Ú©Ø¯ ÛŒØ§ Ø¹Ù†ÙˆØ§Ù† Ø¯Ø±Ø³ Ø¨Ø±Ø§ÛŒ ÙˆÛŒØ±Ø§ÛŒØ´ ÛŒØ§ Ø­Ø°Ù...' : 'Search course code or title to edit/delete...'}
+                placeholder={lang === 'fa' ? 'جستجوی کد یا عنوان درس برای ویرایش یا حذف...' : 'Search course code or title to edit/delete...'}
                 className="w-full ps-10 pe-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 text-slate-900 dark:text-white"
               />
             </div>
@@ -1371,11 +1371,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <button
                 type="button"
                 onClick={() => exportCourseDatabaseAsJson()}
-                title={lang === 'fa' ? 'Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø¯ÛŒØªØ§Ø¨ÛŒØ³ Ø¬Ø§Ù…Ø¹ ØªÙ…Ø§Ù… Ø¯Ø±ÙˆØ³ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ø¯Ø± ÙØ±Ù…Øª JSON' : 'Download Complete Courses Database as JSON'}
+                title={lang === 'fa' ? 'دانلود دیتابیس جامع تمام دروس دانشگاهی در فرمت JSON' : 'Download Complete Courses Database as JSON'}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-xs sm:text-sm font-bold cursor-pointer transition-colors shadow-sm"
               >
                 <Download className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'Ø®Ø±ÙˆØ¬ÛŒ Ø¨Ø§Ù†Ú© Ø¯Ø±ÙˆØ³ (JSON)' : 'Export Database'}</span>
+                <span>{lang === 'fa' ? 'خروجی بانک دروس (JSON)' : 'Export Database'}</span>
               </button>
               <button
                 type="button"
@@ -1383,7 +1383,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold cursor-pointer shadow-sm"
               >
                 <Plus className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'Ø§ÙØ²ÙˆØ¯Ù† Ø¯Ø±Ø³ Ø¬Ø¯ÛŒØ¯' : 'Add New Course'}</span>
+                <span>{lang === 'fa' ? 'افزودن درس جدید' : 'Add New Course'}</span>
               </button>
             </div>
           </div>
@@ -1393,22 +1393,22 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="px-4 py-3 border-b border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
               <span>
                 {lang === 'fa'
-                  ? `Ú©Ù„ Ø¯Ø±ÙˆØ³: ${courses.length} Â· ÙØ¹Ø§Ù„ Ø¯Ø± Ú©Ø§ØªØ§Ù„ÙˆÚ¯: ${visibleCourseCount} Â· Ù…Ø®ÙÛŒ: ${courses.length - visibleCourseCount}`
-                  : `Total: ${courses.length} Â· Visible: ${visibleCourseCount} Â· Hidden: ${courses.length - visibleCourseCount}`}
+                  ? `کل دروس: ${courses.length} · فعال در کاتالوگ: ${visibleCourseCount} · مخفی: ${courses.length - visibleCourseCount}`
+                  : `Total: ${courses.length} · Visible: ${visibleCourseCount} · Hidden: ${courses.length - visibleCourseCount}`}
               </span>
               <span className="text-[11px] text-sky-600 dark:text-sky-400 font-medium">
-                {lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´â€ŒÙ‡Ø§ÛŒ ØªÙˆØ¶ÛŒØ­ Ûµ Ø³Ø§Ù„Ú¯ÛŒ Ùˆ Ø³ÙˆØ§Ù„ ØºÙˆÙ„ Ø§Ù…ØªØ­Ø§Ù† ÙÙˆØ±Ø§Ù‹ Ø¯Ø± ØµÙØ­Ù‡ Ø¬Ø²Ø¦ÛŒØ§Øª Ø¯Ø±Ø³ Ø§Ø¹Ù…Ø§Ù„ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.' : '5yo analogy & exam edits reflect immediately in course detail view.'}
+                {lang === 'fa' ? 'ویرایش‌های توضیح ۵ سالگی و سوال غول امتحان فوراً در صفحه جزئیات درس اعمال می‌شوند.' : '5yo analogy & exam edits reflect immediately in course detail view.'}
               </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-start text-xs sm:text-sm">
                 <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300">
                   <tr>
-                    <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'Ú©Ø¯' : 'Code'}</th>
-                    <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'Ø¹Ù†ÙˆØ§Ù† Ø¯Ø±Ø³ Ùˆ Ø³Ø±ÙØµÙ„' : 'Course Title'}</th>
-                    <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'Ø³Ø·Ø­ Ùˆ ÙˆØ§Ø­Ø¯' : 'Difficulty'}</th>
-                    <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'Ù†Ù…Ø§ÛŒØ´' : 'Visibility'}</th>
-                    <th className="p-3.5 text-end font-semibold">{lang === 'fa' ? 'Ø¹Ù…Ù„ÛŒØ§Øª' : 'Actions'}</th>
+                    <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'کد' : 'Code'}</th>
+                    <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'عنوان درس و سرفصل' : 'Course Title'}</th>
+                    <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'سطح و واحد' : 'Difficulty'}</th>
+                    <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'نمایش' : 'Visibility'}</th>
+                    <th className="p-3.5 text-end font-semibold">{lang === 'fa' ? 'عملیات' : 'Actions'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
@@ -1422,15 +1422,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             {lang === 'fa' ? c.titleFa : c.titleEn}
                           </div>
                           <div className="text-xs text-slate-500 dark:text-slate-400 truncate max-w-md">
-                            {(lang === 'fa' ? c.topicsFa : c.topicsEn).join(' Â· ')}
+                            {(lang === 'fa' ? c.topicsFa : c.topicsEn).join(' · ')}
                           </div>
                         </td>
                         <td className="p-3.5 text-slate-600 dark:text-slate-300 whitespace-nowrap">
                           {c.difficulty === 'introductory'
-                            ? lang === 'fa' ? 'Ù¾Ø§ÛŒÙ‡' : 'Intro'
+                            ? lang === 'fa' ? 'پایه' : 'Intro'
                             : c.difficulty === 'intermediate'
-                            ? lang === 'fa' ? 'ØªØ®ØµØµÛŒ' : 'Interm.'
-                            : lang === 'fa' ? 'Ù¾ÛŒØ´Ø±ÙØªÙ‡' : 'Adv.'} Â· {c.credits} {lang === 'fa' ? 'ÙˆØ§Ø­Ø¯' : 'Cr'}
+                            ? lang === 'fa' ? 'تخصصی' : 'Interm.'
+                            : lang === 'fa' ? 'پیشرفته' : 'Adv.'} · {c.credits} {lang === 'fa' ? 'واحد' : 'Cr'}
                         </td>
                         <td className="p-3.5 whitespace-nowrap">
                           <button
@@ -1438,7 +1438,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             onClick={() => {
                               onUpdateCourse({ ...c, visible: !isVisible });
                               notify(
-                                !isVisible ? `Ø¯Ø±Ø³ ${c.code} Ø¯Ø± Ú©Ø§ØªØ§Ù„ÙˆÚ¯ ÙØ¹Ø§Ù„ Ø´Ø¯.` : `Ø¯Ø±Ø³ ${c.code} Ù…Ø®ÙÛŒ Ø´Ø¯.`,
+                                !isVisible ? `درس ${c.code} در کاتالوگ فعال شد.` : `درس ${c.code} مخفی شد.`,
                                 `Course ${c.code} visibility updated.`
                               );
                             }}
@@ -1449,7 +1449,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             }`}
                           >
                             {isVisible ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                            <span>{isVisible ? (lang === 'fa' ? 'Ù†Ù…Ø§ÛŒØ´' : 'Visible') : (lang === 'fa' ? 'Ù…Ø®ÙÛŒ' : 'Hidden')}</span>
+                            <span>{isVisible ? (lang === 'fa' ? 'نمایش' : 'Visible') : (lang === 'fa' ? 'مخفی' : 'Hidden')}</span>
                           </button>
                         </td>
                         <td className="p-3.5 text-end whitespace-nowrap">
@@ -1460,16 +1460,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-sky-500 hover:text-sky-600 text-xs font-semibold cursor-pointer"
                             >
                               <Pencil className="w-3.5 h-3.5" />
-                              <span>{lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´' : 'Edit'}</span>
+                              <span>{lang === 'fa' ? 'ویرایش' : 'Edit'}</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => {
                                 onDeleteCourse(c.id);
-                                notify(`Ø¯Ø±Ø³ ${c.code} Ø§Ø² Ú©Ø§ØªØ§Ù„ÙˆÚ¯ Ø­Ø°Ù Ø´Ø¯.`, `Deleted course ${c.code}.`);
+                                notify(`درس ${c.code} از کاتالوگ حذف شد.`, `Deleted course ${c.code}.`);
                               }}
                               className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-rose-600 cursor-pointer"
-                              title={lang === 'fa' ? 'Ø­Ø°Ù' : 'Delete'}
+                              title={lang === 'fa' ? 'حذف' : 'Delete'}
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -1502,7 +1502,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <div className="flex items-center gap-2">
                     <Newspaper className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                     <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                      {lang === 'fa' ? 'Ù…Ø¯ÛŒØ±ÛŒØª Ùˆ Ø¨Ø§Ø²Ø¨ÛŒÙ†ÛŒ Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ' : 'Scientific Articles Moderator'}
+                      {lang === 'fa' ? 'مدیریت و بازبینی مقالات علمی' : 'Scientific Articles Moderator'}
                     </h3>
                   </div>
                   <span className="text-xs font-mono text-slate-500">{articles.length}</span>
@@ -1522,7 +1522,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               {lang === 'fa' ? art.titleFa : art.titleEn}
                             </div>
                             <div className="text-xs text-slate-500 dark:text-slate-400">
-                              {art.authorFa} Â· {art.categoryFa} Â· {art.readMinutes} {lang === 'fa' ? 'Ø¯Ù‚ÛŒÙ‚Ù‡' : 'min'}
+                              {art.authorFa} · {art.categoryFa} · {art.readMinutes} {lang === 'fa' ? 'دقیقه' : 'min'}
                             </div>
                           </div>
                           <button
@@ -1535,8 +1535,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             }`}
                           >
                             {isPublished
-                              ? lang === 'fa' ? 'Ù…Ù†ØªØ´Ø±Ø´Ø¯Ù‡' : 'Published'
-                              : lang === 'fa' ? 'Ù¾ÛŒØ´â€ŒÙ†ÙˆÛŒØ³' : 'Draft'}
+                              ? lang === 'fa' ? 'منتشرشده' : 'Published'
+                              : lang === 'fa' ? 'پیش‌نویس' : 'Draft'}
                           </button>
                         </div>
 
@@ -1547,7 +1547,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-500 hover:text-sky-600 cursor-pointer"
                           >
                             <Pencil className="w-3.5 h-3.5" />
-                            <span>{lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´' : 'Edit'}</span>
+                            <span>{lang === 'fa' ? 'ویرایش' : 'Edit'}</span>
                           </button>
                           <button
                             type="button"
@@ -1555,7 +1555,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
-                            <span>{lang === 'fa' ? 'Ø­Ø°Ù' : 'Delete'}</span>
+                            <span>{lang === 'fa' ? 'حذف' : 'Delete'}</span>
                           </button>
                         </div>
                       </div>
@@ -1570,7 +1570,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <div className="flex items-center gap-2">
                     <FileText className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                     <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                      {lang === 'fa' ? 'Ù…Ø¯ÛŒØ±ÛŒØª Ø¬Ø²ÙˆØ§Øª Ùˆ ÙØ±Ù…ÙˆÙ„â€ŒÙ†Ø§Ù…Ù‡â€ŒÙ‡Ø§' : 'Lecture Notes Moderator'}
+                      {lang === 'fa' ? 'مدیریت جزوات و فرمول‌نامه‌ها' : 'Lecture Notes Moderator'}
                     </h3>
                   </div>
                   <span className="text-xs font-mono text-slate-500">{notes.length}</span>
@@ -1590,7 +1590,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               {lang === 'fa' ? note.titleFa : note.titleEn}
                             </div>
                             <div className="text-xs text-slate-500 dark:text-slate-400">
-                              <span className="font-mono text-sky-600 dark:text-sky-400">{note.courseCode}</span> Â· {note.author} Â· {note.university}
+                              <span className="font-mono text-sky-600 dark:text-sky-400">{note.courseCode}</span> · {note.author} · {note.university}
                             </div>
                           </div>
                           <button
@@ -1603,8 +1603,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             }`}
                           >
                             {isPublished
-                              ? lang === 'fa' ? 'Ù…Ù†ØªØ´Ø±Ø´Ø¯Ù‡' : 'Published'
-                              : lang === 'fa' ? 'Ù¾ÛŒØ´â€ŒÙ†ÙˆÛŒØ³' : 'Draft'}
+                              ? lang === 'fa' ? 'منتشرشده' : 'Published'
+                              : lang === 'fa' ? 'پیش‌نویس' : 'Draft'}
                           </button>
                         </div>
 
@@ -1615,7 +1615,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-500 hover:text-sky-600 cursor-pointer"
                           >
                             <Pencil className="w-3.5 h-3.5" />
-                            <span>{lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´' : 'Edit'}</span>
+                            <span>{lang === 'fa' ? 'ویرایش' : 'Edit'}</span>
                           </button>
                           <button
                             type="button"
@@ -1623,7 +1623,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
-                            <span>{lang === 'fa' ? 'Ø­Ø°Ù' : 'Delete'}</span>
+                            <span>{lang === 'fa' ? 'حذف' : 'Delete'}</span>
                           </button>
                         </div>
                       </div>
@@ -1647,7 +1647,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 type="text"
                 value={newUserName}
                 onChange={(e) => setNewUserName(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ù†Ø§Ù… Ú©Ø§Ø±Ø¨Ø±' : 'Full name'}
+                placeholder={lang === 'fa' ? 'نام کاربر' : 'Full name'}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-white"
               />
               <input
@@ -1673,7 +1673,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'Ø§ÙØ²ÙˆØ¯Ù† Ú©Ø§Ø±Ø¨Ø±' : 'Add User'}</span>
+                <span>{lang === 'fa' ? 'افزودن کاربر' : 'Add User'}</span>
               </button>
             </form>
 
@@ -1682,10 +1682,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <table className="w-full text-start text-xs sm:text-sm">
                   <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300">
                     <tr>
-                      <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'Ú©Ø§Ø±Ø¨Ø±' : 'User'}</th>
-                      <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'Ù†Ù‚Ø´' : 'Role'}</th>
-                      <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'ÙˆØ¶Ø¹ÛŒØª' : 'Status'}</th>
-                      <th className="p-3.5 text-end font-semibold">{lang === 'fa' ? 'Ø¹Ù…Ù„ÛŒØ§Øª' : 'Actions'}</th>
+                      <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'کاربر' : 'User'}</th>
+                      <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'نقش' : 'Role'}</th>
+                      <th className="p-3.5 text-start font-semibold">{lang === 'fa' ? 'وضعیت' : 'Status'}</th>
+                      <th className="p-3.5 text-end font-semibold">{lang === 'fa' ? 'عملیات' : 'Actions'}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
@@ -1694,7 +1694,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         <td className="p-3.5">
                           <div className="font-semibold text-slate-900 dark:text-white">{u.name}</div>
                           <div className="text-xs text-slate-500 dark:text-slate-400">
-                            {u.email} Â· {u.university}
+                            {u.email} · {u.university}
                           </div>
                         </td>
                         <td className="p-3.5">
@@ -1720,7 +1720,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             }`}
                           >
                             {u.status === 'active' ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Ban className="w-3.5 h-3.5" />}
-                            <span>{u.status === 'active' ? (lang === 'fa' ? 'ÙØ¹Ø§Ù„' : 'Active') : (lang === 'fa' ? 'Ù…Ø³Ø¯ÙˆØ¯' : 'Suspended')}</span>
+                            <span>{u.status === 'active' ? (lang === 'fa' ? 'فعال' : 'Active') : (lang === 'fa' ? 'مسدود' : 'Suspended')}</span>
                           </button>
                         </td>
                         <td className="p-3.5 text-end whitespace-nowrap">
@@ -1731,13 +1731,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-500 hover:text-sky-600 cursor-pointer"
                             >
                               <Pencil className="w-3.5 h-3.5" />
-                              <span>{lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´' : 'Edit'}</span>
+                              <span>{lang === 'fa' ? 'ویرایش' : 'Edit'}</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => handleDeleteUser(u)}
                               className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-rose-600 cursor-pointer"
-                              title={lang === 'fa' ? 'Ø­Ø°Ù' : 'Delete'}
+                              title={lang === 'fa' ? 'حذف' : 'Delete'}
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -1756,7 +1756,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-sky-600 dark:text-sky-400" />
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'Ú¯Ø²Ø§Ø±Ø´ ÙØ¹Ø§Ù„ÛŒØªâ€ŒÙ‡Ø§ÛŒ Ø§Ø®ÛŒØ±' : 'Recent Activity Logs'}
+                {lang === 'fa' ? 'گزارش فعالیت‌های اخیر' : 'Recent Activity Logs'}
               </h3>
             </div>
             <div className="space-y-3 max-h-[380px] overflow-y-auto">
@@ -1767,7 +1767,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     <span className="font-mono">{log.timestamp}</span>
                   </div>
                   <div className="text-slate-700 dark:text-slate-300">
-                    {log.action} Â· <span className="text-sky-600 dark:text-sky-400">{log.target}</span>
+                    {log.action} · <span className="text-sky-600 dark:text-sky-400">{log.target}</span>
                   </div>
                 </div>
               ))}
@@ -1784,18 +1784,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           <form onSubmit={handleSaveAiConfig} className="lg:col-span-7 glass-surface rounded-3xl p-6 sm:p-8 space-y-5">
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ù‡Ø³ØªÙ‡ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø¬Ù…ÛŒÙ†Ø§ÛŒ Ùˆ Ø³Ø¨Ú© ÙØ§ÛŒÙ†Ù…Ù†' : 'Gemini AI System Prompt & Pedagogical Tuning'}
+                {lang === 'fa' ? 'تنظیمات هسته هوش مصنوعی جمینای و سبک فاینمن' : 'Gemini AI System Prompt & Pedagogical Tuning'}
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
                 {lang === 'fa'
-                  ? 'ØªØºÛŒÛŒØ±Ø§Øª Ù…Ø³ØªÙ‚ÛŒÙ…Ø§Ù‹ Ø±ÙˆÛŒ Ø¯Ø³ØªÛŒØ§Ø± ÙØ§ÛŒÙ†Ù…Ù†ØŒ Ø­Ù„ ÙØ±Ù…ÙˆÙ„ØŒ Ø±Ø¨Ø§Øª Ú†Øª @Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ùˆ Ø±Ø§Ø¨Ø· Ú©Ù„Ø§ÛŒÙ†Øª Ø§Ø¹Ù…Ø§Ù„ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.'
+                  ? 'تغییرات مستقیماً روی دستیار فاینمن، حل فرمول، ربات چت @دانشیار و رابط کلاینت اعمال می‌شوند.'
                   : 'Changes apply immediately to Feynman AI, Formula Solver, @DaneshYar bot, and client bridge.'}
               </p>
             </div>
 
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                {lang === 'fa' ? 'Ø¯Ø³ØªÙˆØ±Ø§Ù„Ø¹Ù…Ù„ Ø³ÛŒØ³ØªÙ…ÛŒ (System Prompt)' : 'Global System Prompt'}
+                {lang === 'fa' ? 'دستورالعمل سیستمی (System Prompt)' : 'Global System Prompt'}
               </label>
               <textarea
                 rows={4}
@@ -1808,7 +1808,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  {lang === 'fa' ? `Ø¯Ù…Ø§ Ùˆ Ø®Ù„Ø§Ù‚ÛŒØª (${aiConfig.temperature})` : `Temperature (${aiConfig.temperature})`}
+                  {lang === 'fa' ? `دما و خلاقیت (${aiConfig.temperature})` : `Temperature (${aiConfig.temperature})`}
                 </label>
                 <input
                   type="range"
@@ -1823,7 +1823,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  {lang === 'fa' ? 'Ø³Ø¨Ú© ØªÙˆØ¶ÛŒØ­ ÙØ§ÛŒÙ†Ù…Ù†' : 'Explanation Style'}
+                  {lang === 'fa' ? 'سبک توضیح فاینمن' : 'Explanation Style'}
                 </label>
                 <select
                   value={aiConfig.feynmanStyle}
@@ -1832,15 +1832,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   }
                   className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-white"
                 >
-                  <option value="storytelling">{lang === 'fa' ? 'Ø¯Ø§Ø³ØªØ§Ù†ÛŒ Ùˆ Ø´Ù‡ÙˆØ¯ÛŒ' : 'Storytelling & Intuitive'}</option>
-                  <option value="balanced">{lang === 'fa' ? 'Ø¢Ú©Ø§Ø¯Ù…ÛŒÚ© Ù…ØªØ¹Ø§Ø¯Ù„' : 'Balanced Academic'}</option>
-                  <option value="rigorous">{lang === 'fa' ? 'Ø§Ø«Ø¨Ø§Øª Ø±ÛŒØ§Ø¶ÛŒ Ø¯Ù‚ÛŒÙ‚' : 'Rigorous Mathematical'}</option>
+                  <option value="storytelling">{lang === 'fa' ? 'داستانی و شهودی' : 'Storytelling & Intuitive'}</option>
+                  <option value="balanced">{lang === 'fa' ? 'آکادمیک متعادل' : 'Balanced Academic'}</option>
+                  <option value="rigorous">{lang === 'fa' ? 'اثبات ریاضی دقیق' : 'Rigorous Mathematical'}</option>
                 </select>
               </div>
 
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  {lang === 'fa' ? 'Ø¹Ù…Ù‚ Ø§Ø³ØªØ¯Ù„Ø§Ù„' : 'Reasoning Depth'}
+                  {lang === 'fa' ? 'عمق استدلال' : 'Reasoning Depth'}
                 </label>
                 <select
                   value={aiConfig.thinkingLevel}
@@ -1849,9 +1849,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   }
                   className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-white"
                 >
-                  <option value="LOW">LOW (Ø³Ø±ÛŒØ¹)</option>
-                  <option value="MEDIUM">MEDIUM (Ù…ØªØ¹Ø§Ø¯Ù„)</option>
-                  <option value="HIGH">HIGH (Ø§Ø³ØªÙ†ØªØ§Ø¬ Ø¹Ù…ÛŒÙ‚)</option>
+                  <option value="LOW">LOW (سریع)</option>
+                  <option value="MEDIUM">MEDIUM (متعادل)</option>
+                  <option value="HIGH">HIGH (استنتاج عمیق)</option>
                 </select>
               </div>
             </div>
@@ -1862,7 +1862,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <label className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200">
                   <KeyRound className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
                   <span>
-                    {lang === 'fa' ? 'ØªÙ†Ø¸ÛŒÙ… Ú©Ù„ÛŒØ¯ Gemini Ø¨Ø±Ø§ÛŒ Ù…ÛŒØ²Ø¨Ø§Ù†ÛŒ Ø§Ø³ØªØ§ØªÛŒÚ© (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)' : 'Static Hosting Gemini Key Override (Optional)'}
+                    {lang === 'fa' ? 'تنظیم کلید Gemini برای میزبانی استاتیک (اختیاری)' : 'Static Hosting Gemini Key Override (Optional)'}
                   </span>
                 </label>
                 <button
@@ -1870,7 +1870,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   onClick={() => setShowKeyText((s) => !s)}
                   className="text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
                 >
-                  {showKeyText ? (lang === 'fa' ? 'Ù…Ø®ÙÛŒ Ú©Ø±Ø¯Ù†' : 'Hide') : (lang === 'fa' ? 'Ù†Ù…Ø§ÛŒØ´' : 'Show')}
+                  {showKeyText ? (lang === 'fa' ? 'مخفی کردن' : 'Hide') : (lang === 'fa' ? 'نمایش' : 'Show')}
                 </button>
               </div>
               <input
@@ -1878,7 +1878,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 dir="ltr"
                 value={geminiClientKey}
                 onChange={(e) => setGeminiClientKey(e.target.value)}
-                placeholder="AIza... (Ø®Ø§Ù„ÛŒ = Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Ú©Ù„ÛŒØ¯ Ø§Ù…Ù† Ø³Ø±ÙˆØ±)"
+                placeholder="AIza... (خالی = استفاده از کلید امن سرور)"
                 className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-mono text-slate-900 dark:text-white"
               />
             </div>
@@ -1890,7 +1890,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold cursor-pointer"
               >
                 {savingAi ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                <span>{lang === 'fa' ? 'Ø°Ø®ÛŒØ±Ù‡ Ùˆ Ø§Ø¹Ù…Ø§Ù„ ØªÙ†Ø¸ÛŒÙ…Ø§Øª' : 'Save & Apply AI Config'}</span>
+                <span>{lang === 'fa' ? 'ذخیره و اعمال تنظیمات' : 'Save & Apply AI Config'}</span>
               </button>
             </div>
           </form>
@@ -1901,7 +1901,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <div className="flex items-center gap-2">
                 <Server className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                  {lang === 'fa' ? 'ÙˆØ¶Ø¹ÛŒØª Ø³Ø±ÙˆØ± Ùˆ Ù…ØªØ±ÛŒÚ©â€ŒÙ‡Ø§ÛŒ Ø³ÛŒØ³ØªÙ…' : 'Server Metrics & Runtime'}
+                  {lang === 'fa' ? 'وضعیت سرور و متریک‌های سیستم' : 'Server Metrics & Runtime'}
                 </h3>
               </div>
               <button
@@ -1909,34 +1909,34 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 onClick={loadAdminOverview}
                 className="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø¨Ø±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ' : 'Refresh'}
+                {lang === 'fa' ? 'بروزرسانی' : 'Refresh'}
               </button>
             </div>
 
             <div className="divide-y divide-slate-200/70 dark:divide-slate-800/70 text-xs sm:text-sm">
               {[
                 {
-                  label: lang === 'fa' ? 'Ø³Ø±ÙˆÛŒØ³ Ù‡Ø³ØªÙ‡ AI' : 'AI Core Runtime',
+                  label: lang === 'fa' ? 'سرویس هسته AI' : 'AI Core Runtime',
                   val: 'Express + Gemini SDK',
                 },
                 {
-                  label: lang === 'fa' ? 'Ø¯Ø±ÙˆØ³ ÙØ¹Ø§Ù„ / Ú©Ù„ Ú©Ø§ØªØ§Ù„ÙˆÚ¯' : 'Visible / Total Courses',
+                  label: lang === 'fa' ? 'دروس فعال / کل کاتالوگ' : 'Visible / Total Courses',
                   val: `${visibleCourseCount} / ${courses.length}`,
                 },
                 {
-                  label: lang === 'fa' ? 'Ú©Ù„ Ø¯Ø±Ø®ÙˆØ§Ø³Øªâ€ŒÙ‡Ø§ÛŒ Ù¾Ø±Ø¯Ø§Ø²Ø´â€ŒØ´Ø¯Ù‡ AI' : 'Total AI Queries',
+                  label: lang === 'fa' ? 'کل درخواست‌های پردازش‌شده AI' : 'Total AI Queries',
                   val: String(overview?.metrics?.totalAiQueries ?? 0),
                 },
                 {
-                  label: lang === 'fa' ? 'ØªØ¹Ø¯Ø§Ø¯ Ú©Ø§Ø±Ø¨Ø±Ø§Ù† Ø«Ø¨Øªâ€ŒØ´Ø¯Ù‡' : 'Registered Users',
+                  label: lang === 'fa' ? 'تعداد کاربران ثبت‌شده' : 'Registered Users',
                   val: String(overview?.metrics?.totalRegisteredUsers ?? 0),
                 },
                 {
-                  label: lang === 'fa' ? 'Ø³Ø·Ø­ Ø§Ø³ØªÙ†ØªØ§Ø¬ ÙØ¹Ø§Ù„' : 'Active Thinking Level',
-                  val: `${aiConfig.thinkingLevel} Â· T=${aiConfig.temperature}`,
+                  label: lang === 'fa' ? 'سطح استنتاج فعال' : 'Active Thinking Level',
+                  val: `${aiConfig.thinkingLevel} · T=${aiConfig.temperature}`,
                 },
                 {
-                  label: lang === 'fa' ? 'Ø§Ù¾Ø±Ø§ØªÙˆØ± Ù†Ø´Ø³Øª ÙØ¹Ù„ÛŒ' : 'Current Session Operator',
+                  label: lang === 'fa' ? 'اپراتور نشست فعلی' : 'Current Session Operator',
                   val: currentUser ? `${currentUser.name} (${currentUser.role})` : 'Guest View',
                 },
               ].map((row, idx) => (
@@ -1953,7 +1953,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       )}
 
       {/* ===================================================================== */}
-      {/* TAB: REELS STUDIO (Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ø§Ù…Ù„ Ø±ÛŒÙ„Ø²Ù‡Ø§ Ø¯Ø± Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡)                   */}
+      {/* TAB: REELS STUDIO (مدیریت کامل ریلزها در بانک داده)                   */}
       {/* ===================================================================== */}
       {tab === 'reels' && (
         <div className="space-y-5">
@@ -1961,14 +1961,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div>
               <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                 <Clapperboard className="w-5 h-5 text-rose-600 dark:text-rose-400" />
-                <span>{lang === 'fa' ? 'Ø§Ø³ØªÙˆØ¯ÛŒÙˆÛŒ Ù…Ø¯ÛŒØ±ÛŒØª Ø¯Ø§Ù†Ø´Ø±ÛŒÙ„Ø²' : 'DaneshReels Studio'}</span>
+                <span>{lang === 'fa' ? 'استودیوی مدیریت دانشریلز' : 'DaneshReels Studio'}</span>
                 <span className="px-2 py-0.5 text-xs rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 font-mono">
                   {reels.length}
                 </span>
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 {lang === 'fa'
-                  ? 'Ø§ÙØ²ÙˆØ¯Ù†ØŒ ÙˆÛŒØ±Ø§ÛŒØ´ Ùˆ Ø­Ø°Ù Ø±ÛŒØ²Ø¢Ù…ÙˆØ²Ø´â€ŒÙ‡Ø§ÛŒ Û³Û° Ø«Ø§Ù†ÛŒÙ‡â€ŒØ§ÛŒ Ø¨Ø§ Ø°Ø®ÛŒØ±Ù‡ Ù…Ø³ØªÙ‚ÛŒÙ… Ø¯Ø± Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡.'
+                  ? 'افزودن، ویرایش و حذف ریزآموزش‌های ۳۰ ثانیه‌ای با ذخیره مستقیم در بانک داده.'
                   : 'Create, edit, and delete 30s Feynman micro-lessons persisted directly in DaneshYarDB.'}
               </p>
             </div>
@@ -1979,7 +1979,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   type="text"
                   value={reelSearch}
                   onChange={(e) => setReelSearch(e.target.value)}
-                  placeholder={lang === 'fa' ? 'Ø¬Ø³ØªØ¬ÙˆÛŒ Ø±ÛŒÙ„Ø² ÛŒØ§ Ú©Ø¯ Ø¯Ø±Ø³...' : 'Search reels...'}
+                  placeholder={lang === 'fa' ? 'جستجوی ریلز یا کد درس...' : 'Search reels...'}
                   className="ps-8 pe-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-white"
                 />
               </div>
@@ -1989,7 +1989,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer shadow-sm"
               >
                 <Plus className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'Ø§ÙØ²ÙˆØ¯Ù† Ø±ÛŒÙ„Ø² Ø¬Ø¯ÛŒØ¯' : 'New Reel'}</span>
+                <span>{lang === 'fa' ? 'افزودن ریلز جدید' : 'New Reel'}</span>
               </button>
             </div>
           </div>
@@ -2039,7 +2039,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-slate-200/70 dark:border-slate-800/80 text-[11px] text-slate-500">
-                    <span className="font-mono">â¤ï¸ {reel.likes} Â· ðŸ”– {reel.saves}</span>
+                    <span className="font-mono">❤️ {reel.likes} · 🔖 {reel.saves}</span>
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
@@ -2047,13 +2047,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 font-semibold cursor-pointer"
                       >
                         <Pencil className="w-3 h-3" />
-                        <span>{lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´' : 'Edit'}</span>
+                        <span>{lang === 'fa' ? 'ویرایش' : 'Edit'}</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => {
                           onDeleteReel?.(reel.id);
-                          notify(`Ø±ÛŒÙ„Ø² Â«${reel.storyTitleFa}Â» Ø­Ø°Ù Ø´Ø¯.`, 'Reel deleted from database.');
+                          notify(`ریلز «${reel.storyTitleFa}» حذف شد.`, 'Reel deleted from database.');
                         }}
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 font-semibold cursor-pointer"
                       >
@@ -2068,7 +2068,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       )}
 
       {/* ===================================================================== */}
-      {/* TAB: DATABASE STUDIO (Ù…Ø¯ÛŒØ±ÛŒØª Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡ØŒ Ø¨Ú©Ø§Ù¾ØŒ Ø¨Ø§Ø²ÛŒØ§Ø¨ÛŒ Ùˆ Ø§Ø¹Ù„Ø§Ù† Ø³Ø±Ø§Ø³Ø±ÛŒ)  */}
+      {/* TAB: DATABASE STUDIO (مدیریت بانک داده، بکاپ، بازیابی و اعلان سراسری)  */}
       {/* ===================================================================== */}
       {tab === 'database' && (
         <div className="space-y-6">
@@ -2077,11 +2077,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div>
               <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                 <Database className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                <span>{lang === 'fa' ? 'Ù…Ø±Ú©Ø² Ù…Ø¯ÛŒØ±ÛŒØª Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡ (DaneshYarDB)' : 'DaneshYarDB Database Studio'}</span>
+                <span>{lang === 'fa' ? 'مرکز مدیریت بانک داده (DaneshYarDB)' : 'DaneshYarDB Database Studio'}</span>
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 {lang === 'fa'
-                  ? 'Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ø¬Ø¯Ø§ÙˆÙ„ ÙˆØ§Ù‚Ø¹ÛŒ IndexedDBØŒ Ø¬Ø³ØªØ¬ÙˆÛŒ Ø±Ú©ÙˆØ±Ø¯Ù‡Ø§ØŒ Ø®Ø±ÙˆØ¬ÛŒ Ú©Ø§Ù…Ù„ JSONØŒ Ø¨Ø§Ø²ÛŒØ§Ø¨ÛŒ Ø¨Ú©Ø§Ù¾ Ùˆ Ø§Ø¹Ù„Ø§Ù† Ø³Ø±Ø§Ø³Ø±ÛŒ.'
+                  ? 'مشاهده جداول واقعی IndexedDB، جستجوی رکوردها، خروجی کامل JSON، بازیابی بکاپ و اعلان سراسری.'
                   : 'Inspect live IndexedDB stores, browse records, export/import full JSON backups, and publish announcements.'}
               </p>
             </div>
@@ -2092,7 +2092,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loadingDb ? 'animate-spin' : ''}`} />
-                <span>{lang === 'fa' ? 'Ø¨Ø±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ Ø¬Ø¯Ø§ÙˆÙ„' : 'Refresh'}</span>
+                <span>{lang === 'fa' ? 'بروزرسانی جداول' : 'Refresh'}</span>
               </button>
               <button
                 type="button"
@@ -2100,11 +2100,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-sm"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>{lang === 'fa' ? 'Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø¨Ú©Ø§Ù¾ Ú©Ø§Ù…Ù„ (.json)' : 'Export Full Backup'}</span>
+                <span>{lang === 'fa' ? 'دانلود بکاپ کامل (.json)' : 'Export Full Backup'}</span>
               </button>
               <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer shadow-sm">
                 <Upload className="w-3.5 h-3.5" />
-                <span>{lang === 'fa' ? 'Ø¨Ø§Ø²ÛŒØ§Ø¨ÛŒ / Ø§ÛŒÙ…Ù¾ÙˆØ±Øª JSON' : 'Import Backup'}</span>
+                <span>{lang === 'fa' ? 'بازیابی / ایمپورت JSON' : 'Import Backup'}</span>
                 <input type="file" accept=".json,application/json" onChange={handleImportFullBackup} className="hidden" />
               </label>
             </div>
@@ -2116,7 +2116,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <div className="flex items-center gap-2">
                 <Megaphone className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                  {lang === 'fa' ? 'Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡ Ø³Ø±Ø§Ø³Ø±ÛŒ Ø¨Ø§Ù„Ø§ÛŒ Ø³Ø§ÛŒØª (Ø°Ø®ÛŒØ±Ù‡ Ø¯Ø± Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡)' : 'Global Site Announcement Banner'}
+                  {lang === 'fa' ? 'اطلاعیه سراسری بالای سایت (ذخیره در بانک داده)' : 'Global Site Announcement Banner'}
                 </h4>
               </div>
               <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
@@ -2126,7 +2126,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   onChange={(e) => setAnnActive(e.target.checked)}
                   className="rounded accent-sky-600"
                 />
-                <span>{lang === 'fa' ? 'Ù†Ù…Ø§ÛŒØ´ ÙØ¹Ø§Ù„ Ø¯Ø± Ø³Ø§ÛŒØª' : 'Active Banner'}</span>
+                <span>{lang === 'fa' ? 'نمایش فعال در سایت' : 'Active Banner'}</span>
               </label>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -2134,7 +2134,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 type="text"
                 value={annTextFa}
                 onChange={(e) => setAnnTextFa(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ù…ØªÙ† ÙØ§Ø±Ø³ÛŒ Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡...' : 'Announcement text (FA)...'}
+                placeholder={lang === 'fa' ? 'متن فارسی اطلاعیه...' : 'Announcement text (FA)...'}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs text-slate-900 dark:text-white"
               />
               <input
@@ -2151,19 +2151,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   onChange={(e) => setAnnType(e.target.value as 'info' | 'warning' | 'success')}
                   className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs text-slate-900 dark:text-white"
                 >
-                  <option value="info">{lang === 'fa' ? 'Ø§Ø·Ù„Ø§Ø¹â€ŒØ±Ø³Ø§Ù†ÛŒ (Ø¢Ø¨ÛŒ)' : 'Info'}</option>
-                  <option value="success">{lang === 'fa' ? 'Ù…ÙˆÙÙ‚ÛŒØª / Ø®Ø¨Ø± Ø®ÙˆØ¨ (Ø³Ø¨Ø²)' : 'Success'}</option>
-                  <option value="warning">{lang === 'fa' ? 'Ù‡Ø´Ø¯Ø§Ø± Ù…Ù‡Ù… (Ù†Ø§Ø±Ù†Ø¬ÛŒ)' : 'Warning'}</option>
+                  <option value="info">{lang === 'fa' ? 'اطلاع‌رسانی (آبی)' : 'Info'}</option>
+                  <option value="success">{lang === 'fa' ? 'موفقیت / خبر خوب (سبز)' : 'Success'}</option>
+                  <option value="warning">{lang === 'fa' ? 'هشدار مهم (نارنجی)' : 'Warning'}</option>
                 </select>
                 <button
                   type="button"
                   onClick={() => {
                     onSaveAnnouncement?.({ active: annActive, textFa: annTextFa, textEn: annTextEn, type: annType });
-                    notify('Ø§Ø·Ù„Ø§Ø¹ÛŒÙ‡ Ø³Ø±Ø§Ø³Ø±ÛŒ Ø¯Ø± Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡ Ø°Ø®ÛŒØ±Ù‡ Ø´Ø¯.', 'Global announcement saved to database.');
+                    notify('اطلاعیه سراسری در بانک داده ذخیره شد.', 'Global announcement saved to database.');
                   }}
                   className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer shrink-0"
                 >
-                  {lang === 'fa' ? 'Ø§Ù†ØªØ´Ø§Ø±' : 'Save'}
+                  {lang === 'fa' ? 'انتشار' : 'Save'}
                 </button>
               </div>
             </div>
@@ -2215,7 +2215,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   type="text"
                   value={dbSearch}
                   onChange={(e) => setDbSearch(e.target.value)}
-                  placeholder={lang === 'fa' ? 'ÙÛŒÙ„ØªØ± Ø±Ú©ÙˆØ±Ø¯Ù‡Ø§ÛŒ Ø¬Ø¯ÙˆÙ„...' : 'Filter records...'}
+                  placeholder={lang === 'fa' ? 'فیلتر رکوردهای جدول...' : 'Filter records...'}
                   className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-white"
                 />
                 <button
@@ -2224,11 +2224,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     await dbClearStore(selectedStore);
                     await onDatabaseRestored?.();
                     await refreshDatabaseView(selectedStore);
-                    notify(`Ø¬Ø¯ÙˆÙ„ ${selectedStore} Ù¾Ø§Ú©Ø³Ø§Ø²ÛŒ Ø´Ø¯.`, `Store ${selectedStore} cleared.`);
+                    notify(`جدول ${selectedStore} پاکسازی شد.`, `Store ${selectedStore} cleared.`);
                   }}
                   className="px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 text-xs font-bold cursor-pointer"
                 >
-                  {lang === 'fa' ? 'Ù¾Ø§Ú©Ø³Ø§Ø²ÛŒ Ø¬Ø¯ÙˆÙ„' : 'Clear Store'}
+                  {lang === 'fa' ? 'پاکسازی جدول' : 'Clear Store'}
                 </button>
               </div>
             </div>
@@ -2267,10 +2267,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           await dbDelete(selectedStore, rowKey);
                           await onDatabaseRestored?.();
                           await refreshDatabaseView(selectedStore);
-                          notify('Ø±Ú©ÙˆØ±Ø¯ Ø­Ø°Ù Ø´Ø¯.', 'Record deleted.');
+                          notify('رکورد حذف شد.', 'Record deleted.');
                         }}
                         className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-500/10 cursor-pointer shrink-0"
-                        title={lang === 'fa' ? 'Ø­Ø°Ù Ø±Ú©ÙˆØ±Ø¯' : 'Delete record'}
+                        title={lang === 'fa' ? 'حذف رکورد' : 'Delete record'}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -2279,7 +2279,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 })}
               {storeRows.length === 0 && (
                 <div className="py-10 text-center text-xs text-slate-500">
-                  {lang === 'fa' ? 'Ù‡ÛŒÚ† Ø±Ú©ÙˆØ±Ø¯ÛŒ Ø¯Ø± Ø§ÛŒÙ† Ø¬Ø¯ÙˆÙ„ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª.' : 'No records found in this table.'}
+                  {lang === 'fa' ? 'هیچ رکوردی در این جدول ثبت نشده است.' : 'No records found in this table.'}
                 </div>
               )}
             </div>
@@ -2289,7 +2289,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       </main>
 
       {/* ===================================================================== */}
-      {/* MODAL 1: Course Editor Modal ('ÙˆÛŒØ±Ø§ÛŒØ´ / Ø§ÙØ²ÙˆØ¯Ù† Ø¯Ø±Ø³')                  */}
+      {/* MODAL 1: Course Editor Modal ('ویرایش / افزودن درس')                  */}
       {/* ===================================================================== */}
       {showCourseModal && (
         <div
@@ -2305,12 +2305,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <div>
                 <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
                   {editingCourse
-                    ? lang === 'fa' ? `ÙˆÛŒØ±Ø§ÛŒØ´ Ø¯Ø±Ø³ ${editingCourse.code}` : `Edit Course ${editingCourse.code}`
-                    : lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´ / Ø§ÙØ²ÙˆØ¯Ù† Ø¯Ø±Ø³ Ø¬Ø¯ÛŒØ¯' : 'Add New Course'}
+                    ? lang === 'fa' ? `ویرایش درس ${editingCourse.code}` : `Edit Course ${editingCourse.code}`
+                    : lang === 'fa' ? 'ویرایش / افزودن درس جدید' : 'Add New Course'}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   {lang === 'fa'
-                    ? 'ØªÙ…Ø§Ù… Ù…Ø´Ø®ØµØ§ØªØŒ Ø³Ø±ÙØµÙ„ØŒ ÙØ±Ù…ÙˆÙ„ LaTeXØŒ ØªÙˆØ¶ÛŒØ­ Ûµ Ø³Ø§Ù„Ú¯ÛŒ Ùˆ ØºÙˆÙ„ Ø§Ù…ØªØ­Ø§Ù† Ø±Ø§ Ù…Ø¯ÛŒØ±ÛŒØª Ú©Ù†ÛŒØ¯.'
+                    ? 'تمام مشخصات، سرفصل، فرمول LaTeX، توضیح ۵ سالگی و غول امتحان را مدیریت کنید.'
                     : 'Configure course details, syllabus, LaTeX equation, 5yo analogy, and hardest exam challenge.'}
                 </p>
               </div>
@@ -2326,7 +2326,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="space-y-1">
                 <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                  {lang === 'fa' ? 'Ú©Ø¯ Ø¯Ø±Ø³' : 'Code'}
+                  {lang === 'fa' ? 'کد درس' : 'Code'}
                 </label>
                 <input
                   type="text"
@@ -2339,7 +2339,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </div>
               <div className="space-y-1">
                 <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                  {lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ú©Ø¯Ù‡ / Ú¯Ø±Ø§ÛŒØ´' : 'Department / Field'}
+                  {lang === 'fa' ? 'دانشکده / گرایش' : 'Department / Field'}
                 </label>
                 <select
                   value={formFieldId}
@@ -2355,21 +2355,21 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </div>
               <div className="space-y-1">
                 <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                  {lang === 'fa' ? 'Ø³Ø·Ø­ Ø¯Ø´ÙˆØ§Ø±ÛŒ' : 'Difficulty'}
+                  {lang === 'fa' ? 'سطح دشواری' : 'Difficulty'}
                 </label>
                 <select
                   value={formDifficulty}
                   onChange={(e) => setFormDifficulty(e.target.value as DifficultyLevel)}
                   className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-white"
                 >
-                  <option value="introductory">{lang === 'fa' ? 'Ù¾Ø§ÛŒÙ‡' : 'Introductory'}</option>
-                  <option value="intermediate">{lang === 'fa' ? 'ØªØ®ØµØµÛŒ' : 'Intermediate'}</option>
-                  <option value="advanced">{lang === 'fa' ? 'Ù¾ÛŒØ´Ø±ÙØªÙ‡' : 'Advanced'}</option>
+                  <option value="introductory">{lang === 'fa' ? 'پایه' : 'Introductory'}</option>
+                  <option value="intermediate">{lang === 'fa' ? 'تخصصی' : 'Intermediate'}</option>
+                  <option value="advanced">{lang === 'fa' ? 'پیشرفته' : 'Advanced'}</option>
                 </select>
               </div>
               <div className="space-y-1">
                 <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                  {lang === 'fa' ? 'ØªØ¹Ø¯Ø§Ø¯ ÙˆØ§Ø­Ø¯' : 'Credits'}
+                  {lang === 'fa' ? 'تعداد واحد' : 'Credits'}
                 </label>
                 <input
                   type="number"
@@ -2385,20 +2385,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
                 <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                  {lang === 'fa' ? 'Ø¹Ù†ÙˆØ§Ù† ÙØ§Ø±Ø³ÛŒ Ø¯Ø±Ø³' : 'Course Title (FA)'}
+                  {lang === 'fa' ? 'عنوان فارسی درس' : 'Course Title (FA)'}
                 </label>
                 <input
                   type="text"
                   required
                   value={formTitleFa}
                   onChange={(e) => setFormTitleFa(e.target.value)}
-                  placeholder="Ù…Ø«Ø§Ù„: Ú©Ù†ØªØ±Ù„ Ø®Ø·ÛŒ Ù…Ø¯Ø±Ù†"
+                  placeholder="مثال: کنترل خطی مدرن"
                   className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-white"
                 />
               </div>
               <div className="space-y-1">
                 <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                  {lang === 'fa' ? 'Ø¹Ù†ÙˆØ§Ù† Ø§Ù†Ú¯Ù„ÛŒØ³ÛŒ Ø¯Ø±Ø³' : 'Course Title (EN)'}
+                  {lang === 'fa' ? 'عنوان انگلیسی درس' : 'Course Title (EN)'}
                 </label>
                 <input
                   type="text"
@@ -2414,19 +2414,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
                 <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                  {lang === 'fa' ? 'Ø³Ø±ÙØµÙ„â€ŒÙ‡Ø§ÛŒ ÙØ§Ø±Ø³ÛŒ (Ø¬Ø¯Ø§Ø´Ø¯Ù‡ Ø¨Ø§ ÙˆÛŒØ±Ú¯ÙˆÙ„)' : 'Syllabus Topics (FA)'}
+                  {lang === 'fa' ? 'سرفصل‌های فارسی (جداشده با ویرگول)' : 'Syllabus Topics (FA)'}
                 </label>
                 <input
                   type="text"
                   value={formTopicsFa}
                   onChange={(e) => setFormTopicsFa(e.target.value)}
-                  placeholder="ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ØŒ Ù…Ú©Ø§Ù† Ù‡Ù†Ø¯Ø³ÛŒ Ø±ÛŒØ´Ù‡â€ŒÙ‡Ø§ØŒ Ù†Ù…ÙˆØ¯Ø§Ø± Ø¨ÙˆØ¯"
+                  placeholder="تبدیل لاپلاس، مکان هندسی ریشه‌ها، نمودار بود"
                   className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-white"
                 />
               </div>
               <div className="space-y-1">
                 <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                  {lang === 'fa' ? 'Ø³Ø±ÙØµÙ„â€ŒÙ‡Ø§ÛŒ Ø§Ù†Ú¯Ù„ÛŒØ³ÛŒ (Ø¬Ø¯Ø§Ø´Ø¯Ù‡ Ø¨Ø§ Ú©Ø§Ù…Ø§)' : 'Syllabus Topics (EN)'}
+                  {lang === 'fa' ? 'سرفصل‌های انگلیسی (جداشده با کاما)' : 'Syllabus Topics (EN)'}
                 </label>
                 <input
                   type="text"
@@ -2441,7 +2441,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
             <div className="space-y-2">
               <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                {lang === 'fa' ? 'ÙØ±Ù…ÙˆÙ„ Ú©Ù„ÛŒØ¯ÛŒ Ø¯Ø±Ø³ (LaTeX)' : 'Key Governing Formula (LaTeX)'}
+                {lang === 'fa' ? 'فرمول کلیدی درس (LaTeX)' : 'Key Governing Formula (LaTeX)'}
               </label>
               <input
                 type="text"
@@ -2460,13 +2460,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="rounded-2xl bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/50 p-4 space-y-2">
               <label className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-300">
                 <Baby className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'ØªÙˆØ¶ÛŒØ­ Ûµ Ø³Ø§Ù„Ú¯ÛŒ ÙØ§ÛŒÙ†Ù…Ù† (Ø§Ø®ØªÛŒØ§Ø±ÛŒ â€” Ø¬Ø§ÛŒÚ¯Ø²ÛŒÙ† Ù…ØªÙ† Ù¾ÛŒØ´â€ŒÙØ±Ø¶)' : 'Feynman 5-Year-Old Analogy Override'}</span>
+                <span>{lang === 'fa' ? 'توضیح ۵ سالگی فاینمن (اختیاری — جایگزین متن پیش‌فرض)' : 'Feynman 5-Year-Old Analogy Override'}</span>
               </label>
               <textarea
                 rows={2}
                 value={formFeynmanFa}
                 onChange={(e) => setFormFeynmanFa(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ù…Ø«Ø§Ù„ Ú©ÙˆØ¯Ú©Ø§Ù†Ù‡ Ùˆ Ù…Ù„Ù…ÙˆØ³ Ø¨Ø±Ø§ÛŒ Ø¯Ø±Ú© Ù‡Ø³ØªÙ‡ Ø§ØµÙ„ÛŒ Ø¯Ø±Ø³...' : 'Simple toy/everyday analogy for a 5-year-old...'}
+                placeholder={lang === 'fa' ? 'مثال کودکانه و ملموس برای درک هسته اصلی درس...' : 'Simple toy/everyday analogy for a 5-year-old...'}
                 className="w-full rounded-xl border border-amber-200 dark:border-amber-800/60 bg-white dark:bg-slate-950 p-3 text-sm text-slate-900 dark:text-white"
               />
             </div>
@@ -2474,13 +2474,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="rounded-2xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-800/50 p-4 space-y-3">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 dark:text-rose-300">
                 <Swords className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'Ú†Ø§Ù„Ø´ Ø³Ø®Øªâ€ŒØªØ±ÛŒÙ† Ø³ÙˆØ§Ù„ Ø§Ù…ØªØ­Ø§Ù† (ØºÙˆÙ„ Ù…Ø±Ø­Ù„Ù‡ Ø¢Ø®Ø±)' : 'Hardest Exam Challenge Override'}</span>
+                <span>{lang === 'fa' ? 'چالش سخت‌ترین سوال امتحان (غول مرحله آخر)' : 'Hardest Exam Challenge Override'}</span>
               </div>
               <textarea
                 rows={2}
                 value={formExamQuestionFa}
                 onChange={(e) => setFormExamQuestionFa(e.target.value)}
-                placeholder={lang === 'fa' ? 'ØµÙˆØ±Øª Ø³Ø®Øªâ€ŒØªØ±ÛŒÙ† Ø³ÙˆØ§Ù„ Ø§Ù…ØªØ­Ø§Ù†ÛŒ ÛŒØ§ Ø§Ù„Ù…Ù¾ÛŒØ§Ø¯ÛŒ Ø¯Ø±Ø³...' : 'Hardest exam problem statement...'}
+                placeholder={lang === 'fa' ? 'صورت سخت‌ترین سوال امتحانی یا المپیادی درس...' : 'Hardest exam problem statement...'}
                 className="w-full rounded-xl border border-rose-200 dark:border-rose-800/60 bg-white dark:bg-slate-950 p-3 text-xs sm:text-sm text-slate-900 dark:text-white"
               />
               <input
@@ -2495,7 +2495,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 rows={2}
                 value={formExamSolutionFa}
                 onChange={(e) => setFormExamSolutionFa(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ø±Ø§Ù‡Ø¨Ø±Ø¯ Ø­Ù„ ØªØ´Ø±ÛŒØ­ÛŒ Ùˆ Ø¯Ø§Ù… Ø§Ù…ØªØ­Ø§Ù†ÛŒ...' : 'Key solution strategy & trap warning...'}
+                placeholder={lang === 'fa' ? 'راهبرد حل تشریحی و دام امتحانی...' : 'Key solution strategy & trap warning...'}
                 className="w-full rounded-xl border border-rose-200 dark:border-rose-800/60 bg-white dark:bg-slate-950 p-3 text-xs sm:text-sm text-slate-900 dark:text-white"
               />
             </div>
@@ -2506,14 +2506,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 onClick={() => setShowCourseModal(false)}
                 className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø§Ù†ØµØ±Ø§Ù' : 'Cancel'}
+                {lang === 'fa' ? 'انصراف' : 'Cancel'}
               </button>
               <button
                 type="submit"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold cursor-pointer"
               >
                 <Save className="w-4 h-4" />
-                <span>{editingCourse ? (lang === 'fa' ? 'Ø°Ø®ÛŒØ±Ù‡ ØªØºÛŒÛŒØ±Ø§Øª Ø¯Ø±Ø³' : 'Save Course Changes') : (lang === 'fa' ? 'Ø§ÙØ²ÙˆØ¯Ù† Ø¨Ù‡ Ú©Ø§ØªØ§Ù„ÙˆÚ¯' : 'Create Course')}</span>
+                <span>{editingCourse ? (lang === 'fa' ? 'ذخیره تغییرات درس' : 'Save Course Changes') : (lang === 'fa' ? 'افزودن به کاتالوگ' : 'Create Course')}</span>
               </button>
             </div>
           </form>
@@ -2535,7 +2535,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´ Ù…Ø´Ø®ØµØ§Øª Ú©Ø§Ø±Ø¨Ø±' : 'Edit User Profile'}
+                {lang === 'fa' ? 'ویرایش مشخصات کاربر' : 'Edit User Profile'}
               </h3>
               <button
                 type="button"
@@ -2552,7 +2552,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 required
                 value={editingUser.name}
                 onChange={(e) => setEditingUser({ ...editingUser, name: e.target.value })}
-                placeholder={lang === 'fa' ? 'Ù†Ø§Ù… Ùˆ Ù†Ø§Ù… Ø®Ø§Ù†ÙˆØ§Ø¯Ú¯ÛŒ' : 'Full Name'}
+                placeholder={lang === 'fa' ? 'نام و نام خانوادگی' : 'Full Name'}
                 className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
               />
               <input
@@ -2569,14 +2569,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   type="text"
                   value={editingUser.university}
                   onChange={(e) => setEditingUser({ ...editingUser, university: e.target.value })}
-                  placeholder={lang === 'fa' ? 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡' : 'University'}
+                  placeholder={lang === 'fa' ? 'دانشگاه' : 'University'}
                   className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-white"
                 />
                 <input
                   type="text"
                   value={editingUser.major}
                   onChange={(e) => setEditingUser({ ...editingUser, major: e.target.value })}
-                  placeholder={lang === 'fa' ? 'Ø±Ø´ØªÙ‡' : 'Major'}
+                  placeholder={lang === 'fa' ? 'رشته' : 'Major'}
                   className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-white"
                 />
               </div>
@@ -2596,8 +2596,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   onChange={(e) => setEditingUser({ ...editingUser, status: e.target.value as AdminUser['status'] })}
                   className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-white"
                 >
-                  <option value="active">{lang === 'fa' ? 'ÙØ¹Ø§Ù„' : 'Active'}</option>
-                  <option value="suspended">{lang === 'fa' ? 'Ù…Ø³Ø¯ÙˆØ¯' : 'Suspended'}</option>
+                  <option value="active">{lang === 'fa' ? 'فعال' : 'Active'}</option>
+                  <option value="suspended">{lang === 'fa' ? 'مسدود' : 'Suspended'}</option>
                 </select>
               </div>
             </div>
@@ -2608,13 +2608,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 onClick={() => setEditingUser(null)}
                 className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø§Ù†ØµØ±Ø§Ù' : 'Cancel'}
+                {lang === 'fa' ? 'انصراف' : 'Cancel'}
               </button>
               <button
                 type="submit"
                 className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø°Ø®ÛŒØ±Ù‡ Ø§Ø·Ù„Ø§Ø¹Ø§Øª' : 'Save User'}
+                {lang === 'fa' ? 'ذخیره اطلاعات' : 'Save User'}
               </button>
             </div>
           </form>
@@ -2636,7 +2636,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´ Ùˆ Ø¨Ø§Ø²Ø¨ÛŒÙ†ÛŒ Ù…Ù‚Ø§Ù„Ù‡ Ø¹Ù„Ù…ÛŒ' : 'Moderate & Edit Article'}
+                {lang === 'fa' ? 'ویرایش و بازبینی مقاله علمی' : 'Moderate & Edit Article'}
               </h3>
               <button
                 type="button"
@@ -2666,24 +2666,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 onChange={(e) => setEditingArticle({ ...editingArticle, difficulty: e.target.value as DifficultyLevel })}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-white"
               >
-                <option value="introductory">{lang === 'fa' ? 'Ù¾Ø§ÛŒÙ‡' : 'Introductory'}</option>
-                <option value="intermediate">{lang === 'fa' ? 'ØªØ®ØµØµÛŒ' : 'Intermediate'}</option>
-                <option value="advanced">{lang === 'fa' ? 'Ù¾ÛŒØ´Ø±ÙØªÙ‡' : 'Advanced'}</option>
+                <option value="introductory">{lang === 'fa' ? 'پایه' : 'Introductory'}</option>
+                <option value="intermediate">{lang === 'fa' ? 'تخصصی' : 'Intermediate'}</option>
+                <option value="advanced">{lang === 'fa' ? 'پیشرفته' : 'Advanced'}</option>
               </select>
               <select
                 value={editingArticle.status || 'published'}
                 onChange={(e) => setEditingArticle({ ...editingArticle, status: e.target.value as 'published' | 'draft' })}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-white"
               >
-                <option value="published">{lang === 'fa' ? 'Ù…Ù†ØªØ´Ø±Ø´Ø¯Ù‡' : 'Published'}</option>
-                <option value="draft">{lang === 'fa' ? 'Ù¾ÛŒØ´â€ŒÙ†ÙˆÛŒØ³' : 'Draft'}</option>
+                <option value="published">{lang === 'fa' ? 'منتشرشده' : 'Published'}</option>
+                <option value="draft">{lang === 'fa' ? 'پیش‌نویس' : 'Draft'}</option>
               </select>
             </div>
             <input
               type="text"
               value={editingArticle.excerptFa}
               onChange={(e) => setEditingArticle({ ...editingArticle, excerptFa: e.target.value })}
-              placeholder={lang === 'fa' ? 'Ú†Ú©ÛŒØ¯Ù‡ Ù…Ù‚Ø§Ù„Ù‡' : 'Excerpt'}
+              placeholder={lang === 'fa' ? 'چکیده مقاله' : 'Excerpt'}
               className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-white"
             />
             <textarea
@@ -2699,13 +2699,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 onClick={() => setEditingArticle(null)}
                 className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø§Ù†ØµØ±Ø§Ù' : 'Cancel'}
+                {lang === 'fa' ? 'انصراف' : 'Cancel'}
               </button>
               <button
                 type="submit"
                 className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø°Ø®ÛŒØ±Ù‡ Ù…Ù‚Ø§Ù„Ù‡' : 'Save Article'}
+                {lang === 'fa' ? 'ذخیره مقاله' : 'Save Article'}
               </button>
             </div>
           </form>
@@ -2727,7 +2727,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´ Ø¬Ø²ÙˆÙ‡ Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒÛŒ' : 'Edit Lecture Note'}
+                {lang === 'fa' ? 'ویرایش جزوه دانشجویی' : 'Edit Lecture Note'}
               </h3>
               <button
                 type="button"
@@ -2758,8 +2758,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 onChange={(e) => setEditingNote({ ...editingNote, status: e.target.value as 'published' | 'draft' })}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-white"
               >
-                <option value="published">{lang === 'fa' ? 'Ù…Ù†ØªØ´Ø±Ø´Ø¯Ù‡' : 'Published'}</option>
-                <option value="draft">{lang === 'fa' ? 'Ù¾ÛŒØ´â€ŒÙ†ÙˆÛŒØ³' : 'Draft'}</option>
+                <option value="published">{lang === 'fa' ? 'منتشرشده' : 'Published'}</option>
+                <option value="draft">{lang === 'fa' ? 'پیش‌نویس' : 'Draft'}</option>
               </select>
             </div>
             <textarea
@@ -2783,13 +2783,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 onClick={() => setEditingNote(null)}
                 className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø§Ù†ØµØ±Ø§Ù' : 'Cancel'}
+                {lang === 'fa' ? 'انصراف' : 'Cancel'}
               </button>
               <button
                 type="submit"
                 className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø°Ø®ÛŒØ±Ù‡ Ø¬Ø²ÙˆÙ‡' : 'Save Note'}
+                {lang === 'fa' ? 'ذخیره جزوه' : 'Save Note'}
               </button>
             </div>
           </form>
@@ -2797,7 +2797,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       )}
 
       {/* ===================================================================== */}
-      {/* MODAL 5: Reel Editor Modal ('Ø§ÙØ²ÙˆØ¯Ù† / ÙˆÛŒØ±Ø§ÛŒØ´ Ø¯Ø§Ù†Ø´Ø±ÛŒÙ„Ø²')               */}
+      {/* MODAL 5: Reel Editor Modal ('افزودن / ویرایش دانشریلز')               */}
       {/* ===================================================================== */}
       {showReelModal && (
         <div
@@ -2812,8 +2812,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
                 {editingReel
-                  ? lang === 'fa' ? `ÙˆÛŒØ±Ø§ÛŒØ´ Ø±ÛŒÙ„Ø² ${editingReel.courseCode}` : `Edit Reel ${editingReel.courseCode}`
-                  : lang === 'fa' ? 'Ø§ÙØ²ÙˆØ¯Ù† Ø±ÛŒÙ„Ø² Ø¬Ø¯ÛŒØ¯ Ø¨Ù‡ Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡' : 'Add New Reel to Database'}
+                  ? lang === 'fa' ? `ویرایش ریلز ${editingReel.courseCode}` : `Edit Reel ${editingReel.courseCode}`
+                  : lang === 'fa' ? 'افزودن ریلز جدید به بانک داده' : 'Add New Reel to Database'}
               </h3>
               <button
                 type="button"
@@ -2838,7 +2838,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 required
                 value={reelStoryFa}
                 onChange={(e) => setReelStoryFa(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ø¹Ù†ÙˆØ§Ù† Ú©ÙˆØªØ§Ù‡ Ø§Ø³ØªÙˆØ±ÛŒ (ÙØ§Ø±Ø³ÛŒ)' : 'Short Story Title (FA)'}
+                placeholder={lang === 'fa' ? 'عنوان کوتاه استوری (فارسی)' : 'Short Story Title (FA)'}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs text-slate-900 dark:text-white"
               />
               <select
@@ -2860,7 +2860,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 required
                 value={reelTitleFa}
                 onChange={(e) => setReelTitleFa(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ø¹Ù†ÙˆØ§Ù† Ú©Ø§Ù…Ù„ Ø±ÛŒÙ„Ø² (ÙØ§Ø±Ø³ÛŒ)' : 'Full Reel Title (FA)'}
+                placeholder={lang === 'fa' ? 'عنوان کامل ریلز (فارسی)' : 'Full Reel Title (FA)'}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs text-slate-900 dark:text-white"
               />
               <input
@@ -2894,14 +2894,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 rows={3}
                 value={reelBulletsFa}
                 onChange={(e) => setReelBulletsFa(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ù†Ú©Ø§Øª Ú©Ù„ÛŒØ¯ÛŒ ÙØ§ÛŒÙ†Ù…Ù† (Ù‡Ø± Ø®Ø· ÛŒÚ© Ù†Ú©ØªÙ‡)' : 'Feynman bullets FA (one per line)'}
+                placeholder={lang === 'fa' ? 'نکات کلیدی فاینمن (هر خط یک نکته)' : 'Feynman bullets FA (one per line)'}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 text-xs text-slate-900 dark:text-white"
               />
               <textarea
                 rows={3}
                 value={reelNarrationFa}
                 onChange={(e) => setReelNarrationFa(e.target.value)}
-                placeholder={lang === 'fa' ? 'Ù…ØªÙ† Ù†Ø±ÛŒØ´Ù† Û³Û° Ø«Ø§Ù†ÛŒÙ‡â€ŒØ§ÛŒ Ø±ÛŒÙ„Ø²...' : '30s narration script (FA)...'}
+                placeholder={lang === 'fa' ? 'متن نریشن ۳۰ ثانیه‌ای ریلز...' : '30s narration script (FA)...'}
                 className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 text-xs text-slate-900 dark:text-white"
               />
             </div>
@@ -2912,13 +2912,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 onClick={() => setShowReelModal(false)}
                 className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø§Ù†ØµØ±Ø§Ù' : 'Cancel'}
+                {lang === 'fa' ? 'انصراف' : 'Cancel'}
               </button>
               <button
                 type="submit"
                 className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold cursor-pointer"
               >
-                {lang === 'fa' ? 'Ø°Ø®ÛŒØ±Ù‡ Ø¯Ø± Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡' : 'Save Reel'}
+                {lang === 'fa' ? 'ذخیره در بانک داده' : 'Save Reel'}
               </button>
             </div>
           </form>
@@ -2927,4 +2927,3 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     </div>
   );
 };
-

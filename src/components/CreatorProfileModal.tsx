@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useEffect } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -26,9 +26,9 @@ const DEFAULT_CREATOR = {
   nameFa: 'dry_devill',
   nameEn: 'dry_devill',
   bioFa:
-    'Ø·Ø±Ø§Ø­ Ùˆ ØªÙˆØ³Ø¹Ù‡â€ŒØ¯Ù‡Ù†Ø¯Ù‡ Ù¾Ù„ØªÙØ±Ù… Ø¢Ù…ÙˆØ²Ø´ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± â€” Ø¨Ø§ÙˆØ±Ù…Ù†Ø¯ Ø¨Ù‡ Ø¢Ø²Ø§Ø¯ÛŒ Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø±ØŒ Ø¯Ø³ØªØ±Ø³ÛŒ Ø¢Ø²Ø§Ø¯ Ø¨Ù‡ Ø¯Ø§Ù†Ø´ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ Ø³Ø§Ø®Øª Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒ Ø¹Ù„Ù…ÛŒ Ø¨Ø¯ÙˆÙ† Ù…Ø±Ø².',
+    'طراح و توسعه‌دهنده پلتفرم آموزشی دانشیار — باورمند به آزادی نرم‌افزار، دسترسی آزاد به دانش مهندسی و ساخت ابزارهای علمی بدون مرز.',
   bioEn:
-    'Creator & lead developer of DaneshYar â€” committed to free software, open engineering education, and accessible scientific tools.',
+    'Creator & lead developer of DaneshYar — committed to free software, open engineering education, and accessible scientific tools.',
   avatarInitials: 'DD',
 };
 
@@ -89,19 +89,19 @@ export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
-        aria-label={lang === 'fa' ? 'Ù¾Ø±ÙˆÙØ§ÛŒÙ„ Ø·Ø±Ø§Ø­ ÙˆØ¨â€ŒØ³Ø§ÛŒØª (dry_devil)' : 'Creator Profile (dry_devil)'}
+        aria-label={lang === 'fa' ? 'پروفایل طراح وب‌سایت (dry_devil)' : 'Creator Profile (dry_devil)'}
         className="my-auto glass-surface bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl border border-white/60 dark:border-white/10"
       >
         {/* Top Bar */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-slate-800/80">
           <div className="flex items-center gap-2 text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
             <ShieldCheck className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø± Ø¢Ø²Ø§Ø¯ØŒ Ø¬Ø§Ù…Ø¹Ù‡ Ø¢Ø²Ø§Ø¯' : 'Free Software, Free Society'}</span>
+            <span>{lang === 'fa' ? 'نرم‌افزار آزاد، جامعه آزاد' : 'Free Software, Free Society'}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label={lang === 'fa' ? 'Ø¨Ø³ØªÙ†' : 'Close'}
+            aria-label={lang === 'fa' ? 'بستن' : 'Close'}
             className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -132,7 +132,7 @@ export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold">
               <Crown className="w-3.5 h-3.5" />
               <span>
-                {lang === 'fa' ? 'Ø·Ø±Ø§Ø­ Ùˆ Ø¨Ù†ÛŒØ§Ù†â€ŒÚ¯Ø°Ø§Ø± Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'Creator & Architect of DaneshYar'}
+                {lang === 'fa' ? 'طراح و بنیان‌گذار دانشیار' : 'Creator & Architect of DaneshYar'}
               </span>
               <span className="font-mono text-sky-600 dark:text-sky-400">@dry_devil</span>
             </div>
@@ -165,7 +165,7 @@ export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors"
             >
-              <span className="font-mono font-black text-slate-900 dark:text-white">ð•</span>
+              <span className="font-mono font-black text-slate-900 dark:text-white">𝕏</span>
               <span>X</span>
             </a>
 
@@ -201,7 +201,7 @@ export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer shadow-sm"
               >
                 <Pencil className="w-3.5 h-3.5" />
-                <span>{lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´ Ù¾Ø±ÙˆÙØ§ÛŒÙ„ Ù…Ù†' : 'Edit My Profile'}</span>
+                <span>{lang === 'fa' ? 'ویرایش پروفایل من' : 'Edit My Profile'}</span>
               </button>
             )}
             <button
@@ -210,7 +210,7 @@ export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{lang === 'fa' ? 'Ø¨Ø³ØªÙ†' : 'Close'}</span>
+              <span>{lang === 'fa' ? 'بستن' : 'Close'}</span>
             </button>
           </div>
         </div>
@@ -218,4 +218,3 @@ export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
     </div>
   );
 };
-
