@@ -78,6 +78,8 @@ export interface CourseItem {
   hardestExamFormulaLatex?: string;
   hardestExamSolutionSummaryFa?: string;
   hardestExamSolutionSummaryEn?: string;
+  model3d?: Concept3DModelType;
+  example3d?: Course3DExample;
 }
 
 export interface LeitnerCard {
@@ -200,7 +202,22 @@ export type Concept3DModelType =
   | 'neural_network'
   | 'crystal_lattice'
   | 'nuclear_reactor'
-  | 'geopolitical_globe';
+  | 'geopolitical_globe'
+  | 'wave_surface'
+  | 'dna_helix';
+
+export interface Course3DExample {
+  modelType: Concept3DModelType;
+  titleFa: string;
+  titleEn: string;
+  explanationFa: string;
+  explanationEn: string;
+  scenarioFa: string;
+  scenarioEn: string;
+  keyParamLabelFa: string;
+  keyParamLabelEn: string;
+  formulaLatex: string;
+}
 
 export interface ProofStepItem {
   labelFa: string;
@@ -260,6 +277,7 @@ export interface CourseRichDetail {
   feynmanChild5Fa: string;
   feynmanChild5En: string;
   model3dType: Concept3DModelType;
+  example3d?: Course3DExample;
   historicalOriginFa: string;
   historicalOriginEn: string;
   mathematicalProof: {
@@ -279,7 +297,7 @@ export interface CourseRichDetail {
   marketDemandEn: string;
   industryTools: string[];
   curatedVideos: CuratedVideoLecture[];
-  curatedResources: ScientificResourceItem[];
+  curatedResources?: ScientificResourceItem[];
 }
 
 export type CampusCategory =

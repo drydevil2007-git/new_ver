@@ -1,3 +1,4 @@
+﻿'use client';
 import React, { useEffect, useState } from 'react';
 import {
   Cpu,
@@ -138,7 +139,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
       id: `temp-${Date.now()}`,
       sender: 'user',
       text: promptToSend,
-      timestamp: 'هم‌اکنون',
+      timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
     };
     setMessages((prev) => [...prev, tempUserMsg]);
 
@@ -172,9 +173,9 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
         botId: activeBot.id,
         text:
           lang === 'fa'
-            ? `پاسخ ایجنت ${activeBot.nameFa}: پرسش «${promptToSend}» با موفقیت تحلیل شد. مطابق روابط تعادل و اصول مهندسی، مقادیر بحرانی و فرمول‌های مرتبط با دقت بررسی و ثبت شدند.`
+            ? `Ù¾Ø§Ø³Ø® Ø§ÛŒØ¬Ù†Øª ${activeBot.nameFa}: Ù¾Ø±Ø³Ø´ Â«${promptToSend}Â» Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª ØªØ­Ù„ÛŒÙ„ Ø´Ø¯. Ù…Ø·Ø§Ø¨Ù‚ Ø±ÙˆØ§Ø¨Ø· ØªØ¹Ø§Ø¯Ù„ Ùˆ Ø§ØµÙˆÙ„ Ù…Ù‡Ù†Ø¯Ø³ÛŒØŒ Ù…Ù‚Ø§Ø¯ÛŒØ± Ø¨Ø­Ø±Ø§Ù†ÛŒ Ùˆ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ù…Ø±ØªØ¨Ø· Ø¨Ø§ Ø¯Ù‚Øª Ø¨Ø±Ø±Ø³ÛŒ Ùˆ Ø«Ø¨Øª Ø´Ø¯Ù†Ø¯.`
             : `Analysis by ${activeBot.nameEn}: Request "${promptToSend}" processed under governing equations. Calculations verified.`,
-        timestamp: 'هم‌اکنون',
+        timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
       };
       setMessages((prev) => [...prev, fallbackMsg]);
     } finally {
@@ -219,7 +220,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           category: newFactCategory,
           statementFa: newFactStatement.trim(),
           confidence: 0.95,
-          source: 'ثبت صریح کاربر',
+          source: 'Ø«Ø¨Øª ØµØ±ÛŒØ­ Ú©Ø§Ø±Ø¨Ø±',
         }),
       });
       const data = await resp.json();
@@ -301,15 +302,15 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
   const categoryName = (cat: MercuryFactCategory) => {
     switch (cat) {
       case 'preference':
-        return lang === 'fa' ? 'ترجیحات یادگیری' : 'Learning Preference';
+        return lang === 'fa' ? 'ØªØ±Ø¬ÛŒØ­Ø§Øª ÛŒØ§Ø¯Ú¯ÛŒØ±ÛŒ' : 'Learning Preference';
       case 'academic_goal':
-        return lang === 'fa' ? 'هدف آکادمیک' : 'Academic Goal';
+        return lang === 'fa' ? 'Ù‡Ø¯Ù Ø¢Ú©Ø§Ø¯Ù…ÛŒÚ©' : 'Academic Goal';
       case 'weakness':
-        return lang === 'fa' ? 'نقطه نیازمند تقویت' : 'Focus Area';
+        return lang === 'fa' ? 'Ù†Ù‚Ø·Ù‡ Ù†ÛŒØ§Ø²Ù…Ù†Ø¯ ØªÙ‚ÙˆÛŒØª' : 'Focus Area';
       case 'strength':
-        return lang === 'fa' ? 'نقطه قوت تثبیت‌شده' : 'Mastered Strength';
+        return lang === 'fa' ? 'Ù†Ù‚Ø·Ù‡ Ù‚ÙˆØª ØªØ«Ø¨ÛŒØªâ€ŒØ´Ø¯Ù‡' : 'Mastered Strength';
       case 'project':
-        return lang === 'fa' ? 'پروژه مهندسی' : 'Active Project';
+        return lang === 'fa' ? 'Ù¾Ø±ÙˆÚ˜Ù‡ Ù…Ù‡Ù†Ø¯Ø³ÛŒ' : 'Active Project';
     }
   };
 
@@ -321,26 +322,26 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-sky-700 dark:text-sky-400">
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/30">
               <Cpu className="w-3.5 h-3.5" />
-              <span>{lang === 'fa' ? 'هسته خودگردان مرکیوری' : 'Mercury Agent Runtime'}</span>
+              <span>{lang === 'fa' ? 'Ù‡Ø³ØªÙ‡ Ø®ÙˆØ¯Ú¯Ø±Ø¯Ø§Ù† Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ' : 'Mercury Agent Runtime'}</span>
             </span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true">Â·</span>
             <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Always-On Daemon</span>
             </span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true">Â·</span>
             <span>Second Brain SQLite Memory</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white [text-wrap:balance]">
             {lang === 'fa'
-              ? '⚡ دانشیار مرکیوری: دستیار هوشمند خودگردان مهندسی و مغز دوم'
-              : '⚡ DaneshYar Mercury Agent: Soul-Driven Autonomous AI & Second Brain'}
+              ? 'âš¡ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ: Ø¯Ø³ØªÛŒØ§Ø± Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø®ÙˆØ¯Ú¯Ø±Ø¯Ø§Ù† Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ Ù…ØºØ² Ø¯ÙˆÙ…'
+              : 'âš¡ DaneshYar Mercury Agent: Soul-Driven Autonomous AI & Second Brain'}
           </h2>
 
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             {lang === 'fa'
-              ? 'با الهام از معماری پیشرفته Mercury Agent: عاملی با روح و شخصیت قابل‌ویرایش (SOUL.md)، حافظه ماندگار روی دیسک (Second Brain)، ناوگان ربات‌های پژوهشی و مهندسی مستقل، و نظارت بر امنیت و بودجه توکن روزانه.'
+              ? 'Ø¨Ø§ Ø§Ù„Ù‡Ø§Ù… Ø§Ø² Ù…Ø¹Ù…Ø§Ø±ÛŒ Ù¾ÛŒØ´Ø±ÙØªÙ‡ Mercury Agent: Ø¹Ø§Ù…Ù„ÛŒ Ø¨Ø§ Ø±ÙˆØ­ Ùˆ Ø´Ø®ØµÛŒØª Ù‚Ø§Ø¨Ù„â€ŒÙˆÛŒØ±Ø§ÛŒØ´ (SOUL.md)ØŒ Ø­Ø§ÙØ¸Ù‡ Ù…Ø§Ù†Ø¯Ú¯Ø§Ø± Ø±ÙˆÛŒ Ø¯ÛŒØ³Ú© (Second Brain)ØŒ Ù†Ø§ÙˆÚ¯Ø§Ù† Ø±Ø¨Ø§Øªâ€ŒÙ‡Ø§ÛŒ Ù¾Ú˜ÙˆÙ‡Ø´ÛŒ Ùˆ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ù…Ø³ØªÙ‚Ù„ØŒ Ùˆ Ù†Ø¸Ø§Ø±Øª Ø¨Ø± Ø§Ù…Ù†ÛŒØª Ùˆ Ø¨ÙˆØ¯Ø¬Ù‡ ØªÙˆÚ©Ù† Ø±ÙˆØ²Ø§Ù†Ù‡.'
               : 'A soul-driven personal AI agent built into DaneshYar: remembers what matters, asks before it acts, runs autonomous specialist bots, and executes engineering tasks with verified testing.'}
           </p>
 
@@ -349,14 +350,14 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
               <Brain className="w-3.5 h-3.5 text-purple-500" />
               <span>
-                {facts.length} {lang === 'fa' ? 'فکت ماندگار در مغز دوم' : 'durable facts stored'}
+                {facts.length} {lang === 'fa' ? 'ÙÚ©Øª Ù…Ø§Ù†Ø¯Ú¯Ø§Ø± Ø¯Ø± Ù…ØºØ² Ø¯ÙˆÙ…' : 'durable facts stored'}
               </span>
             </div>
 
             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
               <Bot className="w-3.5 h-3.5 text-sky-500" />
               <span>
-                {bots.length} {lang === 'fa' ? 'ربات تخصصی در ناوگان' : 'specialist bots'}
+                {bots.length} {lang === 'fa' ? 'Ø±Ø¨Ø§Øª ØªØ®ØµØµÛŒ Ø¯Ø± Ù†Ø§ÙˆÚ¯Ø§Ù†' : 'specialist bots'}
               </span>
             </div>
 
@@ -366,7 +367,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                 <span className="tabular-nums font-mono">
                   {permissions.tokensConsumedToday.toLocaleString()} / {permissions.dailyTokenLimit.toLocaleString()}
                 </span>
-                <span>{lang === 'fa' ? 'توکن مصرفی' : 'tokens'}</span>
+                <span>{lang === 'fa' ? 'ØªÙˆÚ©Ù† Ù…ØµØ±ÙÛŒ' : 'tokens'}</span>
               </div>
             )}
           </div>
@@ -380,7 +381,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors shadow-sm"
           >
             <Terminal className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'کنسول تعاملی عامل' : 'Open Agent Terminal'}</span>
+            <span>{lang === 'fa' ? 'Ú©Ù†Ø³ÙˆÙ„ ØªØ¹Ø§Ù…Ù„ÛŒ Ø¹Ø§Ù…Ù„' : 'Open Agent Terminal'}</span>
           </button>
 
           <button
@@ -389,7 +390,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-white text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors"
           >
             <Share2 className="w-4 h-4 text-sky-500" />
-            <span>{lang === 'fa' ? 'اتصال تلگرام و وب‌هوک' : 'Telegram Bot Bridge'}</span>
+            <span>{lang === 'fa' ? 'Ø§ØªØµØ§Ù„ ØªÙ„Ú¯Ø±Ø§Ù… Ùˆ ÙˆØ¨â€ŒÙ‡ÙˆÚ©' : 'Telegram Bot Bridge'}</span>
           </button>
         </div>
       </section>
@@ -406,7 +407,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           }`}
         >
           <Bot className="w-3.5 h-3.5" />
-          <span>{lang === 'fa' ? '🤖 ناوگان ربات‌های تخصصی (Mercury Bots)' : '🤖 Specialist Bots Fleet'}</span>
+          <span>{lang === 'fa' ? 'ðŸ¤– Ù†Ø§ÙˆÚ¯Ø§Ù† Ø±Ø¨Ø§Øªâ€ŒÙ‡Ø§ÛŒ ØªØ®ØµØµÛŒ (Mercury Bots)' : 'ðŸ¤– Specialist Bots Fleet'}</span>
         </button>
 
         <button
@@ -419,7 +420,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           }`}
         >
           <Brain className="w-3.5 h-3.5" />
-          <span>{lang === 'fa' ? '🧠 مغز دوم و فکت‌های ماندگار (Second Brain)' : '🧠 Second Brain Memory'}</span>
+          <span>{lang === 'fa' ? 'ðŸ§  Ù…ØºØ² Ø¯ÙˆÙ… Ùˆ ÙÚ©Øªâ€ŒÙ‡Ø§ÛŒ Ù…Ø§Ù†Ø¯Ú¯Ø§Ø± (Second Brain)' : 'ðŸ§  Second Brain Memory'}</span>
         </button>
 
         <button
@@ -432,7 +433,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
-          <span>{lang === 'fa' ? '🎭 روح، شخصیت و سلیقه (SOUL.md)' : '🎭 Soul & Persona'}</span>
+          <span>{lang === 'fa' ? 'ðŸŽ­ Ø±ÙˆØ­ØŒ Ø´Ø®ØµÛŒØª Ùˆ Ø³Ù„ÛŒÙ‚Ù‡ (SOUL.md)' : 'ðŸŽ­ Soul & Persona'}</span>
         </button>
 
         <button
@@ -445,7 +446,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           }`}
         >
           <ShieldCheck className="w-3.5 h-3.5" />
-          <span>{lang === 'fa' ? '🛡️ مجوزها و بودجه توکن (Permissions)' : '🛡️ Permissions & Budget'}</span>
+          <span>{lang === 'fa' ? 'ðŸ›¡ï¸ Ù…Ø¬ÙˆØ²Ù‡Ø§ Ùˆ Ø¨ÙˆØ¯Ø¬Ù‡ ØªÙˆÚ©Ù† (Permissions)' : 'ðŸ›¡ï¸ Permissions & Budget'}</span>
         </button>
 
         <button
@@ -458,7 +459,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           }`}
         >
           <Terminal className="w-3.5 h-3.5" />
-          <span>{lang === 'fa' ? '💬 ترمینال و فرامین شل (CLI / Chat)' : '💬 Terminal & Chat'}</span>
+          <span>{lang === 'fa' ? 'ðŸ’¬ ØªØ±Ù…ÛŒÙ†Ø§Ù„ Ùˆ ÙØ±Ø§Ù…ÛŒÙ† Ø´Ù„ (CLI / Chat)' : 'ðŸ’¬ Terminal & Chat'}</span>
         </button>
 
         <button
@@ -471,7 +472,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           }`}
         >
           <Share2 className="w-3.5 h-3.5" />
-          <span>{lang === 'fa' ? '📱 تلگرام و کانال‌ها (Multi-Channel)' : '📱 Telegram Bridge'}</span>
+          <span>{lang === 'fa' ? 'ðŸ“± ØªÙ„Ú¯Ø±Ø§Ù… Ùˆ Ú©Ø§Ù†Ø§Ù„â€ŒÙ‡Ø§ (Multi-Channel)' : 'ðŸ“± Telegram Bridge'}</span>
         </button>
       </div>
 
@@ -490,13 +491,13 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
               onClick={() => setSelectedDeliverable(null)}
               className="text-xs px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             >
-              {lang === 'fa' ? 'بستن' : 'Close'}
+              {lang === 'fa' ? 'Ø¨Ø³ØªÙ†' : 'Close'}
             </button>
           </div>
           <div className="flex items-center gap-3 text-xs text-slate-500 font-mono">
-            <span>سازنده: {selectedDeliverable.botName}</span>
-            <span>·</span>
-            <span>فایل: {selectedDeliverable.fileName}</span>
+            <span>Ø³Ø§Ø²Ù†Ø¯Ù‡: {selectedDeliverable.botName}</span>
+            <span>Â·</span>
+            <span>ÙØ§ÛŒÙ„: {selectedDeliverable.fileName}</span>
           </div>
           <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-white/70 dark:bg-slate-900/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
             {selectedDeliverable.summary}
@@ -510,11 +511,11 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'ناوگان ربات‌های مهندسی خودگردان' : 'Autonomous Specialist Fleet'}
+                {lang === 'fa' ? 'Ù†Ø§ÙˆÚ¯Ø§Ù† Ø±Ø¨Ø§Øªâ€ŒÙ‡Ø§ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø®ÙˆØ¯Ú¯Ø±Ø¯Ø§Ù†' : 'Autonomous Specialist Fleet'}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {lang === 'fa'
-                  ? 'هر ربات دارای برنامه زمان‌بندی (Cron)، مدل اختصاصی، مهارت‌های نصب‌شده و پوشه خروجی مستقل است.'
+                  ? 'Ù‡Ø± Ø±Ø¨Ø§Øª Ø¯Ø§Ø±Ø§ÛŒ Ø¨Ø±Ù†Ø§Ù…Ù‡ Ø²Ù…Ø§Ù†â€ŒØ¨Ù†Ø¯ÛŒ (Cron)ØŒ Ù…Ø¯Ù„ Ø§Ø®ØªØµØ§ØµÛŒØŒ Ù…Ù‡Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ù†ØµØ¨â€ŒØ´Ø¯Ù‡ Ùˆ Ù¾ÙˆØ´Ù‡ Ø®Ø±ÙˆØ¬ÛŒ Ù…Ø³ØªÙ‚Ù„ Ø§Ø³Øª.'
                   : 'Specialists run on schedule, hand work to each other, and drop finished files in your folder.'}
               </p>
             </div>
@@ -524,7 +525,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             >
               <Cpu className="w-3.5 h-3.5 text-sky-500" />
-              <span>{lang === 'fa' ? 'استعلام وضعیت با CLI' : 'Query via CLI'}</span>
+              <span>{lang === 'fa' ? 'Ø§Ø³ØªØ¹Ù„Ø§Ù… ÙˆØ¶Ø¹ÛŒØª Ø¨Ø§ CLI' : 'Query via CLI'}</span>
             </button>
           </div>
 
@@ -563,7 +564,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                       {isRunning ? (
                         <>
                           <Loader2 className="w-3 h-3 animate-spin" />
-                          <span>{lang === 'fa' ? 'در حال اجرا' : 'Running'}</span>
+                          <span>{lang === 'fa' ? 'Ø¯Ø± Ø­Ø§Ù„ Ø§Ø¬Ø±Ø§' : 'Running'}</span>
                         </>
                       ) : (
                         <>
@@ -592,7 +593,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
 
                   {/* Bot Metrics */}
                   <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-                    <span title="Cron schedule">⏰ {bot.scheduleCron}</span>
+                    <span title="Cron schedule">â° {bot.scheduleCron}</span>
                     <span>
                       {bot.usedTokensToday.toLocaleString()} / {bot.dailyBudgetTokens.toLocaleString()} tokens
                     </span>
@@ -607,7 +608,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white text-xs font-semibold cursor-pointer transition-colors"
                     >
                       {isRunning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
-                      <span>{lang === 'fa' ? 'اجرای مستقل ربات' : 'Trigger Turn'}</span>
+                      <span>{lang === 'fa' ? 'Ø§Ø¬Ø±Ø§ÛŒ Ù…Ø³ØªÙ‚Ù„ Ø±Ø¨Ø§Øª' : 'Trigger Turn'}</span>
                     </button>
 
                     {bot.recentDeliverables.length > 0 && (
@@ -624,7 +625,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                         className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                       >
                         <FileText className="w-3 h-3 text-sky-500" />
-                        <span>{lang === 'fa' ? 'آخرین خروجی' : 'Latest File'}</span>
+                        <span>{lang === 'fa' ? 'Ø¢Ø®Ø±ÛŒÙ† Ø®Ø±ÙˆØ¬ÛŒ' : 'Latest File'}</span>
                       </button>
                     )}
                   </div>
@@ -641,11 +642,11 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'مغز دوم و حافظه پایدار (Second Brain SQLite)' : 'Second Brain Persistent Memory'}
+                {lang === 'fa' ? 'Ù…ØºØ² Ø¯ÙˆÙ… Ùˆ Ø­Ø§ÙØ¸Ù‡ Ù¾Ø§ÛŒØ¯Ø§Ø± (Second Brain SQLite)' : 'Second Brain Persistent Memory'}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {lang === 'fa'
-                  ? 'فکت‌های ماندگار، اهداف، نقاط قوت و ضعف استخراج‌شده از تعاملات شما که در پاسخ‌های بعدی به کار گرفته می‌شوند.'
+                  ? 'ÙÚ©Øªâ€ŒÙ‡Ø§ÛŒ Ù…Ø§Ù†Ø¯Ú¯Ø§Ø±ØŒ Ø§Ù‡Ø¯Ø§ÙØŒ Ù†Ù‚Ø§Ø· Ù‚ÙˆØª Ùˆ Ø¶Ø¹Ù Ø§Ø³ØªØ®Ø±Ø§Ø¬â€ŒØ´Ø¯Ù‡ Ø§Ø² ØªØ¹Ø§Ù…Ù„Ø§Øª Ø´Ù…Ø§ Ú©Ù‡ Ø¯Ø± Ù¾Ø§Ø³Ø®â€ŒÙ‡Ø§ÛŒ Ø¨Ø¹Ø¯ÛŒ Ø¨Ù‡ Ú©Ø§Ø± Ú¯Ø±ÙØªÙ‡ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.'
                   : 'Typed, deduplicated facts stored locally in SQLite with full-text search.'}
               </p>
             </div>
@@ -656,7 +657,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold cursor-pointer shadow-sm"
             >
               <Plus className="w-4 h-4" />
-              <span>{lang === 'fa' ? 'ثبت فکت جدید' : 'Add Memory Fact'}</span>
+              <span>{lang === 'fa' ? 'Ø«Ø¨Øª ÙÚ©Øª Ø¬Ø¯ÛŒØ¯' : 'Add Memory Fact'}</span>
             </button>
           </div>
 
@@ -668,7 +669,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={lang === 'fa' ? 'جستجو در فکت‌های حافظه مغز دوم...' : 'Search facts in Second Brain...'}
+                placeholder={lang === 'fa' ? 'Ø¬Ø³ØªØ¬Ùˆ Ø¯Ø± ÙÚ©Øªâ€ŒÙ‡Ø§ÛŒ Ø­Ø§ÙØ¸Ù‡ Ù…ØºØ² Ø¯ÙˆÙ…...' : 'Search facts in Second Brain...'}
                 className="w-full ps-10 pe-4 py-2.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-900 dark:text-white"
               />
             </div>
@@ -685,7 +686,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                       : 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
-                  {cat === 'all' ? (lang === 'fa' ? 'همه' : 'All') : categoryName(cat)}
+                  {cat === 'all' ? (lang === 'fa' ? 'Ù‡Ù…Ù‡' : 'All') : categoryName(cat)}
                 </button>
               ))}
             </div>
@@ -698,7 +699,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
               className="glass-surface rounded-3xl p-6 space-y-4 border border-sky-400/50"
             >
               <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'ثبت فکت ماندگار در مغز دوم' : 'Store Durable Fact in Second Brain'}
+                {lang === 'fa' ? 'Ø«Ø¨Øª ÙÚ©Øª Ù…Ø§Ù†Ø¯Ú¯Ø§Ø± Ø¯Ø± Ù…ØºØ² Ø¯ÙˆÙ…' : 'Store Durable Fact in Second Brain'}
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <select
@@ -717,7 +718,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                   required
                   value={newFactStatement}
                   onChange={(e) => setNewFactStatement(e.target.value)}
-                  placeholder={lang === 'fa' ? 'عبارت فکت (مثلاً ترجیح حل با روش گره)' : 'Statement (e.g. nodal analysis preferred)'}
+                  placeholder={lang === 'fa' ? 'Ø¹Ø¨Ø§Ø±Øª ÙÚ©Øª (Ù…Ø«Ù„Ø§Ù‹ ØªØ±Ø¬ÛŒØ­ Ø­Ù„ Ø¨Ø§ Ø±ÙˆØ´ Ú¯Ø±Ù‡)' : 'Statement (e.g. nodal analysis preferred)'}
                   className="sm:col-span-2 px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
                 />
               </div>
@@ -727,13 +728,13 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                   onClick={() => setNewFactModalOpen(false)}
                   className="px-4 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer"
                 >
-                  {lang === 'fa' ? 'انصراف' : 'Cancel'}
+                  {lang === 'fa' ? 'Ø§Ù†ØµØ±Ø§Ù' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
                   className="px-5 py-2 text-xs font-semibold rounded-xl bg-sky-600 hover:bg-sky-700 text-white cursor-pointer"
                 >
-                  {lang === 'fa' ? 'ثبت در حافظه' : 'Save Fact'}
+                  {lang === 'fa' ? 'Ø«Ø¨Øª Ø¯Ø± Ø­Ø§ÙØ¸Ù‡' : 'Save Fact'}
                 </button>
               </div>
             </form>
@@ -743,7 +744,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           <div className="space-y-3">
             {filteredFacts.length === 0 ? (
               <div className="glass-surface rounded-3xl p-10 text-center text-xs text-slate-500">
-                {lang === 'fa' ? 'هیچ فکتی با این معیارها یافت نشد.' : 'No facts found.'}
+                {lang === 'fa' ? 'Ù‡ÛŒÚ† ÙÚ©ØªÛŒ Ø¨Ø§ Ø§ÛŒÙ† Ù…Ø¹ÛŒØ§Ø±Ù‡Ø§ ÛŒØ§ÙØª Ù†Ø´Ø¯.' : 'No facts found.'}
               </div>
             ) : (
               filteredFacts.map((fact) => (
@@ -756,9 +757,9 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                       <span className="font-semibold text-sky-600 dark:text-sky-400">
                         {categoryName(fact.category)}
                       </span>
-                      <span>·</span>
-                      <span>منبع: {fact.source}</span>
-                      <span>·</span>
+                      <span>Â·</span>
+                      <span>Ù…Ù†Ø¨Ø¹: {fact.source}</span>
+                      <span>Â·</span>
                       <span>{fact.createdAt}</span>
                     </div>
                     <p className="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
@@ -768,7 +769,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
 
                   <div className="flex items-center gap-3 shrink-0">
                     <div className="text-end">
-                      <div className="text-[11px] text-slate-500">اطمینان</div>
+                      <div className="text-[11px] text-slate-500">Ø§Ø·Ù…ÛŒÙ†Ø§Ù†</div>
                       <div className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
                         {Math.round(fact.confidence * 100)}%
                       </div>
@@ -777,7 +778,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                       type="button"
                       onClick={() => handleDeleteFact(fact.id)}
                       className="p-2 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer transition-colors"
-                      title={lang === 'fa' ? 'حذف فکت' : 'Delete Fact'}
+                      title={lang === 'fa' ? 'Ø­Ø°Ù ÙÚ©Øª' : 'Delete Fact'}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -795,11 +796,11 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                {lang === 'fa' ? 'روح، شخصیت و استانداردهای فنی (SOUL.md)' : 'Agent Soul, Persona & Taste'}
+                {lang === 'fa' ? 'Ø±ÙˆØ­ØŒ Ø´Ø®ØµÛŒØª Ùˆ Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯Ù‡Ø§ÛŒ ÙÙ†ÛŒ (SOUL.md)' : 'Agent Soul, Persona & Taste'}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {lang === 'fa'
-                  ? 'شما مالک شخصیت دستیار خود هستید. این فایل‌های Markdown مستقیماً به پرامپت سیستمی عامل تزریق می‌شوند.'
+                  ? 'Ø´Ù…Ø§ Ù…Ø§Ù„Ú© Ø´Ø®ØµÛŒØª Ø¯Ø³ØªÛŒØ§Ø± Ø®ÙˆØ¯ Ù‡Ø³ØªÛŒØ¯. Ø§ÛŒÙ† ÙØ§ÛŒÙ„â€ŒÙ‡Ø§ÛŒ Markdown Ù…Ø³ØªÙ‚ÛŒÙ…Ø§Ù‹ Ø¨Ù‡ Ù¾Ø±Ø§Ù…Ù¾Øª Ø³ÛŒØ³ØªÙ…ÛŒ Ø¹Ø§Ù…Ù„ ØªØ²Ø±ÛŒÙ‚ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.'
                   : 'Mercury character defined by plain Markdown files that you can inspect and edit.'}
               </p>
             </div>
@@ -811,24 +812,24 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold cursor-pointer shadow-sm transition-colors"
             >
               {soulSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-              <span>{lang === 'fa' ? 'ذخیره تنظیمات روح' : 'Save Soul Config'}</span>
+              <span>{lang === 'fa' ? 'Ø°Ø®ÛŒØ±Ù‡ ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ø±ÙˆØ­' : 'Save Soul Config'}</span>
             </button>
           </div>
 
           {soulSaveSuccess && (
             <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4" />
-              <span>{lang === 'fa' ? 'فایل روح با موفقیت به‌روزرسانی شد.' : 'Soul configuration saved successfully.'}</span>
+              <span>{lang === 'fa' ? 'ÙØ§ÛŒÙ„ Ø±ÙˆØ­ Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ Ø´Ø¯.' : 'Soul configuration saved successfully.'}</span>
             </div>
           )}
 
           {/* Subtabs for Soul Docs */}
           <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
             {[
-              { id: 'soul', label: 'SOUL.md (فلسفه و اخلاق)' },
-              { id: 'persona', label: 'PERSONA.md (لحن و ارتباط)' },
-              { id: 'taste', label: 'TASTE.md (سلیقه کد و فرمول)' },
-              { id: 'heartbeat', label: 'HEARTBEAT.md (پالس پس‌زمینه)' },
+              { id: 'soul', label: 'SOUL.md (ÙÙ„Ø³ÙÙ‡ Ùˆ Ø§Ø®Ù„Ø§Ù‚)' },
+              { id: 'persona', label: 'PERSONA.md (Ù„Ø­Ù† Ùˆ Ø§Ø±ØªØ¨Ø§Ø·)' },
+              { id: 'taste', label: 'TASTE.md (Ø³Ù„ÛŒÙ‚Ù‡ Ú©Ø¯ Ùˆ ÙØ±Ù…ÙˆÙ„)' },
+              { id: 'heartbeat', label: 'HEARTBEAT.md (Ù¾Ø§Ù„Ø³ Ù¾Ø³â€ŒØ²Ù…ÛŒÙ†Ù‡)' },
             ].map((doc) => (
               <button
                 key={doc.id}
@@ -859,11 +860,11 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
         <div className="space-y-6">
           <div>
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-              {lang === 'fa' ? 'ماتریس امنیت و بودجه توکن (Ask Before It Acts)' : 'Security Matrix & Token Budget'}
+              {lang === 'fa' ? 'Ù…Ø§ØªØ±ÛŒØ³ Ø§Ù…Ù†ÛŒØª Ùˆ Ø¨ÙˆØ¯Ø¬Ù‡ ØªÙˆÚ©Ù† (Ask Before It Acts)' : 'Security Matrix & Token Budget'}
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {lang === 'fa'
-                ? 'مرکیوری قبل از اجرای دستورات شل یا دستکاری فایل‌ها اجازه می‌گیرد و بودجه مصرف روزانه را مهار می‌کند.'
+                ? 'Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ Ù‚Ø¨Ù„ Ø§Ø² Ø§Ø¬Ø±Ø§ÛŒ Ø¯Ø³ØªÙˆØ±Ø§Øª Ø´Ù„ ÛŒØ§ Ø¯Ø³ØªÚ©Ø§Ø±ÛŒ ÙØ§ÛŒÙ„â€ŒÙ‡Ø§ Ø§Ø¬Ø§Ø²Ù‡ Ù…ÛŒâ€ŒÚ¯ÛŒØ±Ø¯ Ùˆ Ø¨ÙˆØ¯Ø¬Ù‡ Ù…ØµØ±Ù Ø±ÙˆØ²Ø§Ù†Ù‡ Ø±Ø§ Ù…Ù‡Ø§Ø± Ù…ÛŒâ€ŒÚ©Ù†Ø¯.'
                 : 'Mercury sits between the model and machine: scoped paths, shell approvals, and daily token budgets.'}
             </p>
           </div>
@@ -873,12 +874,12 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
             <div className="glass-surface rounded-3xl p-6 space-y-4 border border-slate-200/80 dark:border-slate-800">
               <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                <span>{lang === 'fa' ? 'مجوزها و حفاظ‌های ایمنی' : 'Safety Gates'}</span>
+                <span>{lang === 'fa' ? 'Ù…Ø¬ÙˆØ²Ù‡Ø§ Ùˆ Ø­ÙØ§Ø¸â€ŒÙ‡Ø§ÛŒ Ø§ÛŒÙ…Ù†ÛŒ' : 'Safety Gates'}</span>
               </h4>
 
               <div className="space-y-3 text-xs">
                 <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 cursor-pointer">
-                  <span>{lang === 'fa' ? 'پرسش قبل از اجرای دستورات شل (Ask Before Shell)' : 'Ask Before Shell Execution'}</span>
+                  <span>{lang === 'fa' ? 'Ù¾Ø±Ø³Ø´ Ù‚Ø¨Ù„ Ø§Ø² Ø§Ø¬Ø±Ø§ÛŒ Ø¯Ø³ØªÙˆØ±Ø§Øª Ø´Ù„ (Ask Before Shell)' : 'Ask Before Shell Execution'}</span>
                   <input
                     type="checkbox"
                     checked={permissions.askBeforeShell}
@@ -888,7 +889,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                 </label>
 
                 <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 cursor-pointer">
-                  <span>{lang === 'fa' ? 'پرسش قبل از نوشتن روی فایل‌ها (Ask Before Write)' : 'Ask Before File Write'}</span>
+                  <span>{lang === 'fa' ? 'Ù¾Ø±Ø³Ø´ Ù‚Ø¨Ù„ Ø§Ø² Ù†ÙˆØ´ØªÙ† Ø±ÙˆÛŒ ÙØ§ÛŒÙ„â€ŒÙ‡Ø§ (Ask Before Write)' : 'Ask Before File Write'}</span>
                   <input
                     type="checkbox"
                     checked={permissions.askBeforeFileWrite}
@@ -898,7 +899,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                 </label>
 
                 <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 cursor-pointer">
-                  <span>{lang === 'fa' ? 'محافظت از آدرس‌های خصوصی شبکه (SSRF Guard)' : 'SSRF Private IP Guard'}</span>
+                  <span>{lang === 'fa' ? 'Ù…Ø­Ø§ÙØ¸Øª Ø§Ø² Ø¢Ø¯Ø±Ø³â€ŒÙ‡Ø§ÛŒ Ø®ØµÙˆØµÛŒ Ø´Ø¨Ú©Ù‡ (SSRF Guard)' : 'SSRF Private IP Guard'}</span>
                   <input
                     type="checkbox"
                     checked={permissions.ssrfGuardEnabled}
@@ -913,12 +914,12 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
             <div className="glass-surface rounded-3xl p-6 space-y-4 border border-slate-200/80 dark:border-slate-800">
               <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Flame className="w-4 h-4 text-amber-500" />
-                <span>{lang === 'fa' ? 'بودجه توکن روزانه' : 'Daily Token Budget'}</span>
+                <span>{lang === 'fa' ? 'Ø¨ÙˆØ¯Ø¬Ù‡ ØªÙˆÚ©Ù† Ø±ÙˆØ²Ø§Ù†Ù‡' : 'Daily Token Budget'}</span>
               </h4>
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-500">مصرف شده امروز</span>
+                  <span className="text-slate-500">Ù…ØµØ±Ù Ø´Ø¯Ù‡ Ø§Ù…Ø±ÙˆØ²</span>
                   <span className="font-mono font-bold text-slate-900 dark:text-white">
                     {permissions.tokensConsumedToday.toLocaleString()} / {permissions.dailyTokenLimit.toLocaleString()}
                   </span>
@@ -939,11 +940,11 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
               <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 cursor-pointer text-xs">
                 <div>
                   <div className="font-semibold text-slate-800 dark:text-slate-200">
-                    {lang === 'fa' ? 'حالت ذخیره توکن (Token Saver Mode)' : 'Token Saver Mode'}
+                    {lang === 'fa' ? 'Ø­Ø§Ù„Øª Ø°Ø®ÛŒØ±Ù‡ ØªÙˆÚ©Ù† (Token Saver Mode)' : 'Token Saver Mode'}
                   </div>
                   <div className="text-[11px] text-slate-500">
                     {lang === 'fa'
-                      ? 'کوتاه‌سازی تاریخچه و هدایت کارهای سبک به مدل‌های سریع‌تر'
+                      ? 'Ú©ÙˆØªØ§Ù‡â€ŒØ³Ø§Ø²ÛŒ ØªØ§Ø±ÛŒØ®Ú†Ù‡ Ùˆ Ù‡Ø¯Ø§ÛŒØª Ú©Ø§Ø±Ù‡Ø§ÛŒ Ø³Ø¨Ú© Ø¨Ù‡ Ù…Ø¯Ù„â€ŒÙ‡Ø§ÛŒ Ø³Ø±ÛŒØ¹â€ŒØªØ±'
                       : 'Trims context and routes routine work to fast models'}
                   </div>
                 </div>
@@ -962,7 +963,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
             <div className="glass-surface rounded-3xl p-5 space-y-3 border border-slate-200/80 dark:border-slate-800">
               <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
                 <FolderLock className="w-4 h-4 text-sky-500" />
-                <span>{lang === 'fa' ? 'پوشه‌های مجاز عامل (Scoped Folders)' : 'Scoped Folders'}</span>
+                <span>{lang === 'fa' ? 'Ù¾ÙˆØ´Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ø¬Ø§Ø² Ø¹Ø§Ù…Ù„ (Scoped Folders)' : 'Scoped Folders'}</span>
               </div>
               <ul className="space-y-1.5 text-xs font-mono text-slate-600 dark:text-slate-300">
                 {permissions.scopedFolders.map((dir) => (
@@ -976,7 +977,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
             <div className="glass-surface rounded-3xl p-5 space-y-3 border border-slate-200/80 dark:border-slate-800">
               <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200">
                 <AlertTriangle className="w-4 h-4 text-rose-500" />
-                <span>{lang === 'fa' ? 'لیست سیاه دستورات خطرناک شل' : 'Blocked Shell Commands'}</span>
+                <span>{lang === 'fa' ? 'Ù„ÛŒØ³Øª Ø³ÛŒØ§Ù‡ Ø¯Ø³ØªÙˆØ±Ø§Øª Ø®Ø·Ø±Ù†Ø§Ú© Ø´Ù„' : 'Blocked Shell Commands'}</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {permissions.blockedShellCommands.map((cmd) => (
@@ -1000,41 +1001,41 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Terminal className="w-5 h-5 text-sky-500" />
-                <span>{lang === 'fa' ? 'ترمینال و کنسول زنده دانشیار مرکیوری' : 'Mercury Interactive CLI & Chat'}</span>
+                <span>{lang === 'fa' ? 'ØªØ±Ù…ÛŒÙ†Ø§Ù„ Ùˆ Ú©Ù†Ø³ÙˆÙ„ Ø²Ù†Ø¯Ù‡ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ' : 'Mercury Interactive CLI & Chat'}</span>
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {lang === 'fa'
-                  ? 'فرمان مستقیم به عامل یا ارسال دستورات شل: `/memory`، `/bots`، `/budget`، `/code`، `/status`'
+                  ? 'ÙØ±Ù…Ø§Ù† Ù…Ø³ØªÙ‚ÛŒÙ… Ø¨Ù‡ Ø¹Ø§Ù…Ù„ ÛŒØ§ Ø§Ø±Ø³Ø§Ù„ Ø¯Ø³ØªÙˆØ±Ø§Øª Ø´Ù„: `/memory`ØŒ `/bots`ØŒ `/budget`ØŒ `/code`ØŒ `/status`'
                   : 'Chat with autonomous tools, memory recall, and slash commands.'}
               </p>
             </div>
 
             {/* Specialist Focus Selector */}
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-slate-500">{lang === 'fa' ? 'کانال ربات:' : 'Bot Focus:'}</span>
+              <span className="text-slate-500">{lang === 'fa' ? 'Ú©Ø§Ù†Ø§Ù„ Ø±Ø¨Ø§Øª:' : 'Bot Focus:'}</span>
               <select
                 value={activeBotFocus}
                 onChange={(e) => setActiveBotFocus(e.target.value)}
                 className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 text-xs"
               >
-                <option value="all">⚡ هسته عمومی مرکیوری (Mercury Core)</option>
-                <option value="archimedes">🔬 ارشمیدس (پژوهش مقالات)</option>
-                <option value="turing">💻 تورینگ (کد و شبیه‌سازی)</option>
-                <option value="euler">📐 اویلر (ریاضی و فرمول)</option>
-                <option value="hypatia">🎯 هیپاتیا (آمادگی آزمون)</option>
+                <option value="all">âš¡ Ù‡Ø³ØªÙ‡ Ø¹Ù…ÙˆÙ…ÛŒ Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ (Mercury Core)</option>
+                <option value="archimedes">ðŸ”¬ Ø§Ø±Ø´Ù…ÛŒØ¯Ø³ (Ù¾Ú˜ÙˆÙ‡Ø´ Ù…Ù‚Ø§Ù„Ø§Øª)</option>
+                <option value="turing">ðŸ’» ØªÙˆØ±ÛŒÙ†Ú¯ (Ú©Ø¯ Ùˆ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ)</option>
+                <option value="euler">ðŸ“ Ø§ÙˆÛŒÙ„Ø± (Ø±ÛŒØ§Ø¶ÛŒ Ùˆ ÙØ±Ù…ÙˆÙ„)</option>
+                <option value="hypatia">ðŸŽ¯ Ù‡ÛŒÙ¾Ø§ØªÛŒØ§ (Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ø¢Ø²Ù…ÙˆÙ†)</option>
               </select>
             </div>
           </div>
 
           {/* Quick Slash Commands Pills */}
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-slate-400 font-mono text-[11px]">فرمان‌های سریع:</span>
+            <span className="text-slate-400 font-mono text-[11px]">ÙØ±Ù…Ø§Ù†â€ŒÙ‡Ø§ÛŒ Ø³Ø±ÛŒØ¹:</span>
             {[
-              { cmd: '/memory', label: '🧠 /memory (فکت‌ها)' },
-              { cmd: '/bots', label: '🤖 /bots (ناوگان)' },
-              { cmd: '/budget', label: '📊 /budget (بودجه)' },
-              { cmd: '/code', label: '💻 /code (تست کد)' },
-              { cmd: '/status', label: '⚡ /status (وضعیت هسته)' },
+              { cmd: '/memory', label: 'ðŸ§  /memory (ÙÚ©Øªâ€ŒÙ‡Ø§)' },
+              { cmd: '/bots', label: 'ðŸ¤– /bots (Ù†Ø§ÙˆÚ¯Ø§Ù†)' },
+              { cmd: '/budget', label: 'ðŸ“Š /budget (Ø¨ÙˆØ¯Ø¬Ù‡)' },
+              { cmd: '/code', label: 'ðŸ’» /code (ØªØ³Øª Ú©Ø¯)' },
+              { cmd: '/status', label: 'âš¡ /status (ÙˆØ¶Ø¹ÛŒØª Ù‡Ø³ØªÙ‡)' },
             ].map((sc) => (
               <button
                 key={sc.cmd}
@@ -1066,17 +1067,17 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                   {/* Sender header */}
                   <div className="flex items-center gap-1.5 text-[11px] opacity-75 mb-1.5 font-sans">
                     {msg.sender === 'user' ? (
-                      <span>دانشجو</span>
+                      <span>Ø¯Ø§Ù†Ø´Ø¬Ùˆ</span>
                     ) : msg.sender === 'bot' ? (
                       <span className="text-amber-500 dark:text-amber-400 font-bold">
-                        ربات تخصصی {msg.botId}
+                        Ø±Ø¨Ø§Øª ØªØ®ØµØµÛŒ {msg.botId}
                       </span>
                     ) : (
                       <span className="text-sky-600 dark:text-sky-400 font-bold">
-                        ⚡ دانشیار مرکیوری
+                        âš¡ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ
                       </span>
                     )}
-                    <span>·</span>
+                    <span>Â·</span>
                     <span>{msg.timestamp}</span>
                   </div>
 
@@ -1084,7 +1085,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                   {msg.thoughtProcess && (
                     <details className="mb-2 p-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
                       <summary className="cursor-pointer font-bold text-sky-600 dark:text-sky-400">
-                        {lang === 'fa' ? 'فرایند تفکر عامل (Chain of Thought)...' : 'Agent Reasoning...'}
+                        {lang === 'fa' ? 'ÙØ±Ø§ÛŒÙ†Ø¯ ØªÙÚ©Ø± Ø¹Ø§Ù…Ù„ (Chain of Thought)...' : 'Agent Reasoning...'}
                       </summary>
                       <div className="mt-1 pt-1 border-t border-slate-200 dark:border-slate-700 text-[11px] leading-relaxed">
                         {msg.thoughtProcess}
@@ -1119,7 +1120,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
             {chatLoading && (
               <div className="flex items-center gap-2 p-3 text-xs text-slate-500">
                 <Loader2 className="w-4 h-4 animate-spin text-sky-600" />
-                <span>{lang === 'fa' ? 'دانشیار مرکیوری در حال پردازش و استخراج فکت‌ها...' : 'Mercury is thinking...'}</span>
+                <span>{lang === 'fa' ? 'Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ Ø¯Ø± Ø­Ø§Ù„ Ù¾Ø±Ø¯Ø§Ø²Ø´ Ùˆ Ø§Ø³ØªØ®Ø±Ø§Ø¬ ÙÚ©Øªâ€ŒÙ‡Ø§...' : 'Mercury is thinking...'}</span>
               </div>
             )}
           </div>
@@ -1138,7 +1139,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
               onChange={(e) => setChatInput(e.target.value)}
               placeholder={
                 lang === 'fa'
-                  ? 'دستور خود را بنویسید (مثلاً: /memory یا حل یک تمرین مهندسی)...'
+                  ? 'Ø¯Ø³ØªÙˆØ± Ø®ÙˆØ¯ Ø±Ø§ Ø¨Ù†ÙˆÛŒØ³ÛŒØ¯ (Ù…Ø«Ù„Ø§Ù‹: /memory ÛŒØ§ Ø­Ù„ ÛŒÚ© ØªÙ…Ø±ÛŒÙ† Ù…Ù‡Ù†Ø¯Ø³ÛŒ)...'
                   : 'Message Mercury or type /help, /memory, /bots...'
               }
               className="flex-1 px-4 py-3 text-xs sm:text-sm rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -1149,7 +1150,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
               className="px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white text-xs font-semibold cursor-pointer shadow-sm transition-colors flex items-center gap-1.5"
             >
               <Send className="w-4 h-4" />
-              <span>{lang === 'fa' ? 'ارسال' : 'Send'}</span>
+              <span>{lang === 'fa' ? 'Ø§Ø±Ø³Ø§Ù„' : 'Send'}</span>
             </button>
           </form>
         </div>
@@ -1161,11 +1162,11 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
           <div>
             <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Share2 className="w-5 h-5 text-sky-500" />
-              <span>{lang === 'fa' ? 'اتصال تلگرام، دیسکورد و اسلک (Multi-Channel Access)' : 'Multi-Channel Telegram Bridge'}</span>
+              <span>{lang === 'fa' ? 'Ø§ØªØµØ§Ù„ ØªÙ„Ú¯Ø±Ø§Ù…ØŒ Ø¯ÛŒØ³Ú©ÙˆØ±Ø¯ Ùˆ Ø§Ø³Ù„Ú© (Multi-Channel Access)' : 'Multi-Channel Telegram Bridge'}</span>
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {lang === 'fa'
-                ? 'مرکیوری یک فرآیند پس‌زمینه مستقل است. از تلگرام، دیسکورد یا وب پیام بدهید؛ به همان حافظه و ربات‌ها دسترسی دارید.'
+                ? 'Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ ÛŒÚ© ÙØ±Ø¢ÛŒÙ†Ø¯ Ù¾Ø³â€ŒØ²Ù…ÛŒÙ†Ù‡ Ù…Ø³ØªÙ‚Ù„ Ø§Ø³Øª. Ø§Ø² ØªÙ„Ú¯Ø±Ø§Ù…ØŒ Ø¯ÛŒØ³Ú©ÙˆØ±Ø¯ ÛŒØ§ ÙˆØ¨ Ù¾ÛŒØ§Ù… Ø¨Ø¯Ù‡ÛŒØ¯Ø› Ø¨Ù‡ Ù‡Ù…Ø§Ù† Ø­Ø§ÙØ¸Ù‡ Ùˆ Ø±Ø¨Ø§Øªâ€ŒÙ‡Ø§ Ø¯Ø³ØªØ±Ø³ÛŒ Ø¯Ø§Ø±ÛŒØ¯.'
                 : 'A single runtime process powers terminal, web dashboard, and messaging channels like Telegram.'}
             </p>
           </div>
@@ -1174,10 +1175,10 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
             {/* Telegram Simulator Card */}
             <div className="glass-surface rounded-3xl p-6 space-y-4 border border-sky-300/40">
               <div className="flex items-center gap-3">
-                <span className="text-3xl p-2 rounded-2xl bg-sky-500 text-white">✈️</span>
+                <span className="text-3xl p-2 rounded-2xl bg-sky-500 text-white">âœˆï¸</span>
                 <div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                    {lang === 'fa' ? 'ربات تلگرام دانشیار مرکیوری' : 'DaneshYar Mercury Telegram Bot'}
+                    {lang === 'fa' ? 'Ø±Ø¨Ø§Øª ØªÙ„Ú¯Ø±Ø§Ù… Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ' : 'DaneshYar Mercury Telegram Bot'}
                   </h4>
                   <p className="text-xs text-slate-500">@DanshyarMercuryBot</p>
                 </div>
@@ -1185,7 +1186,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
 
               <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 space-y-2">
                 <div className="font-bold text-sky-600 dark:text-sky-400">
-                  {lang === 'fa' ? 'شبیه‌سازی فرامین تلگرام:' : 'Simulate Telegram Commands:'}
+                  {lang === 'fa' ? 'Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ ÙØ±Ø§Ù…ÛŒÙ† ØªÙ„Ú¯Ø±Ø§Ù…:' : 'Simulate Telegram Commands:'}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button
@@ -1236,13 +1237,13 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
             <div className="glass-surface rounded-3xl p-6 space-y-4 border border-slate-200/80 dark:border-slate-800">
               <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-emerald-500" />
-                <span>{lang === 'fa' ? 'نصب کلاینت CLI محلی مرکیوری' : 'Local CLI Companion'}</span>
+                <span>{lang === 'fa' ? 'Ù†ØµØ¨ Ú©Ù„Ø§ÛŒÙ†Øª CLI Ù…Ø­Ù„ÛŒ Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ' : 'Local CLI Companion'}</span>
               </h4>
 
               <div className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
                 <p>
                   {lang === 'fa'
-                    ? 'برای اجرای هسته دائم‌الفعال مرکیوری روی سیستم شخصی خود با دسترسی به پوشه‌های محلی:'
+                    ? 'Ø¨Ø±Ø§ÛŒ Ø§Ø¬Ø±Ø§ÛŒ Ù‡Ø³ØªÙ‡ Ø¯Ø§Ø¦Ù…â€ŒØ§Ù„ÙØ¹Ø§Ù„ Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ Ø±ÙˆÛŒ Ø³ÛŒØ³ØªÙ… Ø´Ø®ØµÛŒ Ø®ÙˆØ¯ Ø¨Ø§ Ø¯Ø³ØªØ±Ø³ÛŒ Ø¨Ù‡ Ù¾ÙˆØ´Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ø­Ù„ÛŒ:'
                     : 'To run Mercury Agent natively on your workstation with local filesystem tools:'}
                 </p>
 
@@ -1251,7 +1252,7 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-900 text-slate-200 font-mono text-xs select-all">
-                  mercury doctor # تنظیم کلیدها و توکن تلگرام
+                  mercury doctor # ØªÙ†Ø¸ÛŒÙ… Ú©Ù„ÛŒØ¯Ù‡Ø§ Ùˆ ØªÙˆÚ©Ù† ØªÙ„Ú¯Ø±Ø§Ù…
                 </div>
               </div>
             </div>
@@ -1261,3 +1262,4 @@ export const MercuryAgentHub: React.FC<MercuryAgentHubProps> = ({ lang, onNaviga
     </div>
   );
 };
+

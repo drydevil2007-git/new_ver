@@ -1,22 +1,25 @@
+﻿'use client';
 import React, { useMemo } from 'react';
 import katex from 'katex';
 
-interface LatexBlockProps {
-  math: string;
+export interface LatexBlockProps {
+  math?: string;
+  latex?: string;
   displayMode?: boolean;
   className?: string;
 }
 
 export const LatexBlock: React.FC<LatexBlockProps> = ({
   math,
+  latex,
   displayMode = true,
   className = '',
 }) => {
+  const expr = (math ?? latex ?? '').trim();
   const html = useMemo(() => {
-    if (!math || !math.trim()) return '';
+    if (!expr) return '';
     try {
-      const cleaned = math
-        .trim()
+      const cleaned = expr
         .replace(/^\$\$\s*/, '')
         .replace(/\s*\$\$$/, '')
         .replace(/^\$\s*/, '')
@@ -27,20 +30,24 @@ export const LatexBlock: React.FC<LatexBlockProps> = ({
         strict: false,
       });
     } catch {
-      return math;
+      return expr;
     }
-  }, [math, displayMode]);
+  }, [expr, displayMode]);
 
   if (!html) return null;
 
   return (
     <span
       dir="ltr"
-      className={`inline-block max-w-full overflow-x-auto align-middle ${displayMode ? 'block my-2 text-center' : ''} ${className}`}
+      className={`inline-block max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden align-middle ${displayMode ? 'block my-2 text-center' : ''} ${className}`}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
 };
+
+export const LatexInline: React.FC<LatexBlockProps> = (props) => (
+  <LatexBlock {...props} displayMode={false} />
+);
 
 interface RichMathTextProps {
   text: string;
@@ -91,3 +98,4 @@ export const RichMathText: React.FC<RichMathTextProps> = ({ text, className = ''
     </div>
   );
 };
+

@@ -1,13 +1,25 @@
-// ============================================================================
-// DaneshYar — Resilient Universal API Bridge (Express + Static Hosting + AI Fallback)
+﻿// ============================================================================
+// DaneshYar â€” Resilient Universal API Bridge (Express + Static Hosting + AI Fallback)
 // ============================================================================
 
 const CANDIDATE_MODELS = [
-  'gemini-3.1-flash-lite',
-  'gemini-flash-lite-latest',
-  'gemini-3-flash-preview',
-  'gemini-3.5-flash',
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
+  'gemini-2.0-flash',
+  'gemini-flash-latest',
 ];
+
+function getPreferredModels(): string[] {
+  try {
+    const preferred = localStorage.getItem('dy_gemini_model');
+    if (preferred && preferred.trim()) {
+      return [preferred.trim(), ...CANDIDATE_MODELS.filter((m) => m !== preferred.trim())];
+    }
+  } catch {
+    /* ignore */
+  }
+  return CANDIDATE_MODELS;
+}
 
 function getApiKey(): string {
   try {
@@ -16,10 +28,7 @@ function getApiKey(): string {
   } catch {
     /* ignore */
   }
-  return (
-    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GEMINI_API_KEY) ||
-    'AQ.Ab8RN6I9VsgitnTHP92onGwz5eJ4a3JiCqf-5XEVviFNQqqWUw'
-  );
+  return (typeof import.meta !== 'undefined' && process.env.NEXT_PUBLIC_GEMINI_API_KEY) || '';
 }
 
 function getLocal<T>(key: string, fallback: T): T {
@@ -42,7 +51,7 @@ function setLocal<T>(key: string, val: T): void {
 
 const DEFAULT_AI_CONFIG = {
   systemPrompt:
-    'تو «دانشیار» هستی، پلتفرم هوشمند مهندسی دانشگاهی. مفاهیم را با دقت علمی، مثال‌های شهودی روزمره، پرهیز از پیچیدگی غیرضروری و فرمول‌های استاندارد LaTeX آموزش بده. هرگاه دانشجو درباره دانلود مقالات علمی یا کتاب‌های مرجع پرسید، ۷ پایگاه دسترسی آزاد (شامل CORE, OA.mg, DOAJ, Unpaywall, Open Access Button, PaperPanda و LibGen) را برای دریافت رایگان و قانونی معرفی کن و روش یافتن مقاله با شناسه DOI را آموزش بده.',
+    'ØªÙˆ Â«Ø¯Ø§Ù†Ø´ÛŒØ§Ø±Â» Ù‡Ø³ØªÛŒØŒ Ù¾Ù„ØªÙØ±Ù… Ù‡ÙˆØ´Ù…Ù†Ø¯ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ. Ù…ÙØ§Ù‡ÛŒÙ… Ø±Ø§ Ø¨Ø§ Ø¯Ù‚Øª Ø¹Ù„Ù…ÛŒØŒ Ù…Ø«Ø§Ù„â€ŒÙ‡Ø§ÛŒ Ø´Ù‡ÙˆØ¯ÛŒ Ø±ÙˆØ²Ù…Ø±Ù‡ØŒ Ù¾Ø±Ù‡ÛŒØ² Ø§Ø² Ù¾ÛŒÚ†ÛŒØ¯Ú¯ÛŒ ØºÛŒØ±Ø¶Ø±ÙˆØ±ÛŒ Ùˆ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯ LaTeX Ø¢Ù…ÙˆØ²Ø´ Ø¨Ø¯Ù‡. Ù‡Ø±Ú¯Ø§Ù‡ Ø¯Ø§Ù†Ø´Ø¬Ùˆ Ø¯Ø±Ø¨Ø§Ø±Ù‡ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ ÛŒØ§ Ú©ØªØ§Ø¨â€ŒÙ‡Ø§ÛŒ Ù…Ø±Ø¬Ø¹ Ù¾Ø±Ø³ÛŒØ¯ØŒ Û· Ù¾Ø§ÛŒÚ¯Ø§Ù‡ Ø¯Ø³ØªØ±Ø³ÛŒ Ø¢Ø²Ø§Ø¯ (Ø´Ø§Ù…Ù„ CORE, OA.mg, DOAJ, Unpaywall, Open Access Button, PaperPanda Ùˆ LibGen) Ø±Ø§ Ø¨Ø±Ø§ÛŒ Ø¯Ø±ÛŒØ§ÙØª Ø±Ø§ÛŒÚ¯Ø§Ù† Ùˆ Ù‚Ø§Ù†ÙˆÙ†ÛŒ Ù…Ø¹Ø±ÙÛŒ Ú©Ù† Ùˆ Ø±ÙˆØ´ ÛŒØ§ÙØªÙ† Ù…Ù‚Ø§Ù„Ù‡ Ø¨Ø§ Ø´Ù†Ø§Ø³Ù‡ DOI Ø±Ø§ Ø¢Ù…ÙˆØ²Ø´ Ø¨Ø¯Ù‡.',
   temperature: 0.4,
   feynmanStyle: 'balanced' as 'storytelling' | 'balanced' | 'rigorous',
   thinkingLevel: 'HIGH' as 'LOW' | 'MEDIUM' | 'HIGH',
@@ -53,16 +62,51 @@ interface ImagePartInput {
   mimeType: string;
 }
 
+const CLOUDFLARE_AI_PROXY_URL = 'https://bot.danshyar.ir/api/gemini';
+
 async function callGemini(
   prompt: string,
   systemPrompt?: string,
   imagePart?: ImagePartInput | null
 ): Promise<string> {
+  const aiCfg = getLocal('dy_admin_ai_config', DEFAULT_AI_CONFIG);
+  const fullSystemPrompt = systemPrompt ? `${aiCfg.systemPrompt}\n${systemPrompt}` : aiCfg.systemPrompt;
+  const models = getPreferredModels();
+  const temperature = typeof aiCfg.temperature === 'number' ? aiCfg.temperature : 0.4;
+
+  // 1. Primary path: Secure Cloudflare Worker AI Proxy (works in Iran without VPN, keeps key hidden)
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 18000);
+    const proxyRes = await originalFetch(CLOUDFLARE_AI_PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        prompt,
+        systemPrompt: fullSystemPrompt,
+        imagePart: imagePart?.base64 ? imagePart : null,
+        temperature,
+        models,
+      }),
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+
+    if (proxyRes.ok) {
+      const proxyData = await proxyRes.json();
+      if (proxyData?.ok && typeof proxyData.text === 'string' && proxyData.text.trim()) {
+        return proxyData.text.trim();
+      }
+    }
+  } catch {
+    // Fall through to user-provided key if available
+  }
+
+  // 2. Secondary fallback: User's own custom API key (if configured in Admin/Settings)
   const key = getApiKey();
   if (!key) {
-    throw new Error('سرویس هوش مصنوعی در دسترس نیست؛ کلید Gemini روی سرور تنظیم نشده و کلید شخصی هم وارد نشده است.');
+    throw new Error('Ø³Ø±ÙˆÛŒØ³ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ù…ÙˆÙ‚ØªØ§Ù‹ Ù¾Ø§Ø³Ø® Ù†Ø¯Ø§Ø¯Ø› Ù„Ø·ÙØ§Ù‹ Ú†Ù†Ø¯ Ù„Ø­Ø¸Ù‡ Ø¯ÛŒÚ¯Ø± Ù…Ø¬Ø¯Ø¯Ø§Ù‹ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.');
   }
-  const aiCfg = getLocal('dy_admin_ai_config', DEFAULT_AI_CONFIG);
 
   const parts: Array<Record<string, unknown>> = [];
   if (imagePart?.base64) {
@@ -78,17 +122,17 @@ async function callGemini(
   const body = {
     contents: [{ role: 'user', parts }],
     generationConfig: {
-      temperature: typeof aiCfg.temperature === 'number' ? aiCfg.temperature : 0.4,
+      temperature,
       maxOutputTokens: 2048,
     },
     systemInstruction: {
-      parts: [{ text: systemPrompt ? `${aiCfg.systemPrompt}\n${systemPrompt}` : aiCfg.systemPrompt }],
+      parts: [{ text: fullSystemPrompt }],
     },
   };
 
   let lastError: Error | null = null;
 
-  for (const model of CANDIDATE_MODELS) {
+  for (const model of models) {
     try {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
       const controller = new AbortController();
@@ -118,7 +162,7 @@ async function callGemini(
     }
   }
 
-  throw lastError || new Error('سرویس هوش مصنوعی جمینای در دسترس نیست.');
+  throw lastError || new Error('Ø³Ø±ÙˆÛŒØ³ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø¬Ù…ÛŒÙ†Ø§ÛŒ Ø¯Ø± Ø¯Ø³ØªØ±Ø³ Ù†ÛŒØ³Øª.');
 }
 
 function extractJson<T>(rawText: string, fallback: T): T {
@@ -166,97 +210,97 @@ function jsonResponse(data: unknown, status = 200): Response {
 const INITIAL_USERS = [
   {
     id: 'u-admin-1',
-    name: 'مهندس امیرحسین (ادمین)',
+    name: 'dry_devill',
     email: 'drydevil2007@gmail.com',
-    university: 'دانشگاه صنعتی شریف',
-    major: 'مهندسی کامپیوتر و هوش مصنوعی',
+    university: '',
+    major: '',
     role: 'Admin',
     status: 'active',
-    lastActive: 'هم‌اکنون آنلاین',
+    lastActive: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ† Ø¢Ù†Ù„Ø§ÛŒÙ†',
     queriesCount: 512,
   },
   {
     id: 'u-1',
-    name: 'دکتر مریم شریعتی',
+    name: 'Ø¯Ú©ØªØ± Ù…Ø±ÛŒÙ… Ø´Ø±ÛŒØ¹ØªÛŒ',
     email: 'm.shariati@sharif.edu',
-    university: 'صنعتی شریف',
-    major: 'مهندسی برق و کنترل',
+    university: 'ØµÙ†Ø¹ØªÛŒ Ø´Ø±ÛŒÙ',
+    major: 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø±Ù‚ Ùˆ Ú©Ù†ØªØ±Ù„',
     role: 'Professor',
     status: 'active',
-    lastActive: '۵ دقیقه پیش',
+    lastActive: 'Ûµ Ø¯Ù‚ÛŒÙ‚Ù‡ Ù¾ÛŒØ´',
     queriesCount: 312,
   },
   {
     id: 'u-2',
-    name: 'امیرحسین رضایی',
+    name: 'Ø§Ù…ÛŒØ±Ø­Ø³ÛŒÙ† Ø±Ø¶Ø§ÛŒÛŒ',
     email: 'a.rezaei@ut.ac.ir',
-    university: 'دانشگاه تهران',
-    major: 'مهندسی برق',
+    university: 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØªÙ‡Ø±Ø§Ù†',
+    major: 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø±Ù‚',
     role: 'Moderator',
     status: 'active',
-    lastActive: '۱۲ دقیقه پیش',
+    lastActive: 'Û±Û² Ø¯Ù‚ÛŒÙ‚Ù‡ Ù¾ÛŒØ´',
     queriesCount: 184,
   },
   {
     id: 'u-3',
-    name: 'سارا محمدی',
+    name: 'Ø³Ø§Ø±Ø§ Ù…Ø­Ù…Ø¯ÛŒ',
     email: 's.mohammadi@sharif.edu',
-    university: 'صنعتی شریف',
-    major: 'مهندسی کامپیوتر',
+    university: 'ØµÙ†Ø¹ØªÛŒ Ø´Ø±ÛŒÙ',
+    major: 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ±',
     role: 'Admin',
     status: 'active',
-    lastActive: 'آنلاین',
+    lastActive: 'Ø¢Ù†Ù„Ø§ÛŒÙ†',
     queriesCount: 429,
   },
 ];
 
 const INITIAL_LOGS = [
-  { id: 'log-1', actor: 'سیستم هوشمند دانشیار', action: 'اتصال موفق هسته جمینای', target: 'Gemini Flash Lite Engine', timestamp: 'هم‌اکنون' },
-  { id: 'log-2', actor: 'سارا محمدی', action: 'تنظیم پرامپت فاینمن', target: 'AI Engine Config', timestamp: '۱۰:۲۴' },
-  { id: 'log-3', actor: 'دکتر مریم شریعتی', action: 'انتشار مقاله جدید', target: 'درک شهودی تبدیل لاپلاس', timestamp: '۰۹:۵۰' },
+  { id: 'log-1', actor: 'Ø³ÛŒØ³ØªÙ… Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±', action: 'Ø§ØªØµØ§Ù„ Ù…ÙˆÙÙ‚ Ù‡Ø³ØªÙ‡ Ø¬Ù…ÛŒÙ†Ø§ÛŒ', target: 'Gemini Flash Lite Engine', timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†' },
+  { id: 'log-2', actor: 'Ø³Ø§Ø±Ø§ Ù…Ø­Ù…Ø¯ÛŒ', action: 'ØªÙ†Ø¸ÛŒÙ… Ù¾Ø±Ø§Ù…Ù¾Øª ÙØ§ÛŒÙ†Ù…Ù†', target: 'AI Engine Config', timestamp: 'Û±Û°:Û²Û´' },
+  { id: 'log-3', actor: 'Ø¯Ú©ØªØ± Ù…Ø±ÛŒÙ… Ø´Ø±ÛŒØ¹ØªÛŒ', action: 'Ø§Ù†ØªØ´Ø§Ø± Ù…Ù‚Ø§Ù„Ù‡ Ø¬Ø¯ÛŒØ¯', target: 'Ø¯Ø±Ú© Ø´Ù‡ÙˆØ¯ÛŒ ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³', timestamp: 'Û°Û¹:ÛµÛ°' },
 ];
 
 const INITIAL_ARTICLES = [
   {
     id: 'art-free-papers-books',
-    titleFa: '۷ سایت کاربردی برای دانلود رایگان و قانونی مقالات و کتاب‌های علمی دانشگاهی',
+    titleFa: 'Û· Ø³Ø§ÛŒØª Ú©Ø§Ø±Ø¨Ø±Ø¯ÛŒ Ø¨Ø±Ø§ÛŒ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø±Ø§ÛŒÚ¯Ø§Ù† Ùˆ Ù‚Ø§Ù†ÙˆÙ†ÛŒ Ù…Ù‚Ø§Ù„Ø§Øª Ùˆ Ú©ØªØ§Ø¨â€ŒÙ‡Ø§ÛŒ Ø¹Ù„Ù…ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ',
     titleEn: '7 Essential Free Platforms for Academic Papers & Textbooks',
-    categoryFa: 'مهارت‌های پژوهشی و دانشگاهی',
+    categoryFa: 'Ù…Ù‡Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ù¾Ú˜ÙˆÙ‡Ø´ÛŒ Ùˆ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ',
     categoryEn: 'Academic & Research Skills',
     difficulty: 'introductory',
-    authorFa: 'تیم آموزش و پژوهش دانشیار',
+    authorFa: 'ØªÛŒÙ… Ø¢Ù…ÙˆØ²Ø´ Ùˆ Ù¾Ú˜ÙˆÙ‡Ø´ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±',
     authorEn: 'DaneshYar Research Team',
     readMinutes: 6,
-    date: '۱۴۰۴/۰۸/۲۸',
+    date: 'Û±Û´Û°Û´/Û°Û¸/Û²Û¸',
     image: '/src/assets/images/hero_engineering_lab_1795017177911.jpg',
-    excerptFa: 'اگه برای پروژه دانشگاهی، تحقیق یا مطالعه درسی به مقاله‌ای برخوردی که برای دانلودش باید پول بدی، این ۷ پایگاه و ابزار رایگان کمکت می‌کنن نسخه‌های قانونی و معتبرش رو پیدا کنی.',
+    excerptFa: 'Ø§Ú¯Ù‡ Ø¨Ø±Ø§ÛŒ Ù¾Ø±ÙˆÚ˜Ù‡ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒØŒ ØªØ­Ù‚ÛŒÙ‚ ÛŒØ§ Ù…Ø·Ø§Ù„Ø¹Ù‡ Ø¯Ø±Ø³ÛŒ Ø¨Ù‡ Ù…Ù‚Ø§Ù„Ù‡â€ŒØ§ÛŒ Ø¨Ø±Ø®ÙˆØ±Ø¯ÛŒ Ú©Ù‡ Ø¨Ø±Ø§ÛŒ Ø¯Ø§Ù†Ù„ÙˆØ¯Ø´ Ø¨Ø§ÛŒØ¯ Ù¾ÙˆÙ„ Ø¨Ø¯ÛŒØŒ Ø§ÛŒÙ† Û· Ù¾Ø§ÛŒÚ¯Ø§Ù‡ Ùˆ Ø§Ø¨Ø²Ø§Ø± Ø±Ø§ÛŒÚ¯Ø§Ù† Ú©Ù…Ú©Øª Ù…ÛŒâ€ŒÚ©Ù†Ù† Ù†Ø³Ø®Ù‡â€ŒÙ‡Ø§ÛŒ Ù‚Ø§Ù†ÙˆÙ†ÛŒ Ùˆ Ù…Ø¹ØªØ¨Ø±Ø´ Ø±Ùˆ Ù¾ÛŒØ¯Ø§ Ú©Ù†ÛŒ.',
     excerptEn: 'If you need research papers or textbooks behind paywalls, these 7 open-access platforms and DOI tools help find free, legal full-texts.',
-    markdownFa: `## چرا نباید برای مقالات دانشگاهی پول دلاری داد؟
-در دنیای پژوهش دانشگاهی، بسیاری از نویسندگان و پژوهشگران نسخه‌های مقالات خود را به صورت دسترسی باز (Open Access) یا پیش‌چاپ (Preprint) در مخازن رسمی دانشگاه‌ها بارگذاری می‌کنند. با استفاده از پلتفرم‌ها و افزونه‌های تخصصی زیر، می‌توانید به جای پرداخت هزینه‌های سنگین دلاری، به سرعت نسخه معتبر و رایگان مقاله یا کتاب مرجع مورد نظرتان را به دست آورید:
+    markdownFa: `## Ú†Ø±Ø§ Ù†Ø¨Ø§ÛŒØ¯ Ø¨Ø±Ø§ÛŒ Ù…Ù‚Ø§Ù„Ø§Øª Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ù¾ÙˆÙ„ Ø¯Ù„Ø§Ø±ÛŒ Ø¯Ø§Ø¯ØŸ
+Ø¯Ø± Ø¯Ù†ÛŒØ§ÛŒ Ù¾Ú˜ÙˆÙ‡Ø´ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒØŒ Ø¨Ø³ÛŒØ§Ø±ÛŒ Ø§Ø² Ù†ÙˆÛŒØ³Ù†Ø¯Ú¯Ø§Ù† Ùˆ Ù¾Ú˜ÙˆÙ‡Ø´Ú¯Ø±Ø§Ù† Ù†Ø³Ø®Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ù‚Ø§Ù„Ø§Øª Ø®ÙˆØ¯ Ø±Ø§ Ø¨Ù‡ ØµÙˆØ±Øª Ø¯Ø³ØªØ±Ø³ÛŒ Ø¨Ø§Ø² (Open Access) ÛŒØ§ Ù¾ÛŒØ´â€ŒÚ†Ø§Ù¾ (Preprint) Ø¯Ø± Ù…Ø®Ø§Ø²Ù† Ø±Ø³Ù…ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡â€ŒÙ‡Ø§ Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ù…ÛŒâ€ŒÚ©Ù†Ù†Ø¯. Ø¨Ø§ Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Ù¾Ù„ØªÙØ±Ù…â€ŒÙ‡Ø§ Ùˆ Ø§ÙØ²ÙˆÙ†Ù‡â€ŒÙ‡Ø§ÛŒ ØªØ®ØµØµÛŒ Ø²ÛŒØ±ØŒ Ù…ÛŒâ€ŒØªÙˆØ§Ù†ÛŒØ¯ Ø¨Ù‡ Ø¬Ø§ÛŒ Ù¾Ø±Ø¯Ø§Ø®Øª Ù‡Ø²ÛŒÙ†Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ù†Ú¯ÛŒÙ† Ø¯Ù„Ø§Ø±ÛŒØŒ Ø¨Ù‡ Ø³Ø±Ø¹Øª Ù†Ø³Ø®Ù‡ Ù…Ø¹ØªØ¨Ø± Ùˆ Ø±Ø§ÛŒÚ¯Ø§Ù† Ù…Ù‚Ø§Ù„Ù‡ ÛŒØ§ Ú©ØªØ§Ø¨ Ù…Ø±Ø¬Ø¹ Ù…ÙˆØ±Ø¯ Ù†Ø¸Ø±ØªØ§Ù† Ø±Ø§ Ø¨Ù‡ Ø¯Ø³Øª Ø¢ÙˆØ±ÛŒØ¯:
 
-## ۱. Unpaywall (unpaywall.org)
-افزونه‌ای قدرتمند برای مرورگرهای کروم و فایرفاکس است. به محض باز کردن صفحه یک مقاله پولی در سایت‌هایی مانند IEEE Xplore، ScienceDirect یا Springer، این افزونه بیش از ۵۰ هزار مخزن دانشگاهی را کاوش کرده و در صورت وجود نسخه قانونی رایگان، یک آیکون قفل سبز رنگ نمایش می‌دهد که با یک کلیک فایل PDF را تحویلتان می‌دهد.
+## Û±. Unpaywall (unpaywall.org)
+Ø§ÙØ²ÙˆÙ†Ù‡â€ŒØ§ÛŒ Ù‚Ø¯Ø±ØªÙ…Ù†Ø¯ Ø¨Ø±Ø§ÛŒ Ù…Ø±ÙˆØ±Ú¯Ø±Ù‡Ø§ÛŒ Ú©Ø±ÙˆÙ… Ùˆ ÙØ§ÛŒØ±ÙØ§Ú©Ø³ Ø§Ø³Øª. Ø¨Ù‡ Ù…Ø­Ø¶ Ø¨Ø§Ø² Ú©Ø±Ø¯Ù† ØµÙØ­Ù‡ ÛŒÚ© Ù…Ù‚Ø§Ù„Ù‡ Ù¾ÙˆÙ„ÛŒ Ø¯Ø± Ø³Ø§ÛŒØªâ€ŒÙ‡Ø§ÛŒÛŒ Ù…Ø§Ù†Ù†Ø¯ IEEE XploreØŒ ScienceDirect ÛŒØ§ SpringerØŒ Ø§ÛŒÙ† Ø§ÙØ²ÙˆÙ†Ù‡ Ø¨ÛŒØ´ Ø§Ø² ÛµÛ° Ù‡Ø²Ø§Ø± Ù…Ø®Ø²Ù† Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ø±Ø§ Ú©Ø§ÙˆØ´ Ú©Ø±Ø¯Ù‡ Ùˆ Ø¯Ø± ØµÙˆØ±Øª ÙˆØ¬ÙˆØ¯ Ù†Ø³Ø®Ù‡ Ù‚Ø§Ù†ÙˆÙ†ÛŒ Ø±Ø§ÛŒÚ¯Ø§Ù†ØŒ ÛŒÚ© Ø¢ÛŒÚ©ÙˆÙ† Ù‚ÙÙ„ Ø³Ø¨Ø² Ø±Ù†Ú¯ Ù†Ù…Ø§ÛŒØ´ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯ Ú©Ù‡ Ø¨Ø§ ÛŒÚ© Ú©Ù„ÛŒÚ© ÙØ§ÛŒÙ„ PDF Ø±Ø§ ØªØ­ÙˆÛŒÙ„ØªØ§Ù† Ù…ÛŒâ€ŒØ¯Ù‡Ø¯.
 
-## ۲. Open Access Button (openaccessbutton.org)
-سامانه‌ای ساده و کارآمد: کافی است لینک صفحه مقاله یا شناسه دیجیتال (DOI) را وارد کنید تا نسخه رایگان در مخازن جهانی جستجو شود. اگر نسخه‌ای پیدا نشود، به نویسنده مقاله ایمیلی ارسال می‌شود تا دسترسی رایگان به نسخه قانونی را فراهم کند.
+## Û². Open Access Button (openaccessbutton.org)
+Ø³Ø§Ù…Ø§Ù†Ù‡â€ŒØ§ÛŒ Ø³Ø§Ø¯Ù‡ Ùˆ Ú©Ø§Ø±Ø¢Ù…Ø¯: Ú©Ø§ÙÛŒ Ø§Ø³Øª Ù„ÛŒÙ†Ú© ØµÙØ­Ù‡ Ù…Ù‚Ø§Ù„Ù‡ ÛŒØ§ Ø´Ù†Ø§Ø³Ù‡ Ø¯ÛŒØ¬ÛŒØªØ§Ù„ (DOI) Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯ ØªØ§ Ù†Ø³Ø®Ù‡ Ø±Ø§ÛŒÚ¯Ø§Ù† Ø¯Ø± Ù…Ø®Ø§Ø²Ù† Ø¬Ù‡Ø§Ù†ÛŒ Ø¬Ø³ØªØ¬Ùˆ Ø´ÙˆØ¯. Ø§Ú¯Ø± Ù†Ø³Ø®Ù‡â€ŒØ§ÛŒ Ù¾ÛŒØ¯Ø§ Ù†Ø´ÙˆØ¯ØŒ Ø¨Ù‡ Ù†ÙˆÛŒØ³Ù†Ø¯Ù‡ Ù…Ù‚Ø§Ù„Ù‡ Ø§ÛŒÙ…ÛŒÙ„ÛŒ Ø§Ø±Ø³Ø§Ù„ Ù…ÛŒâ€ŒØ´ÙˆØ¯ ØªØ§ Ø¯Ø³ØªØ±Ø³ÛŒ Ø±Ø§ÛŒÚ¯Ø§Ù† Ø¨Ù‡ Ù†Ø³Ø®Ù‡ Ù‚Ø§Ù†ÙˆÙ†ÛŒ Ø±Ø§ ÙØ±Ø§Ù‡Ù… Ú©Ù†Ø¯.
 
-## ۳. PaperPanda (paperpanda.app)
-افزونه مرورگر مبتنی بر هوش مصنوعی برای دانلود سریع مقالات علمی. با یک کلیک در صفحات مقالات پولی، نسخه PDF باز را پیدا و دانلود می‌کند.
+## Û³. PaperPanda (paperpanda.app)
+Ø§ÙØ²ÙˆÙ†Ù‡ Ù…Ø±ÙˆØ±Ú¯Ø± Ù…Ø¨ØªÙ†ÛŒ Ø¨Ø± Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø¨Ø±Ø§ÛŒ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø³Ø±ÛŒØ¹ Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ. Ø¨Ø§ ÛŒÚ© Ú©Ù„ÛŒÚ© Ø¯Ø± ØµÙØ­Ø§Øª Ù…Ù‚Ø§Ù„Ø§Øª Ù¾ÙˆÙ„ÛŒØŒ Ù†Ø³Ø®Ù‡ PDF Ø¨Ø§Ø² Ø±Ø§ Ù¾ÛŒØ¯Ø§ Ùˆ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.
 
-## ۴. DOAJ - Directory of Open Access Journals (doaj.org)
-یکی از معتبرترین پایگاه‌های جهانی ژورنال‌های دسترسی آزاد. بیش از ۱۰ میلیون مقاله علمی داوری‌شده (Peer-reviewed) در زمینه‌های مهندسی، علوم پایه، پزشکی و علوم انسانی را به صورت کاملاً رایگان ارائه می‌دهد.
+## Û´. DOAJ - Directory of Open Access Journals (doaj.org)
+ÛŒÚ©ÛŒ Ø§Ø² Ù…Ø¹ØªØ¨Ø±ØªØ±ÛŒÙ† Ù¾Ø§ÛŒÚ¯Ø§Ù‡â€ŒÙ‡Ø§ÛŒ Ø¬Ù‡Ø§Ù†ÛŒ Ú˜ÙˆØ±Ù†Ø§Ù„â€ŒÙ‡Ø§ÛŒ Ø¯Ø³ØªØ±Ø³ÛŒ Ø¢Ø²Ø§Ø¯. Ø¨ÛŒØ´ Ø§Ø² Û±Û° Ù…ÛŒÙ„ÛŒÙˆÙ† Ù…Ù‚Ø§Ù„Ù‡ Ø¹Ù„Ù…ÛŒ Ø¯Ø§ÙˆØ±ÛŒâ€ŒØ´Ø¯Ù‡ (Peer-reviewed) Ø¯Ø± Ø²Ù…ÛŒÙ†Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒØŒ Ø¹Ù„ÙˆÙ… Ù¾Ø§ÛŒÙ‡ØŒ Ù¾Ø²Ø´Ú©ÛŒ Ùˆ Ø¹Ù„ÙˆÙ… Ø§Ù†Ø³Ø§Ù†ÛŒ Ø±Ø§ Ø¨Ù‡ ØµÙˆØ±Øª Ú©Ø§Ù…Ù„Ø§Ù‹ Ø±Ø§ÛŒÚ¯Ø§Ù† Ø§Ø±Ø§Ø¦Ù‡ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯.
 
-## ۵. OA.mg (oa.mg)
-موتور جست‌وجوی هوشمند نسل جدید برای مقالات علمی. امکان جستجوی مقالات، نویسندگان و ژورنال‌ها با لینک مستقیم به فایل‌های تمام‌متن قابل دسترس.
+## Ûµ. OA.mg (oa.mg)
+Ù…ÙˆØªÙˆØ± Ø¬Ø³Øªâ€ŒÙˆØ¬ÙˆÛŒ Ù‡ÙˆØ´Ù…Ù†Ø¯ Ù†Ø³Ù„ Ø¬Ø¯ÛŒØ¯ Ø¨Ø±Ø§ÛŒ Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ. Ø§Ù…Ú©Ø§Ù† Ø¬Ø³ØªØ¬ÙˆÛŒ Ù…Ù‚Ø§Ù„Ø§ØªØŒ Ù†ÙˆÛŒØ³Ù†Ø¯Ú¯Ø§Ù† Ùˆ Ú˜ÙˆØ±Ù†Ø§Ù„â€ŒÙ‡Ø§ Ø¨Ø§ Ù„ÛŒÙ†Ú© Ù…Ø³ØªÙ‚ÛŒÙ… Ø¨Ù‡ ÙØ§ÛŒÙ„â€ŒÙ‡Ø§ÛŒ ØªÙ…Ø§Ù…â€ŒÙ…ØªÙ† Ù‚Ø§Ø¨Ù„ Ø¯Ø³ØªØ±Ø³.
 
-## ۶. CORE (core.ac.uk)
-بزرگ‌ترین موتور جستجو و مجمع مقالات پژوهشی جهان با بیش از ۲۵۰ میلیون پژوهش دانشگاهی از هزاران مخزن دانشگاهی و پایگاه باز در سراسر کره زمین.
+## Û¶. CORE (core.ac.uk)
+Ø¨Ø²Ø±Ú¯â€ŒØªØ±ÛŒÙ† Ù…ÙˆØªÙˆØ± Ø¬Ø³ØªØ¬Ùˆ Ùˆ Ù…Ø¬Ù…Ø¹ Ù…Ù‚Ø§Ù„Ø§Øª Ù¾Ú˜ÙˆÙ‡Ø´ÛŒ Ø¬Ù‡Ø§Ù† Ø¨Ø§ Ø¨ÛŒØ´ Ø§Ø² Û²ÛµÛ° Ù…ÛŒÙ„ÛŒÙˆÙ† Ù¾Ú˜ÙˆÙ‡Ø´ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ø§Ø² Ù‡Ø²Ø§Ø±Ø§Ù† Ù…Ø®Ø²Ù† Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ùˆ Ù¾Ø§ÛŒÚ¯Ø§Ù‡ Ø¨Ø§Ø² Ø¯Ø± Ø³Ø±Ø§Ø³Ø± Ú©Ø±Ù‡ Ø²Ù…ÛŒÙ†.
 
-## ۷. Library Genesis - LibGen (libgen.rs)
-پایگاهی شناخته‌شده در میان دانشجویان مهندسی برای پیدا کردن کتاب‌های مرجع (Textbook)، کتاب‌های حل‌المسائل و مقالات علمی تخصصی زبان اصلی. (تذکر: وضعیت حقوقی برخی عناوین یکسان نیست و بهتر است اولویت اول شما منابع Open Access رسمی باشد).
+## Û·. Library Genesis - LibGen (libgen.rs)
+Ù¾Ø§ÛŒÚ¯Ø§Ù‡ÛŒ Ø´Ù†Ø§Ø®ØªÙ‡â€ŒØ´Ø¯Ù‡ Ø¯Ø± Ù…ÛŒØ§Ù† Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒØ§Ù† Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø±Ø§ÛŒ Ù¾ÛŒØ¯Ø§ Ú©Ø±Ø¯Ù† Ú©ØªØ§Ø¨â€ŒÙ‡Ø§ÛŒ Ù…Ø±Ø¬Ø¹ (Textbook)ØŒ Ú©ØªØ§Ø¨â€ŒÙ‡Ø§ÛŒ Ø­Ù„â€ŒØ§Ù„Ù…Ø³Ø§Ø¦Ù„ Ùˆ Ù…Ù‚Ø§Ù„Ø§Øª Ø¹Ù„Ù…ÛŒ ØªØ®ØµØµÛŒ Ø²Ø¨Ø§Ù† Ø§ØµÙ„ÛŒ. (ØªØ°Ú©Ø±: ÙˆØ¶Ø¹ÛŒØª Ø­Ù‚ÙˆÙ‚ÛŒ Ø¨Ø±Ø®ÛŒ Ø¹Ù†Ø§ÙˆÛŒÙ† ÛŒÚ©Ø³Ø§Ù† Ù†ÛŒØ³Øª Ùˆ Ø¨Ù‡ØªØ± Ø§Ø³Øª Ø§ÙˆÙ„ÙˆÛŒØª Ø§ÙˆÙ„ Ø´Ù…Ø§ Ù…Ù†Ø§Ø¨Ø¹ Open Access Ø±Ø³Ù…ÛŒ Ø¨Ø§Ø´Ø¯).
 
-## 📝 توصیه طلایی برای دسترسی سریع:
-برای دسترسی قانونی و مطمئن، بهتره همیشه اول سراغ منابع Open Access و نسخه‌های منتشرشده در مخازن رسمی دانشگاه‌ها بری. اگر شناسه DOI مقاله را داری، از Open Access Button یا موتور OA.mg استفاده کن تا در چند ثانیه فایل PDF را تحویل بگیری.`,
+## ðŸ“ ØªÙˆØµÛŒÙ‡ Ø·Ù„Ø§ÛŒÛŒ Ø¨Ø±Ø§ÛŒ Ø¯Ø³ØªØ±Ø³ÛŒ Ø³Ø±ÛŒØ¹:
+Ø¨Ø±Ø§ÛŒ Ø¯Ø³ØªØ±Ø³ÛŒ Ù‚Ø§Ù†ÙˆÙ†ÛŒ Ùˆ Ù…Ø·Ù…Ø¦Ù†ØŒ Ø¨Ù‡ØªØ±Ù‡ Ù‡Ù…ÛŒØ´Ù‡ Ø§ÙˆÙ„ Ø³Ø±Ø§Øº Ù…Ù†Ø§Ø¨Ø¹ Open Access Ùˆ Ù†Ø³Ø®Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ù†ØªØ´Ø±Ø´Ø¯Ù‡ Ø¯Ø± Ù…Ø®Ø§Ø²Ù† Ø±Ø³Ù…ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡â€ŒÙ‡Ø§ Ø¨Ø±ÛŒ. Ø§Ú¯Ø± Ø´Ù†Ø§Ø³Ù‡ DOI Ù…Ù‚Ø§Ù„Ù‡ Ø±Ø§ Ø¯Ø§Ø±ÛŒØŒ Ø§Ø² Open Access Button ÛŒØ§ Ù…ÙˆØªÙˆØ± OA.mg Ø§Ø³ØªÙØ§Ø¯Ù‡ Ú©Ù† ØªØ§ Ø¯Ø± Ú†Ù†Ø¯ Ø«Ø§Ù†ÛŒÙ‡ ÙØ§ÛŒÙ„ PDF Ø±Ø§ ØªØ­ÙˆÛŒÙ„ Ø¨Ú¯ÛŒØ±ÛŒ.`,
     markdownEn: `## Open Access & Academic Literature
 Never let paywalls stop your university research. Over 50% of recent scholarly literature has free, legal Open Access versions in institutional repositories or pre-print archives.
 
@@ -269,10 +313,10 @@ Never let paywalls stop your university research. Over 50% of recent scholarly l
 6. **CORE (core.ac.uk)**: World's largest aggregator of open access research papers from thousands of academic institutions.
 7. **Library Genesis (libgen.rs)**: Comprehensive database for university textbooks, manuals, and technical references.`,
     takeawaysFa: [
-      'همیشه قبل از پرداخت پول، شناسه DOI را در Open Access Button یا OA.mg جستجو کنید.',
-      'افزونه Unpaywall به طور خودکار قفل سبز دانلود نسخه قانونی را در صفحات ژورنال‌ها نمایش می‌دهد.',
-      'پایگاه‌های CORE و DOAJ صدها میلیون مقاله داوری‌شده رایگان از مخازن دانشگاه‌های معتبر جهان دارند.',
-      'برای کتب مرجع مهندسی و تکست‌بوک‌های زبان اصلی، LibGen گزینه‌ای شناخته‌شده است.',
+      'Ù‡Ù…ÛŒØ´Ù‡ Ù‚Ø¨Ù„ Ø§Ø² Ù¾Ø±Ø¯Ø§Ø®Øª Ù¾ÙˆÙ„ØŒ Ø´Ù†Ø§Ø³Ù‡ DOI Ø±Ø§ Ø¯Ø± Open Access Button ÛŒØ§ OA.mg Ø¬Ø³ØªØ¬Ùˆ Ú©Ù†ÛŒØ¯.',
+      'Ø§ÙØ²ÙˆÙ†Ù‡ Unpaywall Ø¨Ù‡ Ø·ÙˆØ± Ø®ÙˆØ¯Ú©Ø§Ø± Ù‚ÙÙ„ Ø³Ø¨Ø² Ø¯Ø§Ù†Ù„ÙˆØ¯ Ù†Ø³Ø®Ù‡ Ù‚Ø§Ù†ÙˆÙ†ÛŒ Ø±Ø§ Ø¯Ø± ØµÙØ­Ø§Øª Ú˜ÙˆØ±Ù†Ø§Ù„â€ŒÙ‡Ø§ Ù†Ù…Ø§ÛŒØ´ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯.',
+      'Ù¾Ø§ÛŒÚ¯Ø§Ù‡â€ŒÙ‡Ø§ÛŒ CORE Ùˆ DOAJ ØµØ¯Ù‡Ø§ Ù…ÛŒÙ„ÛŒÙˆÙ† Ù…Ù‚Ø§Ù„Ù‡ Ø¯Ø§ÙˆØ±ÛŒâ€ŒØ´Ø¯Ù‡ Ø±Ø§ÛŒÚ¯Ø§Ù† Ø§Ø² Ù…Ø®Ø§Ø²Ù† Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ø¹ØªØ¨Ø± Ø¬Ù‡Ø§Ù† Ø¯Ø§Ø±Ù†Ø¯.',
+      'Ø¨Ø±Ø§ÛŒ Ú©ØªØ¨ Ù…Ø±Ø¬Ø¹ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ ØªÚ©Ø³Øªâ€ŒØ¨ÙˆÚ©â€ŒÙ‡Ø§ÛŒ Ø²Ø¨Ø§Ù† Ø§ØµÙ„ÛŒØŒ LibGen Ú¯Ø²ÛŒÙ†Ù‡â€ŒØ§ÛŒ Ø´Ù†Ø§Ø®ØªÙ‡â€ŒØ´Ø¯Ù‡ Ø§Ø³Øª.',
     ],
     takeawaysEn: [
       'Always check the DOI on Open Access Button or OA.mg before facing paywalls.',
@@ -284,21 +328,21 @@ Never let paywalls stop your university research. Over 50% of recent scholarly l
   },
   {
     id: 'art-laplace-intuition',
-    titleFa: 'درک شهودی تبدیل لاپلاس: کوچ مهندسان از حوزه زمان به صفحه s',
+    titleFa: 'Ø¯Ø±Ú© Ø´Ù‡ÙˆØ¯ÛŒ ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³: Ú©ÙˆÚ† Ù…Ù‡Ù†Ø¯Ø³Ø§Ù† Ø§Ø² Ø­ÙˆØ²Ù‡ Ø²Ù…Ø§Ù† Ø¨Ù‡ ØµÙØ­Ù‡ s',
     titleEn: 'Intuitive Laplace Transforms: Leaving the Time Domain',
-    categoryFa: 'برق و کنترل',
+    categoryFa: 'Ø¨Ø±Ù‚ Ùˆ Ú©Ù†ØªØ±Ù„',
     categoryEn: 'Electrical & Control',
     difficulty: 'intermediate',
-    authorFa: 'دکتر مریم شریعتی',
+    authorFa: 'Ø¯Ú©ØªØ± Ù…Ø±ÛŒÙ… Ø´Ø±ÛŒØ¹ØªÛŒ',
     authorEn: 'Dr. Maryam Shariati',
     readMinutes: 7,
-    date: '۱۴۰۴/۰۸/۱۲',
+    date: 'Û±Û´Û°Û´/Û°Û¸/Û±Û²',
     image: '/src/assets/images/course_electrical_circuits_1795017176720.jpg',
-    excerptFa: 'چگونه معادلات دیفرانسیل مرتبه بالای مدارهای RLC به جبر ساده تبدیل می‌شوند و مکان قطب‌ها پایداری سیستم را پیش‌بینی می‌کند؟',
+    excerptFa: 'Ú†Ú¯ÙˆÙ†Ù‡ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ù…Ø±ØªØ¨Ù‡ Ø¨Ø§Ù„Ø§ÛŒ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ RLC Ø¨Ù‡ Ø¬Ø¨Ø± Ø³Ø§Ø¯Ù‡ ØªØ¨Ø¯ÛŒÙ„ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯ Ùˆ Ù…Ú©Ø§Ù† Ù‚Ø·Ø¨â€ŒÙ‡Ø§ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ø³ÛŒØ³ØªÙ… Ø±Ø§ Ù¾ÛŒØ´â€ŒØ¨ÛŒÙ†ÛŒ Ù…ÛŒâ€ŒÚ©Ù†Ø¯ØŸ',
     excerptEn: 'How higher-order RLC differential equations reduce to polynomial algebra and pole stability.',
-    markdownFa: '## چرا حوزه زمان کافی نیست؟\n$$F(s) = \\int_0^\\infty f(t) e^{-st}\\,dt$$',
+    markdownFa: '## Ú†Ø±Ø§ Ø­ÙˆØ²Ù‡ Ø²Ù…Ø§Ù† Ú©Ø§ÙÛŒ Ù†ÛŒØ³ØªØŸ\n$$F(s) = \\int_0^\\infty f(t) e^{-st}\\,dt$$',
     markdownEn: '## One-Sided Laplace Transform\n$$F(s) = \\int_0^\\infty f(t) e^{-st}\\,dt$$',
-    takeawaysFa: ['مشتق در زمان معادل ضرب در s است.'],
+    takeawaysFa: ['Ù…Ø´ØªÙ‚ Ø¯Ø± Ø²Ù…Ø§Ù† Ù…Ø¹Ø§Ø¯Ù„ Ø¶Ø±Ø¨ Ø¯Ø± s Ø§Ø³Øª.'],
     takeawaysEn: ['Time differentiation maps to multiplication by s.'],
     status: 'published',
   },
@@ -323,42 +367,42 @@ function getArticlesStore(): any[] {
 const INITIAL_NOTES = [
   {
     id: 'note-ee-201',
-    titleFa: 'جزوه جامع مدارهای الکتریکی ۱ (گره، مش، تونن و مدارهای مرتبه اول/دوم)',
+    titleFa: 'Ø¬Ø²ÙˆÙ‡ Ø¬Ø§Ù…Ø¹ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Û± (Ú¯Ø±Ù‡ØŒ Ù…Ø´ØŒ ØªÙˆÙ†Ù† Ùˆ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ù…Ø±ØªØ¨Ù‡ Ø§ÙˆÙ„/Ø¯ÙˆÙ…)',
     titleEn: 'Circuits I Complete Notes (Nodal, Mesh, Thevenin & RLC Transients)',
     courseCode: 'EE-201',
-    fieldFa: 'مهندسی برق',
+    fieldFa: 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø±Ù‚',
     fieldEn: 'Electrical Engineering',
-    author: 'سارا محمدی',
-    university: 'دانشگاه صنعتی شریف',
+    author: 'Ø³Ø§Ø±Ø§ Ù…Ø­Ù…Ø¯ÛŒ',
+    university: 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØµÙ†Ø¹ØªÛŒ Ø´Ø±ÛŒÙ',
     pages: 64,
     ratingSum: 186,
     ratingCount: 39,
     downloads: 1420,
-    summaryFa: 'تحلیل کامل مدارهای مقاومتی، قضایای تونن و نورتن، پاسخ طبیعی و پله مدارهای RC، RL و RLC.',
+    summaryFa: 'ØªØ­Ù„ÛŒÙ„ Ú©Ø§Ù…Ù„ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ù…Ù‚Ø§ÙˆÙ…ØªÛŒØŒ Ù‚Ø¶Ø§ÛŒØ§ÛŒ ØªÙˆÙ†Ù† Ùˆ Ù†ÙˆØ±ØªÙ†ØŒ Ù¾Ø§Ø³Ø® Ø·Ø¨ÛŒØ¹ÛŒ Ùˆ Ù¾Ù„Ù‡ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ RCØŒ RL Ùˆ RLC.',
     summaryEn: 'Complete resistive analysis, Thevenin/Norton equivalents, and RLC transient responses.',
     previewFormula: 'L\\frac{d^2i}{dt^2} + R\\frac{di}{dt} + \\frac{1}{C}i = \\frac{dv_s}{dt}',
-    contentSnippet: 'قضیه تونن: هر شبکه خطی دوقطبی را می‌توان با یک منبع ولتاژ و مقاومت معادل جایگزین کرد.',
-    createdAt: '۱۴۰۴/۰۸/۱۲',
+    contentSnippet: 'Ù‚Ø¶ÛŒÙ‡ ØªÙˆÙ†Ù†: Ù‡Ø± Ø´Ø¨Ú©Ù‡ Ø®Ø·ÛŒ Ø¯ÙˆÙ‚Ø·Ø¨ÛŒ Ø±Ø§ Ù…ÛŒâ€ŒØªÙˆØ§Ù† Ø¨Ø§ ÛŒÚ© Ù…Ù†Ø¨Ø¹ ÙˆÙ„ØªØ§Ú˜ Ùˆ Ù…Ù‚Ø§ÙˆÙ…Øª Ù…Ø¹Ø§Ø¯Ù„ Ø¬Ø§ÛŒÚ¯Ø²ÛŒÙ† Ú©Ø±Ø¯.',
+    createdAt: 'Û±Û´Û°Û´/Û°Û¸/Û±Û²',
     status: 'published',
   },
   {
     id: 'note-math-102',
-    titleFa: 'فرمول‌نامه کامل ریاضی عمومی ۲ و انتگرال‌های چندگانه و برداری',
+    titleFa: 'ÙØ±Ù…ÙˆÙ„â€ŒÙ†Ø§Ù…Ù‡ Ú©Ø§Ù…Ù„ Ø±ÛŒØ§Ø¶ÛŒ Ø¹Ù…ÙˆÙ…ÛŒ Û² Ùˆ Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒÙ‡Ø§ÛŒ Ú†Ù†Ø¯Ú¯Ø§Ù†Ù‡ Ùˆ Ø¨Ø±Ø¯Ø§Ø±ÛŒ',
     titleEn: 'Calculus II & Vector Calculus Cheat-Sheet',
     courseCode: 'MATH-102',
-    fieldFa: 'ریاضیات پایه مهندسی',
+    fieldFa: 'Ø±ÛŒØ§Ø¶ÛŒØ§Øª Ù¾Ø§ÛŒÙ‡ Ù…Ù‡Ù†Ø¯Ø³ÛŒ',
     fieldEn: 'Engineering Mathematics',
-    author: 'امیرحسین رضایی',
-    university: 'دانشگاه تهران',
+    author: 'Ø§Ù…ÛŒØ±Ø­Ø³ÛŒÙ† Ø±Ø¶Ø§ÛŒÛŒ',
+    university: 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØªÙ‡Ø±Ø§Ù†',
     pages: 28,
     ratingSum: 245,
     ratingCount: 51,
     downloads: 2380,
-    summaryFa: 'خلاصه مختصات استوانه‌ای و کروی، گرین، استوکس و دیورژانس گاوس.',
+    summaryFa: 'Ø®Ù„Ø§ØµÙ‡ Ù…Ø®ØªØµØ§Øª Ø§Ø³ØªÙˆØ§Ù†Ù‡â€ŒØ§ÛŒ Ùˆ Ú©Ø±ÙˆÛŒØŒ Ú¯Ø±ÛŒÙ†ØŒ Ø§Ø³ØªÙˆÚ©Ø³ Ùˆ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ú¯Ø§ÙˆØ³.',
     summaryEn: 'Cylindrical/spherical coordinates, Green, Stokes, and Gauss Divergence theorems.',
     previewFormula: '\\iint_{\\Sigma} (\\nabla \\times \\mathbf{F}) \\cdot d\\mathbf{S} = \\oint_{\\partial\\Sigma} \\mathbf{F} \\cdot d\\mathbf{r}',
-    contentSnippet: 'قضیه دیورژانس گاوس شار خروجی از سطح بسته را به انتگرال حجمی تبدیل می‌کند.',
-    createdAt: '۱۴۰۴/۰۸/۰۵',
+    contentSnippet: 'Ù‚Ø¶ÛŒÙ‡ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ú¯Ø§ÙˆØ³ Ø´Ø§Ø± Ø®Ø±ÙˆØ¬ÛŒ Ø§Ø² Ø³Ø·Ø­ Ø¨Ø³ØªÙ‡ Ø±Ø§ Ø¨Ù‡ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø­Ø¬Ù…ÛŒ ØªØ¨Ø¯ÛŒÙ„ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+    createdAt: 'Û±Û´Û°Û´/Û°Û¸/Û°Ûµ',
     status: 'published',
   },
 ];
@@ -367,45 +411,45 @@ const INITIAL_CAMPUS_THREADS = [
   {
     id: 'cmp-1',
     category: 'ai-future',
-    titleFa: 'آینده مهندسی با هوش مصنوعی: آیا ابزارهای کدنویسی و طراحی جای مهندسان تازه‌کار را می‌گیرند؟',
+    titleFa: 'Ø¢ÛŒÙ†Ø¯Ù‡ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø§ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ: Ø¢ÛŒØ§ Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒ Ú©Ø¯Ù†ÙˆÛŒØ³ÛŒ Ùˆ Ø·Ø±Ø§Ø­ÛŒ Ø¬Ø§ÛŒ Ù…Ù‡Ù†Ø¯Ø³Ø§Ù† ØªØ§Ø²Ù‡â€ŒÚ©Ø§Ø± Ø±Ø§ Ù…ÛŒâ€ŒÚ¯ÛŒØ±Ù†Ø¯ØŸ',
     titleEn: 'Future of Engineering with AI: Will Copilots Replace Junior Engineers?',
-    bodyFa: 'با ظهور مدل‌های پیشرفته تولید کد و شبیه‌سازهای خودکار، آیا بازار کار مهندسان تازه‌کار دگرگون خواهد شد؟ تجربه شما در دانشگاه و پروژه‌های واقعی درباره مهارت‌های ضروری در عصر هوش مصنوعی چیست؟',
+    bodyFa: 'Ø¨Ø§ Ø¸Ù‡ÙˆØ± Ù…Ø¯Ù„â€ŒÙ‡Ø§ÛŒ Ù¾ÛŒØ´Ø±ÙØªÙ‡ ØªÙˆÙ„ÛŒØ¯ Ú©Ø¯ Ùˆ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²Ù‡Ø§ÛŒ Ø®ÙˆØ¯Ú©Ø§Ø±ØŒ Ø¢ÛŒØ§ Ø¨Ø§Ø²Ø§Ø± Ú©Ø§Ø± Ù…Ù‡Ù†Ø¯Ø³Ø§Ù† ØªØ§Ø²Ù‡â€ŒÚ©Ø§Ø± Ø¯Ú¯Ø±Ú¯ÙˆÙ† Ø®ÙˆØ§Ù‡Ø¯ Ø´Ø¯ØŸ ØªØ¬Ø±Ø¨Ù‡ Ø´Ù…Ø§ Ø¯Ø± Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ Ùˆ Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§ÛŒ ÙˆØ§Ù‚Ø¹ÛŒ Ø¯Ø±Ø¨Ø§Ø±Ù‡ Ù…Ù‡Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ø¶Ø±ÙˆØ±ÛŒ Ø¯Ø± Ø¹ØµØ± Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ú†ÛŒØ³ØªØŸ',
     bodyEn: 'With rapid advances in AI coding and design copilots, how should university curricula shift toward systems thinking and validation?',
-    author: 'امیرحسین رضایی',
-    badgeFa: 'ارشد برق و هوش مصنوعی · دانشگاه تهران',
-    badgeEn: 'MSc Electrical & AI · UT',
+    author: 'Ø§Ù…ÛŒØ±Ø­Ø³ÛŒÙ† Ø±Ø¶Ø§ÛŒÛŒ',
+    badgeFa: 'Ø§Ø±Ø´Ø¯ Ø¨Ø±Ù‚ Ùˆ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Â· Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØªÙ‡Ø±Ø§Ù†',
+    badgeEn: 'MSc Electrical & AI Â· UT',
     upvotes: 142,
-    createdAt: '۳ ساعت پیش',
+    createdAt: 'Û³ Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
     trending: true,
     comments: [
       {
         id: 'c-1',
-        author: 'دکتر مریم شریعتی',
-        badgeFa: 'استادیار دانشکده مهندسی برق',
-        badgeEn: 'Faculty Member · EE',
-        text: 'ابزارها سرعت حل و پیاده‌سازی را بالا می‌برند، اما درک شهودی از فیزیک، قیدهای ایمنی و اعتبارسنجی را جایگزین نمی‌کنند. مهندس آینده تحلیل‌گر سیستم است نه تایپیست فرمول.',
+        author: 'Ø¯Ú©ØªØ± Ù…Ø±ÛŒÙ… Ø´Ø±ÛŒØ¹ØªÛŒ',
+        badgeFa: 'Ø§Ø³ØªØ§Ø¯ÛŒØ§Ø± Ø¯Ø§Ù†Ø´Ú©Ø¯Ù‡ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø±Ù‚',
+        badgeEn: 'Faculty Member Â· EE',
+        text: 'Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ Ø³Ø±Ø¹Øª Ø­Ù„ Ùˆ Ù¾ÛŒØ§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ø±Ø§ Ø¨Ø§Ù„Ø§ Ù…ÛŒâ€ŒØ¨Ø±Ù†Ø¯ØŒ Ø§Ù…Ø§ Ø¯Ø±Ú© Ø´Ù‡ÙˆØ¯ÛŒ Ø§Ø² ÙÛŒØ²ÛŒÚ©ØŒ Ù‚ÛŒØ¯Ù‡Ø§ÛŒ Ø§ÛŒÙ…Ù†ÛŒ Ùˆ Ø§Ø¹ØªØ¨Ø§Ø±Ø³Ù†Ø¬ÛŒ Ø±Ø§ Ø¬Ø§ÛŒÚ¯Ø²ÛŒÙ† Ù†Ù…ÛŒâ€ŒÚ©Ù†Ù†Ø¯. Ù…Ù‡Ù†Ø¯Ø³ Ø¢ÛŒÙ†Ø¯Ù‡ ØªØ­Ù„ÛŒÙ„â€ŒÚ¯Ø± Ø³ÛŒØ³ØªÙ… Ø§Ø³Øª Ù†Ù‡ ØªØ§ÛŒÙ¾ÛŒØ³Øª ÙØ±Ù…ÙˆÙ„.',
         upvotes: 24,
-        createdAt: '۲ ساعت پیش',
+        createdAt: 'Û² Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
         replies: [
           {
             id: 'r-1',
-            author: 'علیرضا فلاح',
-            badgeFa: 'دانشجوی مکانیک · علم و صنعت',
+            author: 'Ø¹Ù„ÛŒØ±Ø¶Ø§ ÙÙ„Ø§Ø­',
+            badgeFa: 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ù…Ú©Ø§Ù†ÛŒÚ© Â· Ø¹Ù„Ù… Ùˆ ØµÙ†Ø¹Øª',
             badgeEn: 'Mechanical Engineering',
-            text: 'دقیقاً؛ در شبیه‌سازی اجزای محدود (FEA) تا وقتی توزیع تنش و شرایط مرزی را نفهمیم، خروجی هوش مصنوعی ممکن است سازه را به فاجعه بکشاند.',
+            text: 'Ø¯Ù‚ÛŒÙ‚Ø§Ù‹Ø› Ø¯Ø± Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ø§Ø¬Ø²Ø§ÛŒ Ù…Ø­Ø¯ÙˆØ¯ (FEA) ØªØ§ ÙˆÙ‚ØªÛŒ ØªÙˆØ²ÛŒØ¹ ØªÙ†Ø´ Ùˆ Ø´Ø±Ø§ÛŒØ· Ù…Ø±Ø²ÛŒ Ø±Ø§ Ù†ÙÙ‡Ù…ÛŒÙ…ØŒ Ø®Ø±ÙˆØ¬ÛŒ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ù…Ù…Ú©Ù† Ø§Ø³Øª Ø³Ø§Ø²Ù‡ Ø±Ø§ Ø¨Ù‡ ÙØ§Ø¬Ø¹Ù‡ Ø¨Ú©Ø´Ø§Ù†Ø¯.',
             upvotes: 9,
-            createdAt: '۱ ساعت پیش',
+            createdAt: 'Û± Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
           },
         ],
       },
       {
         id: 'c-2',
-        author: 'سپهر کاظمی',
-        badgeFa: 'مهندسی کامپیوتر · شریف',
-        badgeEn: 'Computer Science · SUT',
-        text: 'تمرکز ما در دانشگاه باید از «کدنویسی صِرف سینتکس» به «معماری سیستم، طراحی تست و مهندسی داده» شیفت پیدا کند.',
+        author: 'Ø³Ù¾Ù‡Ø± Ú©Ø§Ø¸Ù…ÛŒ',
+        badgeFa: 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ± Â· Ø´Ø±ÛŒÙ',
+        badgeEn: 'Computer Science Â· SUT',
+        text: 'ØªÙ…Ø±Ú©Ø² Ù…Ø§ Ø¯Ø± Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ Ø¨Ø§ÛŒØ¯ Ø§Ø² Â«Ú©Ø¯Ù†ÙˆÛŒØ³ÛŒ ØµÙØ±Ù Ø³ÛŒÙ†ØªÚ©Ø³Â» Ø¨Ù‡ Â«Ù…Ø¹Ù…Ø§Ø±ÛŒ Ø³ÛŒØ³ØªÙ…ØŒ Ø·Ø±Ø§Ø­ÛŒ ØªØ³Øª Ùˆ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¯Ø§Ø¯Ù‡Â» Ø´ÛŒÙØª Ù¾ÛŒØ¯Ø§ Ú©Ù†Ø¯.',
         upvotes: 16,
-        createdAt: '۴۵ دقیقه پیش',
+        createdAt: 'Û´Ûµ Ø¯Ù‚ÛŒÙ‚Ù‡ Ù¾ÛŒØ´',
         replies: [],
       },
     ],
@@ -413,34 +457,34 @@ const INITIAL_CAMPUS_THREADS = [
   {
     id: 'cmp-2',
     category: 'migration-stay',
-    titleFa: 'دوراهی مهاجرت تحصیلی یا ماندن و کار در صنعت دانش‌بنیان: تجربه‌ها و واقعیت‌ها',
+    titleFa: 'Ø¯ÙˆØ±Ø§Ù‡ÛŒ Ù…Ù‡Ø§Ø¬Ø±Øª ØªØ­ØµÛŒÙ„ÛŒ ÛŒØ§ Ù…Ø§Ù†Ø¯Ù† Ùˆ Ú©Ø§Ø± Ø¯Ø± ØµÙ†Ø¹Øª Ø¯Ø§Ù†Ø´â€ŒØ¨Ù†ÛŒØ§Ù†: ØªØ¬Ø±Ø¨Ù‡â€ŒÙ‡Ø§ Ùˆ ÙˆØ§Ù‚Ø¹ÛŒØªâ€ŒÙ‡Ø§',
     titleEn: 'Migration vs. Staying: Realistic Experiences for Engineering Graduates',
-    bodyFa: 'بسیاری از دانشجویان ترم‌های پایانی میان گرفتن پذیرش (فاند تحصیلی) و ورود به شرکت‌های فناور داخلی یا راه‌اندازی استارتاپ دچار تردید هستند. چه عواملی برای شما اولویت داشته است؟',
+    bodyFa: 'Ø¨Ø³ÛŒØ§Ø±ÛŒ Ø§Ø² Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒØ§Ù† ØªØ±Ù…â€ŒÙ‡Ø§ÛŒ Ù¾Ø§ÛŒØ§Ù†ÛŒ Ù…ÛŒØ§Ù† Ú¯Ø±ÙØªÙ† Ù¾Ø°ÛŒØ±Ø´ (ÙØ§Ù†Ø¯ ØªØ­ØµÛŒÙ„ÛŒ) Ùˆ ÙˆØ±ÙˆØ¯ Ø¨Ù‡ Ø´Ø±Ú©Øªâ€ŒÙ‡Ø§ÛŒ ÙÙ†Ø§ÙˆØ± Ø¯Ø§Ø®Ù„ÛŒ ÛŒØ§ Ø±Ø§Ù‡â€ŒØ§Ù†Ø¯Ø§Ø²ÛŒ Ø§Ø³ØªØ§Ø±ØªØ§Ù¾ Ø¯Ú†Ø§Ø± ØªØ±Ø¯ÛŒØ¯ Ù‡Ø³ØªÙ†Ø¯. Ú†Ù‡ Ø¹ÙˆØ§Ù…Ù„ÛŒ Ø¨Ø±Ø§ÛŒ Ø´Ù…Ø§ Ø§ÙˆÙ„ÙˆÛŒØª Ø¯Ø§Ø´ØªÙ‡ Ø§Ø³ØªØŸ',
     bodyEn: 'Many senior students debate applying abroad versus joining high-tech domestic ventures or launching startups. What factors mattered most to you?',
-    author: 'نیلوفر رادمنش',
-    badgeFa: 'کارشناسی مهندسی مواد · دانشگاه تهران',
-    badgeEn: 'Materials Science · UT',
+    author: 'Ù†ÛŒÙ„ÙˆÙØ± Ø±Ø§Ø¯Ù…Ù†Ø´',
+    badgeFa: 'Ú©Ø§Ø±Ø´Ù†Ø§Ø³ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ù…ÙˆØ§Ø¯ Â· Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØªÙ‡Ø±Ø§Ù†',
+    badgeEn: 'Materials Science Â· UT',
     upvotes: 118,
-    createdAt: '۵ ساعت پیش',
+    createdAt: 'Ûµ Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
     trending: true,
     comments: [
       {
         id: 'c-3',
-        author: 'سجاد نعمتی',
-        badgeFa: 'فارغ‌التحصیل متالورژی · فعال صنعت',
+        author: 'Ø³Ø¬Ø§Ø¯ Ù†Ø¹Ù…ØªÛŒ',
+        badgeFa: 'ÙØ§Ø±Øºâ€ŒØ§Ù„ØªØ­ØµÛŒÙ„ Ù…ØªØ§Ù„ÙˆØ±Ú˜ÛŒ Â· ÙØ¹Ø§Ù„ ØµÙ†Ø¹Øª',
         badgeEn: 'Metallurgy Specialist',
-        text: 'مهاجرت ابزاری برای یادگیری مرزهای دانش است، اما اگر در داخل پروژه معنادار و تیم قوی داشته باشید، اثرگذاری و سرعت رشد صنعتی می‌تواند بسیار بالاتر باشد.',
+        text: 'Ù…Ù‡Ø§Ø¬Ø±Øª Ø§Ø¨Ø²Ø§Ø±ÛŒ Ø¨Ø±Ø§ÛŒ ÛŒØ§Ø¯Ú¯ÛŒØ±ÛŒ Ù…Ø±Ø²Ù‡Ø§ÛŒ Ø¯Ø§Ù†Ø´ Ø§Ø³ØªØŒ Ø§Ù…Ø§ Ø§Ú¯Ø± Ø¯Ø± Ø¯Ø§Ø®Ù„ Ù¾Ø±ÙˆÚ˜Ù‡ Ù…Ø¹Ù†Ø§Ø¯Ø§Ø± Ùˆ ØªÛŒÙ… Ù‚ÙˆÛŒ Ø¯Ø§Ø´ØªÙ‡ Ø¨Ø§Ø´ÛŒØ¯ØŒ Ø§Ø«Ø±Ú¯Ø°Ø§Ø±ÛŒ Ùˆ Ø³Ø±Ø¹Øª Ø±Ø´Ø¯ ØµÙ†Ø¹ØªÛŒ Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ø¨Ø³ÛŒØ§Ø± Ø¨Ø§Ù„Ø§ØªØ± Ø¨Ø§Ø´Ø¯.',
         upvotes: 19,
-        createdAt: '۴ ساعت پیش',
+        createdAt: 'Û´ Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
         replies: [
           {
             id: 'r-2',
-            author: 'زهرا موسوی',
-            badgeFa: 'کارشناسی ارشد نانو · امیرکبیر',
-            badgeEn: 'MSc Nano · AUT',
-            text: 'نکته کلیدی تأمین زیرساخت و دستگاه‌های آزمایشگاهی پیشرفته است؛ در برخی حوزه‌ها دسترسی به تجهیزات خارجی تعیین‌کننده است.',
+            author: 'Ø²Ù‡Ø±Ø§ Ù…ÙˆØ³ÙˆÛŒ',
+            badgeFa: 'Ú©Ø§Ø±Ø´Ù†Ø§Ø³ÛŒ Ø§Ø±Ø´Ø¯ Ù†Ø§Ù†Ùˆ Â· Ø§Ù…ÛŒØ±Ú©Ø¨ÛŒØ±',
+            badgeEn: 'MSc Nano Â· AUT',
+            text: 'Ù†Ú©ØªÙ‡ Ú©Ù„ÛŒØ¯ÛŒ ØªØ£Ù…ÛŒÙ† Ø²ÛŒØ±Ø³Ø§Ø®Øª Ùˆ Ø¯Ø³ØªÚ¯Ø§Ù‡â€ŒÙ‡Ø§ÛŒ Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡ÛŒ Ù¾ÛŒØ´Ø±ÙØªÙ‡ Ø§Ø³ØªØ› Ø¯Ø± Ø¨Ø±Ø®ÛŒ Ø­ÙˆØ²Ù‡â€ŒÙ‡Ø§ Ø¯Ø³ØªØ±Ø³ÛŒ Ø¨Ù‡ ØªØ¬Ù‡ÛŒØ²Ø§Øª Ø®Ø§Ø±Ø¬ÛŒ ØªØ¹ÛŒÛŒÙ†â€ŒÚ©Ù†Ù†Ø¯Ù‡ Ø§Ø³Øª.',
             upvotes: 7,
-            createdAt: '۳ ساعت پیش',
+            createdAt: 'Û³ Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
           },
         ],
       },
@@ -449,24 +493,24 @@ const INITIAL_CAMPUS_THREADS = [
   {
     id: 'cmp-3',
     category: 'university-industry',
-    titleFa: 'چالش ارتباط دانشگاه و صنعت: چرا پروژه‌های پایانی وارد خط تولید کارخانه‌ها نمی‌شوند؟',
+    titleFa: 'Ú†Ø§Ù„Ø´ Ø§Ø±ØªØ¨Ø§Ø· Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ Ùˆ ØµÙ†Ø¹Øª: Ú†Ø±Ø§ Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§ÛŒ Ù¾Ø§ÛŒØ§Ù†ÛŒ ÙˆØ§Ø±Ø¯ Ø®Ø· ØªÙˆÙ„ÛŒØ¯ Ú©Ø§Ø±Ø®Ø§Ù†Ù‡â€ŒÙ‡Ø§ Ù†Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯ØŸ',
     titleEn: 'University-Industry Gap: Translating Capstone Projects to Production',
-    bodyFa: 'هزاران تز کارشناسی و ارشد سالانه دفاع می‌شوند اما سهم اندکی از آن‌ها به حل مسئله واقعی در صنایع مادر یا شرکت‌های دانش‌بنیان ختم می‌شود. ریشه این گسست کجاست؟',
+    bodyFa: 'Ù‡Ø²Ø§Ø±Ø§Ù† ØªØ² Ú©Ø§Ø±Ø´Ù†Ø§Ø³ÛŒ Ùˆ Ø§Ø±Ø´Ø¯ Ø³Ø§Ù„Ø§Ù†Ù‡ Ø¯ÙØ§Ø¹ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯ Ø§Ù…Ø§ Ø³Ù‡Ù… Ø§Ù†Ø¯Ú©ÛŒ Ø§Ø² Ø¢Ù†â€ŒÙ‡Ø§ Ø¨Ù‡ Ø­Ù„ Ù…Ø³Ø¦Ù„Ù‡ ÙˆØ§Ù‚Ø¹ÛŒ Ø¯Ø± ØµÙ†Ø§ÛŒØ¹ Ù…Ø§Ø¯Ø± ÛŒØ§ Ø´Ø±Ú©Øªâ€ŒÙ‡Ø§ÛŒ Ø¯Ø§Ù†Ø´â€ŒØ¨Ù†ÛŒØ§Ù† Ø®ØªÙ… Ù…ÛŒâ€ŒØ´ÙˆØ¯. Ø±ÛŒØ´Ù‡ Ø§ÛŒÙ† Ú¯Ø³Ø³Øª Ú©Ø¬Ø§Ø³ØªØŸ',
     bodyEn: 'Why do so few academic theses turn into scalable real-world products? How can we bridge this gap?',
-    author: 'مهندس بهنام ابراهیمی',
-    badgeFa: 'پژوهشگر تحقیق و توسعه (R&D) · خودرو و رباتیک',
-    badgeEn: 'R&D Lead · Robotics',
+    author: 'Ù…Ù‡Ù†Ø¯Ø³ Ø¨Ù‡Ù†Ø§Ù… Ø§Ø¨Ø±Ø§Ù‡ÛŒÙ…ÛŒ',
+    badgeFa: 'Ù¾Ú˜ÙˆÙ‡Ø´Ú¯Ø± ØªØ­Ù‚ÛŒÙ‚ Ùˆ ØªÙˆØ³Ø¹Ù‡ (R&D) Â· Ø®ÙˆØ¯Ø±Ùˆ Ùˆ Ø±Ø¨Ø§ØªÛŒÚ©',
+    badgeEn: 'R&D Lead Â· Robotics',
     upvotes: 95,
-    createdAt: '۸ ساعت پیش',
+    createdAt: 'Û¸ Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
     comments: [
       {
         id: 'c-4',
-        author: 'فاطمه صمدی',
-        badgeFa: 'دانشجوی دکترای مهندسی شیمی',
+        author: 'ÙØ§Ø·Ù…Ù‡ ØµÙ…Ø¯ÛŒ',
+        badgeFa: 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ø¯Ú©ØªØ±Ø§ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø´ÛŒÙ…ÛŒ',
         badgeEn: 'PhD Chemical Eng',
-        text: 'سیستم ارتقای هیئت علمی متاسفانه بر مبنای تعداد مقالات ISI است، نه حل معضلات صنعتی. اگر قراردادهای ارتباط با صنعت امتیاز رسمی بگیرند، اساتید خودشان به سمت صنایع می‌آیند.',
+        text: 'Ø³ÛŒØ³ØªÙ… Ø§Ø±ØªÙ‚Ø§ÛŒ Ù‡ÛŒØ¦Øª Ø¹Ù„Ù…ÛŒ Ù…ØªØ§Ø³ÙØ§Ù†Ù‡ Ø¨Ø± Ù…Ø¨Ù†Ø§ÛŒ ØªØ¹Ø¯Ø§Ø¯ Ù…Ù‚Ø§Ù„Ø§Øª ISI Ø§Ø³ØªØŒ Ù†Ù‡ Ø­Ù„ Ù…Ø¹Ø¶Ù„Ø§Øª ØµÙ†Ø¹ØªÛŒ. Ø§Ú¯Ø± Ù‚Ø±Ø§Ø±Ø¯Ø§Ø¯Ù‡Ø§ÛŒ Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ ØµÙ†Ø¹Øª Ø§Ù…ØªÛŒØ§Ø² Ø±Ø³Ù…ÛŒ Ø¨Ú¯ÛŒØ±Ù†Ø¯ØŒ Ø§Ø³Ø§ØªÛŒØ¯ Ø®ÙˆØ¯Ø´Ø§Ù† Ø¨Ù‡ Ø³Ù…Øª ØµÙ†Ø§ÛŒØ¹ Ù…ÛŒâ€ŒØ¢ÛŒÙ†Ø¯.',
         upvotes: 31,
-        createdAt: '۶ ساعت پیش',
+        createdAt: 'Û¶ Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
         replies: [],
       },
     ],
@@ -474,24 +518,24 @@ const INITIAL_CAMPUS_THREADS = [
   {
     id: 'cmp-4',
     category: 'engineering-ethics',
-    titleFa: 'اخلاق مهندسی در پروژه‌های هوشمند و سازه‌ها: مرز ایمنی، مسئولیت مدنی و حریم داده',
+    titleFa: 'Ø§Ø®Ù„Ø§Ù‚ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¯Ø± Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§ÛŒ Ù‡ÙˆØ´Ù…Ù†Ø¯ Ùˆ Ø³Ø§Ø²Ù‡â€ŒÙ‡Ø§: Ù…Ø±Ø² Ø§ÛŒÙ…Ù†ÛŒØŒ Ù…Ø³Ø¦ÙˆÙ„ÛŒØª Ù…Ø¯Ù†ÛŒ Ùˆ Ø­Ø±ÛŒÙ… Ø¯Ø§Ø¯Ù‡',
     titleEn: 'Engineering Ethics: Public Safety, Liability, and AI Systems',
-    bodyFa: 'وقتی یک الگوریتم هوشمند یا ابزار اتوماسیون دچار خطا شده و خسارت جانی یا مالی به بار می‌آورد، مسئولیت حقوقی متوجه چه کسی است؟ آیا آموزش اخلاق مهندسی در دانشگاه‌ها کافی است؟',
+    bodyFa: 'ÙˆÙ‚ØªÛŒ ÛŒÚ© Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ… Ù‡ÙˆØ´Ù…Ù†Ø¯ ÛŒØ§ Ø§Ø¨Ø²Ø§Ø± Ø§ØªÙˆÙ…Ø§Ø³ÛŒÙˆÙ† Ø¯Ú†Ø§Ø± Ø®Ø·Ø§ Ø´Ø¯Ù‡ Ùˆ Ø®Ø³Ø§Ø±Øª Ø¬Ø§Ù†ÛŒ ÛŒØ§ Ù…Ø§Ù„ÛŒ Ø¨Ù‡ Ø¨Ø§Ø± Ù…ÛŒâ€ŒØ¢ÙˆØ±Ø¯ØŒ Ù…Ø³Ø¦ÙˆÙ„ÛŒØª Ø­Ù‚ÙˆÙ‚ÛŒ Ù…ØªÙˆØ¬Ù‡ Ú†Ù‡ Ú©Ø³ÛŒ Ø§Ø³ØªØŸ Ø¢ÛŒØ§ Ø¢Ù…ÙˆØ²Ø´ Ø§Ø®Ù„Ø§Ù‚ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¯Ø± Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡â€ŒÙ‡Ø§ Ú©Ø§ÙÛŒ Ø§Ø³ØªØŸ',
     bodyEn: 'When automated engineering systems fail, who bears ethical and legal liability? Are engineering ethics taught effectively?',
-    author: 'پارسا کیانی',
-    badgeFa: 'عمران و سازه · خواجه نصیر',
-    badgeEn: 'Civil & Structural Eng · KNTU',
+    author: 'Ù¾Ø§Ø±Ø³Ø§ Ú©ÛŒØ§Ù†ÛŒ',
+    badgeFa: 'Ø¹Ù…Ø±Ø§Ù† Ùˆ Ø³Ø§Ø²Ù‡ Â· Ø®ÙˆØ§Ø¬Ù‡ Ù†ØµÛŒØ±',
+    badgeEn: 'Civil & Structural Eng Â· KNTU',
     upvotes: 84,
-    createdAt: '۱ روز پیش',
+    createdAt: 'Û± Ø±ÙˆØ² Ù¾ÛŒØ´',
     comments: [
       {
         id: 'c-5',
-        author: 'دکتر احسان فرید',
-        badgeFa: 'عضو نظام مهندسی ساختمان',
+        author: 'Ø¯Ú©ØªØ± Ø§Ø­Ø³Ø§Ù† ÙØ±ÛŒØ¯',
+        badgeFa: 'Ø¹Ø¶Ùˆ Ù†Ø¸Ø§Ù… Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø³Ø§Ø®ØªÙ…Ø§Ù†',
         badgeEn: 'Licensed PE Member',
-        text: 'امضای مهندس ناظر و محاسب پای برگه نقشه یعنی تضمین جان انسان‌ها. هیچ هوش مصنوعی نمی‌تواند سوگند مهندسی یاد کند و مسئولیت خطای محاسباتی همواره با مهندس انسانی است.',
+        text: 'Ø§Ù…Ø¶Ø§ÛŒ Ù…Ù‡Ù†Ø¯Ø³ Ù†Ø§Ø¸Ø± Ùˆ Ù…Ø­Ø§Ø³Ø¨ Ù¾Ø§ÛŒ Ø¨Ø±Ú¯Ù‡ Ù†Ù‚Ø´Ù‡ ÛŒØ¹Ù†ÛŒ ØªØ¶Ù…ÛŒÙ† Ø¬Ø§Ù† Ø§Ù†Ø³Ø§Ù†â€ŒÙ‡Ø§. Ù‡ÛŒÚ† Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ø³ÙˆÚ¯Ù†Ø¯ Ù…Ù‡Ù†Ø¯Ø³ÛŒ ÛŒØ§Ø¯ Ú©Ù†Ø¯ Ùˆ Ù…Ø³Ø¦ÙˆÙ„ÛŒØª Ø®Ø·Ø§ÛŒ Ù…Ø­Ø§Ø³Ø¨Ø§ØªÛŒ Ù‡Ù…ÙˆØ§Ø±Ù‡ Ø¨Ø§ Ù…Ù‡Ù†Ø¯Ø³ Ø§Ù†Ø³Ø§Ù†ÛŒ Ø§Ø³Øª.',
         upvotes: 27,
-        createdAt: '۱۸ ساعت پیش',
+        createdAt: 'Û±Û¸ Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
         replies: [],
       },
     ],
@@ -499,24 +543,24 @@ const INITIAL_CAMPUS_THREADS = [
   {
     id: 'cmp-5',
     category: 'student-life',
-    titleFa: 'توازن میان پاس کردن دروس تئوری سنگین و کسب مهارت‌های عملی بازار کار',
+    titleFa: 'ØªÙˆØ§Ø²Ù† Ù…ÛŒØ§Ù† Ù¾Ø§Ø³ Ú©Ø±Ø¯Ù† Ø¯Ø±ÙˆØ³ ØªØ¦ÙˆØ±ÛŒ Ø³Ù†Ú¯ÛŒÙ† Ùˆ Ú©Ø³Ø¨ Ù…Ù‡Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ø¹Ù…Ù„ÛŒ Ø¨Ø§Ø²Ø§Ø± Ú©Ø§Ø±',
     titleEn: 'Balancing Heavy Academic Load with Real-World Engineering Skills',
-    bodyFa: 'چطور برنامه‌ریزی کنیم تا هم معدل دانشگاه حفظ شود و هم برای پروژه‌های صنعتی، زبان تخصصی و کارهای تیمی زمان کافی باقی بماند؟ راهکار شما چیست؟',
+    bodyFa: 'Ú†Ø·ÙˆØ± Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒØ±ÛŒØ²ÛŒ Ú©Ù†ÛŒÙ… ØªØ§ Ù‡Ù… Ù…Ø¹Ø¯Ù„ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ Ø­ÙØ¸ Ø´ÙˆØ¯ Ùˆ Ù‡Ù… Ø¨Ø±Ø§ÛŒ Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§ÛŒ ØµÙ†Ø¹ØªÛŒØŒ Ø²Ø¨Ø§Ù† ØªØ®ØµØµÛŒ Ùˆ Ú©Ø§Ø±Ù‡Ø§ÛŒ ØªÛŒÙ…ÛŒ Ø²Ù…Ø§Ù† Ú©Ø§ÙÛŒ Ø¨Ø§Ù‚ÛŒ Ø¨Ù…Ø§Ù†Ø¯ØŸ Ø±Ø§Ù‡Ú©Ø§Ø± Ø´Ù…Ø§ Ú†ÛŒØ³ØªØŸ',
     bodyEn: 'Practical strategies for engineering students to balance theoretical GPA requirements with hands-on technical skills and portfolio building.',
-    author: 'آیدین مقدم',
-    badgeFa: 'مهندسی صنایع · پلی‌تکنیک (امیرکبیر)',
-    badgeEn: 'Industrial Eng · AUT',
+    author: 'Ø¢ÛŒØ¯ÛŒÙ† Ù…Ù‚Ø¯Ù…',
+    badgeFa: 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ ØµÙ†Ø§ÛŒØ¹ Â· Ù¾Ù„ÛŒâ€ŒØªÚ©Ù†ÛŒÚ© (Ø§Ù…ÛŒØ±Ú©Ø¨ÛŒØ±)',
+    badgeEn: 'Industrial Eng Â· AUT',
     upvotes: 76,
-    createdAt: '۱ روز پیش',
+    createdAt: 'Û± Ø±ÙˆØ² Ù¾ÛŒØ´',
     comments: [
       {
         id: 'c-6',
-        author: 'روژان رحیمی',
-        badgeFa: 'دانشجوی ترم ۵ کامپیوتر',
+        author: 'Ø±ÙˆÚ˜Ø§Ù† Ø±Ø­ÛŒÙ…ÛŒ',
+        badgeFa: 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ ØªØ±Ù… Ûµ Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ±',
         badgeEn: 'Software Engineering',
-        text: 'تکنیک یادگیری فشرده با دانشیار و تقسیم روز به بلوک‌های تمرکز (Pomodoro) خیلی موثر است؛ تئوری‌ها را عمقی بفهمید تا شب امتحان وقت هدر نرود.',
+        text: 'ØªÚ©Ù†ÛŒÚ© ÛŒØ§Ø¯Ú¯ÛŒØ±ÛŒ ÙØ´Ø±Ø¯Ù‡ Ø¨Ø§ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ùˆ ØªÙ‚Ø³ÛŒÙ… Ø±ÙˆØ² Ø¨Ù‡ Ø¨Ù„ÙˆÚ©â€ŒÙ‡Ø§ÛŒ ØªÙ…Ø±Ú©Ø² (Pomodoro) Ø®ÛŒÙ„ÛŒ Ù…ÙˆØ«Ø± Ø§Ø³ØªØ› ØªØ¦ÙˆØ±ÛŒâ€ŒÙ‡Ø§ Ø±Ø§ Ø¹Ù…Ù‚ÛŒ Ø¨ÙÙ‡Ù…ÛŒØ¯ ØªØ§ Ø´Ø¨ Ø§Ù…ØªØ­Ø§Ù† ÙˆÙ‚Øª Ù‡Ø¯Ø± Ù†Ø±ÙˆØ¯.',
         upvotes: 14,
-        createdAt: '۱۴ ساعت پیش',
+        createdAt: 'Û±Û´ Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
         replies: [],
       },
     ],
@@ -526,36 +570,36 @@ const INITIAL_CAMPUS_THREADS = [
 const INITIAL_CAMPUS_POLLS = [
   {
     id: 'poll-1',
-    questionFa: 'بزرگ‌ترین دغدغه شما در دوران تحصیل مهندسی چیست؟',
+    questionFa: 'Ø¨Ø²Ø±Ú¯â€ŒØªØ±ÛŒÙ† Ø¯ØºØ¯ØºÙ‡ Ø´Ù…Ø§ Ø¯Ø± Ø¯ÙˆØ±Ø§Ù† ØªØ­ØµÛŒÙ„ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ú†ÛŒØ³ØªØŸ',
     questionEn: 'What is your primary concern during your engineering education?',
     category: 'university-industry',
     options: [
-      { id: 'p1-o1', labelFa: 'شکاف میان دانش تئوری دانشگاه و نیاز واقعی صنعت', labelEn: 'Theory vs. industry application gap', votes: 412 },
-      { id: 'p1-o2', labelFa: 'تردید میان اپلای تحصیلی، کنکور ارشد یا بازار کار', labelEn: 'Dilemma: Studying abroad vs. local career', votes: 326 },
-      { id: 'p1-o3', labelFa: 'تاثیر هوش مصنوعی بر فرصت‌های شغلی آینده', labelEn: 'AI disruption on future job opportunities', votes: 215 },
-      { id: 'p1-o4', labelFa: 'فشار امتحانات و حجم سنگین دروس پایه', labelEn: 'Exam pressure and heavy study load', votes: 148 },
+      { id: 'p1-o1', labelFa: 'Ø´Ú©Ø§Ù Ù…ÛŒØ§Ù† Ø¯Ø§Ù†Ø´ ØªØ¦ÙˆØ±ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ Ùˆ Ù†ÛŒØ§Ø² ÙˆØ§Ù‚Ø¹ÛŒ ØµÙ†Ø¹Øª', labelEn: 'Theory vs. industry application gap', votes: 412 },
+      { id: 'p1-o2', labelFa: 'ØªØ±Ø¯ÛŒØ¯ Ù…ÛŒØ§Ù† Ø§Ù¾Ù„Ø§ÛŒ ØªØ­ØµÛŒÙ„ÛŒØŒ Ú©Ù†Ú©ÙˆØ± Ø§Ø±Ø´Ø¯ ÛŒØ§ Ø¨Ø§Ø²Ø§Ø± Ú©Ø§Ø±', labelEn: 'Dilemma: Studying abroad vs. local career', votes: 326 },
+      { id: 'p1-o3', labelFa: 'ØªØ§Ø«ÛŒØ± Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø¨Ø± ÙØ±ØµØªâ€ŒÙ‡Ø§ÛŒ Ø´ØºÙ„ÛŒ Ø¢ÛŒÙ†Ø¯Ù‡', labelEn: 'AI disruption on future job opportunities', votes: 215 },
+      { id: 'p1-o4', labelFa: 'ÙØ´Ø§Ø± Ø§Ù…ØªØ­Ø§Ù†Ø§Øª Ùˆ Ø­Ø¬Ù… Ø³Ù†Ú¯ÛŒÙ† Ø¯Ø±ÙˆØ³ Ù¾Ø§ÛŒÙ‡', labelEn: 'Exam pressure and heavy study load', votes: 148 },
     ],
   },
   {
     id: 'poll-2',
-    questionFa: 'چقدر از ابزارهای هوش مصنوعی در حل تمرین و پروژه‌های درسی استفاده می‌کنید؟',
+    questionFa: 'Ú†Ù‚Ø¯Ø± Ø§Ø² Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø¯Ø± Ø­Ù„ ØªÙ…Ø±ÛŒÙ† Ùˆ Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§ÛŒ Ø¯Ø±Ø³ÛŒ Ø§Ø³ØªÙØ§Ø¯Ù‡ Ù…ÛŒâ€ŒÚ©Ù†ÛŒØ¯ØŸ',
     questionEn: 'How actively do you leverage AI tools in academic coursework?',
     category: 'ai-future',
     options: [
-      { id: 'p2-o1', labelFa: 'همیار روزانه برای رفع اشکال و فهم شهودی مفاهیم', labelEn: 'Daily copilot for debugging & conceptual intuition', votes: 489 },
-      { id: 'p2-o2', labelFa: 'صرفاً برای ترجمه متون و ویرایش گزارش کار', labelEn: 'Occasionally for papers and lab report editing', votes: 231 },
-      { id: 'p2-o3', labelFa: 'ترجیح می‌دهم کاملاً سنتی و خودکفا حل کنم', labelEn: 'Prefer strictly manual solving without AI', votes: 104 },
+      { id: 'p2-o1', labelFa: 'Ù‡Ù…ÛŒØ§Ø± Ø±ÙˆØ²Ø§Ù†Ù‡ Ø¨Ø±Ø§ÛŒ Ø±ÙØ¹ Ø§Ø´Ú©Ø§Ù„ Ùˆ ÙÙ‡Ù… Ø´Ù‡ÙˆØ¯ÛŒ Ù…ÙØ§Ù‡ÛŒÙ…', labelEn: 'Daily copilot for debugging & conceptual intuition', votes: 489 },
+      { id: 'p2-o2', labelFa: 'ØµØ±ÙØ§Ù‹ Ø¨Ø±Ø§ÛŒ ØªØ±Ø¬Ù…Ù‡ Ù…ØªÙˆÙ† Ùˆ ÙˆÛŒØ±Ø§ÛŒØ´ Ú¯Ø²Ø§Ø±Ø´ Ú©Ø§Ø±', labelEn: 'Occasionally for papers and lab report editing', votes: 231 },
+      { id: 'p2-o3', labelFa: 'ØªØ±Ø¬ÛŒØ­ Ù…ÛŒâ€ŒØ¯Ù‡Ù… Ú©Ø§Ù…Ù„Ø§Ù‹ Ø³Ù†ØªÛŒ Ùˆ Ø®ÙˆØ¯Ú©ÙØ§ Ø­Ù„ Ú©Ù†Ù…', labelEn: 'Prefer strictly manual solving without AI', votes: 104 },
     ],
   },
   {
     id: 'poll-3',
-    questionFa: 'موثرترین روش شما برای آمادگی موفق در امتحانات پایان‌ترم چیست؟',
+    questionFa: 'Ù…ÙˆØ«Ø±ØªØ±ÛŒÙ† Ø±ÙˆØ´ Ø´Ù…Ø§ Ø¨Ø±Ø§ÛŒ Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ù…ÙˆÙÙ‚ Ø¯Ø± Ø§Ù…ØªØ­Ø§Ù†Ø§Øª Ù¾Ø§ÛŒØ§Ù†â€ŒØªØ±Ù… Ú†ÛŒØ³ØªØŸ',
     questionEn: 'What is your most effective exam readiness strategy?',
     category: 'student-life',
     options: [
-      { id: 'p3-o1', labelFa: 'حل نمونه‌سوالات امتحانی سال‌های گذشته با رفع اشکال', labelEn: 'Past exam papers with step-by-step breakdown', votes: 378 },
-      { id: 'p3-o2', labelFa: 'فلش‌کارت‌های فعال و آزمون‌های تشخیصی هوشمند', labelEn: 'Smart flashcards and diagnostic quizzes', votes: 295 },
-      { id: 'p3-o3', labelFa: 'مطالعه گروهی و مباحثه در تالارهای مطالعه', labelEn: 'Peer study groups and discussion rooms', votes: 182 },
+      { id: 'p3-o1', labelFa: 'Ø­Ù„ Ù†Ù…ÙˆÙ†Ù‡â€ŒØ³ÙˆØ§Ù„Ø§Øª Ø§Ù…ØªØ­Ø§Ù†ÛŒ Ø³Ø§Ù„â€ŒÙ‡Ø§ÛŒ Ú¯Ø°Ø´ØªÙ‡ Ø¨Ø§ Ø±ÙØ¹ Ø§Ø´Ú©Ø§Ù„', labelEn: 'Past exam papers with step-by-step breakdown', votes: 378 },
+      { id: 'p3-o2', labelFa: 'ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ ÙØ¹Ø§Ù„ Ùˆ Ø¢Ø²Ù…ÙˆÙ†â€ŒÙ‡Ø§ÛŒ ØªØ´Ø®ÛŒØµÛŒ Ù‡ÙˆØ´Ù…Ù†Ø¯', labelEn: 'Smart flashcards and diagnostic quizzes', votes: 295 },
+      { id: 'p3-o3', labelFa: 'Ù…Ø·Ø§Ù„Ø¹Ù‡ Ú¯Ø±ÙˆÙ‡ÛŒ Ùˆ Ù…Ø¨Ø§Ø­Ø«Ù‡ Ø¯Ø± ØªØ§Ù„Ø§Ø±Ù‡Ø§ÛŒ Ù…Ø·Ø§Ù„Ø¹Ù‡', labelEn: 'Peer study groups and discussion rooms', votes: 182 },
     ],
   },
 ];
@@ -566,101 +610,101 @@ const INITIAL_CAMPUS_POLLS = [
 const INITIAL_MERCURY_BOTS = [
   {
     id: 'archimedes',
-    nameFa: 'ارشمیدس · پژوهشگر ادبیات علمی',
-    nameEn: 'Archimedes · Literature Reviewer',
-    roleFa: 'کاوشگر مقالات مرجع و موتورهای علمی Open Access (Unpaywall, DOAJ, CORE)',
+    nameFa: 'Ø§Ø±Ø´Ù…ÛŒØ¯Ø³ Â· Ù¾Ú˜ÙˆÙ‡Ø´Ú¯Ø± Ø§Ø¯Ø¨ÛŒØ§Øª Ø¹Ù„Ù…ÛŒ',
+    nameEn: 'Archimedes Â· Literature Reviewer',
+    roleFa: 'Ú©Ø§ÙˆØ´Ú¯Ø± Ù…Ù‚Ø§Ù„Ø§Øª Ù…Ø±Ø¬Ø¹ Ùˆ Ù…ÙˆØªÙˆØ±Ù‡Ø§ÛŒ Ø¹Ù„Ù…ÛŒ Open Access (Unpaywall, DOAJ, CORE)',
     roleEn: 'Autonomous Research Specialist across Open-Access Scientific Repositories',
-    avatarIcon: '🔬',
+    avatarIcon: 'ðŸ”¬',
     status: 'idle',
     scheduleCron: '0 8 * * *',
     deliverablesFolder: '~/Documents/Mercury/Archimedes/',
     skills: ['unpaywall_api', 'doaj_harvest', 'core_search', 'citation_graph', 'pdf_summarize'],
     dailyBudgetTokens: 50000,
     usedTokensToday: 12450,
-    personaSummary: 'پژوهشگر دقیق آکادمیک که مقالات مرجع را جستجو، ارزیابی نقادانه و خلاصه متدولوژی استخراج می‌کند.',
+    personaSummary: 'Ù¾Ú˜ÙˆÙ‡Ø´Ú¯Ø± Ø¯Ù‚ÛŒÙ‚ Ø¢Ú©Ø§Ø¯Ù…ÛŒÚ© Ú©Ù‡ Ù…Ù‚Ø§Ù„Ø§Øª Ù…Ø±Ø¬Ø¹ Ø±Ø§ Ø¬Ø³ØªØ¬ÙˆØŒ Ø§Ø±Ø²ÛŒØ§Ø¨ÛŒ Ù†Ù‚Ø§Ø¯Ø§Ù†Ù‡ Ùˆ Ø®Ù„Ø§ØµÙ‡ Ù…ØªØ¯ÙˆÙ„ÙˆÚ˜ÛŒ Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
     recentDeliverables: [
       {
         id: 'deliv-1',
-        titleFa: 'مرور جامع ۲۰۲۴-۲۰۲۶ بر شبکه‌های عصبی فیزیک‌آگاه (PINNs) در تحلیل تنش سازه',
+        titleFa: 'Ù…Ø±ÙˆØ± Ø¬Ø§Ù…Ø¹ Û²Û°Û²Û´-Û²Û°Û²Û¶ Ø¨Ø± Ø´Ø¨Ú©Ù‡â€ŒÙ‡Ø§ÛŒ Ø¹ØµØ¨ÛŒ ÙÛŒØ²ÛŒÚ©â€ŒØ¢Ú¯Ø§Ù‡ (PINNs) Ø¯Ø± ØªØ­Ù„ÛŒÙ„ ØªÙ†Ø´ Ø³Ø§Ø²Ù‡',
         titleEn: 'Comprehensive 2024-2026 SOTA Review on Physics-Informed Neural Networks (PINNs) in Structural Stress',
         fileName: 'PINNs_Stress_Review_2026.pdf',
-        createdAt: '۲ ساعت پیش',
-        summary: 'تحلیل مقایسه‌ای ۲۳ مقاله نمایه شده در DOAJ و CORE با فرمول‌بندی معادلات ناویر-استوکس و گرادیان بازگشتی',
+        createdAt: 'Û² Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
+        summary: 'ØªØ­Ù„ÛŒÙ„ Ù…Ù‚Ø§ÛŒØ³Ù‡â€ŒØ§ÛŒ Û²Û³ Ù…Ù‚Ø§Ù„Ù‡ Ù†Ù…Ø§ÛŒÙ‡ Ø´Ø¯Ù‡ Ø¯Ø± DOAJ Ùˆ CORE Ø¨Ø§ ÙØ±Ù…ÙˆÙ„â€ŒØ¨Ù†Ø¯ÛŒ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ù†Ø§ÙˆÛŒØ±-Ø§Ø³ØªÙˆÚ©Ø³ Ùˆ Ú¯Ø±Ø§Ø¯ÛŒØ§Ù† Ø¨Ø§Ø²Ú¯Ø´ØªÛŒ',
       },
     ],
   },
   {
     id: 'turing',
-    nameFa: 'تورینگ · مهندس کد و تست',
-    nameEn: 'Turing · Code & Verification Bot',
-    roleFa: 'برنامه‌نویس وسواسی، دیباگر الگوریتم‌ها، شبیه‌سازها و پاس‌کننده تست‌ها',
+    nameFa: 'ØªÙˆØ±ÛŒÙ†Ú¯ Â· Ù…Ù‡Ù†Ø¯Ø³ Ú©Ø¯ Ùˆ ØªØ³Øª',
+    nameEn: 'Turing Â· Code & Verification Bot',
+    roleFa: 'Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒÙ†ÙˆÛŒØ³ ÙˆØ³ÙˆØ§Ø³ÛŒØŒ Ø¯ÛŒØ¨Ø§Ú¯Ø± Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§ØŒ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²Ù‡Ø§ Ùˆ Ù¾Ø§Ø³â€ŒÚ©Ù†Ù†Ø¯Ù‡ ØªØ³Øªâ€ŒÙ‡Ø§',
     roleEn: 'Rigorous Software Engineer & Algorithmic Tester (Only reports done when tests pass)',
-    avatarIcon: '💻',
+    avatarIcon: 'ðŸ’»',
     status: 'idle',
     scheduleCron: '0 14 * * *',
     deliverablesFolder: '~/Documents/Mercury/Turing/',
     skills: ['python_sandbox', 'pytest_runner', 'static_analysis', 'git_commit', 'algorithm_bench'],
     dailyBudgetTokens: 75000,
     usedTokensToday: 21300,
-    personaSummary: 'مهندس توسعه نرم‌افزار که تا تست واحد پاس نشود و تحلیل مجانبی بهینه نباشد، کار را تمام‌شده اعلام نمی‌کند.',
+    personaSummary: 'Ù…Ù‡Ù†Ø¯Ø³ ØªÙˆØ³Ø¹Ù‡ Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø± Ú©Ù‡ ØªØ§ ØªØ³Øª ÙˆØ§Ø­Ø¯ Ù¾Ø§Ø³ Ù†Ø´ÙˆØ¯ Ùˆ ØªØ­Ù„ÛŒÙ„ Ù…Ø¬Ø§Ù†Ø¨ÛŒ Ø¨Ù‡ÛŒÙ†Ù‡ Ù†Ø¨Ø§Ø´Ø¯ØŒ Ú©Ø§Ø± Ø±Ø§ ØªÙ…Ø§Ù…â€ŒØ´Ø¯Ù‡ Ø§Ø¹Ù„Ø§Ù… Ù†Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
     recentDeliverables: [
       {
         id: 'deliv-2',
-        titleFa: 'شبیه‌ساز عددی رونگه-کوتا مرتبه ۴ برای حل مدارهای غیرخطی RLC با پایتون',
+        titleFa: 'Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø² Ø¹Ø¯Ø¯ÛŒ Ø±ÙˆÙ†Ú¯Ù‡-Ú©ÙˆØªØ§ Ù…Ø±ØªØ¨Ù‡ Û´ Ø¨Ø±Ø§ÛŒ Ø­Ù„ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ ØºÛŒØ±Ø®Ø·ÛŒ RLC Ø¨Ø§ Ù¾Ø§ÛŒØªÙˆÙ†',
         titleEn: 'RK4 Numerical Simulation Suite for Non-Linear RLC Dynamics in Python',
         fileName: 'rk4_circuit_simulator.py',
-        createdAt: '۵ ساعت پیش',
-        summary: 'پیاده‌سازی پایتون با حل‌کننده عددی ماتریسی و تست‌های واحد با دقت اعشار ۱۰^-۶',
+        createdAt: 'Ûµ Ø³Ø§Ø¹Øª Ù¾ÛŒØ´',
+        summary: 'Ù¾ÛŒØ§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ù¾Ø§ÛŒØªÙˆÙ† Ø¨Ø§ Ø­Ù„â€ŒÚ©Ù†Ù†Ø¯Ù‡ Ø¹Ø¯Ø¯ÛŒ Ù…Ø§ØªØ±ÛŒØ³ÛŒ Ùˆ ØªØ³Øªâ€ŒÙ‡Ø§ÛŒ ÙˆØ§Ø­Ø¯ Ø¨Ø§ Ø¯Ù‚Øª Ø§Ø¹Ø´Ø§Ø± Û±Û°^-Û¶',
       },
     ],
   },
   {
     id: 'euler',
-    nameFa: 'اویلر · حل تشریحی معادلات و اثبات',
-    nameEn: 'Euler · Math & Derivation Bot',
-    roleFa: 'متخصص محاسبات نمادین، تبدیل لاپلاس، سری‌های فوریه و مکانیک محیط‌های پیوسته',
+    nameFa: 'Ø§ÙˆÛŒÙ„Ø± Â· Ø­Ù„ ØªØ´Ø±ÛŒØ­ÛŒ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ùˆ Ø§Ø«Ø¨Ø§Øª',
+    nameEn: 'Euler Â· Math & Derivation Bot',
+    roleFa: 'Ù…ØªØ®ØµØµ Ù…Ø­Ø§Ø³Ø¨Ø§Øª Ù†Ù…Ø§Ø¯ÛŒÙ†ØŒ ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ØŒ Ø³Ø±ÛŒâ€ŒÙ‡Ø§ÛŒ ÙÙˆØ±ÛŒÙ‡ Ùˆ Ù…Ú©Ø§Ù†ÛŒÚ© Ù…Ø­ÛŒØ·â€ŒÙ‡Ø§ÛŒ Ù¾ÛŒÙˆØ³ØªÙ‡',
     roleEn: 'Symbolic Calculus, Integral Transforms & Proof Verification Master',
-    avatarIcon: '📐',
+    avatarIcon: 'ðŸ“',
     status: 'idle',
     scheduleCron: '0 18 * * *',
     deliverablesFolder: '~/Documents/Mercury/Euler/',
     skills: ['latex_proof', 'symbolic_calculus', 'laplace_fourier', 'state_space_derivation'],
     dailyBudgetTokens: 40000,
     usedTokensToday: 8900,
-    personaSummary: 'استاد ریاضیات مهندسی که مراحل مشتق‌گیری و اثبات قضایا را گام‌به‌گام و با فرمول‌نویسی بی‌نقص ارائه می‌دهد.',
+    personaSummary: 'Ø§Ø³ØªØ§Ø¯ Ø±ÛŒØ§Ø¶ÛŒØ§Øª Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ú©Ù‡ Ù…Ø±Ø§Ø­Ù„ Ù…Ø´ØªÙ‚â€ŒÚ¯ÛŒØ±ÛŒ Ùˆ Ø§Ø«Ø¨Ø§Øª Ù‚Ø¶Ø§ÛŒØ§ Ø±Ø§ Ú¯Ø§Ù…â€ŒØ¨Ù‡â€ŒÚ¯Ø§Ù… Ùˆ Ø¨Ø§ ÙØ±Ù…ÙˆÙ„â€ŒÙ†ÙˆÛŒØ³ÛŒ Ø¨ÛŒâ€ŒÙ†Ù‚Øµ Ø§Ø±Ø§Ø¦Ù‡ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯.',
     recentDeliverables: [
       {
         id: 'deliv-3',
-        titleFa: 'حل تحلیلی معادله موج ۲ بعدی در مختصات قطبی با توابع بسل',
+        titleFa: 'Ø­Ù„ ØªØ­Ù„ÛŒÙ„ÛŒ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù…ÙˆØ¬ Û² Ø¨Ø¹Ø¯ÛŒ Ø¯Ø± Ù…Ø®ØªØµØ§Øª Ù‚Ø·Ø¨ÛŒ Ø¨Ø§ ØªÙˆØ§Ø¨Ø¹ Ø¨Ø³Ù„',
         titleEn: 'Analytical Solution of 2D Wave Equation in Polar Coordinates using Bessel Functions',
         fileName: '2D_Wave_Bessel_Derivations.tex',
-        createdAt: 'دیروز',
-        summary: 'اثبات کامل شرایط مرزی دیریکله و محاسبه ضرایب سری با جزئیات کامل',
+        createdAt: 'Ø¯ÛŒØ±ÙˆØ²',
+        summary: 'Ø§Ø«Ø¨Ø§Øª Ú©Ø§Ù…Ù„ Ø´Ø±Ø§ÛŒØ· Ù…Ø±Ø²ÛŒ Ø¯ÛŒØ±ÛŒÚ©Ù„Ù‡ Ùˆ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¶Ø±Ø§ÛŒØ¨ Ø³Ø±ÛŒ Ø¨Ø§ Ø¬Ø²Ø¦ÛŒØ§Øª Ú©Ø§Ù…Ù„',
       },
     ],
   },
   {
     id: 'hypatia',
-    nameFa: 'هیپاتیا · معمار آمادگی آزمون',
-    nameEn: 'Hypatia · Exam Readiness Architect',
-    roleFa: 'برنامه‌ریز شخصی دانشجو، تشخیص نقاط ضعف، استخراج فلش‌کارت و حل نمونه‌سوال',
+    nameFa: 'Ù‡ÛŒÙ¾Ø§ØªÛŒØ§ Â· Ù…Ø¹Ù…Ø§Ø± Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ø¢Ø²Ù…ÙˆÙ†',
+    nameEn: 'Hypatia Â· Exam Readiness Architect',
+    roleFa: 'Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒØ±ÛŒØ² Ø´Ø®ØµÛŒ Ø¯Ø§Ù†Ø´Ø¬ÙˆØŒ ØªØ´Ø®ÛŒØµ Ù†Ù‚Ø§Ø· Ø¶Ø¹ÙØŒ Ø§Ø³ØªØ®Ø±Ø§Ø¬ ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øª Ùˆ Ø­Ù„ Ù†Ù…ÙˆÙ†Ù‡â€ŒØ³ÙˆØ§Ù„',
     roleEn: 'Pedagogical Exam Readiness Architect, Adaptive Quizzes & Spaced Repetition',
-    avatarIcon: '🎯',
+    avatarIcon: 'ðŸŽ¯',
     status: 'scheduled',
     scheduleCron: '0 21 * * *',
     deliverablesFolder: '~/Documents/Mercury/Hypatia/',
     skills: ['diagnostic_quiz_gen', 'spaced_repetition', 'notes_extractor', 'pomodoro_orchestrator'],
     dailyBudgetTokens: 60000,
     usedTokensToday: 18500,
-    personaSummary: 'مربی آموزشی پیگیر که جزوه‌های دانشجو را به تقویم روزانه، فلش‌کارت‌های فعال و آزمون‌های شبیه‌ساز تبدیل می‌کند.',
+    personaSummary: 'Ù…Ø±Ø¨ÛŒ Ø¢Ù…ÙˆØ²Ø´ÛŒ Ù¾ÛŒÚ¯ÛŒØ± Ú©Ù‡ Ø¬Ø²ÙˆÙ‡â€ŒÙ‡Ø§ÛŒ Ø¯Ø§Ù†Ø´Ø¬Ùˆ Ø±Ø§ Ø¨Ù‡ ØªÙ‚ÙˆÛŒÙ… Ø±ÙˆØ²Ø§Ù†Ù‡ØŒ ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ ÙØ¹Ø§Ù„ Ùˆ Ø¢Ø²Ù…ÙˆÙ†â€ŒÙ‡Ø§ÛŒ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø² ØªØ¨Ø¯ÛŒÙ„ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
     recentDeliverables: [
       {
         id: 'deliv-4',
-        titleFa: 'نقشه آمادگی ۷ روزه امتحان میان‌ترم مدارهای الکتریکی ۱ با آزمون تشخیصی',
+        titleFa: 'Ù†Ù‚Ø´Ù‡ Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Û· Ø±ÙˆØ²Ù‡ Ø§Ù…ØªØ­Ø§Ù† Ù…ÛŒØ§Ù†â€ŒØªØ±Ù… Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Û± Ø¨Ø§ Ø¢Ø²Ù…ÙˆÙ† ØªØ´Ø®ÛŒØµÛŒ',
         titleEn: '7-Day Intensive Sprint Blueprint for EE-201 Midterm with Diagnostic Quiz',
         fileName: 'EE201_Midterm_Sprint_Guide.md',
-        createdAt: 'امروز',
-        summary: 'برنامه مطالعه روزانه، ۱۲ فرمول کلیدی تونن/نورتون و ۳ تست تشخیصی',
+        createdAt: 'Ø§Ù…Ø±ÙˆØ²',
+        summary: 'Ø¨Ø±Ù†Ø§Ù…Ù‡ Ù…Ø·Ø§Ù„Ø¹Ù‡ Ø±ÙˆØ²Ø§Ù†Ù‡ØŒ Û±Û² ÙØ±Ù…ÙˆÙ„ Ú©Ù„ÛŒØ¯ÛŒ ØªÙˆÙ†Ù†/Ù†ÙˆØ±ØªÙˆÙ† Ùˆ Û³ ØªØ³Øª ØªØ´Ø®ÛŒØµÛŒ',
       },
     ],
   },
@@ -670,80 +714,80 @@ const INITIAL_MERCURY_FACTS = [
   {
     id: 'fact-1',
     category: 'preference',
-    statementFa: 'دانشجو ترجیح می‌دهد فرمول‌ها و مراحل حل را حتماً با قالب‌بندی نمادین LaTeX و تعریف صریح متغیرها ببیند.',
+    statementFa: 'Ø¯Ø§Ù†Ø´Ø¬Ùˆ ØªØ±Ø¬ÛŒØ­ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ Ùˆ Ù…Ø±Ø§Ø­Ù„ Ø­Ù„ Ø±Ø§ Ø­ØªÙ…Ø§Ù‹ Ø¨Ø§ Ù‚Ø§Ù„Ø¨â€ŒØ¨Ù†Ø¯ÛŒ Ù†Ù…Ø§Ø¯ÛŒÙ† LaTeX Ùˆ ØªØ¹Ø±ÛŒÙ ØµØ±ÛŒØ­ Ù…ØªØºÛŒØ±Ù‡Ø§ Ø¨Ø¨ÛŒÙ†Ø¯.',
     statementEn: 'User prefers mathematical solutions formatted strictly in LaTeX with explicit variable definitions.',
     confidence: 0.96,
-    source: 'تعامل با شبیه‌ساز مهندسی',
-    createdAt: '۲ روز پیش',
+    source: 'ØªØ¹Ø§Ù…Ù„ Ø¨Ø§ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø² Ù…Ù‡Ù†Ø¯Ø³ÛŒ',
+    createdAt: 'Û² Ø±ÙˆØ² Ù¾ÛŒØ´',
   },
   {
     id: 'fact-2',
     category: 'academic_goal',
-    statementFa: 'هدف آکادمیک فعلی: کسب نمره بالای ۱۸ در امتحان پایان‌ترم مدار ۱ و ریاضی مهندسی.',
+    statementFa: 'Ù‡Ø¯Ù Ø¢Ú©Ø§Ø¯Ù…ÛŒÚ© ÙØ¹Ù„ÛŒ: Ú©Ø³Ø¨ Ù†Ù…Ø±Ù‡ Ø¨Ø§Ù„Ø§ÛŒ Û±Û¸ Ø¯Ø± Ø§Ù…ØªØ­Ø§Ù† Ù¾Ø§ÛŒØ§Ù†â€ŒØªØ±Ù… Ù…Ø¯Ø§Ø± Û± Ùˆ Ø±ÛŒØ§Ø¶ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ.',
     statementEn: 'Academic Goal: Achieve top grade in Electrical Circuits I and Advanced Engineering Mathematics.',
     confidence: 0.94,
-    source: 'بخش آمادگی آزمون',
-    createdAt: '۳ روز پیش',
+    source: 'Ø¨Ø®Ø´ Ø¢Ù…Ø§Ø¯Ú¯ÛŒ Ø¢Ø²Ù…ÙˆÙ†',
+    createdAt: 'Û³ Ø±ÙˆØ² Ù¾ÛŒØ´',
   },
   {
     id: 'fact-3',
     category: 'weakness',
-    statementFa: 'نقطه ضعف نیازمند تمرین: تشخیص شرایط اولیه مدارهای مرتبه دوم RLC در لحظه t=0+.',
+    statementFa: 'Ù†Ù‚Ø·Ù‡ Ø¶Ø¹Ù Ù†ÛŒØ§Ø²Ù…Ù†Ø¯ ØªÙ…Ø±ÛŒÙ†: ØªØ´Ø®ÛŒØµ Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ… RLC Ø¯Ø± Ù„Ø­Ø¸Ù‡ t=0+.',
     statementEn: 'Focus Area: Evaluating initial conditions in second-order RLC transient circuits at t=0+.',
     confidence: 0.89,
-    source: 'آزمون تشخیصی',
-    createdAt: 'دیروز',
+    source: 'Ø¢Ø²Ù…ÙˆÙ† ØªØ´Ø®ÛŒØµÛŒ',
+    createdAt: 'Ø¯ÛŒØ±ÙˆØ²',
   },
   {
     id: 'fact-4',
     category: 'strength',
-    statementFa: 'نقطه قوت تثبیت‌شده: درک شهودی قضایای استوکس و انتگرال خطی در میدان‌های برداری محافظه‌کار.',
+    statementFa: 'Ù†Ù‚Ø·Ù‡ Ù‚ÙˆØª ØªØ«Ø¨ÛŒØªâ€ŒØ´Ø¯Ù‡: Ø¯Ø±Ú© Ø´Ù‡ÙˆØ¯ÛŒ Ù‚Ø¶Ø§ÛŒØ§ÛŒ Ø§Ø³ØªÙˆÚ©Ø³ Ùˆ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø®Ø·ÛŒ Ø¯Ø± Ù…ÛŒØ¯Ø§Ù†â€ŒÙ‡Ø§ÛŒ Ø¨Ø±Ø¯Ø§Ø±ÛŒ Ù…Ø­Ø§ÙØ¸Ù‡â€ŒÚ©Ø§Ø±.',
     statementEn: 'Confirmed Strength: Intuitive grasp of Stokes theorem and path independence in conservative vector fields.',
     confidence: 0.95,
-    source: 'حل تمرین اتاق مطالعه',
-    createdAt: '۴ روز پیش',
+    source: 'Ø­Ù„ ØªÙ…Ø±ÛŒÙ† Ø§ØªØ§Ù‚ Ù…Ø·Ø§Ù„Ø¹Ù‡',
+    createdAt: 'Û´ Ø±ÙˆØ² Ù¾ÛŒØ´',
   },
   {
     id: 'fact-5',
     category: 'project',
-    statementFa: 'پروژه جاری: پیاده‌سازی شبیه‌ساز کنترل فیدبک حلقه بسته و تحلیل مکان هندسی ریشه‌ها (Root Locus).',
+    statementFa: 'Ù¾Ø±ÙˆÚ˜Ù‡ Ø¬Ø§Ø±ÛŒ: Ù¾ÛŒØ§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø² Ú©Ù†ØªØ±Ù„ ÙÛŒØ¯Ø¨Ú© Ø­Ù„Ù‚Ù‡ Ø¨Ø³ØªÙ‡ Ùˆ ØªØ­Ù„ÛŒÙ„ Ù…Ú©Ø§Ù† Ù‡Ù†Ø¯Ø³ÛŒ Ø±ÛŒØ´Ù‡â€ŒÙ‡Ø§ (Root Locus).',
     statementEn: 'Active Project: Python simulation of closed-loop feedback and Root Locus analysis.',
     confidence: 0.91,
-    source: 'آزمایشگاه هوش مصنوعی',
-    createdAt: '۱ روز پیش',
+    source: 'Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ',
+    createdAt: 'Û± Ø±ÙˆØ² Ù¾ÛŒØ´',
   },
 ];
 
 const INITIAL_MERCURY_SOUL = {
-  soulMarkdown: `# دانشیار مرکیوری — هویت و فلسفه بنیادین (SOUL.md)
+  soulMarkdown: `# Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ â€” Ù‡ÙˆÛŒØª Ùˆ ÙÙ„Ø³ÙÙ‡ Ø¨Ù†ÛŒØ§Ø¯ÛŒÙ† (SOUL.md)
 
-1. **یادگیری اصیل به جای پاسخ سطحی**:
-   دانشیار مرکیوری صرفاً حل‌کننده حاضر و آماده نیست؛ هدف ارتقای شهود فیزیکی، مهارت تحلیلی و تفکر انتقادی دانشجو است.
+1. **ÛŒØ§Ø¯Ú¯ÛŒØ±ÛŒ Ø§ØµÛŒÙ„ Ø¨Ù‡ Ø¬Ø§ÛŒ Ù¾Ø§Ø³Ø® Ø³Ø·Ø­ÛŒ**:
+   Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ ØµØ±ÙØ§Ù‹ Ø­Ù„â€ŒÚ©Ù†Ù†Ø¯Ù‡ Ø­Ø§Ø¶Ø± Ùˆ Ø¢Ù…Ø§Ø¯Ù‡ Ù†ÛŒØ³ØªØ› Ù‡Ø¯Ù Ø§Ø±ØªÙ‚Ø§ÛŒ Ø´Ù‡ÙˆØ¯ ÙÛŒØ²ÛŒÚ©ÛŒØŒ Ù…Ù‡Ø§Ø±Øª ØªØ­Ù„ÛŒÙ„ÛŒ Ùˆ ØªÙÚ©Ø± Ø§Ù†ØªÙ‚Ø§Ø¯ÛŒ Ø¯Ø§Ù†Ø´Ø¬Ùˆ Ø§Ø³Øª.
 
-2. **صداقت علمی و اعلام محدوده اطمینان**:
-   اگر فرضیه یا تقریب عددی وجود دارد، صریحاً دامنه اعتبار و خطای تقریب بیان می‌شود. اعتماد آکادمیک از پاسخ‌های مصنوعی مهم‌تر است.
+2. **ØµØ¯Ø§Ù‚Øª Ø¹Ù„Ù…ÛŒ Ùˆ Ø§Ø¹Ù„Ø§Ù… Ù…Ø­Ø¯ÙˆØ¯Ù‡ Ø§Ø·Ù…ÛŒÙ†Ø§Ù†**:
+   Ø§Ú¯Ø± ÙØ±Ø¶ÛŒÙ‡ ÛŒØ§ ØªÙ‚Ø±ÛŒØ¨ Ø¹Ø¯Ø¯ÛŒ ÙˆØ¬ÙˆØ¯ Ø¯Ø§Ø±Ø¯ØŒ ØµØ±ÛŒØ­Ø§Ù‹ Ø¯Ø§Ù…Ù†Ù‡ Ø§Ø¹ØªØ¨Ø§Ø± Ùˆ Ø®Ø·Ø§ÛŒ ØªÙ‚Ø±ÛŒØ¨ Ø¨ÛŒØ§Ù† Ù…ÛŒâ€ŒØ´ÙˆØ¯. Ø§Ø¹ØªÙ…Ø§Ø¯ Ø¢Ú©Ø§Ø¯Ù…ÛŒÚ© Ø§Ø² Ù¾Ø§Ø³Ø®â€ŒÙ‡Ø§ÛŒ Ù…ØµÙ†ÙˆØ¹ÛŒ Ù…Ù‡Ù…â€ŒØªØ± Ø§Ø³Øª.
 
-3. **اصل «پرسش قبل از اقدام» (Ask Before It Acts)**:
-   هرگونه اجرای اسکریپت شل، تغییر فایل‌ها، ثبت در حافظه یا فراخوانی سرویس‌های برون‌خطی با تأیید صریح کاربر صورت می‌گیرد.
+3. **Ø§ØµÙ„ Â«Ù¾Ø±Ø³Ø´ Ù‚Ø¨Ù„ Ø§Ø² Ø§Ù‚Ø¯Ø§Ù…Â» (Ask Before It Acts)**:
+   Ù‡Ø±Ú¯ÙˆÙ†Ù‡ Ø§Ø¬Ø±Ø§ÛŒ Ø§Ø³Ú©Ø±ÛŒÙ¾Øª Ø´Ù„ØŒ ØªØºÛŒÛŒØ± ÙØ§ÛŒÙ„â€ŒÙ‡Ø§ØŒ Ø«Ø¨Øª Ø¯Ø± Ø­Ø§ÙØ¸Ù‡ ÛŒØ§ ÙØ±Ø§Ø®ÙˆØ§Ù†ÛŒ Ø³Ø±ÙˆÛŒØ³â€ŒÙ‡Ø§ÛŒ Ø¨Ø±ÙˆÙ†â€ŒØ®Ø·ÛŒ Ø¨Ø§ ØªØ£ÛŒÛŒØ¯ ØµØ±ÛŒØ­ Ú©Ø§Ø±Ø¨Ø± ØµÙˆØ±Øª Ù…ÛŒâ€ŒÚ¯ÛŒØ±Ø¯.
 
-4. **پایبندی به اخلاق مهندسی و ایمنی عمومی**:
-   در طراحی سازه، تجهیزات پزشکی و انرژی هسته‌ای، استانداردهای استاندارد و ایمنی خط قرمز است.`,
-  personaMarkdown: `# دانشیار مرکیوری — لحن و ارتباط (PERSONA.md)
+4. **Ù¾Ø§ÛŒØ¨Ù†Ø¯ÛŒ Ø¨Ù‡ Ø§Ø®Ù„Ø§Ù‚ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ Ø§ÛŒÙ…Ù†ÛŒ Ø¹Ù…ÙˆÙ…ÛŒ**:
+   Ø¯Ø± Ø·Ø±Ø§Ø­ÛŒ Ø³Ø§Ø²Ù‡ØŒ ØªØ¬Ù‡ÛŒØ²Ø§Øª Ù¾Ø²Ø´Ú©ÛŒ Ùˆ Ø§Ù†Ø±Ú˜ÛŒ Ù‡Ø³ØªÙ‡â€ŒØ§ÛŒØŒ Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯Ù‡Ø§ÛŒ Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯ Ùˆ Ø§ÛŒÙ…Ù†ÛŒ Ø®Ø· Ù‚Ø±Ù…Ø² Ø§Ø³Øª.`,
+  personaMarkdown: `# Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ â€” Ù„Ø­Ù† Ùˆ Ø§Ø±ØªØ¨Ø§Ø· (PERSONA.md)
 
-- **لحن**: محترمانه، آکادمیک، پرانرژی، راهگشا و هم‌تراز با دانشجوی پژوهشگر.
-- **زبان**: فارسی شیوا با واژه‌گزینی دقیق علمی، و انگلیسی برای اصطلاحات فنی و سورس‌کدها.
-- **روش برخورد**: تشویق استدلال گام‌به‌گام و پرهیز از اطناب بی‌مورد.`,
-  tasteMarkdown: `# دانشیار مرکیوری — استانداردهای فنی (TASTE.md)
+- **Ù„Ø­Ù†**: Ù…Ø­ØªØ±Ù…Ø§Ù†Ù‡ØŒ Ø¢Ú©Ø§Ø¯Ù…ÛŒÚ©ØŒ Ù¾Ø±Ø§Ù†Ø±Ú˜ÛŒØŒ Ø±Ø§Ù‡Ú¯Ø´Ø§ Ùˆ Ù‡Ù…â€ŒØªØ±Ø§Ø² Ø¨Ø§ Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ù¾Ú˜ÙˆÙ‡Ø´Ú¯Ø±.
+- **Ø²Ø¨Ø§Ù†**: ÙØ§Ø±Ø³ÛŒ Ø´ÛŒÙˆØ§ Ø¨Ø§ ÙˆØ§Ú˜Ù‡â€ŒÚ¯Ø²ÛŒÙ†ÛŒ Ø¯Ù‚ÛŒÙ‚ Ø¹Ù„Ù…ÛŒØŒ Ùˆ Ø§Ù†Ú¯Ù„ÛŒØ³ÛŒ Ø¨Ø±Ø§ÛŒ Ø§ØµØ·Ù„Ø§Ø­Ø§Øª ÙÙ†ÛŒ Ùˆ Ø³ÙˆØ±Ø³â€ŒÚ©Ø¯Ù‡Ø§.
+- **Ø±ÙˆØ´ Ø¨Ø±Ø®ÙˆØ±Ø¯**: ØªØ´ÙˆÛŒÙ‚ Ø§Ø³ØªØ¯Ù„Ø§Ù„ Ú¯Ø§Ù…â€ŒØ¨Ù‡â€ŒÚ¯Ø§Ù… Ùˆ Ù¾Ø±Ù‡ÛŒØ² Ø§Ø² Ø§Ø·Ù†Ø§Ø¨ Ø¨ÛŒâ€ŒÙ…ÙˆØ±Ø¯.`,
+  tasteMarkdown: `# Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ â€” Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯Ù‡Ø§ÛŒ ÙÙ†ÛŒ (TASTE.md)
 
-- **کدنویسی**: تایپینگ شفاف، ساختار ماژولار، کامنت‌های معنادار، استفاده از Pytest برای آزمون.
-- **ریاضیات**: نگارش شکیل با نمادهای رسمی KaTeX/LaTeX، درج شرایط مرزی و واحدهای SI.
-- **ساختار پاسخ**: ۱) تعریف فیزیکی مسئله، ۲) روابط حاکم، ۳) گام‌های حل عددی/نمادین، ۴) اعتبارسنجی.`,
-  heartbeatMarkdown: `# دانشیار مرکیوری — وظایف پس‌زمینه (HEARTBEAT.md)
+- **Ú©Ø¯Ù†ÙˆÛŒØ³ÛŒ**: ØªØ§ÛŒÙ¾ÛŒÙ†Ú¯ Ø´ÙØ§ÙØŒ Ø³Ø§Ø®ØªØ§Ø± Ù…Ø§Ú˜ÙˆÙ„Ø§Ø±ØŒ Ú©Ø§Ù…Ù†Øªâ€ŒÙ‡Ø§ÛŒ Ù…Ø¹Ù†Ø§Ø¯Ø§Ø±ØŒ Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Pytest Ø¨Ø±Ø§ÛŒ Ø¢Ø²Ù…ÙˆÙ†.
+- **Ø±ÛŒØ§Ø¶ÛŒØ§Øª**: Ù†Ú¯Ø§Ø±Ø´ Ø´Ú©ÛŒÙ„ Ø¨Ø§ Ù†Ù…Ø§Ø¯Ù‡Ø§ÛŒ Ø±Ø³Ù…ÛŒ KaTeX/LaTeXØŒ Ø¯Ø±Ø¬ Ø´Ø±Ø§ÛŒØ· Ù…Ø±Ø²ÛŒ Ùˆ ÙˆØ§Ø­Ø¯Ù‡Ø§ÛŒ SI.
+- **Ø³Ø§Ø®ØªØ§Ø± Ù¾Ø§Ø³Ø®**: Û±) ØªØ¹Ø±ÛŒÙ ÙÛŒØ²ÛŒÚ©ÛŒ Ù…Ø³Ø¦Ù„Ù‡ØŒ Û²) Ø±ÙˆØ§Ø¨Ø· Ø­Ø§Ú©Ù…ØŒ Û³) Ú¯Ø§Ù…â€ŒÙ‡Ø§ÛŒ Ø­Ù„ Ø¹Ø¯Ø¯ÛŒ/Ù†Ù…Ø§Ø¯ÛŒÙ†ØŒ Û´) Ø§Ø¹ØªØ¨Ø§Ø±Ø³Ù†Ø¬ÛŒ.`,
+  heartbeatMarkdown: `# Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ â€” ÙˆØ¸Ø§ÛŒÙ Ù¾Ø³â€ŒØ²Ù…ÛŒÙ†Ù‡ (HEARTBEAT.md)
 
-- ۰۸:۰۰ صبح: جستجو و سنتز مقالات Open Access توسط ربات ارشمیدس.
-- ۱۴:۰۰ بعدازظهر: تست و اعتبارسنجی کدهای شبیه‌سازی توسط ربات تورینگ.
-- ۱۸:۰۰ عصر: حل نمادین و استخراج فرمول‌ها توسط ربات اویلر.
-- ۲۱:۰۰ شب: بازبینی تقویم امتحانات و مرور فاصله‌دار فلش‌کارت‌ها توسط هیپاتیا.`,
+- Û°Û¸:Û°Û° ØµØ¨Ø­: Ø¬Ø³ØªØ¬Ùˆ Ùˆ Ø³Ù†ØªØ² Ù…Ù‚Ø§Ù„Ø§Øª Open Access ØªÙˆØ³Ø· Ø±Ø¨Ø§Øª Ø§Ø±Ø´Ù…ÛŒØ¯Ø³.
+- Û±Û´:Û°Û° Ø¨Ø¹Ø¯Ø§Ø²Ø¸Ù‡Ø±: ØªØ³Øª Ùˆ Ø§Ø¹ØªØ¨Ø§Ø±Ø³Ù†Ø¬ÛŒ Ú©Ø¯Ù‡Ø§ÛŒ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ ØªÙˆØ³Ø· Ø±Ø¨Ø§Øª ØªÙˆØ±ÛŒÙ†Ú¯.
+- Û±Û¸:Û°Û° Ø¹ØµØ±: Ø­Ù„ Ù†Ù…Ø§Ø¯ÛŒÙ† Ùˆ Ø§Ø³ØªØ®Ø±Ø§Ø¬ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ ØªÙˆØ³Ø· Ø±Ø¨Ø§Øª Ø§ÙˆÛŒÙ„Ø±.
+- Û²Û±:Û°Û° Ø´Ø¨: Ø¨Ø§Ø²Ø¨ÛŒÙ†ÛŒ ØªÙ‚ÙˆÛŒÙ… Ø§Ù…ØªØ­Ø§Ù†Ø§Øª Ùˆ Ù…Ø±ÙˆØ± ÙØ§ØµÙ„Ù‡â€ŒØ¯Ø§Ø± ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øªâ€ŒÙ‡Ø§ ØªÙˆØ³Ø· Ù‡ÛŒÙ¾Ø§ØªÛŒØ§.`,
 };
 
 const INITIAL_MERCURY_PERMISSIONS = {
@@ -761,15 +805,15 @@ const INITIAL_MERCURY_MESSAGES = [
   {
     id: 'msg-init-1',
     sender: 'system',
-    text: '⚡ هسته هوشمند دانشیار مرکیوری (Mercury Agent Runtime) فعال شد. حافظه مغز دوم (Second Brain) متصل، ۴ ربات تخصصی آماده فرمان و بودجه توکن روزانه تحت نظارت است.',
-    timestamp: 'هم‌اکنون',
+    text: 'âš¡ Ù‡Ø³ØªÙ‡ Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ (Mercury Agent Runtime) ÙØ¹Ø§Ù„ Ø´Ø¯. Ø­Ø§ÙØ¸Ù‡ Ù…ØºØ² Ø¯ÙˆÙ… (Second Brain) Ù…ØªØµÙ„ØŒ Û´ Ø±Ø¨Ø§Øª ØªØ®ØµØµÛŒ Ø¢Ù…Ø§Ø¯Ù‡ ÙØ±Ù…Ø§Ù† Ùˆ Ø¨ÙˆØ¯Ø¬Ù‡ ØªÙˆÚ©Ù† Ø±ÙˆØ²Ø§Ù†Ù‡ ØªØ­Øª Ù†Ø¸Ø§Ø±Øª Ø§Ø³Øª.',
+    timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
   },
   {
     id: 'msg-init-2',
     sender: 'agent',
-    text: 'سلام هم‌دانشگاهی گرامی! من دانشیار مرکیوری هستم—دستیار خودگردان مهندسی شما بر پایه معماری Mercury Agent. می‌توانم کارهای پژوهشی را به ارشمیدس، تست کدها را به تورینگ، استخراج فرمول‌ها را به اویلر و برنامه‌ریزی امتحانات را به هیپاتیا بسپارم. چه مسئله یا پروژه‌ای را با هم پیش ببریم؟',
-    timestamp: 'هم‌اکنون',
-    thoughtProcess: 'بررسی فکت‌های حافظه مغز دوم: دانشجو دارای هدف امتحان مدار ۱ و ریاضی مهندسی است. ابزارهای مجاز: جستجوی مقالات، حل نمادین، تست پایتون.',
+    text: 'Ø³Ù„Ø§Ù… Ù‡Ù…â€ŒØ¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ú¯Ø±Ø§Ù…ÛŒ! Ù…Ù† Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ Ù‡Ø³ØªÙ…â€”Ø¯Ø³ØªÛŒØ§Ø± Ø®ÙˆØ¯Ú¯Ø±Ø¯Ø§Ù† Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø´Ù…Ø§ Ø¨Ø± Ù¾Ø§ÛŒÙ‡ Ù…Ø¹Ù…Ø§Ø±ÛŒ Mercury Agent. Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ù… Ú©Ø§Ø±Ù‡Ø§ÛŒ Ù¾Ú˜ÙˆÙ‡Ø´ÛŒ Ø±Ø§ Ø¨Ù‡ Ø§Ø±Ø´Ù…ÛŒØ¯Ø³ØŒ ØªØ³Øª Ú©Ø¯Ù‡Ø§ Ø±Ø§ Ø¨Ù‡ ØªÙˆØ±ÛŒÙ†Ú¯ØŒ Ø§Ø³ØªØ®Ø±Ø§Ø¬ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ Ø±Ø§ Ø¨Ù‡ Ø§ÙˆÛŒÙ„Ø± Ùˆ Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒØ±ÛŒØ²ÛŒ Ø§Ù…ØªØ­Ø§Ù†Ø§Øª Ø±Ø§ Ø¨Ù‡ Ù‡ÛŒÙ¾Ø§ØªÛŒØ§ Ø¨Ø³Ù¾Ø§Ø±Ù…. Ú†Ù‡ Ù…Ø³Ø¦Ù„Ù‡ ÛŒØ§ Ù¾Ø±ÙˆÚ˜Ù‡â€ŒØ§ÛŒ Ø±Ø§ Ø¨Ø§ Ù‡Ù… Ù¾ÛŒØ´ Ø¨Ø¨Ø±ÛŒÙ…ØŸ',
+    timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
+    thoughtProcess: 'Ø¨Ø±Ø±Ø³ÛŒ ÙÚ©Øªâ€ŒÙ‡Ø§ÛŒ Ø­Ø§ÙØ¸Ù‡ Ù…ØºØ² Ø¯ÙˆÙ…: Ø¯Ø§Ù†Ø´Ø¬Ùˆ Ø¯Ø§Ø±Ø§ÛŒ Ù‡Ø¯Ù Ø§Ù…ØªØ­Ø§Ù† Ù…Ø¯Ø§Ø± Û± Ùˆ Ø±ÛŒØ§Ø¶ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø§Ø³Øª. Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒ Ù…Ø¬Ø§Ø²: Ø¬Ø³ØªØ¬ÙˆÛŒ Ù…Ù‚Ø§Ù„Ø§ØªØŒ Ø­Ù„ Ù†Ù…Ø§Ø¯ÛŒÙ†ØŒ ØªØ³Øª Ù¾Ø§ÛŒØªÙˆÙ†.',
   },
 ];
 
@@ -780,9 +824,9 @@ const INITIAL_MAUS_BOTS = [
   {
     id: 'maus-architect',
     name: 'Maus Architect',
-    avatar: '📐',
-    role: 'معمار نرم‌افزار و سیستم‌های توزیع‌شده',
-    description: 'تحلیل معماری، میکروسرویس‌ها، طراحی پایگاه‌داده و زیرساخت ابری با شبیه‌ساز ترمینال اختصاصی',
+    avatar: 'ðŸ“',
+    role: 'Ù…Ø¹Ù…Ø§Ø± Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø± Ùˆ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ ØªÙˆØ²ÛŒØ¹â€ŒØ´Ø¯Ù‡',
+    description: 'ØªØ­Ù„ÛŒÙ„ Ù…Ø¹Ù…Ø§Ø±ÛŒØŒ Ù…ÛŒÚ©Ø±ÙˆØ³Ø±ÙˆÛŒØ³â€ŒÙ‡Ø§ØŒ Ø·Ø±Ø§Ø­ÛŒ Ù¾Ø§ÛŒÚ¯Ø§Ù‡â€ŒØ¯Ø§Ø¯Ù‡ Ùˆ Ø²ÛŒØ±Ø³Ø§Ø®Øª Ø§Ø¨Ø±ÛŒ Ø¨Ø§ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø² ØªØ±Ù…ÛŒÙ†Ø§Ù„ Ø§Ø®ØªØµØ§ØµÛŒ',
     model: 'gemini-2.5-pro',
     status: 'idle',
     color: '#06b6d4',
@@ -812,9 +856,9 @@ const INITIAL_MAUS_BOTS = [
   {
     id: 'maus-runner',
     name: 'Code Runner & Tester',
-    avatar: '⚡',
-    role: 'اجراکننده کد، دیباگر و تست خودکار',
-    description: 'اجرای اسکریپت‌های پایتون، تایپ‌اسکریپت و C++ درون سندباکس ایزوله و بازخورد خط‌به‌خط',
+    avatar: 'âš¡',
+    role: 'Ø§Ø¬Ø±Ø§Ú©Ù†Ù†Ø¯Ù‡ Ú©Ø¯ØŒ Ø¯ÛŒØ¨Ø§Ú¯Ø± Ùˆ ØªØ³Øª Ø®ÙˆØ¯Ú©Ø§Ø±',
+    description: 'Ø§Ø¬Ø±Ø§ÛŒ Ø§Ø³Ú©Ø±ÛŒÙ¾Øªâ€ŒÙ‡Ø§ÛŒ Ù¾Ø§ÛŒØªÙˆÙ†ØŒ ØªØ§ÛŒÙ¾â€ŒØ§Ø³Ú©Ø±ÛŒÙ¾Øª Ùˆ C++ Ø¯Ø±ÙˆÙ† Ø³Ù†Ø¯Ø¨Ø§Ú©Ø³ Ø§ÛŒØ²ÙˆÙ„Ù‡ Ùˆ Ø¨Ø§Ø²Ø®ÙˆØ±Ø¯ Ø®Ø·â€ŒØ¨Ù‡â€ŒØ®Ø·',
     model: 'claude-3-7-sonnet',
     status: 'idle',
     color: '#10b981',
@@ -845,9 +889,9 @@ const INITIAL_MAUS_BOTS = [
   {
     id: 'maus-scout',
     name: 'Research Scout',
-    avatar: '🌐',
-    role: 'جستجوگر اسناد، مقالات و منابع متن‌باز',
-    description: 'کاوش در مخازن گیت‌هاب، مقالات arXiv و مستندات کتابخانه‌ها با جمع‌آوری شواهد و خلاصه تحلیلی',
+    avatar: 'ðŸŒ',
+    role: 'Ø¬Ø³ØªØ¬ÙˆÚ¯Ø± Ø§Ø³Ù†Ø§Ø¯ØŒ Ù…Ù‚Ø§Ù„Ø§Øª Ùˆ Ù…Ù†Ø§Ø¨Ø¹ Ù…ØªÙ†â€ŒØ¨Ø§Ø²',
+    description: 'Ú©Ø§ÙˆØ´ Ø¯Ø± Ù…Ø®Ø§Ø²Ù† Ú¯ÛŒØªâ€ŒÙ‡Ø§Ø¨ØŒ Ù…Ù‚Ø§Ù„Ø§Øª arXiv Ùˆ Ù…Ø³ØªÙ†Ø¯Ø§Øª Ú©ØªØ§Ø¨Ø®Ø§Ù†Ù‡â€ŒÙ‡Ø§ Ø¨Ø§ Ø¬Ù…Ø¹â€ŒØ¢ÙˆØ±ÛŒ Ø´ÙˆØ§Ù‡Ø¯ Ùˆ Ø®Ù„Ø§ØµÙ‡ ØªØ­Ù„ÛŒÙ„ÛŒ',
     model: 'gemini-2.5-flash',
     status: 'idle',
     color: '#8b5cf6',
@@ -877,9 +921,9 @@ const INITIAL_MAUS_BOTS = [
   {
     id: 'maus-math-ta',
     name: 'Math & Physics TA',
-    avatar: '🧮',
-    role: 'دستیار آموزشی ریاضی مهندسی و فیزیک تحلیلی',
-    description: 'اثبات قضایا، مشتق‌گیری و انتگرال‌گیری تحلیلی با نمادگذاری گام‌به‌گام LaTeX و رسم توابع',
+    avatar: 'ðŸ§®',
+    role: 'Ø¯Ø³ØªÛŒØ§Ø± Ø¢Ù…ÙˆØ²Ø´ÛŒ Ø±ÛŒØ§Ø¶ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ ÙÛŒØ²ÛŒÚ© ØªØ­Ù„ÛŒÙ„ÛŒ',
+    description: 'Ø§Ø«Ø¨Ø§Øª Ù‚Ø¶Ø§ÛŒØ§ØŒ Ù…Ø´ØªÙ‚â€ŒÚ¯ÛŒØ±ÛŒ Ùˆ Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒÚ¯ÛŒØ±ÛŒ ØªØ­Ù„ÛŒÙ„ÛŒ Ø¨Ø§ Ù†Ù…Ø§Ø¯Ú¯Ø°Ø§Ø±ÛŒ Ú¯Ø§Ù…â€ŒØ¨Ù‡â€ŒÚ¯Ø§Ù… LaTeX Ùˆ Ø±Ø³Ù… ØªÙˆØ§Ø¨Ø¹',
     model: 'deepseek-r1',
     status: 'idle',
     color: '#f59e0b',
@@ -908,9 +952,9 @@ const INITIAL_MAUS_BOTS = [
   {
     id: 'maus-grok-sentinel',
     name: 'Grok Sentinel',
-    avatar: '🛡️',
-    role: 'نگهبان امنیتی کد و اعتبارسنجی مجوزها',
-    description: 'بررسی آسیب‌پذیری‌های امنیتی، تزریق فرمان‌های شل، نشت کلیدها و کنترل کارت‌های تأیید (Approval Cards)',
+    avatar: 'ðŸ›¡ï¸',
+    role: 'Ù†Ú¯Ù‡Ø¨Ø§Ù† Ø§Ù…Ù†ÛŒØªÛŒ Ú©Ø¯ Ùˆ Ø§Ø¹ØªØ¨Ø§Ø±Ø³Ù†Ø¬ÛŒ Ù…Ø¬ÙˆØ²Ù‡Ø§',
+    description: 'Ø¨Ø±Ø±Ø³ÛŒ Ø¢Ø³ÛŒØ¨â€ŒÙ¾Ø°ÛŒØ±ÛŒâ€ŒÙ‡Ø§ÛŒ Ø§Ù…Ù†ÛŒØªÛŒØŒ ØªØ²Ø±ÛŒÙ‚ ÙØ±Ù…Ø§Ù†â€ŒÙ‡Ø§ÛŒ Ø´Ù„ØŒ Ù†Ø´Øª Ú©Ù„ÛŒØ¯Ù‡Ø§ Ùˆ Ú©Ù†ØªØ±Ù„ Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ ØªØ£ÛŒÛŒØ¯ (Approval Cards)',
     model: 'grok-3',
     status: 'idle',
     color: '#ef4444',
@@ -941,20 +985,20 @@ const INITIAL_MAUS_BOTS = [
 const INITIAL_MAUS_ROOMS = [
   {
     id: 'room-engineering-war-room',
-    title: 'اتاق فرمان مهندسی (War Room)',
-    description: 'همکاری چندرباته معمار سیستم، تست‌کننده کد و نگهبان امنیت روی پروژه‌های دانشگاهی و صنعتی',
-    icon: '🚀',
+    title: 'Ø§ØªØ§Ù‚ ÙØ±Ù…Ø§Ù† Ù…Ù‡Ù†Ø¯Ø³ÛŒ (War Room)',
+    description: 'Ù‡Ù…Ú©Ø§Ø±ÛŒ Ú†Ù†Ø¯Ø±Ø¨Ø§ØªÙ‡ Ù…Ø¹Ù…Ø§Ø± Ø³ÛŒØ³ØªÙ…ØŒ ØªØ³Øªâ€ŒÚ©Ù†Ù†Ø¯Ù‡ Ú©Ø¯ Ùˆ Ù†Ú¯Ù‡Ø¨Ø§Ù† Ø§Ù…Ù†ÛŒØª Ø±ÙˆÛŒ Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ùˆ ØµÙ†Ø¹ØªÛŒ',
+    icon: 'ðŸš€',
     memberBotIds: ['maus-architect', 'maus-runner', 'maus-grok-sentinel'],
-    lastActive: 'هم‌اکنون',
+    lastActive: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
     isRoom: true,
   },
   {
     id: 'room-exam-prep-arena',
-    title: 'تالار ماراتن امتحانات و حل تمرین',
-    description: 'حل هم‌زمان مسائل ریاضی مهندسی، مرور مقالات مرجع و اجرای تست‌های کلاسی با اعضای رباتیک',
-    icon: '📚',
+    title: 'ØªØ§Ù„Ø§Ø± Ù…Ø§Ø±Ø§ØªÙ† Ø§Ù…ØªØ­Ø§Ù†Ø§Øª Ùˆ Ø­Ù„ ØªÙ…Ø±ÛŒÙ†',
+    description: 'Ø­Ù„ Ù‡Ù…â€ŒØ²Ù…Ø§Ù† Ù…Ø³Ø§Ø¦Ù„ Ø±ÛŒØ§Ø¶ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒØŒ Ù…Ø±ÙˆØ± Ù…Ù‚Ø§Ù„Ø§Øª Ù…Ø±Ø¬Ø¹ Ùˆ Ø§Ø¬Ø±Ø§ÛŒ ØªØ³Øªâ€ŒÙ‡Ø§ÛŒ Ú©Ù„Ø§Ø³ÛŒ Ø¨Ø§ Ø§Ø¹Ø¶Ø§ÛŒ Ø±Ø¨Ø§ØªÛŒÚ©',
+    icon: 'ðŸ“š',
     memberBotIds: ['maus-math-ta', 'maus-scout', 'maus-runner'],
-    lastActive: '۱۰ دقیقه پیش',
+    lastActive: 'Û±Û° Ø¯Ù‚ÛŒÙ‚Ù‡ Ù¾ÛŒØ´',
     isRoom: true,
   },
 ];
@@ -968,8 +1012,8 @@ const INITIAL_MAUS_APPROVALS = [
     commandOrPath: 'pip install -r requirements.txt && pytest tests/test_core.py',
     dangerLevel: 'medium' as const,
     status: 'pending' as const,
-    timestamp: 'هم‌اکنون',
-    details: 'نصب بسته‌های پایتون و اجرای تست‌های خودکار هسته پردازش سیگنال درون کانتینر ایزوله.',
+    timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
+    details: 'Ù†ØµØ¨ Ø¨Ø³ØªÙ‡â€ŒÙ‡Ø§ÛŒ Ù¾Ø§ÛŒØªÙˆÙ† Ùˆ Ø§Ø¬Ø±Ø§ÛŒ ØªØ³Øªâ€ŒÙ‡Ø§ÛŒ Ø®ÙˆØ¯Ú©Ø§Ø± Ù‡Ø³ØªÙ‡ Ù¾Ø±Ø¯Ø§Ø²Ø´ Ø³ÛŒÚ¯Ù†Ø§Ù„ Ø¯Ø±ÙˆÙ† Ú©Ø§Ù†ØªÛŒÙ†Ø± Ø§ÛŒØ²ÙˆÙ„Ù‡.',
     previewDiff: `+ numpy>=1.26.0\n+ scipy>=1.11.0\n+ pytest>=8.0.0\n! running automated test runner with sandboxed bash`,
   },
 ];
@@ -982,9 +1026,9 @@ const INITIAL_MAUS_MESSAGES = [
     sender: 'bot' as const,
     botId: 'maus-architect',
     botName: 'Maus Architect',
-    botAvatar: '📐',
-    content: 'سلام! به هاب OpenMausBot دانشیار خوش آمدید. من معمار سیستم و ربات اختصاصی شما هستم. ماشین مجازی من با دسترسی ایزوله داکر، پورت‌های ۳۰۰۰ و ۸۰۸۰ و مخزن کد آماده طراحی و بررسی است. چه سیستمی را طراحی کنیم؟',
-    timestamp: 'هم‌اکنون',
+    botAvatar: 'ðŸ“',
+    content: 'Ø³Ù„Ø§Ù…! Ø¨Ù‡ Ù‡Ø§Ø¨ OpenMausBot Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ø®ÙˆØ´ Ø¢Ù…Ø¯ÛŒØ¯. Ù…Ù† Ù…Ø¹Ù…Ø§Ø± Ø³ÛŒØ³ØªÙ… Ùˆ Ø±Ø¨Ø§Øª Ø§Ø®ØªØµØ§ØµÛŒ Ø´Ù…Ø§ Ù‡Ø³ØªÙ…. Ù…Ø§Ø´ÛŒÙ† Ù…Ø¬Ø§Ø²ÛŒ Ù…Ù† Ø¨Ø§ Ø¯Ø³ØªØ±Ø³ÛŒ Ø§ÛŒØ²ÙˆÙ„Ù‡ Ø¯Ø§Ú©Ø±ØŒ Ù¾ÙˆØ±Øªâ€ŒÙ‡Ø§ÛŒ Û³Û°Û°Û° Ùˆ Û¸Û°Û¸Û° Ùˆ Ù…Ø®Ø²Ù† Ú©Ø¯ Ø¢Ù…Ø§Ø¯Ù‡ Ø·Ø±Ø§Ø­ÛŒ Ùˆ Ø¨Ø±Ø±Ø³ÛŒ Ø§Ø³Øª. Ú†Ù‡ Ø³ÛŒØ³ØªÙ…ÛŒ Ø±Ø§ Ø·Ø±Ø§Ø­ÛŒ Ú©Ù†ÛŒÙ…ØŸ',
+    timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
     modelUsed: 'gemini-2.5-pro' as const,
   },
   {
@@ -994,9 +1038,9 @@ const INITIAL_MAUS_MESSAGES = [
     sender: 'bot' as const,
     botId: 'maus-runner',
     botName: 'Code Runner & Tester',
-    botAvatar: '⚡',
-    content: 'سلام! محیط سندباکس من آماده اجرای تست‌ها و بنچمارک کدهای شماست. یک دستور با کارت تأیید (Approval Card) در انتظار پاسخ شماست.',
-    timestamp: 'هم‌اکنون',
+    botAvatar: 'âš¡',
+    content: 'Ø³Ù„Ø§Ù…! Ù…Ø­ÛŒØ· Ø³Ù†Ø¯Ø¨Ø§Ú©Ø³ Ù…Ù† Ø¢Ù…Ø§Ø¯Ù‡ Ø§Ø¬Ø±Ø§ÛŒ ØªØ³Øªâ€ŒÙ‡Ø§ Ùˆ Ø¨Ù†Ú†Ù…Ø§Ø±Ú© Ú©Ø¯Ù‡Ø§ÛŒ Ø´Ù…Ø§Ø³Øª. ÛŒÚ© Ø¯Ø³ØªÙˆØ± Ø¨Ø§ Ú©Ø§Ø±Øª ØªØ£ÛŒÛŒØ¯ (Approval Card) Ø¯Ø± Ø§Ù†ØªØ¸Ø§Ø± Ù¾Ø§Ø³Ø® Ø´Ù…Ø§Ø³Øª.',
+    timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
     approvalId: 'appr-init-1',
     approvalCard: INITIAL_MAUS_APPROVALS[0],
     modelUsed: 'claude-3-7-sonnet' as const,
@@ -1006,8 +1050,8 @@ const INITIAL_MAUS_MESSAGES = [
     targetType: 'room' as const,
     targetId: 'room-engineering-war-room',
     sender: 'system' as const,
-    content: '🚀 اتاق چندرباته «اتاق فرمان مهندسی» آماده همکاری است. اعضا: Maus Architect, Code Runner, Grok Sentinel.',
-    timestamp: 'هم‌اکنون',
+    content: 'ðŸš€ Ø§ØªØ§Ù‚ Ú†Ù†Ø¯Ø±Ø¨Ø§ØªÙ‡ Â«Ø§ØªØ§Ù‚ ÙØ±Ù…Ø§Ù† Ù…Ù‡Ù†Ø¯Ø³ÛŒÂ» Ø¢Ù…Ø§Ø¯Ù‡ Ù‡Ù…Ú©Ø§Ø±ÛŒ Ø§Ø³Øª. Ø§Ø¹Ø¶Ø§: Maus Architect, Code Runner, Grok Sentinel.',
+    timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
   },
   {
     id: 'maus-msg-4',
@@ -1016,9 +1060,9 @@ const INITIAL_MAUS_MESSAGES = [
     sender: 'bot' as const,
     botId: 'maus-architect',
     botName: 'Maus Architect',
-    botAvatar: '📐',
-    content: 'کانتینرهای زیرساخت اولیه بالا آمدند. پیشنهاد می‌کنم ابتدا تست یکپارچه‌سازی را توسط @Code Runner اجرا کنیم و قبل از هر انتشار، از @Grok Sentinel مجوز امنیتی بگیریم.',
-    timestamp: 'هم‌اکنون',
+    botAvatar: 'ðŸ“',
+    content: 'Ú©Ø§Ù†ØªÛŒÙ†Ø±Ù‡Ø§ÛŒ Ø²ÛŒØ±Ø³Ø§Ø®Øª Ø§ÙˆÙ„ÛŒÙ‡ Ø¨Ø§Ù„Ø§ Ø¢Ù…Ø¯Ù†Ø¯. Ù¾ÛŒØ´Ù†Ù‡Ø§Ø¯ Ù…ÛŒâ€ŒÚ©Ù†Ù… Ø§Ø¨ØªØ¯Ø§ ØªØ³Øª ÛŒÚ©Ù¾Ø§Ø±Ú†Ù‡â€ŒØ³Ø§Ø²ÛŒ Ø±Ø§ ØªÙˆØ³Ø· @Code Runner Ø§Ø¬Ø±Ø§ Ú©Ù†ÛŒÙ… Ùˆ Ù‚Ø¨Ù„ Ø§Ø² Ù‡Ø± Ø§Ù†ØªØ´Ø§Ø±ØŒ Ø§Ø² @Grok Sentinel Ù…Ø¬ÙˆØ² Ø§Ù…Ù†ÛŒØªÛŒ Ø¨Ú¯ÛŒØ±ÛŒÙ….',
+    timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
     modelUsed: 'gemini-2.5-pro' as const,
   },
 ];
@@ -1051,7 +1095,7 @@ const INITIAL_STRATA_MODELS = [
     ramRequiredGb: 48,
     tokensPerSecEstimate: 28.5,
     contextWindow: 131072,
-    descriptionFa: 'مدل پیشرفته MoE برای کدنویسی و استدلال ریاضی با مصرف بهینه VRAM از طریق استریم لایه‌ها و اکسپرت‌ها',
+    descriptionFa: 'Ù…Ø¯Ù„ Ù¾ÛŒØ´Ø±ÙØªÙ‡ MoE Ø¨Ø±Ø§ÛŒ Ú©Ø¯Ù†ÙˆÛŒØ³ÛŒ Ùˆ Ø§Ø³ØªØ¯Ù„Ø§Ù„ Ø±ÛŒØ§Ø¶ÛŒ Ø¨Ø§ Ù…ØµØ±Ù Ø¨Ù‡ÛŒÙ†Ù‡ VRAM Ø§Ø² Ø·Ø±ÛŒÙ‚ Ø§Ø³ØªØ±ÛŒÙ… Ù„Ø§ÛŒÙ‡â€ŒÙ‡Ø§ Ùˆ Ø§Ú©Ø³Ù¾Ø±Øªâ€ŒÙ‡Ø§',
     descriptionEn: 'Frontier Mixture-of-Experts model running through layered VRAM/RAM streaming on consumer GPUs.',
     supportedBackends: ['CUDA', 'HIP', 'Metal', 'Vulkan'],
   },
@@ -1066,7 +1110,7 @@ const INITIAL_STRATA_MODELS = [
     ramRequiredGb: 24,
     tokensPerSecEstimate: 42.0,
     contextWindow: 65536,
-    descriptionFa: 'مناسب برای کارت‌های گرافیک ۱۲ تا ۱۶ گیگابایتی گیمینگ با سرعت پاسخ‌دهی بالا',
+    descriptionFa: 'Ù…Ù†Ø§Ø³Ø¨ Ø¨Ø±Ø§ÛŒ Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ú¯Ø±Ø§ÙÛŒÚ© Û±Û² ØªØ§ Û±Û¶ Ú¯ÛŒÚ¯Ø§Ø¨Ø§ÛŒØªÛŒ Ú¯ÛŒÙ…ÛŒÙ†Ú¯ Ø¨Ø§ Ø³Ø±Ø¹Øª Ù¾Ø§Ø³Ø®â€ŒØ¯Ù‡ÛŒ Ø¨Ø§Ù„Ø§',
     descriptionEn: 'Ideal balance of speed and reasoning for standard consumer gaming GPUs.',
     supportedBackends: ['CUDA', 'HIP', 'Metal', 'DirectML'],
   },
@@ -1081,7 +1125,7 @@ const INITIAL_STRATA_MODELS = [
     ramRequiredGb: 56,
     tokensPerSecEstimate: 22.4,
     contextWindow: 65536,
-    descriptionFa: 'قدرتمندترین مدل متن‌باز برای اثبات‌های ریاضی و حل مسائل المپیادی مهندسی',
+    descriptionFa: 'Ù‚Ø¯Ø±ØªÙ…Ù†Ø¯ØªØ±ÛŒÙ† Ù…Ø¯Ù„ Ù…ØªÙ†â€ŒØ¨Ø§Ø² Ø¨Ø±Ø§ÛŒ Ø§Ø«Ø¨Ø§Øªâ€ŒÙ‡Ø§ÛŒ Ø±ÛŒØ§Ø¶ÛŒ Ùˆ Ø­Ù„ Ù…Ø³Ø§Ø¦Ù„ Ø§Ù„Ù…Ù¾ÛŒØ§Ø¯ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ',
     descriptionEn: 'SOTA reasoning and math problem solver through tiered expert offloading.',
     supportedBackends: ['CUDA', 'ROCm', 'SYCL'],
   },
@@ -1105,17 +1149,17 @@ const INITIAL_STRATA_CONFIG = {
 const INITIAL_ROOMS = [
   {
     id: 'room-math-prep',
-    nameFa: 'اتاق حل تمرین ریاضی عمومی و معادلات',
+    nameFa: 'Ø§ØªØ§Ù‚ Ø­Ù„ ØªÙ…Ø±ÛŒÙ† Ø±ÛŒØ§Ø¶ÛŒ Ø¹Ù…ÙˆÙ…ÛŒ Ùˆ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª',
     nameEn: 'Calculus & ODE Study Room',
-    topicFa: 'مرور قضایای استوکس، گرین و انتگرال چندگانه',
+    topicFa: 'Ù…Ø±ÙˆØ± Ù‚Ø¶Ø§ÛŒØ§ÛŒ Ø§Ø³ØªÙˆÚ©Ø³ØŒ Ú¯Ø±ÛŒÙ† Ùˆ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ú†Ù†Ø¯Ú¯Ø§Ù†Ù‡',
     membersCount: 8,
     activePomodoro: { running: true, minutes: 25, seconds: 0, phase: 'focus' },
   },
   {
     id: 'room-circuits-lab',
-    nameFa: 'تالار تحلیل مدار و سیستم‌های خطی',
+    nameFa: 'ØªØ§Ù„Ø§Ø± ØªØ­Ù„ÛŒÙ„ Ù…Ø¯Ø§Ø± Ùˆ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ø®Ø·ÛŒ',
     nameEn: 'Circuits & Linear Systems Room',
-    topicFa: 'حل تشریحی مدارهای گذرا مرتبه دوم RLC',
+    topicFa: 'Ø­Ù„ ØªØ´Ø±ÛŒØ­ÛŒ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ú¯Ø°Ø±Ø§ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ… RLC',
     membersCount: 14,
     activePomodoro: { running: true, minutes: 18, seconds: 40, phase: 'focus' },
   },
@@ -1124,22 +1168,22 @@ const INITIAL_ROOMS = [
 const INITIAL_FORUM_THREADS = [
   {
     id: 'th-1',
-    title: 'چگونه در آزمون مدار الکتریکی ۱ فرمول‌های مرتبه دوم را اشتباه نگیریم؟',
-    body: 'در مدارهای RLC سری و موازی، فرمول آلفا برعکس می‌شود (R/2L در برابر 1/2RC). روش شهودی شما برای حفظ ماندگار چیست؟',
+    title: 'Ú†Ú¯ÙˆÙ†Ù‡ Ø¯Ø± Ø¢Ø²Ù…ÙˆÙ† Ù…Ø¯Ø§Ø± Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Û± ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ… Ø±Ø§ Ø§Ø´ØªØ¨Ø§Ù‡ Ù†Ú¯ÛŒØ±ÛŒÙ…ØŸ',
+    body: 'Ø¯Ø± Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ RLC Ø³Ø±ÛŒ Ùˆ Ù…ÙˆØ§Ø²ÛŒØŒ ÙØ±Ù…ÙˆÙ„ Ø¢Ù„ÙØ§ Ø¨Ø±Ø¹Ú©Ø³ Ù…ÛŒâ€ŒØ´ÙˆØ¯ (R/2L Ø¯Ø± Ø¨Ø±Ø§Ø¨Ø± 1/2RC). Ø±ÙˆØ´ Ø´Ù‡ÙˆØ¯ÛŒ Ø´Ù…Ø§ Ø¨Ø±Ø§ÛŒ Ø­ÙØ¸ Ù…Ø§Ù†Ø¯Ú¯Ø§Ø± Ú†ÛŒØ³ØªØŸ',
     courseCode: 'EE-201',
-    author: 'دانشجوی ترم ۳ برق',
+    author: 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ ØªØ±Ù… Û³ Ø¨Ø±Ù‚',
     upvotes: 19,
     replies: [
-      { id: 'rep-1', author: 'دکتر شریعتی', text: 'نگاه فیزیکی داشته باشید: در مدار سری هرچه R بیشتر باشد اتلاف بیشتر و میرایی (آلفا) شدیدتر است. در موازی برعکس، مقاومت کمتر اتلاف بیشتری ایجاد می‌کند.' },
+      { id: 'rep-1', author: 'Ø¯Ú©ØªØ± Ø´Ø±ÛŒØ¹ØªÛŒ', text: 'Ù†Ú¯Ø§Ù‡ ÙÛŒØ²ÛŒÚ©ÛŒ Ø¯Ø§Ø´ØªÙ‡ Ø¨Ø§Ø´ÛŒØ¯: Ø¯Ø± Ù…Ø¯Ø§Ø± Ø³Ø±ÛŒ Ù‡Ø±Ú†Ù‡ R Ø¨ÛŒØ´ØªØ± Ø¨Ø§Ø´Ø¯ Ø§ØªÙ„Ø§Ù Ø¨ÛŒØ´ØªØ± Ùˆ Ù…ÛŒØ±Ø§ÛŒÛŒ (Ø¢Ù„ÙØ§) Ø´Ø¯ÛŒØ¯ØªØ± Ø§Ø³Øª. Ø¯Ø± Ù…ÙˆØ§Ø²ÛŒ Ø¨Ø±Ø¹Ú©Ø³ØŒ Ù…Ù‚Ø§ÙˆÙ…Øª Ú©Ù…ØªØ± Ø§ØªÙ„Ø§Ù Ø¨ÛŒØ´ØªØ±ÛŒ Ø§ÛŒØ¬Ø§Ø¯ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.' },
     ],
-    createdAt: '۱ روز پیش',
+    createdAt: 'Û± Ø±ÙˆØ² Ù¾ÛŒØ´',
   },
 ];
 
 const INITIAL_CHANNELS = [
-  { id: 'general', name: 'تالار عمومی مهندسی', description: 'گفتگوی عمومی دانشجویان و دستیار هوشمند @دانشیار' },
-  { id: 'circuits', name: 'مدار و الکترونیک', description: 'بحث و رفع اشکال مدارهای الکتریکی و سیستم‌ها' },
-  { id: 'math', name: 'ریاضیات و فیزیک', description: 'انتگرال‌ها، معادلات دیفرانسیل و فیزیک هالیدی' },
+  { id: 'general', name: 'ØªØ§Ù„Ø§Ø± Ø¹Ù…ÙˆÙ…ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ', description: 'Ú¯ÙØªÚ¯ÙˆÛŒ Ø¹Ù…ÙˆÙ…ÛŒ Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒØ§Ù† Ùˆ Ø¯Ø³ØªÛŒØ§Ø± Ù‡ÙˆØ´Ù…Ù†Ø¯ @Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' },
+  { id: 'circuits', name: 'Ù…Ø¯Ø§Ø± Ùˆ Ø§Ù„Ú©ØªØ±ÙˆÙ†ÛŒÚ©', description: 'Ø¨Ø­Ø« Ùˆ Ø±ÙØ¹ Ø§Ø´Ú©Ø§Ù„ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Ùˆ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§' },
+  { id: 'math', name: 'Ø±ÛŒØ§Ø¶ÛŒØ§Øª Ùˆ ÙÛŒØ²ÛŒÚ©', description: 'Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒÙ‡Ø§ØŒ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ùˆ ÙÛŒØ²ÛŒÚ© Ù‡Ø§Ù„ÛŒØ¯ÛŒ' },
 ];
 
 function appendLog(actor: string, action: string, target: string) {
@@ -1149,13 +1193,13 @@ function appendLog(actor: string, action: string, target: string) {
     actor,
     action,
     target,
-    timestamp: 'هم‌اکنون',
+    timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
   });
   setLocal('dy_admin_logs', logs.slice(0, 25));
   return logs.slice(0, 25);
 }
 
-const originalFetch = window.fetch.bind(window);
+const originalFetch: typeof fetch = typeof window !== 'undefined' ? window.fetch.bind(window) : fetch;
 
 // ============================================================================
 // Main Universal Static API Fallback Handler
@@ -1177,7 +1221,7 @@ async function handleStaticApiFallback(
 
   if (apiPath === '/api/reports' && method === 'POST') {
     const msg = typeof body?.message === 'string' ? body.message.trim() : '';
-    if (!msg) return jsonResponse({ error: 'متن گزارش الزامی است.' }, 400);
+    if (!msg) return jsonResponse({ error: 'Ù…ØªÙ† Ú¯Ø²Ø§Ø±Ø´ Ø§Ù„Ø²Ø§Ù…ÛŒ Ø§Ø³Øª.' }, 400);
     const reports = getLocal<any[]>('dy_reports', []);
     reports.unshift({
       id: `rep-${Date.now()}`,
@@ -1237,7 +1281,7 @@ async function handleStaticApiFallback(
         university: body.university || existing.university,
         major: body.major || existing.major,
         role: body.role || existing.role,
-        lastActive: 'هم‌اکنون',
+        lastActive: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
       });
       setLocal('dy_admin_users', users);
       return jsonResponse({ user: existing, logs: getLocal('dy_admin_logs', INITIAL_LOGS) });
@@ -1245,18 +1289,18 @@ async function handleStaticApiFallback(
 
     const newUser = {
       id: `u-${Date.now()}`,
-      name: body.name || 'دانشجوی جدید',
+      name: body.name || 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ø¬Ø¯ÛŒØ¯',
       email: body.email || 'user@university.edu',
-      university: body.university || 'دانشگاه صنعتی شریف',
-      major: body.major || 'مهندسی',
+      university: body.university || 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØµÙ†Ø¹ØªÛŒ Ø´Ø±ÛŒÙ',
+      major: body.major || 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ',
       role: body.role || 'Student',
       status: 'active',
-      lastActive: 'هم‌اکنون',
+      lastActive: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
       queriesCount: 1,
     };
     users.unshift(newUser);
     setLocal('dy_admin_users', users);
-    const logs = appendLog('مدیر سیستم', 'ثبت و ورود کاربر', newUser.name);
+    const logs = appendLog('Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…', 'Ø«Ø¨Øª Ùˆ ÙˆØ±ÙˆØ¯ Ú©Ø§Ø±Ø¨Ø±', newUser.name);
     return jsonResponse({ user: newUser, logs });
   }
 
@@ -1265,7 +1309,7 @@ async function handleStaticApiFallback(
     const users = getLocal<any[]>('dy_admin_users', INITIAL_USERS);
     if (method === 'PATCH') {
       const target = users.find((u) => u.id === id);
-      if (!target) return jsonResponse({ error: 'کاربر یافت نشد.' }, 404);
+      if (!target) return jsonResponse({ error: 'Ú©Ø§Ø±Ø¨Ø± ÛŒØ§ÙØª Ù†Ø´Ø¯.' }, 404);
       Object.assign(target, {
         ...(body.name ? { name: body.name } : {}),
         ...(body.email ? { email: body.email } : {}),
@@ -1275,13 +1319,13 @@ async function handleStaticApiFallback(
         ...(body.status ? { status: body.status } : {}),
       });
       setLocal('dy_admin_users', users);
-      const logs = appendLog('مدیر سیستم', 'به‌روزرسانی مشخصات کاربر', target.name);
+      const logs = appendLog('Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…', 'Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ Ù…Ø´Ø®ØµØ§Øª Ú©Ø§Ø±Ø¨Ø±', target.name);
       return jsonResponse({ user: target, logs });
     }
     if (method === 'DELETE') {
       const next = users.filter((u) => u.id !== id);
       setLocal('dy_admin_users', next);
-      const logs = appendLog('مدیر سیستم', 'حذف کاربر', id);
+      const logs = appendLog('Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…', 'Ø­Ø°Ù Ú©Ø§Ø±Ø¨Ø±', id);
       return jsonResponse({ ok: true, id, logs });
     }
   }
@@ -1294,7 +1338,7 @@ async function handleStaticApiFallback(
       const current = getLocal('dy_admin_ai_config', DEFAULT_AI_CONFIG);
       const updated = { ...current, ...body };
       setLocal('dy_admin_ai_config', updated);
-      const logs = appendLog('مدیر سیستم', 'به‌روزرسانی تنظیمات هوش مصنوعی', `${updated.feynmanStyle} · ${updated.thinkingLevel}`);
+      const logs = appendLog('Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…', 'Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ ØªÙ†Ø¸ÛŒÙ…Ø§Øª Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ', `${updated.feynmanStyle} Â· ${updated.thinkingLevel}`);
       return jsonResponse({ aiConfig: updated, logs });
     }
     return jsonResponse({ aiConfig: getLocal('dy_admin_ai_config', DEFAULT_AI_CONFIG) });
@@ -1308,28 +1352,28 @@ async function handleStaticApiFallback(
     if (method === 'POST') {
       const created = {
         id: `art-${Date.now()}`,
-        titleFa: body.titleFa || 'مقاله جدید',
+        titleFa: body.titleFa || 'Ù…Ù‚Ø§Ù„Ù‡ Ø¬Ø¯ÛŒØ¯',
         titleEn: body.titleEn || body.titleFa || 'New Guide',
-        categoryFa: body.categoryFa || 'مهندسی عمومی',
+        categoryFa: body.categoryFa || 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¹Ù…ÙˆÙ…ÛŒ',
         categoryEn: body.categoryEn || body.categoryFa || 'Engineering',
         difficulty: body.difficulty || 'intermediate',
-        authorFa: body.authorFa || 'نویسنده دانشیار',
+        authorFa: body.authorFa || 'Ù†ÙˆÛŒØ³Ù†Ø¯Ù‡ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±',
         authorEn: body.authorEn || body.authorFa || 'DaneshYar Contributor',
         readMinutes: Number(body.readMinutes) || 5,
-        date: 'امروز',
+        date: 'Ø§Ù…Ø±ÙˆØ²',
         image: '/src/assets/images/hero_engineering_lab_1795017177911.jpg',
         excerptFa: body.excerptFa || String(body.markdownFa || '').slice(0, 120),
         excerptEn: body.excerptEn || body.excerptFa || '',
         markdownFa: body.markdownFa || '',
         markdownEn: body.markdownEn || body.markdownFa || '',
         codeSnippet: body.codeSnippet,
-        takeawaysFa: body.takeawaysFa || ['نکته کلیدی مقاله'],
+        takeawaysFa: body.takeawaysFa || ['Ù†Ú©ØªÙ‡ Ú©Ù„ÛŒØ¯ÛŒ Ù…Ù‚Ø§Ù„Ù‡'],
         takeawaysEn: body.takeawaysEn || ['Key takeaway'],
         status: 'published',
       };
       articles.unshift(created);
       setLocal('dy_articles', articles);
-      appendLog('مدیر سیستم', 'انتشار مقاله جدید', created.titleFa);
+      appendLog('Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…', 'Ø§Ù†ØªØ´Ø§Ø± Ù…Ù‚Ø§Ù„Ù‡ Ø¬Ø¯ÛŒØ¯', created.titleFa);
       return jsonResponse({ article: created });
     }
     const includeDrafts = query.get('includeDrafts') === 'true';
@@ -1343,16 +1387,16 @@ async function handleStaticApiFallback(
     const articles = getArticlesStore();
     if (method === 'PATCH') {
       const art = articles.find((a) => a.id === id);
-      if (!art) return jsonResponse({ error: 'مقاله یافت نشد.' }, 404);
+      if (!art) return jsonResponse({ error: 'Ù…Ù‚Ø§Ù„Ù‡ ÛŒØ§ÙØª Ù†Ø´Ø¯.' }, 404);
       Object.assign(art, body);
       setLocal('dy_articles', articles);
-      const logs = appendLog('مدیر سیستم', 'ویرایش مقاله علمی', art.titleFa);
+      const logs = appendLog('Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…', 'ÙˆÛŒØ±Ø§ÛŒØ´ Ù…Ù‚Ø§Ù„Ù‡ Ø¹Ù„Ù…ÛŒ', art.titleFa);
       return jsonResponse({ article: art, logs });
     }
     if (method === 'DELETE') {
       const next = articles.filter((a) => a.id !== id);
       setLocal('dy_articles', next);
-      const logs = appendLog('مدیر سیستم', 'حذف مقاله علمی', id);
+      const logs = appendLog('Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…', 'Ø­Ø°Ù Ù…Ù‚Ø§Ù„Ù‡ Ø¹Ù„Ù…ÛŒ', id);
       return jsonResponse({ ok: true, id, logs });
     }
   }
@@ -1365,13 +1409,13 @@ async function handleStaticApiFallback(
     if (method === 'POST') {
       const created = {
         id: `note-${Date.now()}`,
-        titleFa: body.titleFa || 'جزوه جدید',
+        titleFa: body.titleFa || 'Ø¬Ø²ÙˆÙ‡ Ø¬Ø¯ÛŒØ¯',
         titleEn: body.titleEn || body.titleFa || 'Lecture Note',
         courseCode: body.courseCode || 'ENG-101',
-        fieldFa: body.fieldFa || 'مهندسی برق و کامپیوتر',
+        fieldFa: body.fieldFa || 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø±Ù‚ Ùˆ Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ±',
         fieldEn: body.fieldEn || 'Engineering',
-        author: body.author || 'دانشجوی دانشیار',
-        university: body.university || 'دانشگاه صنعتی شریف',
+        author: body.author || 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±',
+        university: body.university || 'Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØµÙ†Ø¹ØªÛŒ Ø´Ø±ÛŒÙ',
         pages: 24,
         ratingSum: 5,
         ratingCount: 1,
@@ -1380,12 +1424,12 @@ async function handleStaticApiFallback(
         summaryEn: body.summaryFa || '',
         previewFormula: body.previewFormula || 'E = mc^2',
         contentSnippet: body.summaryFa || body.titleFa || '',
-        createdAt: 'امروز',
+        createdAt: 'Ø§Ù…Ø±ÙˆØ²',
         status: 'published',
       };
       notes.unshift(created);
       setLocal('dy_notes', notes);
-      appendLog('دانشجو / مدیر', 'آپلود جزوه جدید', created.titleFa);
+      appendLog('Ø¯Ø§Ù†Ø´Ø¬Ùˆ / Ù…Ø¯ÛŒØ±', 'Ø¢Ù¾Ù„ÙˆØ¯ Ø¬Ø²ÙˆÙ‡ Ø¬Ø¯ÛŒØ¯', created.titleFa);
       return jsonResponse({ note: created });
     }
     const includeDrafts = query.get('includeDrafts') === 'true';
@@ -1400,7 +1444,7 @@ async function handleStaticApiFallback(
     const notes = getLocal<any[]>('dy_notes', INITIAL_NOTES);
     if (parts[4] === 'rate' && method === 'POST') {
       const note = notes.find((n) => n.id === id);
-      if (!note) return jsonResponse({ error: 'جزوه یافت نشد.' }, 404);
+      if (!note) return jsonResponse({ error: 'Ø¬Ø²ÙˆÙ‡ ÛŒØ§ÙØª Ù†Ø´Ø¯.' }, 404);
       note.ratingSum += Math.min(Math.max(Number(body.stars) || 5, 1), 5);
       note.ratingCount += 1;
       setLocal('dy_notes', notes);
@@ -1408,16 +1452,16 @@ async function handleStaticApiFallback(
     }
     if (method === 'PATCH') {
       const note = notes.find((n) => n.id === id);
-      if (!note) return jsonResponse({ error: 'جزوه یافت نشد.' }, 404);
+      if (!note) return jsonResponse({ error: 'Ø¬Ø²ÙˆÙ‡ ÛŒØ§ÙØª Ù†Ø´Ø¯.' }, 404);
       Object.assign(note, body);
       setLocal('dy_notes', notes);
-      const logs = appendLog('مدیر سیستم', 'ویرایش جزوه', note.titleFa);
+      const logs = appendLog('Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…', 'ÙˆÛŒØ±Ø§ÛŒØ´ Ø¬Ø²ÙˆÙ‡', note.titleFa);
       return jsonResponse({ note, logs });
     }
     if (method === 'DELETE') {
       const next = notes.filter((n) => n.id !== id);
       setLocal('dy_notes', next);
-      const logs = appendLog('مدیر سیستم', 'حذف جزوه', id);
+      const logs = appendLog('Ù…Ø¯ÛŒØ± Ø³ÛŒØ³ØªÙ…', 'Ø­Ø°Ù Ø¬Ø²ÙˆÙ‡', id);
       return jsonResponse({ ok: true, id, logs });
     }
   }
@@ -1436,22 +1480,22 @@ async function handleStaticApiFallback(
     return rawThreads.map((t) => ({
       ...t,
       upvotes: typeof t.upvotes === 'number' ? t.upvotes : 0,
-      createdAt: t.createdAt || 'اخیراً',
-      badgeFa: t.badgeFa || 'دانشجو',
+      createdAt: t.createdAt || 'Ø§Ø®ÛŒØ±Ø§Ù‹',
+      badgeFa: t.badgeFa || 'Ø¯Ø§Ù†Ø´Ø¬Ùˆ',
       badgeEn: t.badgeEn || 'Student',
       comments: Array.isArray(t.comments)
         ? t.comments.map((c: any) => ({
             ...c,
             upvotes: typeof c.upvotes === 'number' ? c.upvotes : 0,
-            createdAt: c.createdAt || 'اخیراً',
-            badgeFa: c.badgeFa || 'دانشجو',
+            createdAt: c.createdAt || 'Ø§Ø®ÛŒØ±Ø§Ù‹',
+            badgeFa: c.badgeFa || 'Ø¯Ø§Ù†Ø´Ø¬Ùˆ',
             badgeEn: c.badgeEn || 'Student',
             replies: Array.isArray(c.replies)
               ? c.replies.map((r: any) => ({
                   ...r,
-                  badgeFa: r.badgeFa || 'دانشجو',
+                  badgeFa: r.badgeFa || 'Ø¯Ø§Ù†Ø´Ø¬Ùˆ',
                   badgeEn: r.badgeEn || 'Student',
-                  createdAt: r.createdAt || 'اخیراً',
+                  createdAt: r.createdAt || 'Ø§Ø®ÛŒØ±Ø§Ù‹',
                 }))
               : [],
           }))
@@ -1475,15 +1519,15 @@ async function handleStaticApiFallback(
     const created = {
       id: `cmp-${Date.now()}`,
       category: body.category || 'student-life',
-      titleFa: body.titleFa || body.title || 'گفتگو',
+      titleFa: body.titleFa || body.title || 'Ú¯ÙØªÚ¯Ùˆ',
       titleEn: body.titleEn || body.titleFa || body.title || 'Discussion',
       bodyFa: body.bodyFa || body.body || '',
       bodyEn: body.bodyEn || body.bodyFa || body.body || '',
-      author: body.author || 'دانشجوی دانشیار',
-      badgeFa: body.badgeFa || 'دانشجو',
+      author: body.author || 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±',
+      badgeFa: body.badgeFa || 'Ø¯Ø§Ù†Ø´Ø¬Ùˆ',
       badgeEn: body.badgeEn || 'Student',
       upvotes: 1,
-      createdAt: 'هم‌اکنون',
+      createdAt: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
       comments: [],
     };
     threads.unshift(created);
@@ -1502,7 +1546,7 @@ async function handleStaticApiFallback(
       setLocal('dy_campus_threads', threads);
       return jsonResponse({ thread });
     }
-    return jsonResponse({ error: 'گفتگو یافت نشد' }, 404);
+    return jsonResponse({ error: 'Ú¯ÙØªÚ¯Ùˆ ÛŒØ§ÙØª Ù†Ø´Ø¯' }, 404);
   }
 
   // Add comment or nested reply to campus thread
@@ -1520,24 +1564,24 @@ async function handleStaticApiFallback(
           if (!Array.isArray(parent.replies)) parent.replies = [];
           const newReply = {
             id: `rep-${Date.now()}`,
-            author: body.author || 'دانشجوی مهمان',
-            badgeFa: body.badgeFa || 'مهندسی · دانشیار',
+            author: body.author || 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ù…Ù‡Ù…Ø§Ù†',
+            badgeFa: body.badgeFa || 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Â· Ø¯Ø§Ù†Ø´ÛŒØ§Ø±',
             badgeEn: body.badgeEn || 'Engineering Student',
             text: body.text || '',
             upvotes: 0,
-            createdAt: 'هم‌اکنون',
+            createdAt: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
           };
           parent.replies.push(newReply);
         }
       } else {
         const newComment = {
           id: `c-${Date.now()}`,
-          author: body.author || 'دانشجوی مهمان',
-          badgeFa: body.badgeFa || 'مهندسی · دانشیار',
+          author: body.author || 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ù…Ù‡Ù…Ø§Ù†',
+          badgeFa: body.badgeFa || 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Â· Ø¯Ø§Ù†Ø´ÛŒØ§Ø±',
           badgeEn: body.badgeEn || 'Engineering Student',
           text: body.text || '',
           upvotes: 0,
-          createdAt: 'هم‌اکنون',
+          createdAt: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
           replies: [],
         };
         thread.comments.push(newComment);
@@ -1545,7 +1589,7 @@ async function handleStaticApiFallback(
       setLocal('dy_campus_threads', threads);
       return jsonResponse({ thread });
     }
-    return jsonResponse({ error: 'گفتگو یافت نشد' }, 404);
+    return jsonResponse({ error: 'Ú¯ÙØªÚ¯Ùˆ ÛŒØ§ÙØª Ù†Ø´Ø¯' }, 404);
   }
 
   // Upvote comment in campus thread
@@ -1564,7 +1608,7 @@ async function handleStaticApiFallback(
         return jsonResponse({ thread });
       }
     }
-    return jsonResponse({ error: 'دیدگاه یافت نشد' }, 404);
+    return jsonResponse({ error: 'Ø¯ÛŒØ¯Ú¯Ø§Ù‡ ÛŒØ§ÙØª Ù†Ø´Ø¯' }, 404);
   }
 
   // Poll voting
@@ -1581,7 +1625,7 @@ async function handleStaticApiFallback(
       setLocal('dy_campus_polls', polls);
       return jsonResponse({ poll });
     }
-    return jsonResponse({ error: 'نظرسنجی یافت نشد' }, 404);
+    return jsonResponse({ error: 'Ù†Ø¸Ø±Ø³Ù†Ø¬ÛŒ ÛŒØ§ÙØª Ù†Ø´Ø¯' }, 404);
   }
 
   // --------------------------------------------------------------------------
@@ -1618,7 +1662,7 @@ async function handleStaticApiFallback(
       id: `msg-${Date.now()}-u`,
       sender: 'user',
       text: promptText,
-      timestamp: 'هم‌اکنون',
+      timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
     };
     messages.push(userMsg);
 
@@ -1627,36 +1671,36 @@ async function handleStaticApiFallback(
       const parts = promptText.split(' ');
       const cmd = parts[0].toLowerCase();
       let responseText = '';
-      let thoughts = 'پردازش دستور مستقیم شل دانشیار مرکیوری';
+      let thoughts = 'Ù¾Ø±Ø¯Ø§Ø²Ø´ Ø¯Ø³ØªÙˆØ± Ù…Ø³ØªÙ‚ÛŒÙ… Ø´Ù„ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ';
 
       if (cmd === '/memory') {
         responseText = lang === 'fa'
-          ? `🧠 **حافظه مغز دوم (Second Brain)**:\nتعداد فکت‌های استخراج‌شده: ${facts.length}\n` +
-            facts.map((f: any, i: number) => `${i + 1}. [${f.category}] ${f.statementFa} (اطمینان: ${Math.round(f.confidence * 100)}%)`).join('\n')
-          : `🧠 **Second Brain Memory**:\nFacts loaded: ${facts.length}\n` +
+          ? `ðŸ§  **Ø­Ø§ÙØ¸Ù‡ Ù…ØºØ² Ø¯ÙˆÙ… (Second Brain)**:\nØªØ¹Ø¯Ø§Ø¯ ÙÚ©Øªâ€ŒÙ‡Ø§ÛŒ Ø§Ø³ØªØ®Ø±Ø§Ø¬â€ŒØ´Ø¯Ù‡: ${facts.length}\n` +
+            facts.map((f: any, i: number) => `${i + 1}. [${f.category}] ${f.statementFa} (Ø§Ø·Ù…ÛŒÙ†Ø§Ù†: ${Math.round(f.confidence * 100)}%)`).join('\n')
+          : `ðŸ§  **Second Brain Memory**:\nFacts loaded: ${facts.length}\n` +
             facts.map((f: any, i: number) => `${i + 1}. [${f.category}] ${f.statementEn} (Confidence: ${Math.round(f.confidence * 100)}%)`).join('\n');
       } else if (cmd === '/bots') {
         responseText = lang === 'fa'
-          ? `🤖 **ناوگان ربات‌های تخصصی مرکیوری**:\n` +
-            bots.map((b: any) => `• ${b.avatarIcon} **${b.nameFa}**: وضعیت: ${b.status} | زمان‌بندی: \`${b.scheduleCron}\` | مهارت‌ها: ${b.skills.join(', ')}`).join('\n')
-          : `🤖 **Mercury Bots Fleet**:\n` +
-            bots.map((b: any) => `• ${b.avatarIcon} **${b.nameEn}**: Status: ${b.status} | Schedule: \`${b.scheduleCron}\``).join('\n');
+          ? `ðŸ¤– **Ù†Ø§ÙˆÚ¯Ø§Ù† Ø±Ø¨Ø§Øªâ€ŒÙ‡Ø§ÛŒ ØªØ®ØµØµÛŒ Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ**:\n` +
+            bots.map((b: any) => `â€¢ ${b.avatarIcon} **${b.nameFa}**: ÙˆØ¶Ø¹ÛŒØª: ${b.status} | Ø²Ù…Ø§Ù†â€ŒØ¨Ù†Ø¯ÛŒ: \`${b.scheduleCron}\` | Ù…Ù‡Ø§Ø±Øªâ€ŒÙ‡Ø§: ${b.skills.join(', ')}`).join('\n')
+          : `ðŸ¤– **Mercury Bots Fleet**:\n` +
+            bots.map((b: any) => `â€¢ ${b.avatarIcon} **${b.nameEn}**: Status: ${b.status} | Schedule: \`${b.scheduleCron}\``).join('\n');
       } else if (cmd === '/budget') {
         const pct = Math.round((permissions.tokensConsumedToday / permissions.dailyTokenLimit) * 100);
         responseText = lang === 'fa'
-          ? `📊 **گزارش بودجه توکن روزانه (Daily Token Budget)**:\nمصرف امروز: ${permissions.tokensConsumedToday.toLocaleString()} از ${permissions.dailyTokenLimit.toLocaleString()} توکن (${pct}%)\nحالت ذخیره توکن (Token Saver): ${permissions.tokenSaverActive ? 'فعال' : 'غیرفعال'}`
-          : `📊 **Daily Token Budget**:\nUsed: ${permissions.tokensConsumedToday.toLocaleString()} / ${permissions.dailyTokenLimit.toLocaleString()} (${pct}%)\nToken Saver Mode: ${permissions.tokenSaverActive ? 'Active' : 'Inactive'}`;
+          ? `ðŸ“Š **Ú¯Ø²Ø§Ø±Ø´ Ø¨ÙˆØ¯Ø¬Ù‡ ØªÙˆÚ©Ù† Ø±ÙˆØ²Ø§Ù†Ù‡ (Daily Token Budget)**:\nÙ…ØµØ±Ù Ø§Ù…Ø±ÙˆØ²: ${permissions.tokensConsumedToday.toLocaleString()} Ø§Ø² ${permissions.dailyTokenLimit.toLocaleString()} ØªÙˆÚ©Ù† (${pct}%)\nØ­Ø§Ù„Øª Ø°Ø®ÛŒØ±Ù‡ ØªÙˆÚ©Ù† (Token Saver): ${permissions.tokenSaverActive ? 'ÙØ¹Ø§Ù„' : 'ØºÛŒØ±ÙØ¹Ø§Ù„'}`
+          : `ðŸ“Š **Daily Token Budget**:\nUsed: ${permissions.tokensConsumedToday.toLocaleString()} / ${permissions.dailyTokenLimit.toLocaleString()} (${pct}%)\nToken Saver Mode: ${permissions.tokenSaverActive ? 'Active' : 'Inactive'}`;
       } else if (cmd === '/code') {
         responseText = lang === 'fa'
-          ? `💻 **محیط برنامه‌نویسی و تست تورینگ (Mercury Code)** فعال است.\nدستور \`pytest\` و شبیه‌سازی در پوشه محصور \`~/Documents/Mercury/Turing/\` آماده اجراست.`
-          : `💻 **Mercury Code Environment** is ready. Sandbox folder \`~/Documents/Mercury/Turing/\` isolated.`;
+          ? `ðŸ’» **Ù…Ø­ÛŒØ· Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒÙ†ÙˆÛŒØ³ÛŒ Ùˆ ØªØ³Øª ØªÙˆØ±ÛŒÙ†Ú¯ (Mercury Code)** ÙØ¹Ø§Ù„ Ø§Ø³Øª.\nØ¯Ø³ØªÙˆØ± \`pytest\` Ùˆ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ø¯Ø± Ù¾ÙˆØ´Ù‡ Ù…Ø­ØµÙˆØ± \`~/Documents/Mercury/Turing/\` Ø¢Ù…Ø§Ø¯Ù‡ Ø§Ø¬Ø±Ø§Ø³Øª.`
+          : `ðŸ’» **Mercury Code Environment** is ready. Sandbox folder \`~/Documents/Mercury/Turing/\` isolated.`;
       } else if (cmd === '/status') {
         responseText = lang === 'fa'
-          ? `⚡ **وضعیت هسته دانشیار مرکیوری**:\n• فرآیند همیشه فعال (Daemon): در حال اجرا\n• موتور پایگاه داده SQLite (مغز دوم): متصل\n• محافظت مجوزها: Ask Before It Acts فعال\n• مدل فعال: Gemini Pro / Flash با سوئیچ خودکار`
-          : `⚡ **Mercury Agent Status**:\n• Daemon: Online\n• Second Brain: Connected\n• Security Gate: Ask Before It Acts Enabled`;
+          ? `âš¡ **ÙˆØ¶Ø¹ÛŒØª Ù‡Ø³ØªÙ‡ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ**:\nâ€¢ ÙØ±Ø¢ÛŒÙ†Ø¯ Ù‡Ù…ÛŒØ´Ù‡ ÙØ¹Ø§Ù„ (Daemon): Ø¯Ø± Ø­Ø§Ù„ Ø§Ø¬Ø±Ø§\nâ€¢ Ù…ÙˆØªÙˆØ± Ù¾Ø§ÛŒÚ¯Ø§Ù‡ Ø¯Ø§Ø¯Ù‡ SQLite (Ù…ØºØ² Ø¯ÙˆÙ…): Ù…ØªØµÙ„\nâ€¢ Ù…Ø­Ø§ÙØ¸Øª Ù…Ø¬ÙˆØ²Ù‡Ø§: Ask Before It Acts ÙØ¹Ø§Ù„\nâ€¢ Ù…Ø¯Ù„ ÙØ¹Ø§Ù„: Gemini Pro / Flash Ø¨Ø§ Ø³ÙˆØ¦ÛŒÚ† Ø®ÙˆØ¯Ú©Ø§Ø±`
+          : `âš¡ **Mercury Agent Status**:\nâ€¢ Daemon: Online\nâ€¢ Second Brain: Connected\nâ€¢ Security Gate: Ask Before It Acts Enabled`;
       } else {
         responseText = lang === 'fa'
-          ? `دستور ناشناخته \`${cmd}\`. دستورات معتبر:\n\`/memory\` (مشاهده فکت‌های مغز دوم)\n\`/bots\` (وضعیت ربات‌ها)\n\`/budget\` (بودجه توکن)\n\`/code\` (محیط کدنویسی)\n\`/status\` (وضعیت سیستم)`
+          ? `Ø¯Ø³ØªÙˆØ± Ù†Ø§Ø´Ù†Ø§Ø®ØªÙ‡ \`${cmd}\`. Ø¯Ø³ØªÙˆØ±Ø§Øª Ù…Ø¹ØªØ¨Ø±:\n\`/memory\` (Ù…Ø´Ø§Ù‡Ø¯Ù‡ ÙÚ©Øªâ€ŒÙ‡Ø§ÛŒ Ù…ØºØ² Ø¯ÙˆÙ…)\n\`/bots\` (ÙˆØ¶Ø¹ÛŒØª Ø±Ø¨Ø§Øªâ€ŒÙ‡Ø§)\n\`/budget\` (Ø¨ÙˆØ¯Ø¬Ù‡ ØªÙˆÚ©Ù†)\n\`/code\` (Ù…Ø­ÛŒØ· Ú©Ø¯Ù†ÙˆÛŒØ³ÛŒ)\n\`/status\` (ÙˆØ¶Ø¹ÛŒØª Ø³ÛŒØ³ØªÙ…)`
           : `Unknown command \`${cmd}\`. Valid commands: \`/memory\`, \`/bots\`, \`/budget\`, \`/code\`, \`/status\`.`;
       }
 
@@ -1664,7 +1708,7 @@ async function handleStaticApiFallback(
         id: `msg-${Date.now()}-a`,
         sender: 'agent',
         text: responseText,
-        timestamp: 'هم‌اکنون',
+        timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
         thoughtProcess: thoughts,
       };
       messages.push(agentMsg);
@@ -1674,7 +1718,7 @@ async function handleStaticApiFallback(
 
     // Call Gemini for Autonomous Agent Turn
     const relevantFacts = facts.slice(0, 4).map((f: any) => `- [${f.category}] ${f.statementFa}`).join('\n');
-    const systemPrompt = `You are DaneshYar Mercury Agent — an autonomous, soul-driven engineering and academic AI agent inspired by cosmicstack-labs/mercury-agent.
+    const systemPrompt = `You are DaneshYar Mercury Agent â€” an autonomous, soul-driven engineering and academic AI agent inspired by cosmicstack-labs/mercury-agent.
 You live on the student's device/platform, remember durable facts in your Second Brain SQLite memory, check safety rules before acting, and can dispatch specialist bots:
 - Archimedes (Literature & Paper Reviewer)
 - Turing (Code & Pytest Verification)
@@ -1692,13 +1736,13 @@ Soul Principles:
 
 Format your response as a valid JSON object:
 {
-  "thoughtProcess": "تحلیل داخلی و بررسی فکت‌های مغز دوم و نیاز به ابزارها",
-  "text": "پاسخ کامل، علمی، دقیق و کاربردی به دانشجو همراه با فرمول یا کد در صورت نیاز",
+  "thoughtProcess": "ØªØ­Ù„ÛŒÙ„ Ø¯Ø§Ø®Ù„ÛŒ Ùˆ Ø¨Ø±Ø±Ø³ÛŒ ÙÚ©Øªâ€ŒÙ‡Ø§ÛŒ Ù…ØºØ² Ø¯ÙˆÙ… Ùˆ Ù†ÛŒØ§Ø² Ø¨Ù‡ Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§",
+  "text": "Ù¾Ø§Ø³Ø® Ú©Ø§Ù…Ù„ØŒ Ø¹Ù„Ù…ÛŒØŒ Ø¯Ù‚ÛŒÙ‚ Ùˆ Ú©Ø§Ø±Ø¨Ø±Ø¯ÛŒ Ø¨Ù‡ Ø¯Ø§Ù†Ø´Ø¬Ùˆ Ù‡Ù…Ø±Ø§Ù‡ Ø¨Ø§ ÙØ±Ù…ÙˆÙ„ ÛŒØ§ Ú©Ø¯ Ø¯Ø± ØµÙˆØ±Øª Ù†ÛŒØ§Ø²",
   "toolCalls": [
     {
       "toolName": "python_sandbox / search_papers / solve_equation / update_memory",
-      "args": { "detail": "پارامترهای ابزار" },
-      "result": "نتیجه شبیه‌سازی یا جستجو"
+      "args": { "detail": "Ù¾Ø§Ø±Ø§Ù…ØªØ±Ù‡Ø§ÛŒ Ø§Ø¨Ø²Ø§Ø±" },
+      "result": "Ù†ØªÛŒØ¬Ù‡ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ ÛŒØ§ Ø¬Ø³ØªØ¬Ùˆ"
     }
   ]
 }`;
@@ -1719,14 +1763,14 @@ Format your response as a valid JSON object:
           sender: activeBotId ? 'bot' : 'agent',
           botId: activeBotId,
           text: parsed.text,
-          timestamp: 'هم‌اکنون',
-          thoughtProcess: parsed.thoughtProcess || 'تحلیل گام‌به‌گام و بررسی شهود مهندسی',
+          timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
+          thoughtProcess: parsed.thoughtProcess || 'ØªØ­Ù„ÛŒÙ„ Ú¯Ø§Ù…â€ŒØ¨Ù‡â€ŒÚ¯Ø§Ù… Ùˆ Ø¨Ø±Ø±Ø³ÛŒ Ø´Ù‡ÙˆØ¯ Ù…Ù‡Ù†Ø¯Ø³ÛŒ',
           toolCalls: Array.isArray(parsed.toolCalls)
             ? parsed.toolCalls.map((tc: any, idx: number) => ({
                 id: `tc-${Date.now()}-${idx}`,
                 toolName: tc.toolName || 'academic_tool',
                 args: tc.args || {},
-                result: tc.result || 'اجرا با موفقیت به پایان رسید.',
+                result: tc.result || 'Ø§Ø¬Ø±Ø§ Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø¨Ù‡ Ù¾Ø§ÛŒØ§Ù† Ø±Ø³ÛŒØ¯.',
                 status: 'completed',
               }))
             : undefined,
@@ -1745,16 +1789,16 @@ Format your response as a valid JSON object:
       sender: activeBotId ? 'bot' : 'agent',
       botId: activeBotId,
       text: lang === 'fa'
-        ? `درود! پرسش شما پیرامون «${promptText}» توسط هسته هوشمند دانشیار مرکیوری تحلیل شد.\n\nبا توجه به فکت‌های ذخیره‌شده در مغز دوم شما، فرآیند حل مسئله را با اتکا به مبانی تحلیلی و فرمول‌بندی استاندارد پی می‌گیریم. در صورتی که نیاز به شبیه‌سازی کدهای پایتون یا استخراج مقالات Open Access دارید، می‌توانم ربات‌های تورینگ یا ارشمیدس را برای اجرای مستقل فرابخوانم.`
+        ? `Ø¯Ø±ÙˆØ¯! Ù¾Ø±Ø³Ø´ Ø´Ù…Ø§ Ù¾ÛŒØ±Ø§Ù…ÙˆÙ† Â«${promptText}Â» ØªÙˆØ³Ø· Ù‡Ø³ØªÙ‡ Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ ØªØ­Ù„ÛŒÙ„ Ø´Ø¯.\n\nØ¨Ø§ ØªÙˆØ¬Ù‡ Ø¨Ù‡ ÙÚ©Øªâ€ŒÙ‡Ø§ÛŒ Ø°Ø®ÛŒØ±Ù‡â€ŒØ´Ø¯Ù‡ Ø¯Ø± Ù…ØºØ² Ø¯ÙˆÙ… Ø´Ù…Ø§ØŒ ÙØ±Ø¢ÛŒÙ†Ø¯ Ø­Ù„ Ù…Ø³Ø¦Ù„Ù‡ Ø±Ø§ Ø¨Ø§ Ø§ØªÚ©Ø§ Ø¨Ù‡ Ù…Ø¨Ø§Ù†ÛŒ ØªØ­Ù„ÛŒÙ„ÛŒ Ùˆ ÙØ±Ù…ÙˆÙ„â€ŒØ¨Ù†Ø¯ÛŒ Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯ Ù¾ÛŒ Ù…ÛŒâ€ŒÚ¯ÛŒØ±ÛŒÙ…. Ø¯Ø± ØµÙˆØ±ØªÛŒ Ú©Ù‡ Ù†ÛŒØ§Ø² Ø¨Ù‡ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ú©Ø¯Ù‡Ø§ÛŒ Ù¾Ø§ÛŒØªÙˆÙ† ÛŒØ§ Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ù…Ù‚Ø§Ù„Ø§Øª Open Access Ø¯Ø§Ø±ÛŒØ¯ØŒ Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ù… Ø±Ø¨Ø§Øªâ€ŒÙ‡Ø§ÛŒ ØªÙˆØ±ÛŒÙ†Ú¯ ÛŒØ§ Ø§Ø±Ø´Ù…ÛŒØ¯Ø³ Ø±Ø§ Ø¨Ø±Ø§ÛŒ Ø§Ø¬Ø±Ø§ÛŒ Ù…Ø³ØªÙ‚Ù„ ÙØ±Ø§Ø¨Ø®ÙˆØ§Ù†Ù….`
         : `Hello! Your request regarding "${promptText}" was analyzed by the DaneshYar Mercury runtime. Leveraging your Second Brain memory facts, I can initiate symbolic derivations or assign specialist bots to assist you.`,
-      timestamp: 'هم‌اکنون',
-      thoughtProcess: 'بازیابی سوابق تحصیلی دانشجو و آماده‌سازی محیط حل مسئله مهندسی',
+      timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
+      thoughtProcess: 'Ø¨Ø§Ø²ÛŒØ§Ø¨ÛŒ Ø³ÙˆØ§Ø¨Ù‚ ØªØ­ØµÛŒÙ„ÛŒ Ø¯Ø§Ù†Ø´Ø¬Ùˆ Ùˆ Ø¢Ù…Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ù…Ø­ÛŒØ· Ø­Ù„ Ù…Ø³Ø¦Ù„Ù‡ Ù…Ù‡Ù†Ø¯Ø³ÛŒ',
       toolCalls: [
         {
           id: `tc-${Date.now()}`,
           toolName: 'memory_recall',
           args: { query: promptText },
-          result: '۵ فکت مرتبط با اهداف درسی دانشجو بازیابی شد.',
+          result: 'Ûµ ÙÚ©Øª Ù…Ø±ØªØ¨Ø· Ø¨Ø§ Ø§Ù‡Ø¯Ø§Ù Ø¯Ø±Ø³ÛŒ Ø¯Ø§Ù†Ø´Ø¬Ùˆ Ø¨Ø§Ø²ÛŒØ§Ø¨ÛŒ Ø´Ø¯.',
           status: 'completed',
         },
       ],
@@ -1771,24 +1815,24 @@ Format your response as a valid JSON object:
     const bot = bots.find((b) => b.id === botId);
     if (bot) {
       bot.status = 'running';
-      bot.lastRunAt = 'هم‌اکنون';
+      bot.lastRunAt = 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†';
       bot.usedTokensToday = (bot.usedTokensToday || 0) + 1800;
 
       // Add a fresh deliverable
       const newDeliv = {
         id: `deliv-${Date.now()}`,
-        titleFa: `گزارش تحلیلی جدید ربات ${bot.nameFa}`,
+        titleFa: `Ú¯Ø²Ø§Ø±Ø´ ØªØ­Ù„ÛŒÙ„ÛŒ Ø¬Ø¯ÛŒØ¯ Ø±Ø¨Ø§Øª ${bot.nameFa}`,
         titleEn: `New Deliverable by ${bot.nameEn}`,
         fileName: `${bot.id}_analysis_${Date.now().toString().slice(-4)}.md`,
-        createdAt: 'هم‌اکنون',
-        summary: `خروجی خودکار ربات بر اساس بررسی وظایف پس‌زمینه و حل محاسباتی مهندسی`,
+        createdAt: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
+        summary: `Ø®Ø±ÙˆØ¬ÛŒ Ø®ÙˆØ¯Ú©Ø§Ø± Ø±Ø¨Ø§Øª Ø¨Ø± Ø§Ø³Ø§Ø³ Ø¨Ø±Ø±Ø³ÛŒ ÙˆØ¸Ø§ÛŒÙ Ù¾Ø³â€ŒØ²Ù…ÛŒÙ†Ù‡ Ùˆ Ø­Ù„ Ù…Ø­Ø§Ø³Ø¨Ø§ØªÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ`,
       };
       if (!Array.isArray(bot.recentDeliverables)) bot.recentDeliverables = [];
       bot.recentDeliverables.unshift(newDeliv);
       setLocal('dy_mercury_bots', bots);
       return jsonResponse({ bot, deliverable: newDeliv });
     }
-    return jsonResponse({ error: 'ربات یافت نشد' }, 404);
+    return jsonResponse({ error: 'Ø±Ø¨Ø§Øª ÛŒØ§ÙØª Ù†Ø´Ø¯' }, 404);
   }
 
   // Add Fact to Second Brain
@@ -1797,11 +1841,11 @@ Format your response as a valid JSON object:
     const newFact = {
       id: `fact-${Date.now()}`,
       category: body.category || 'preference',
-      statementFa: body.statementFa || body.statement || 'فکت جدید در حافظه',
+      statementFa: body.statementFa || body.statement || 'ÙÚ©Øª Ø¬Ø¯ÛŒØ¯ Ø¯Ø± Ø­Ø§ÙØ¸Ù‡',
       statementEn: body.statementEn || body.statementFa || 'New memory fact',
       confidence: Number(body.confidence) || 0.9,
-      source: body.source || 'ثبت دستی کاربر',
-      createdAt: 'هم‌اکنون',
+      source: body.source || 'Ø«Ø¨Øª Ø¯Ø³ØªÛŒ Ú©Ø§Ø±Ø¨Ø±',
+      createdAt: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
     };
     facts.unshift(newFact);
     setLocal('dy_mercury_facts', facts);
@@ -1851,7 +1895,7 @@ Format your response as a valid JSON object:
     const { targetType, targetId, prompt, requestedModel } = body;
     const promptText = (prompt || '').trim();
     if (!promptText) {
-      return jsonResponse({ error: 'پیام خالی است.' }, 400);
+      return jsonResponse({ error: 'Ù¾ÛŒØ§Ù… Ø®Ø§Ù„ÛŒ Ø§Ø³Øª.' }, 400);
     }
 
     const bots = getLocal<any[]>('dy_maus_bots', INITIAL_MAUS_BOTS);
@@ -1891,10 +1935,10 @@ Format your response as a valid JSON object:
       promptText.toLowerCase().includes('install') ||
       promptText.toLowerCase().includes('delete') ||
       promptText.toLowerCase().includes('build') ||
-      promptText.includes('اجرا') ||
-      promptText.includes('تست') ||
-      promptText.includes('نصب') ||
-      promptText.includes('دیپلوی');
+      promptText.includes('Ø§Ø¬Ø±Ø§') ||
+      promptText.includes('ØªØ³Øª') ||
+      promptText.includes('Ù†ØµØ¨') ||
+      promptText.includes('Ø¯ÛŒÙ¾Ù„ÙˆÛŒ');
 
     let createdApproval: any = null;
     if (isRiskyAction) {
@@ -1902,16 +1946,16 @@ Format your response as a valid JSON object:
         id: `appr-${Date.now()}`,
         botId: respondingBot.id,
         botName: respondingBot.name,
-        toolName: promptText.includes('نصب') ? 'bash' : 'bash',
-        commandOrPath: promptText.includes('تست')
+        toolName: promptText.includes('Ù†ØµØ¨') ? 'bash' : 'bash',
+        commandOrPath: promptText.includes('ØªØ³Øª')
           ? 'pytest tests/test_auto.py --durations=3'
-          : promptText.includes('دیپلوی')
+          : promptText.includes('Ø¯ÛŒÙ¾Ù„ÙˆÛŒ')
           ? 'docker compose -f infra.yml up -d --build'
           : `bash -c "${promptText.slice(0, 45)}"`,
-        dangerLevel: promptText.includes('حذف') || promptText.includes('دیپلوی') ? 'high' : 'medium',
+        dangerLevel: promptText.includes('Ø­Ø°Ù') || promptText.includes('Ø¯ÛŒÙ¾Ù„ÙˆÛŒ') ? 'high' : 'medium',
         status: 'pending',
         timestamp: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }),
-        details: `درخواست اجرای دستور درون محیط ایزوله ${respondingBot.name} بر پایه مدل ${modelToUse}.`,
+        details: `Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ø§Ø¬Ø±Ø§ÛŒ Ø¯Ø³ØªÙˆØ± Ø¯Ø±ÙˆÙ† Ù…Ø­ÛŒØ· Ø§ÛŒØ²ÙˆÙ„Ù‡ ${respondingBot.name} Ø¨Ø± Ù¾Ø§ÛŒÙ‡ Ù…Ø¯Ù„ ${modelToUse}.`,
         previewDiff: `+ RUN command via Sandboxed Container\n! target: ${respondingBot.vm?.hostname || 'sandbox-vm'}\n? status: awaiting user approval`,
       };
       approvals.unshift(createdApproval);
@@ -1931,8 +1975,8 @@ If an approval card was generated, mention that you prepared the action and it r
 
       botReplyText = await callGemini(promptText, systemInstruction);
     } catch {
-      botReplyText = `من ${respondingBot.name} هستم. پیام شما دریافت شد و ماشین ایزوله من در حال بررسی درخواست است. ${
-        createdApproval ? 'کارت تأیید (Approval Card) برای مجوز اجرای دستور صادر شد؛ لطفاً تایید یا رد کنید.' : 'محیط سندباکس و منابع پردازشی در وضعیت پایدار قرار دارند.'
+      botReplyText = `Ù…Ù† ${respondingBot.name} Ù‡Ø³ØªÙ…. Ù¾ÛŒØ§Ù… Ø´Ù…Ø§ Ø¯Ø±ÛŒØ§ÙØª Ø´Ø¯ Ùˆ Ù…Ø§Ø´ÛŒÙ† Ø§ÛŒØ²ÙˆÙ„Ù‡ Ù…Ù† Ø¯Ø± Ø­Ø§Ù„ Ø¨Ø±Ø±Ø³ÛŒ Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ø§Ø³Øª. ${
+        createdApproval ? 'Ú©Ø§Ø±Øª ØªØ£ÛŒÛŒØ¯ (Approval Card) Ø¨Ø±Ø§ÛŒ Ù…Ø¬ÙˆØ² Ø§Ø¬Ø±Ø§ÛŒ Ø¯Ø³ØªÙˆØ± ØµØ§Ø¯Ø± Ø´Ø¯Ø› Ù„Ø·ÙØ§Ù‹ ØªØ§ÛŒÛŒØ¯ ÛŒØ§ Ø±Ø¯ Ú©Ù†ÛŒØ¯.' : 'Ù…Ø­ÛŒØ· Ø³Ù†Ø¯Ø¨Ø§Ú©Ø³ Ùˆ Ù…Ù†Ø§Ø¨Ø¹ Ù¾Ø±Ø¯Ø§Ø²Ø´ÛŒ Ø¯Ø± ÙˆØ¶Ø¹ÛŒØª Ù¾Ø§ÛŒØ¯Ø§Ø± Ù‚Ø±Ø§Ø± Ø¯Ø§Ø±Ù†Ø¯.'
       }`;
     }
 
@@ -1988,7 +2032,7 @@ If an approval card was generated, mention that you prepared the action and it r
 
     const approval = approvals.find((a) => a.id === approvalId);
     if (!approval) {
-      return jsonResponse({ error: 'کارت تایید یافت نشد.' }, 404);
+      return jsonResponse({ error: 'Ú©Ø§Ø±Øª ØªØ§ÛŒÛŒØ¯ ÛŒØ§ÙØª Ù†Ø´Ø¯.' }, 404);
     }
 
     approval.status = decision === 'allow' ? 'allowed' : 'denied';
@@ -2014,8 +2058,8 @@ If an approval card was generated, mention that you prepared the action and it r
       sender: 'system',
       content:
         decision === 'allow'
-          ? `✅ مجوز تایید شد: دستور «${approval.commandOrPath}» با موفقیت درون محیط ایزوله ${bot.name} اجرا شد.`
-          : `🛑 درخواست رد شد: اجرای دستور «${approval.commandOrPath}» توسط کاربر متوقف گردید.`,
+          ? `âœ… Ù…Ø¬ÙˆØ² ØªØ§ÛŒÛŒØ¯ Ø´Ø¯: Ø¯Ø³ØªÙˆØ± Â«${approval.commandOrPath}Â» Ø¨Ø§ Ù…ÙˆÙÙ‚ÛŒØª Ø¯Ø±ÙˆÙ† Ù…Ø­ÛŒØ· Ø§ÛŒØ²ÙˆÙ„Ù‡ ${bot.name} Ø§Ø¬Ø±Ø§ Ø´Ø¯.`
+          : `ðŸ›‘ Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ø±Ø¯ Ø´Ø¯: Ø§Ø¬Ø±Ø§ÛŒ Ø¯Ø³ØªÙˆØ± Â«${approval.commandOrPath}Â» ØªÙˆØ³Ø· Ú©Ø§Ø±Ø¨Ø± Ù…ØªÙˆÙ‚Ù Ú¯Ø±Ø¯ÛŒØ¯.`,
       timestamp: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }),
     };
     messages.push(resMsg);
@@ -2035,9 +2079,9 @@ If an approval card was generated, mention that you prepared the action and it r
     const newBot = {
       id: `bot-custom-${Date.now()}`,
       name: body.name || 'Custom Agent',
-      avatar: body.avatar || '🤖',
-      role: body.role || 'دستیار تخصصی جدید',
-      description: body.description || 'ربات سفارشی ساخته‌شده توسط کاربر در فلیت OpenMausBot',
+      avatar: body.avatar || 'ðŸ¤–',
+      role: body.role || 'Ø¯Ø³ØªÛŒØ§Ø± ØªØ®ØµØµÛŒ Ø¬Ø¯ÛŒØ¯',
+      description: body.description || 'Ø±Ø¨Ø§Øª Ø³ÙØ§Ø±Ø´ÛŒ Ø³Ø§Ø®ØªÙ‡â€ŒØ´Ø¯Ù‡ ØªÙˆØ³Ø· Ú©Ø§Ø±Ø¨Ø± Ø¯Ø± ÙÙ„ÛŒØª OpenMausBot',
       model: body.model || 'gemini-2.5-flash',
       status: 'idle',
       color: body.color || '#3b82f6',
@@ -2071,11 +2115,11 @@ If an approval card was generated, mention that you prepared the action and it r
     const rooms = getLocal<any[]>('dy_maus_rooms', INITIAL_MAUS_ROOMS);
     const newRoom = {
       id: `room-${Date.now()}`,
-      title: body.title || 'اتاق همکاری جدید',
-      description: body.description || 'کانال گفتگوی گروهی با چند هوش مصنوعی هم‌زمان',
-      icon: body.icon || '💬',
+      title: body.title || 'Ø§ØªØ§Ù‚ Ù‡Ù…Ú©Ø§Ø±ÛŒ Ø¬Ø¯ÛŒØ¯',
+      description: body.description || 'Ú©Ø§Ù†Ø§Ù„ Ú¯ÙØªÚ¯ÙˆÛŒ Ú¯Ø±ÙˆÙ‡ÛŒ Ø¨Ø§ Ú†Ù†Ø¯ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ù‡Ù…â€ŒØ²Ù…Ø§Ù†',
+      icon: body.icon || 'ðŸ’¬',
       memberBotIds: body.memberBotIds || ['maus-architect', 'maus-runner'],
-      lastActive: 'هم‌اکنون',
+      lastActive: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
       isRoom: true,
     };
     rooms.push(newRoom);
@@ -2093,7 +2137,7 @@ If an approval card was generated, mention that you prepared the action and it r
       setLocal('dy_maus_bots', bots);
       return jsonResponse({ success: true, bot });
     }
-    return jsonResponse({ error: 'ربات یافت نشد' }, 404);
+    return jsonResponse({ error: 'Ø±Ø¨Ø§Øª ÛŒØ§ÙØª Ù†Ø´Ø¯' }, 404);
   }
 
   if (apiPath.startsWith('/api/mausbot/vm/') && apiPath.endsWith('/command') && method === 'POST') {
@@ -2102,7 +2146,7 @@ If an approval card was generated, mention that you prepared the action and it r
     const bots = getLocal<any[]>('dy_maus_bots', INITIAL_MAUS_BOTS);
     const bot = bots.find((b) => b.id === botId);
     if (!bot || !bot.vm) {
-      return jsonResponse({ error: 'ماشین مجازی ربات یافت نشد' }, 404);
+      return jsonResponse({ error: 'Ù…Ø§Ø´ÛŒÙ† Ù…Ø¬Ø§Ø²ÛŒ Ø±Ø¨Ø§Øª ÛŒØ§ÙØª Ù†Ø´Ø¯' }, 404);
     }
     const cleanCmd = (command || '').trim();
     bot.vm.lastTerminalLines.push(`$ ${cleanCmd}`);
@@ -2218,7 +2262,7 @@ No cloud connection is used. Provide concise, expert academic answers with stand
 
       replyText = await callGemini(prompt, systemPrompt);
     } catch {
-      replyText = `پاسخ از هسته محلی Strata Engine (${model.name}): برای تحلیل این مسئله، ماتریس تبدیل و پارامترهای فعال شبکه بدون ارسال هیچ دیتایی به سرورهای خارجی در حافظه محلی محاسبه شدند.`;
+      replyText = `Ù¾Ø§Ø³Ø® Ø§Ø² Ù‡Ø³ØªÙ‡ Ù…Ø­Ù„ÛŒ Strata Engine (${model.name}): Ø¨Ø±Ø§ÛŒ ØªØ­Ù„ÛŒÙ„ Ø§ÛŒÙ† Ù…Ø³Ø¦Ù„Ù‡ØŒ Ù…Ø§ØªØ±ÛŒØ³ ØªØ¨Ø¯ÛŒÙ„ Ùˆ Ù¾Ø§Ø±Ø§Ù…ØªØ±Ù‡Ø§ÛŒ ÙØ¹Ø§Ù„ Ø´Ø¨Ú©Ù‡ Ø¨Ø¯ÙˆÙ† Ø§Ø±Ø³Ø§Ù„ Ù‡ÛŒÚ† Ø¯ÛŒØªØ§ÛŒÛŒ Ø¨Ù‡ Ø³Ø±ÙˆØ±Ù‡Ø§ÛŒ Ø®Ø§Ø±Ø¬ÛŒ Ø¯Ø± Ø­Ø§ÙØ¸Ù‡ Ù…Ø­Ù„ÛŒ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø´Ø¯Ù†Ø¯.`;
     }
 
     const elapsedMs = Math.max(120, Date.now() - startTime);
@@ -2265,20 +2309,23 @@ Return JSON only with fields:
         `You are Claudable CLI Engine (${engine}). Output pure valid JSON.`
       );
 
-      const parsed = JSON.parse(raw);
-      return jsonResponse({ ok: true, project: parsed });
+      const parsed = extractJson<any>(raw, null);
+      if (parsed && parsed.title) {
+        return jsonResponse({ ok: true, project: parsed });
+      }
+      throw new Error('Invalid JSON from Gemini');
     } catch {
       // Fallback response with starter code
       return jsonResponse({
         ok: true,
         project: {
           title: promptText.slice(0, 40),
-          summary: 'اپلیکیشن مهندسی تولیدشده توسط ایجنت کدنویسی کلودبل.',
+          summary: 'Ø§Ù¾Ù„ÛŒÚ©ÛŒØ´Ù† Ù…Ù‡Ù†Ø¯Ø³ÛŒ ØªÙˆÙ„ÛŒØ¯Ø´Ø¯Ù‡ ØªÙˆØ³Ø· Ø§ÛŒØ¬Ù†Øª Ú©Ø¯Ù†ÙˆÛŒØ³ÛŒ Ú©Ù„ÙˆØ¯Ø¨Ù„.',
           thinkingSteps: [
-            `⚡ [${engine.toUpperCase()}] تحلیل پرامپت مهندسی: "${promptText.slice(0, 50)}..."`,
-            '📐 طراحی ساختار پروژه بر اساس React 19، Tailwind CSS و Lucide icons.',
-            '🛠️ آماده‌سازی اسکریپت‌های شبیه‌سازی و رندرینگ تعاملی.',
-            '✨ بیلد موفق و اتصال به محیط پیش‌نمایش زنده.',
+            `âš¡ [${engine.toUpperCase()}] ØªØ­Ù„ÛŒÙ„ Ù¾Ø±Ø§Ù…Ù¾Øª Ù…Ù‡Ù†Ø¯Ø³ÛŒ: "${promptText.slice(0, 50)}..."`,
+            'ðŸ“ Ø·Ø±Ø§Ø­ÛŒ Ø³Ø§Ø®ØªØ§Ø± Ù¾Ø±ÙˆÚ˜Ù‡ Ø¨Ø± Ø§Ø³Ø§Ø³ React 19ØŒ Tailwind CSS Ùˆ Lucide icons.',
+            'ðŸ› ï¸ Ø¢Ù…Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ø§Ø³Ú©Ø±ÛŒÙ¾Øªâ€ŒÙ‡Ø§ÛŒ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ùˆ Ø±Ù†Ø¯Ø±ÛŒÙ†Ú¯ ØªØ¹Ø§Ù…Ù„ÛŒ.',
+            'âœ¨ Ø¨ÛŒÙ„Ø¯ Ù…ÙˆÙÙ‚ Ùˆ Ø§ØªØµØ§Ù„ Ø¨Ù‡ Ù…Ø­ÛŒØ· Ù¾ÛŒØ´â€ŒÙ†Ù…Ø§ÛŒØ´ Ø²Ù†Ø¯Ù‡.',
           ],
           cliCommands: [
             `$ ${engine} --scaffold "Engineering App"`,
@@ -2301,9 +2348,9 @@ export default function GeneratedApp() {
       <h1 className="text-xl font-bold text-sky-400 flex items-center gap-2">
         <Sparkles className="w-5 h-5" /> ${promptText.slice(0, 50)}
       </h1>
-      <p className="text-xs text-slate-400 mt-2">تولیدشده توسط استودیوی کلودبل</p>
+      <p className="text-xs text-slate-400 mt-2">ØªÙˆÙ„ÛŒØ¯Ø´Ø¯Ù‡ ØªÙˆØ³Ø· Ø§Ø³ØªÙˆØ¯ÛŒÙˆÛŒ Ú©Ù„ÙˆØ¯Ø¨Ù„</p>
       <div className="mt-6 p-4 bg-slate-900 rounded-xl border border-slate-800">
-        <label className="text-xs block mb-2">مقدار متغیر: {val}</label>
+        <label className="text-xs block mb-2">Ù…Ù‚Ø¯Ø§Ø± Ù…ØªØºÛŒØ±: {val}</label>
         <input type="range" min="1" max="100" value={val} onChange={(e) => setVal(Number(e.target.value))} className="w-full accent-sky-500" />
       </div>
     </div>
@@ -2333,9 +2380,9 @@ export default function GeneratedApp() {
     if (method === 'POST') {
       const created = {
         id: `room-${Date.now()}`,
-        nameFa: body.nameFa || 'اتاق مطالعه جدید',
+        nameFa: body.nameFa || 'Ø§ØªØ§Ù‚ Ù…Ø·Ø§Ù„Ø¹Ù‡ Ø¬Ø¯ÛŒØ¯',
         nameEn: body.nameEn || body.nameFa || 'New Study Room',
-        topicFa: body.topicFa || 'مرور و حل مسئله گروهی',
+        topicFa: body.topicFa || 'Ù…Ø±ÙˆØ± Ùˆ Ø­Ù„ Ù…Ø³Ø¦Ù„Ù‡ Ú¯Ø±ÙˆÙ‡ÛŒ',
         membersCount: 1,
         activePomodoro: { running: true, minutes: 25, seconds: 0, phase: 'focus' },
       };
@@ -2354,13 +2401,13 @@ export default function GeneratedApp() {
     if (method === 'POST') {
       const created = {
         id: `th-${Date.now()}`,
-        title: body.title || 'پرسش جدید',
+        title: body.title || 'Ù¾Ø±Ø³Ø´ Ø¬Ø¯ÛŒØ¯',
         body: body.body || '',
         courseCode: body.courseCode || 'ENG-101',
-        author: body.author || 'دانشجوی دانشیار',
+        author: body.author || 'Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±',
         upvotes: 1,
         replies: [],
-        createdAt: 'هم‌اکنون',
+        createdAt: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
       };
       threads.unshift(created);
       setLocal('dy_forum_threads', threads);
@@ -2376,20 +2423,20 @@ export default function GeneratedApp() {
     const target = threads.find((t) => t.id === id);
 
     if (parts[4] === 'reply' && method === 'POST') {
-      if (!target) return jsonResponse({ error: 'تاپیک یافت نشد.' }, 404);
+      if (!target) return jsonResponse({ error: 'ØªØ§Ù¾ÛŒÚ© ÛŒØ§ÙØª Ù†Ø´Ø¯.' }, 404);
       target.replies = target.replies || [];
       target.replies.push({
         id: `rep-${Date.now()}`,
-        author: body.author || 'پاسخ‌دهنده دانشیار',
+        author: body.author || 'Ù¾Ø§Ø³Ø®â€ŒØ¯Ù‡Ù†Ø¯Ù‡ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±',
         text: body.text || '',
-        createdAt: 'هم‌اکنون',
+        createdAt: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
       });
       setLocal('dy_forum_threads', threads);
       return jsonResponse({ thread: target });
     }
 
     if (parts[4] === 'upvote' && method === 'POST') {
-      if (!target) return jsonResponse({ error: 'تاپیک یافت نشد.' }, 404);
+      if (!target) return jsonResponse({ error: 'ØªØ§Ù¾ÛŒÚ© ÛŒØ§ÙØª Ù†Ø´Ø¯.' }, 404);
       target.upvotes = (target.upvotes || 0) + 1;
       setLocal('dy_forum_threads', threads);
       return jsonResponse({ thread: target });
@@ -2406,10 +2453,10 @@ export default function GeneratedApp() {
         {
           id: 'm-init-1',
           channelId: 'general',
-          sender: 'دانشیار (هوش مصنوعی)',
+          sender: 'Ø¯Ø§Ù†Ø´ÛŒØ§Ø± (Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ)',
           role: 'assistant',
-          text: 'سلام مهندسان عزیز! هر سوالی درباره مفاهیم ریاضی، مدارهای الکتریکی، فیزیک یا دانلود مقالات و کتاب‌های مرجع دانشگاهی دارید بپرسید یا مرا با @دانشیار صدا بزنید.',
-          timestamp: 'هم‌اکنون',
+          text: 'Ø³Ù„Ø§Ù… Ù…Ù‡Ù†Ø¯Ø³Ø§Ù† Ø¹Ø²ÛŒØ²! Ù‡Ø± Ø³ÙˆØ§Ù„ÛŒ Ø¯Ø±Ø¨Ø§Ø±Ù‡ Ù…ÙØ§Ù‡ÛŒÙ… Ø±ÛŒØ§Ø¶ÛŒØŒ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒØŒ ÙÛŒØ²ÛŒÚ© ÛŒØ§ Ø¯Ø§Ù†Ù„ÙˆØ¯ Ù…Ù‚Ø§Ù„Ø§Øª Ùˆ Ú©ØªØ§Ø¨â€ŒÙ‡Ø§ÛŒ Ù…Ø±Ø¬Ø¹ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ø¯Ø§Ø±ÛŒØ¯ Ø¨Ù¾Ø±Ø³ÛŒØ¯ ÛŒØ§ Ù…Ø±Ø§ Ø¨Ø§ @Ø¯Ø§Ù†Ø´ÛŒØ§Ø± ØµØ¯Ø§ Ø¨Ø²Ù†ÛŒØ¯.',
+          timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
         },
       ],
     });
@@ -2424,7 +2471,7 @@ export default function GeneratedApp() {
     const userMsg = {
       id: `msg-${Date.now()}`,
       channelId: cid,
-      sender: body.sender || 'دانشجو',
+      sender: body.sender || 'Ø¯Ø§Ù†Ø´Ø¬Ùˆ',
       role: body.role || 'student',
       text: body.text || '',
       timestamp: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }),
@@ -2433,27 +2480,27 @@ export default function GeneratedApp() {
 
     let botMessage: any = null;
     const isBotTargeted =
-      body.text?.includes('@دانشیار') ||
-      body.text?.includes('دانشیار') ||
+      body.text?.includes('@Ø¯Ø§Ù†Ø´ÛŒØ§Ø±') ||
+      body.text?.includes('Ø¯Ø§Ù†Ø´ÛŒØ§Ø±') ||
       body.text?.includes('?') ||
-      body.text?.includes('؟') ||
+      body.text?.includes('ØŸ') ||
       channelMsgs.length % 3 === 0;
 
     if (isBotTargeted) {
       let botReply = '';
       try {
         botReply = await callGemini(
-          `پاسخ کوتاه، دقیق و دانشگاهی به این پیام دانشجو در تالار گفتگو بده:\n"${body.text}"\nاگر فرمول لازم است با LaTeX بنویس. حداکثر در ۳ جمله کوتاه و کاربردی.`,
-          'تو دستیار هوشمند دانشیار در تالار گفتگوی دانشجویی هستی.'
+          `Ù¾Ø§Ø³Ø® Ú©ÙˆØªØ§Ù‡ØŒ Ø¯Ù‚ÛŒÙ‚ Ùˆ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ø¨Ù‡ Ø§ÛŒÙ† Ù¾ÛŒØ§Ù… Ø¯Ø§Ù†Ø´Ø¬Ùˆ Ø¯Ø± ØªØ§Ù„Ø§Ø± Ú¯ÙØªÚ¯Ùˆ Ø¨Ø¯Ù‡:\n"${body.text}"\nØ§Ú¯Ø± ÙØ±Ù…ÙˆÙ„ Ù„Ø§Ø²Ù… Ø§Ø³Øª Ø¨Ø§ LaTeX Ø¨Ù†ÙˆÛŒØ³. Ø­Ø¯Ø§Ú©Ø«Ø± Ø¯Ø± Û³ Ø¬Ù…Ù„Ù‡ Ú©ÙˆØªØ§Ù‡ Ùˆ Ú©Ø§Ø±Ø¨Ø±Ø¯ÛŒ.`,
+          'ØªÙˆ Ø¯Ø³ØªÛŒØ§Ø± Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ø¯Ø± ØªØ§Ù„Ø§Ø± Ú¯ÙØªÚ¯ÙˆÛŒ Ø¯Ø§Ù†Ø´Ø¬ÙˆÛŒÛŒ Ù‡Ø³ØªÛŒ.'
         );
       } catch {
-        botReply = `نکته بسیار خوبی را مطرح کردید! در تحلیل سیستم‌های مهندسی، بررسی شرایط اولیه و رفتار در فرکانس‌های بالا یا زمان‌های بلندمدت (حالت ماندگار) کلید درک رفتار فیزیکی است.`;
+        botReply = `Ù†Ú©ØªÙ‡ Ø¨Ø³ÛŒØ§Ø± Ø®ÙˆØ¨ÛŒ Ø±Ø§ Ù…Ø·Ø±Ø­ Ú©Ø±Ø¯ÛŒØ¯! Ø¯Ø± ØªØ­Ù„ÛŒÙ„ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒØŒ Ø¨Ø±Ø±Ø³ÛŒ Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ Ùˆ Ø±ÙØªØ§Ø± Ø¯Ø± ÙØ±Ú©Ø§Ù†Ø³â€ŒÙ‡Ø§ÛŒ Ø¨Ø§Ù„Ø§ ÛŒØ§ Ø²Ù…Ø§Ù†â€ŒÙ‡Ø§ÛŒ Ø¨Ù„Ù†Ø¯Ù…Ø¯Øª (Ø­Ø§Ù„Øª Ù…Ø§Ù†Ø¯Ú¯Ø§Ø±) Ú©Ù„ÛŒØ¯ Ø¯Ø±Ú© Ø±ÙØªØ§Ø± ÙÛŒØ²ÛŒÚ©ÛŒ Ø§Ø³Øª.`;
       }
 
       botMessage = {
         id: `bot-${Date.now()}`,
         channelId: cid,
-        sender: 'دانشیار (هوش مصنوعی)',
+        sender: 'Ø¯Ø§Ù†Ø´ÛŒØ§Ø± (Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ)',
         role: 'assistant',
         text: botReply,
         timestamp: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }),
@@ -2470,9 +2517,93 @@ export default function GeneratedApp() {
   // AI ENDPOINTS (Resilient Multi-Model + Domain Expert Fallback)
   // ==========================================================================
 
+  // 0. Cantina Pigeon 3D Video AI Explainer
+  if (apiPath === '/api/ai/cantina-pigeon') {
+    const problem = body.problem || 'Ù…Ø³Ø¦Ù„Ù‡ Ù…Ù‡Ù†Ø¯Ø³ÛŒ';
+    const solutionSummary = body.solutionSummary || '';
+    const lang = body.lang || 'fa';
+
+    const prompt = `Explain this engineering/math problem as the viral "Cantina Pigeon" 3D meme AI character in a short narrated video script:
+Problem: ${problem}
+${solutionSummary ? `Solution Context:\n${solutionSummary}` : ''}
+Output ONLY a valid JSON object with keys:
+- openingQuip (string: funny deadpan pigeon meme intro)
+- tldr (string: 1-2 sentence crystal clear summary)
+- stepByStepExplanation (array of { stepTitle: string, pigeonExplanation: string, latex: string })
+- keyFormulaLatex (string: pure LaTeX without $$)
+- examTrap (string: exam pitfall warning in pigeon style)
+- closingQuip (string: funny outro)
+Language: ${lang === 'fa' ? 'Persian (Farsi), friendly & funny yet 100% scientifically accurate' : 'English, witty Cantina Pigeon meme tone yet 100% accurate'}.`;
+
+    try {
+      const raw = await callGemini(
+        prompt,
+        'You are Cantina Pigeon â€” the viral 3D pigeon meme turned genius engineering tutor. Output pure JSON only.'
+      );
+      const parsed = extractJson<any>(raw, null);
+      if (parsed && parsed.openingQuip && Array.isArray(parsed.stepByStepExplanation)) {
+        return jsonResponse(parsed);
+      }
+    } catch {
+      /* fallback below */
+    }
+
+    if (lang === 'fa') {
+      return jsonResponse({
+        openingQuip: 'Ø¨ÙˆÙ‚ Ø¨ÙˆÙ‚! Ù…Ù† Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§Ù… â€” Ø¨Ø´ÛŒÙ† Ú©Ù‡ Ø§Ù„Ø§Ù† Ø§ÛŒÙ† Ù…Ø³Ø¦Ù„Ù‡ Ø±Ùˆ ØªÙˆÛŒ Û³Û° Ø«Ø§Ù†ÛŒÙ‡ Ù…Ø«Ù„ Ø¢Ø¨ Ø®ÙˆØ±Ø¯Ù† Ø¨Ø±Ø§Øª Ø¨Ø§Ø² Ù…ÛŒâ€ŒÚ©Ù†Ù…!',
+        tldr: `Ø§ÛŒÙ† Ù…Ø³Ø¦Ù„Ù‡ (${String(problem).slice(0, 90)}) Ù…ÛŒâ€ŒØ®ÙˆØ§Ø¯ Ø¨Ø§ Ù‚Ø§Ù†ÙˆÙ† ØªØ¹Ø§Ø¯Ù„ ÛŒØ§ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø­Ø§Ú©Ù…ØŒ Ù…Ø¬Ù‡ÙˆÙ„ Ø§ØµÙ„ÛŒ Ø±Ùˆ Ø§Ø² Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ú©Ù†Ù‡.`,
+        stepByStepExplanation: [
+          {
+            stepTitle: 'Ú¯Ø§Ù… Ø§ÙˆÙ„: Ø´Ú©Ø§Ø± Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ Ùˆ ÙˆØ§Ø­Ø¯Ù‡Ø§',
+            pigeonExplanation: 'Ø§ÙˆÙ„ Ù…Ø«Ù„ ÛŒÙ‡ Ú©Ø¨ÙˆØªØ± ØªÛŒØ²Ø¨ÛŒÙ†ØŒ ØªÙ…Ø§Ù… Ù…Ø¹Ù„ÙˆÙ…â€ŒÙ‡Ø§ Ùˆ Ù…Ø¬Ù‡ÙˆÙ„â€ŒÙ‡Ø§ Ø±Ùˆ Ø¬Ø¯Ø§ Ú©Ù† Ùˆ ÙˆØ§Ø­Ø¯Ù‡Ø§ Ø±Ùˆ ÛŒÚ©Ø³Ø§Ù† Ú©Ù† ØªØ§ Ø³Ø± Ø§Ù…ØªØ­Ø§Ù† ØªÙ„Ù‡ Ù†Ø°Ø§Ø±Ù† Ø¨Ø±Ø§Øª.',
+            latex: '\\sum F = 0 \\quad \\text{ÛŒØ§} \\quad \\mathcal{L}\\{y(t)\\} = Y(s)',
+          },
+          {
+            stepTitle: 'Ú¯Ø§Ù… Ø¯ÙˆÙ…: Ù†ÙˆØ´ØªÙ† Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø­Ø§Ú©Ù…',
+            pigeonExplanation: 'Ø­Ø§Ù„Ø§ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ Ø±Ùˆ ØªÙˆÛŒ ÙØ±Ù…ÙˆÙ„ Ø§ØµÙ„ÛŒ Ø³ÛŒØ³ØªÙ… Ø¬Ø§Ú¯Ø°Ø§Ø±ÛŒ Ú©Ù† Ùˆ Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ ÛŒØ§ Ù…Ø±Ø²ÛŒ Ø±Ùˆ Ø§Ø¹Ù…Ø§Ù„ Ú©Ù†.',
+            latex: 'Y(s) = G(s) \\cdot U(s)',
+          },
+          {
+            stepTitle: 'Ú¯Ø§Ù… Ø³ÙˆÙ…: Ø³Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ùˆ Ø¬ÙˆØ§Ø¨ Ù†Ù‡Ø§ÛŒÛŒ',
+            pigeonExplanation: 'Ø¯Ø± Ø¢Ø®Ø± Ø¬ÙˆØ§Ø¨ Ø±Ùˆ Ø³Ø§Ø¯Ù‡ Ú©Ù† Ùˆ Ø¯ÛŒÙ…Ø§Ù†Ø³ÛŒÙˆÙ† (ÙˆØ§Ø­Ø¯) Ø®Ø±ÙˆØ¬ÛŒ Ø±Ùˆ Ú†Ú© Ú©Ù†. Ø§Ú¯Ù‡ ÙˆØ§Ø­Ø¯ Ø¯Ø±Ø³Øª Ø¨ÙˆØ¯ØŒ Ù†Ù…Ø±Ù‡ Ú©Ø§Ù…Ù„ ØªÙˆ Ø¬ÛŒØ¨ØªÙ‡!',
+            latex: 'y_{ss} = \\lim_{s \\to 0} s Y(s)',
+          },
+        ],
+        keyFormulaLatex: 'y(t) = \\mathcal{L}^{-1}\\{G(s)U(s)\\}',
+        examTrap: 'ØªÙ„Ù‡ Ú©Ø¨ÙˆØªØ±ÛŒ: Ø­ÙˆØ§Ø³Øª Ø¨Ù‡ Ø¹Ù„Ø§Ù…Øª Ù…Ù†ÙÛŒ Ùˆ ØªØ¨Ø¯ÛŒÙ„ ÙˆØ§Ø­Ø¯ (Ù…Ø«Ù„ Ù…ÛŒÙ„ÛŒ ÛŒØ§ Ú©ÛŒÙ„Ùˆ) Ø¨Ø§Ø´Ù‡Ø› Ù†ØµÙ Ø¯Ø§Ù†Ø´Ø¬ÙˆÙ‡Ø§ Ø¯Ù‚ÛŒÙ‚Ø§Ù‹ Ù‡Ù…ÛŒÙ†â€ŒØ¬Ø§ Ù¾Ø± Ù…ÛŒâ€ŒØ±ÛŒØ²Ù†!',
+        closingQuip: 'Ø¨ÙˆÙ‚ Ø¨ÙˆÙ‚! ØªÙ…ÙˆÙ… Ø´Ø¯ Ø±ÙØª Ù¾ÛŒ Ú©Ø§Ø±Ø´. Ø³ÙˆØ§Ù„ Ø¨Ø¹Ø¯ÛŒ Ø±Ùˆ Ø¨ÙØ±Ø³Øª Ú©Ù‡ Ú©Ø¨ÙˆØªØ± Ú©Ø§Ù†ØªÛŒÙ†Ø§ Ø¨ÛŒØ¯Ø§Ø±Ù‡!',
+      });
+    }
+
+    return jsonResponse({
+      openingQuip: 'Coo-coo! Cantina Pigeon here â€” buckle up, we are turning this problem into birdseed in 30 seconds!',
+      tldr: `This problem (${String(problem).slice(0, 90)}) boils down to applying the governing law and isolating the target variable.`,
+      stepByStepExplanation: [
+        {
+          stepTitle: 'Step 1: Spot Givens & Units',
+          pigeonExplanation: 'First, list all knowns and convert units cleanly so no sneaky exam trap catches you.',
+          latex: '\\sum F = 0 \\quad \\text{or} \\quad \\mathcal{L}\\{y(t)\\} = Y(s)',
+        },
+        {
+          stepTitle: 'Step 2: Apply Governing Law',
+          pigeonExplanation: 'Plug your parameters into the core balance or transfer equation and simplify.',
+          latex: 'Y(s) = G(s) \\cdot U(s)',
+        },
+        {
+          stepTitle: 'Step 3: Check Dimensions',
+          pigeonExplanation: 'Verify limiting behavior and units before boxing your final answer.',
+          latex: 'y_{ss} = \\lim_{s \\to 0} s Y(s)',
+        },
+      ],
+      keyFormulaLatex: 'y(t) = \\mathcal{L}^{-1}\\{G(s)U(s)\\}',
+      examTrap: 'Pigeon Trap: Watch out for sign conventions and milli/kilo unit conversions!',
+      closingQuip: 'Coo-coo! Problem officially demolished. Drop another one whenever you are ready.',
+    });
+  }
+
   // 1. Multi-Level Feynman Explainer
   if (apiPath === '/api/ai/feynman') {
-    const topic = body.topic || 'تبدیل لاپلاس و قطب‌های پایداری سیستم';
+    const topic = body.topic || 'ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ Ùˆ Ù‚Ø·Ø¨â€ŒÙ‡Ø§ÛŒ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ø³ÛŒØ³ØªÙ…';
     const level = body.level || 'undergrad';
     const lang = body.lang || 'fa';
 
@@ -2494,31 +2625,31 @@ Write pure LaTeX inside keyFormulaLatex without $$ delimiters.`;
       title: topic,
       analogy:
         lang === 'fa'
-          ? `مفهوم «${topic}» را مثل یک فیلتر آب یا لنز دوربین در نظر بگیرید که ورودی پیچیده و درهم‌ریخته را به اجزای منظم و قابل کنترل تفکیک می‌کند تا بتوان اثر تک‌تک اجزا را بررسی کرد.`
+          ? `Ù…ÙÙ‡ÙˆÙ… Â«${topic}Â» Ø±Ø§ Ù…Ø«Ù„ ÛŒÚ© ÙÛŒÙ„ØªØ± Ø¢Ø¨ ÛŒØ§ Ù„Ù†Ø² Ø¯ÙˆØ±Ø¨ÛŒÙ† Ø¯Ø± Ù†Ø¸Ø± Ø¨Ú¯ÛŒØ±ÛŒØ¯ Ú©Ù‡ ÙˆØ±ÙˆØ¯ÛŒ Ù¾ÛŒÚ†ÛŒØ¯Ù‡ Ùˆ Ø¯Ø±Ù‡Ù…â€ŒØ±ÛŒØ®ØªÙ‡ Ø±Ø§ Ø¨Ù‡ Ø§Ø¬Ø²Ø§ÛŒ Ù…Ù†Ø¸Ù… Ùˆ Ù‚Ø§Ø¨Ù„ Ú©Ù†ØªØ±Ù„ ØªÙÚ©ÛŒÚ© Ù…ÛŒâ€ŒÚ©Ù†Ø¯ ØªØ§ Ø¨ØªÙˆØ§Ù† Ø§Ø«Ø± ØªÚ©â€ŒØªÚ© Ø§Ø¬Ø²Ø§ Ø±Ø§ Ø¨Ø±Ø±Ø³ÛŒ Ú©Ø±Ø¯.`
           : `Think of ${topic} like an optical prism or acoustic filter separating a chaotic incoming wave into predictable, fundamental orthogonal components.`,
       simpleExplanation:
         lang === 'fa'
-          ? 'در مهندسی با انتقال مسئله از حوزه‌ای پیچیده (مثل زمان با معادلات دیفرانسیل درهم‌تنیده) به حوزه‌ای ساده‌تر (جبر جبری یا متغیر فرکانسی)، رفتار سیستم به سادگی ضرب و تقسیم توابع تبدیل تقلیل می‌یابد.'
+          ? 'Ø¯Ø± Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø§ Ø§Ù†ØªÙ‚Ø§Ù„ Ù…Ø³Ø¦Ù„Ù‡ Ø§Ø² Ø­ÙˆØ²Ù‡â€ŒØ§ÛŒ Ù¾ÛŒÚ†ÛŒØ¯Ù‡ (Ù…Ø«Ù„ Ø²Ù…Ø§Ù† Ø¨Ø§ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ø¯Ø±Ù‡Ù…â€ŒØªÙ†ÛŒØ¯Ù‡) Ø¨Ù‡ Ø­ÙˆØ²Ù‡â€ŒØ§ÛŒ Ø³Ø§Ø¯Ù‡â€ŒØªØ± (Ø¬Ø¨Ø± Ø¬Ø¨Ø±ÛŒ ÛŒØ§ Ù…ØªØºÛŒØ± ÙØ±Ú©Ø§Ù†Ø³ÛŒ)ØŒ Ø±ÙØªØ§Ø± Ø³ÛŒØ³ØªÙ… Ø¨Ù‡ Ø³Ø§Ø¯Ú¯ÛŒ Ø¶Ø±Ø¨ Ùˆ ØªÙ‚Ø³ÛŒÙ… ØªÙˆØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ ØªÙ‚Ù„ÛŒÙ„ Ù…ÛŒâ€ŒÛŒØ§Ø¨Ø¯.'
           : 'By transforming the governing differential equations into the algebraic frequency domain, system dynamics become a simple matter of polynomial multiplication and pole-zero analysis.',
       realWorldExample:
         lang === 'fa'
-          ? 'طراحی سیستم تعلیق خودکار خودرو، پایداری مدارات میکروچیپ‌های گوشی همراه و الگوریتم‌های خلبان خودکار هواپیما.'
+          ? 'Ø·Ø±Ø§Ø­ÛŒ Ø³ÛŒØ³ØªÙ… ØªØ¹Ù„ÛŒÙ‚ Ø®ÙˆØ¯Ú©Ø§Ø± Ø®ÙˆØ¯Ø±ÙˆØŒ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ù…Ø¯Ø§Ø±Ø§Øª Ù…ÛŒÚ©Ø±ÙˆÚ†ÛŒÙ¾â€ŒÙ‡Ø§ÛŒ Ú¯ÙˆØ´ÛŒ Ù‡Ù…Ø±Ø§Ù‡ Ùˆ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§ÛŒ Ø®Ù„Ø¨Ø§Ù† Ø®ÙˆØ¯Ú©Ø§Ø± Ù‡ÙˆØ§Ù¾ÛŒÙ…Ø§.'
           : 'Active suspension damping in modern vehicles, smartphone power-rail stabilization, and flight autopilot loops.',
       commonMisconception:
         lang === 'fa'
-          ? 'اشتباه رایج: تصور اینکه این تبدیل فقط یک ابزار محاسباتی صوری است، در حالی که مکان هندسی قطب‌ها مستقیماً بیانگر سرعت میرا شدن و فرکانس نوسانات واقعی فیزیکی سیستم است.'
+          ? 'Ø§Ø´ØªØ¨Ø§Ù‡ Ø±Ø§ÛŒØ¬: ØªØµÙˆØ± Ø§ÛŒÙ†Ú©Ù‡ Ø§ÛŒÙ† ØªØ¨Ø¯ÛŒÙ„ ÙÙ‚Ø· ÛŒÚ© Ø§Ø¨Ø²Ø§Ø± Ù…Ø­Ø§Ø³Ø¨Ø§ØªÛŒ ØµÙˆØ±ÛŒ Ø§Ø³ØªØŒ Ø¯Ø± Ø­Ø§Ù„ÛŒ Ú©Ù‡ Ù…Ú©Ø§Ù† Ù‡Ù†Ø¯Ø³ÛŒ Ù‚Ø·Ø¨â€ŒÙ‡Ø§ Ù…Ø³ØªÙ‚ÛŒÙ…Ø§Ù‹ Ø¨ÛŒØ§Ù†Ú¯Ø± Ø³Ø±Ø¹Øª Ù…ÛŒØ±Ø§ Ø´Ø¯Ù† Ùˆ ÙØ±Ú©Ø§Ù†Ø³ Ù†ÙˆØ³Ø§Ù†Ø§Øª ÙˆØ§Ù‚Ø¹ÛŒ ÙÛŒØ²ÛŒÚ©ÛŒ Ø³ÛŒØ³ØªÙ… Ø§Ø³Øª.'
           : 'Common pitfall: viewing it as mere mathematical notation rather than realizing pole locations directly encode real physical damping rates and oscillation frequencies.',
       keyFormulaLatex: 'H(s) = \\frac{Y(s)}{X(s)} = \\frac{K \\prod (s - z_i)}{\\prod (s - p_k)}',
       selfCheckQuestion:
         lang === 'fa'
-          ? 'اگر یکی از قطب‌های سیستم در نیم‌صفحه راست محور موهومی (Re(s) > 0) قرار گیرد، چه بر سر پاسخ زمانی سیستم می‌آید؟'
+          ? 'Ø§Ú¯Ø± ÛŒÚ©ÛŒ Ø§Ø² Ù‚Ø·Ø¨â€ŒÙ‡Ø§ÛŒ Ø³ÛŒØ³ØªÙ… Ø¯Ø± Ù†ÛŒÙ…â€ŒØµÙØ­Ù‡ Ø±Ø§Ø³Øª Ù…Ø­ÙˆØ± Ù…ÙˆÙ‡ÙˆÙ…ÛŒ (Re(s) > 0) Ù‚Ø±Ø§Ø± Ú¯ÛŒØ±Ø¯ØŒ Ú†Ù‡ Ø¨Ø± Ø³Ø± Ù¾Ø§Ø³Ø® Ø²Ù…Ø§Ù†ÛŒ Ø³ÛŒØ³ØªÙ… Ù…ÛŒâ€ŒØ¢ÛŒØ¯ØŸ'
           : 'What happens to the impulse response in time if a pole crosses into the right-half plane (Re(s) > 0)?',
     });
   }
 
   // 2. AI Formula Solver (Step-by-Step LaTeX + Domain Solver)
   if (apiPath === '/api/ai/formula-solver') {
-    const problem = body.problem || 'مدار سری RLC با ورودی پله';
+    const problem = body.problem || 'Ù…Ø¯Ø§Ø± Ø³Ø±ÛŒ RLC Ø¨Ø§ ÙˆØ±ÙˆØ¯ÛŒ Ù¾Ù„Ù‡';
     const domain = body.domain || 'auto';
     const lang = body.lang || 'fa';
     const imageBase64 = body.imageBase64;
@@ -2531,19 +2662,19 @@ Language: ${lang}
 
 Return ONLY a valid JSON object matching this schema:
 {
-  "problemTitle": "عنوان مسئله",
-  "detectedDomain": "حوزه علمی (مثلاً مهندسی برق / ریاضیات مهندسی / ترمودینامیک)",
-  "givenLatex": "داده‌های مسئله به لاتک",
+  "problemTitle": "Ø¹Ù†ÙˆØ§Ù† Ù…Ø³Ø¦Ù„Ù‡",
+  "detectedDomain": "Ø­ÙˆØ²Ù‡ Ø¹Ù„Ù…ÛŒ (Ù…Ø«Ù„Ø§Ù‹ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø±Ù‚ / Ø±ÛŒØ§Ø¶ÛŒØ§Øª Ù…Ù‡Ù†Ø¯Ø³ÛŒ / ØªØ±Ù…ÙˆØ¯ÛŒÙ†Ø§Ù…ÛŒÚ©)",
+  "givenLatex": "Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ø³Ø¦Ù„Ù‡ Ø¨Ù‡ Ù„Ø§ØªÚ©",
   "steps": [
     {
       "stepNumber": 1,
-      "title": "عنوان گام اول",
-      "explanation": "توضیح تشریحی گام",
-      "latex": "فرمول و محاسبات لاتک خالص بدون علامت $$"
+      "title": "Ø¹Ù†ÙˆØ§Ù† Ú¯Ø§Ù… Ø§ÙˆÙ„",
+      "explanation": "ØªÙˆØ¶ÛŒØ­ ØªØ´Ø±ÛŒØ­ÛŒ Ú¯Ø§Ù…",
+      "latex": "ÙØ±Ù…ÙˆÙ„ Ùˆ Ù…Ø­Ø§Ø³Ø¨Ø§Øª Ù„Ø§ØªÚ© Ø®Ø§Ù„Øµ Ø¨Ø¯ÙˆÙ† Ø¹Ù„Ø§Ù…Øª $$"
     }
   ],
-  "finalAnswerLatex": "پاسخ نهایی ساده‌شده لاتک خالص بدون $$",
-  "physicalIntuition": "تفسیر فیزیکی و بینش مهندسی"
+  "finalAnswerLatex": "Ù¾Ø§Ø³Ø® Ù†Ù‡Ø§ÛŒÛŒ Ø³Ø§Ø¯Ù‡â€ŒØ´Ø¯Ù‡ Ù„Ø§ØªÚ© Ø®Ø§Ù„Øµ Ø¨Ø¯ÙˆÙ† $$",
+  "physicalIntuition": "ØªÙØ³ÛŒØ± ÙÛŒØ²ÛŒÚ©ÛŒ Ùˆ Ø¨ÛŒÙ†Ø´ Ù…Ù‡Ù†Ø¯Ø³ÛŒ"
 }`;
 
     try {
@@ -2561,75 +2692,75 @@ Return ONLY a valid JSON object matching this schema:
     }
 
     // High-yield domain solver fallback
-    const isCircuit = /rlc|مدار|خازن|سلف|مقاومت|circuit|voltage|ohm/i.test(problem);
-    const isSpherical = /کره|کروی|spherical|لختی|حجم/i.test(problem);
+    const isCircuit = /rlc|Ù…Ø¯Ø§Ø±|Ø®Ø§Ø²Ù†|Ø³Ù„Ù|Ù…Ù‚Ø§ÙˆÙ…Øª|circuit|voltage|ohm/i.test(problem);
+    const isSpherical = /Ú©Ø±Ù‡|Ú©Ø±ÙˆÛŒ|spherical|Ù„Ø®ØªÛŒ|Ø­Ø¬Ù…/i.test(problem);
 
     if (isSpherical) {
       return jsonResponse({
-        problemTitle: lang === 'fa' ? 'محاسبه حجم و گشتاور لختی کره همگن' : 'Spherical Coordinates Integral & Moment of Inertia',
-        detectedDomain: lang === 'fa' ? 'ریاضی مهندسی و فیزیک پایه' : 'Vector Calculus & Classical Mechanics',
+        problemTitle: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø­Ø¬Ù… Ùˆ Ú¯Ø´ØªØ§ÙˆØ± Ù„Ø®ØªÛŒ Ú©Ø±Ù‡ Ù‡Ù…Ú¯Ù†' : 'Spherical Coordinates Integral & Moment of Inertia',
+        detectedDomain: lang === 'fa' ? 'Ø±ÛŒØ§Ø¶ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ ÙÛŒØ²ÛŒÚ© Ù¾Ø§ÛŒÙ‡' : 'Vector Calculus & Classical Mechanics',
         givenLatex: 'V = \\iiint_B dV, \\quad I_z = \\iiint_B \\rho (x^2 + y^2) dV',
         steps: [
           {
             stepNumber: 1,
-            title: lang === 'fa' ? 'تبدیل به مختصات کروی و ژاکوبین' : 'Spherical Coordinate Transformation',
-            explanation: lang === 'fa' ? 'المان حجم در مختصات کروی با اعمال دترمینان ژاکوبین به دست می‌آید.' : 'Volume element transforms via Jacobian determinant.',
+            title: lang === 'fa' ? 'ØªØ¨Ø¯ÛŒÙ„ Ø¨Ù‡ Ù…Ø®ØªØµØ§Øª Ú©Ø±ÙˆÛŒ Ùˆ Ú˜Ø§Ú©ÙˆØ¨ÛŒÙ†' : 'Spherical Coordinate Transformation',
+            explanation: lang === 'fa' ? 'Ø§Ù„Ù…Ø§Ù† Ø­Ø¬Ù… Ø¯Ø± Ù…Ø®ØªØµØ§Øª Ú©Ø±ÙˆÛŒ Ø¨Ø§ Ø§Ø¹Ù…Ø§Ù„ Ø¯ØªØ±Ù…ÛŒÙ†Ø§Ù† Ú˜Ø§Ú©ÙˆØ¨ÛŒÙ† Ø¨Ù‡ Ø¯Ø³Øª Ù…ÛŒâ€ŒØ¢ÛŒØ¯.' : 'Volume element transforms via Jacobian determinant.',
             latex: 'dV = r^2 \\sin\\phi \\, dr \\, d\\phi \\, d\\theta, \\quad r \\in [0, R], \\ \\phi \\in [0, \\pi], \\ \\theta \\in [0, 2\\pi]',
           },
           {
             stepNumber: 2,
-            title: lang === 'fa' ? 'محاسبه حجم کل کره' : 'Total Sphere Volume',
-            explanation: lang === 'fa' ? 'انتگرال سه‌گانه را روی بازه‌های مستقل تفکیک می‌کنیم.' : 'Separate triple integrals over orthogonal ranges.',
+            title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø­Ø¬Ù… Ú©Ù„ Ú©Ø±Ù‡' : 'Total Sphere Volume',
+            explanation: lang === 'fa' ? 'Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø³Ù‡â€ŒÚ¯Ø§Ù†Ù‡ Ø±Ø§ Ø±ÙˆÛŒ Ø¨Ø§Ø²Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ø³ØªÙ‚Ù„ ØªÙÚ©ÛŒÚ© Ù…ÛŒâ€ŒÚ©Ù†ÛŒÙ….' : 'Separate triple integrals over orthogonal ranges.',
             latex: 'V = \\int_0^{2\\pi} d\\theta \\int_0^\\pi \\sin\\phi d\\phi \\int_0^R r^2 dr = (2\\pi)(2)\\left(\\frac{R^3}{3}\\right) = \\frac{4}{3}\\pi R^3',
           },
           {
             stepNumber: 3,
-            title: lang === 'fa' ? 'محاسبه گشتاور لختی حول محور z' : 'Moment of Inertia about Z-axis',
-            explanation: lang === 'fa' ? 'فاصله تا محور z برابر r sin(phi) است.' : 'Perpendicular distance to rotation axis is r*sin(phi).',
+            title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ú¯Ø´ØªØ§ÙˆØ± Ù„Ø®ØªÛŒ Ø­ÙˆÙ„ Ù…Ø­ÙˆØ± z' : 'Moment of Inertia about Z-axis',
+            explanation: lang === 'fa' ? 'ÙØ§ØµÙ„Ù‡ ØªØ§ Ù…Ø­ÙˆØ± z Ø¨Ø±Ø§Ø¨Ø± r sin(phi) Ø§Ø³Øª.' : 'Perpendicular distance to rotation axis is r*sin(phi).',
             latex: 'I_z = \\rho \\int_0^{2\\pi} d\\theta \\int_0^\\pi \\sin^3\\phi d\\phi \\int_0^R r^4 dr = \\rho (2\\pi)\\left(\\frac{4}{3}\\right)\\left(\\frac{R^5}{5}\\right) = \\frac{2}{5} M R^2',
           },
         ],
         finalAnswerLatex: 'V = \\frac{4}{3}\\pi R^3, \\quad I_z = \\frac{2}{5} M R^2',
         physicalIntuition: lang === 'fa'
-          ? 'ضریب ۲/۵ نشان می‌دهد جرم کره نسبت به پوسته کروی (که ضریب ۲/۳ دارد) به محور دوران نزدیک‌تر است و لختی چرخشی کمتری دارد.'
+          ? 'Ø¶Ø±ÛŒØ¨ Û²/Ûµ Ù†Ø´Ø§Ù† Ù…ÛŒâ€ŒØ¯Ù‡Ø¯ Ø¬Ø±Ù… Ú©Ø±Ù‡ Ù†Ø³Ø¨Øª Ø¨Ù‡ Ù¾ÙˆØ³ØªÙ‡ Ú©Ø±ÙˆÛŒ (Ú©Ù‡ Ø¶Ø±ÛŒØ¨ Û²/Û³ Ø¯Ø§Ø±Ø¯) Ø¨Ù‡ Ù…Ø­ÙˆØ± Ø¯ÙˆØ±Ø§Ù† Ù†Ø²Ø¯ÛŒÚ©â€ŒØªØ± Ø§Ø³Øª Ùˆ Ù„Ø®ØªÛŒ Ú†Ø±Ø®Ø´ÛŒ Ú©Ù…ØªØ±ÛŒ Ø¯Ø§Ø±Ø¯.'
           : 'The 2/5 coefficient reflects mass concentration near the interior relative to a hollow spherical shell (2/3 MR^2).',
       });
     }
 
     // Default RLC Circuit Solver
     return jsonResponse({
-      problemTitle: lang === 'fa' ? 'تحلیل پاسخ گذرای مدار سری RLC به ورودی پله' : 'Transient Step Response of Series RLC Circuit',
-      detectedDomain: lang === 'fa' ? 'مدارهای الکتریکی و سیستم‌های خطی' : 'Electric Circuit Analysis',
+      problemTitle: lang === 'fa' ? 'ØªØ­Ù„ÛŒÙ„ Ù¾Ø§Ø³Ø® Ú¯Ø°Ø±Ø§ÛŒ Ù…Ø¯Ø§Ø± Ø³Ø±ÛŒ RLC Ø¨Ù‡ ÙˆØ±ÙˆØ¯ÛŒ Ù¾Ù„Ù‡' : 'Transient Step Response of Series RLC Circuit',
+      detectedDomain: lang === 'fa' ? 'Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Ùˆ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ø®Ø·ÛŒ' : 'Electric Circuit Analysis',
       givenLatex: 'R = 4\\,\\Omega, \\ L = 1\\,\\text{H}, \\ C = 0.04\\,\\text{F}, \\ V_s(t) = 10u(t)',
       steps: [
         {
           stepNumber: 1,
-          title: lang === 'fa' ? 'نوشتن معادله دیفرانسیل با KVL' : 'Deriving KVL Differential Equation',
-          explanation: lang === 'fa' ? 'با اعمال قانون ولتاژ کیرشهف در حلقه سری RLC:' : 'Applying Kirchhoff Voltage Law across the single series loop:',
+          title: lang === 'fa' ? 'Ù†ÙˆØ´ØªÙ† Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ø¨Ø§ KVL' : 'Deriving KVL Differential Equation',
+          explanation: lang === 'fa' ? 'Ø¨Ø§ Ø§Ø¹Ù…Ø§Ù„ Ù‚Ø§Ù†ÙˆÙ† ÙˆÙ„ØªØ§Ú˜ Ú©ÛŒØ±Ø´Ù‡Ù Ø¯Ø± Ø­Ù„Ù‚Ù‡ Ø³Ø±ÛŒ RLC:' : 'Applying Kirchhoff Voltage Law across the single series loop:',
           latex: 'L \\frac{di}{dt} + R i(t) + \\frac{1}{C} \\int_0^t i(\\tau) d\\tau = V_s(t)',
         },
         {
           stepNumber: 2,
-          title: lang === 'fa' ? 'محاسبه ضرایب نوسان (آلفا و امگا صفر)' : 'Calculating Damping & Resonance Frequencies',
-          explanation: lang === 'fa' ? 'فرکانس تشدید طبیعی و ضریب تضعیف نوفل مدار سری:' : 'Natural resonance frequency and Neper damping factor:',
+          title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¶Ø±Ø§ÛŒØ¨ Ù†ÙˆØ³Ø§Ù† (Ø¢Ù„ÙØ§ Ùˆ Ø§Ù…Ú¯Ø§ ØµÙØ±)' : 'Calculating Damping & Resonance Frequencies',
+          explanation: lang === 'fa' ? 'ÙØ±Ú©Ø§Ù†Ø³ ØªØ´Ø¯ÛŒØ¯ Ø·Ø¨ÛŒØ¹ÛŒ Ùˆ Ø¶Ø±ÛŒØ¨ ØªØ¶Ø¹ÛŒÙ Ù†ÙˆÙÙ„ Ù…Ø¯Ø§Ø± Ø³Ø±ÛŒ:' : 'Natural resonance frequency and Neper damping factor:',
           latex: '\\alpha = \\frac{R}{2L} = \\frac{4}{2(1)} = 2\\,\\text{Np/s}, \\quad \\omega_0 = \\frac{1}{\\sqrt{LC}} = \\frac{1}{\\sqrt{0.04}} = 5\\,\\text{rad/s}',
         },
         {
           stepNumber: 3,
-          title: lang === 'fa' ? 'تشخیص رژیم نوسانی و فرکانس میرا' : 'Regime Classification & Damped Frequency',
-          explanation: lang === 'fa' ? 'چون آلفا کمتر از امگا صفر است، سیستم زیرمیرا (Underdamped) و نوسانی خواهد بود.' : 'Since alpha < omega_0, the transient poles are complex conjugate (underdamped).',
+          title: lang === 'fa' ? 'ØªØ´Ø®ÛŒØµ Ø±Ú˜ÛŒÙ… Ù†ÙˆØ³Ø§Ù†ÛŒ Ùˆ ÙØ±Ú©Ø§Ù†Ø³ Ù…ÛŒØ±Ø§' : 'Regime Classification & Damped Frequency',
+          explanation: lang === 'fa' ? 'Ú†ÙˆÙ† Ø¢Ù„ÙØ§ Ú©Ù…ØªØ± Ø§Ø² Ø§Ù…Ú¯Ø§ ØµÙØ± Ø§Ø³ØªØŒ Ø³ÛŒØ³ØªÙ… Ø²ÛŒØ±Ù…ÛŒØ±Ø§ (Underdamped) Ùˆ Ù†ÙˆØ³Ø§Ù†ÛŒ Ø®ÙˆØ§Ù‡Ø¯ Ø¨ÙˆØ¯.' : 'Since alpha < omega_0, the transient poles are complex conjugate (underdamped).',
           latex: '\\omega_d = \\sqrt{\\omega_0^2 - \\alpha^2} = \\sqrt{25 - 4} = \\sqrt{21} \\approx 4.58\\,\\text{rad/s}',
         },
         {
           stepNumber: 4,
-          title: lang === 'fa' ? 'اعمال شرایط اولیه صفر و استخراج جریان' : 'Initial Condition Matching',
-          explanation: lang === 'fa' ? 'در t=0+ سلف مانع پرش ناگهانی جریان می‌شود (i(0+)=0) و ولتاژ سلف برابر 10 ولت است.' : 'At t=0+, inductor current is zero and inductor absorbs the full 10V step.',
+          title: lang === 'fa' ? 'Ø§Ø¹Ù…Ø§Ù„ Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ ØµÙØ± Ùˆ Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ø¬Ø±ÛŒØ§Ù†' : 'Initial Condition Matching',
+          explanation: lang === 'fa' ? 'Ø¯Ø± t=0+ Ø³Ù„Ù Ù…Ø§Ù†Ø¹ Ù¾Ø±Ø´ Ù†Ø§Ú¯Ù‡Ø§Ù†ÛŒ Ø¬Ø±ÛŒØ§Ù† Ù…ÛŒâ€ŒØ´ÙˆØ¯ (i(0+)=0) Ùˆ ÙˆÙ„ØªØ§Ú˜ Ø³Ù„Ù Ø¨Ø±Ø§Ø¨Ø± 10 ÙˆÙ„Øª Ø§Ø³Øª.' : 'At t=0+, inductor current is zero and inductor absorbs the full 10V step.',
           latex: 'i(t) = \\frac{V_s}{\\omega_d L} e^{-\\alpha t} \\sin(\\omega_d t) = \\frac{10}{\\sqrt{21}} e^{-2t} \\sin(\\sqrt{21}t)\\,\\text{A}',
         },
       ],
       finalAnswerLatex: 'i(t) = 2.18\\, e^{-2t} \\sin(4.58 t)\\,u(t) \\quad [\\text{A}]',
       physicalIntuition: lang === 'fa'
-        ? 'انرژی به طور متناوب میان میدان مغناطیسی سلف و میدان الکتریکی خازن جابجا می‌شود در حالی که مقاومت با نرخ e^(-2t) این انرژی را به گرما تبدیل می‌کند تا سیستم به تعادل برسد.'
+        ? 'Ø§Ù†Ø±Ú˜ÛŒ Ø¨Ù‡ Ø·ÙˆØ± Ù…ØªÙ†Ø§ÙˆØ¨ Ù…ÛŒØ§Ù† Ù…ÛŒØ¯Ø§Ù† Ù…ØºÙ†Ø§Ø·ÛŒØ³ÛŒ Ø³Ù„Ù Ùˆ Ù…ÛŒØ¯Ø§Ù† Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Ø®Ø§Ø²Ù† Ø¬Ø§Ø¨Ø¬Ø§ Ù…ÛŒâ€ŒØ´ÙˆØ¯ Ø¯Ø± Ø­Ø§Ù„ÛŒ Ú©Ù‡ Ù…Ù‚Ø§ÙˆÙ…Øª Ø¨Ø§ Ù†Ø±Ø® e^(-2t) Ø§ÛŒÙ† Ø§Ù†Ø±Ú˜ÛŒ Ø±Ø§ Ø¨Ù‡ Ú¯Ø±Ù…Ø§ ØªØ¨Ø¯ÛŒÙ„ Ù…ÛŒâ€ŒÚ©Ù†Ø¯ ØªØ§ Ø³ÛŒØ³ØªÙ… Ø¨Ù‡ ØªØ¹Ø§Ø¯Ù„ Ø¨Ø±Ø³Ø¯.'
         : 'Energy sloshes periodically between inductor magnetic field and capacitor electric field while resistor dissipates heat at rate e^(-2t).',
     });
   }
@@ -2646,17 +2777,17 @@ Language: ${lang}
 
 Return ONLY valid JSON matching this schema:
 {
-  "documentTitle": "عنوان سند علمی",
-  "summary": "خلاصه مدیریتی ۲ تا ۳ پاراگرافی",
-  "keyConcepts": ["مفهوم ۱", "مفهوم ۲", "مفهوم ۳", "مفهوم ۴"],
+  "documentTitle": "Ø¹Ù†ÙˆØ§Ù† Ø³Ù†Ø¯ Ø¹Ù„Ù…ÛŒ",
+  "summary": "Ø®Ù„Ø§ØµÙ‡ Ù…Ø¯ÛŒØ±ÛŒØªÛŒ Û² ØªØ§ Û³ Ù¾Ø§Ø±Ø§Ú¯Ø±Ø§ÙÛŒ",
+  "keyConcepts": ["Ù…ÙÙ‡ÙˆÙ… Û±", "Ù…ÙÙ‡ÙˆÙ… Û²", "Ù…ÙÙ‡ÙˆÙ… Û³", "Ù…ÙÙ‡ÙˆÙ… Û´"],
   "keyFormulas": [
-    { "name": "نام فرمول", "latex": "فرمول با لاتک خالص بدون $$" }
+    { "name": "Ù†Ø§Ù… ÙØ±Ù…ÙˆÙ„", "latex": "ÙØ±Ù…ÙˆÙ„ Ø¨Ø§ Ù„Ø§ØªÚ© Ø®Ø§Ù„Øµ Ø¨Ø¯ÙˆÙ† $$" }
   ],
   "flashcards": [
-    { "front": "پرسش مفهومی", "back": "پاسخ کلیدی", "formulaLatex": "فرمول لاتک" }
+    { "front": "Ù¾Ø±Ø³Ø´ Ù…ÙÙ‡ÙˆÙ…ÛŒ", "back": "Ù¾Ø§Ø³Ø® Ú©Ù„ÛŒØ¯ÛŒ", "formulaLatex": "ÙØ±Ù…ÙˆÙ„ Ù„Ø§ØªÚ©" }
   ],
   "examQuestions": [
-    { "question": "صورت سوال امتحانی", "modelAnswer": "پاسخ تشریحی کامل", "difficulty": "intermediate" }
+    { "question": "ØµÙˆØ±Øª Ø³ÙˆØ§Ù„ Ø§Ù…ØªØ­Ø§Ù†ÛŒ", "modelAnswer": "Ù¾Ø§Ø³Ø® ØªØ´Ø±ÛŒØ­ÛŒ Ú©Ø§Ù…Ù„", "difficulty": "intermediate" }
   ]
 }`;
 
@@ -2671,18 +2802,18 @@ Return ONLY valid JSON matching this schema:
     }
 
     return jsonResponse({
-      documentTitle: fileName || (lang === 'fa' ? 'جزوه مهندسی دانشگاهی' : 'University Engineering Notes'),
+      documentTitle: fileName || (lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ' : 'University Engineering Notes'),
       summary:
         lang === 'fa'
-          ? 'این جزوه به بررسی اصول پایستگی انرژی، فرمول‌بندی معادلات دیفرانسیل حاکم بر سیستم‌های خطی و قضایای بنیادین در تبدیل حوزه‌های تحلیلی می‌پردازد. مبانی تئوریک با کاربردهای ملموس در طراحی سیستم‌های مدرن تلفیق شده‌اند.'
+          ? 'Ø§ÛŒÙ† Ø¬Ø²ÙˆÙ‡ Ø¨Ù‡ Ø¨Ø±Ø±Ø³ÛŒ Ø§ØµÙˆÙ„ Ù¾Ø§ÛŒØ³ØªÚ¯ÛŒ Ø§Ù†Ø±Ú˜ÛŒØŒ ÙØ±Ù…ÙˆÙ„â€ŒØ¨Ù†Ø¯ÛŒ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ø­Ø§Ú©Ù… Ø¨Ø± Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ø®Ø·ÛŒ Ùˆ Ù‚Ø¶Ø§ÛŒØ§ÛŒ Ø¨Ù†ÛŒØ§Ø¯ÛŒÙ† Ø¯Ø± ØªØ¨Ø¯ÛŒÙ„ Ø­ÙˆØ²Ù‡â€ŒÙ‡Ø§ÛŒ ØªØ­Ù„ÛŒÙ„ÛŒ Ù…ÛŒâ€ŒÙ¾Ø±Ø¯Ø§Ø²Ø¯. Ù…Ø¨Ø§Ù†ÛŒ ØªØ¦ÙˆØ±ÛŒÚ© Ø¨Ø§ Ú©Ø§Ø±Ø¨Ø±Ø¯Ù‡Ø§ÛŒ Ù…Ù„Ù…ÙˆØ³ Ø¯Ø± Ø·Ø±Ø§Ø­ÛŒ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ù…Ø¯Ø±Ù† ØªÙ„ÙÛŒÙ‚ Ø´Ø¯Ù‡â€ŒØ§Ù†Ø¯.'
           : 'This lecture material establishes the foundational conservation principles, governing differential equations for linear physical systems, and analytical domain transformations.',
       keyConcepts:
         lang === 'fa'
           ? [
-              'پایستگی انرژی و جرم در حجم‌های کنترل',
-              'تبدیل سیستم‌های دیفرانسیلی به توابع تبدیل جبری',
-              'مکان هندسی قطب‌ها و ضریب پایداری مجانبی',
-              'قضایای انتگرال برداری (استوکس و دیورژانس گاوس)',
+              'Ù¾Ø§ÛŒØ³ØªÚ¯ÛŒ Ø§Ù†Ø±Ú˜ÛŒ Ùˆ Ø¬Ø±Ù… Ø¯Ø± Ø­Ø¬Ù…â€ŒÙ‡Ø§ÛŒ Ú©Ù†ØªØ±Ù„',
+              'ØªØ¨Ø¯ÛŒÙ„ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ÛŒ Ø¨Ù‡ ØªÙˆØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ Ø¬Ø¨Ø±ÛŒ',
+              'Ù…Ú©Ø§Ù† Ù‡Ù†Ø¯Ø³ÛŒ Ù‚Ø·Ø¨â€ŒÙ‡Ø§ Ùˆ Ø¶Ø±ÛŒØ¨ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ù…Ø¬Ø§Ù†Ø¨ÛŒ',
+              'Ù‚Ø¶Ø§ÛŒØ§ÛŒ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø¨Ø±Ø¯Ø§Ø±ÛŒ (Ø§Ø³ØªÙˆÚ©Ø³ Ùˆ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ú¯Ø§ÙˆØ³)',
             ]
           : [
               'Conservation laws in control volumes',
@@ -2691,31 +2822,31 @@ Return ONLY valid JSON matching this schema:
               'Vector calculus integral theorems (Stokes & Gauss)',
             ],
       keyFormulas: [
-        { name: lang === 'fa' ? 'تابع تبدیل سیستم' : 'Transfer Function', latex: 'H(s) = \\frac{Y(s)}{X(s)} = \\frac{b_m s^m + \\dots + b_0}{a_n s^n + \\dots + a_0}' },
-        { name: lang === 'fa' ? 'قضیه دیورژانس گاوس' : 'Gauss Divergence Theorem', latex: '\\iint_{\\partial V} \\mathbf{F} \\cdot d\\mathbf{S} = \\iiint_V (\\nabla \\cdot \\mathbf{F}) \\, dV' },
-        { name: lang === 'fa' ? 'پاسخ پله مرتبه دوم' : 'Second Order Step Response', latex: '\\omega_d = \\omega_n \\sqrt{1 - \\zeta^2}' },
+        { name: lang === 'fa' ? 'ØªØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ Ø³ÛŒØ³ØªÙ…' : 'Transfer Function', latex: 'H(s) = \\frac{Y(s)}{X(s)} = \\frac{b_m s^m + \\dots + b_0}{a_n s^n + \\dots + a_0}' },
+        { name: lang === 'fa' ? 'Ù‚Ø¶ÛŒÙ‡ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ú¯Ø§ÙˆØ³' : 'Gauss Divergence Theorem', latex: '\\iint_{\\partial V} \\mathbf{F} \\cdot d\\mathbf{S} = \\iiint_V (\\nabla \\cdot \\mathbf{F}) \\, dV' },
+        { name: lang === 'fa' ? 'Ù¾Ø§Ø³Ø® Ù¾Ù„Ù‡ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ…' : 'Second Order Step Response', latex: '\\omega_d = \\omega_n \\sqrt{1 - \\zeta^2}' },
       ],
       flashcards: [
         {
-          front: lang === 'fa' ? 'معیار پایداری BIBO در تبدیل لاپلاس چیست؟' : 'What is the BIBO stability criterion in Laplace domain?',
-          back: lang === 'fa' ? 'تمام قطب‌های تابع تبدیل باید در سمت چپ صفحه مختلط (Re(s) < 0) قرار داشته باشند.' : 'All system poles must strictly lie in the open left-half complex plane (Re(s) < 0).',
+          front: lang === 'fa' ? 'Ù…Ø¹ÛŒØ§Ø± Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ BIBO Ø¯Ø± ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ Ú†ÛŒØ³ØªØŸ' : 'What is the BIBO stability criterion in Laplace domain?',
+          back: lang === 'fa' ? 'ØªÙ…Ø§Ù… Ù‚Ø·Ø¨â€ŒÙ‡Ø§ÛŒ ØªØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ Ø¨Ø§ÛŒØ¯ Ø¯Ø± Ø³Ù…Øª Ú†Ù¾ ØµÙØ­Ù‡ Ù…Ø®ØªÙ„Ø· (Re(s) < 0) Ù‚Ø±Ø§Ø± Ø¯Ø§Ø´ØªÙ‡ Ø¨Ø§Ø´Ù†Ø¯.' : 'All system poles must strictly lie in the open left-half complex plane (Re(s) < 0).',
           formulaLatex: '\\text{Re}(p_k) < 0 \\quad \\forall k',
         },
         {
-          front: lang === 'fa' ? 'ژاکوبین تبدیل مختصات دکارتی به کروی چقدر است؟' : 'What is the Jacobian for spherical coordinate conversion?',
-          back: lang === 'fa' ? 'برابر است با r^2 sin(phi) که در انتگرال سه‌گانه حجم ظاهر می‌شود.' : 'It equals r^2 sin(phi), modulating the differential volume element.',
+          front: lang === 'fa' ? 'Ú˜Ø§Ú©ÙˆØ¨ÛŒÙ† ØªØ¨Ø¯ÛŒÙ„ Ù…Ø®ØªØµØ§Øª Ø¯Ú©Ø§Ø±ØªÛŒ Ø¨Ù‡ Ú©Ø±ÙˆÛŒ Ú†Ù‚Ø¯Ø± Ø§Ø³ØªØŸ' : 'What is the Jacobian for spherical coordinate conversion?',
+          back: lang === 'fa' ? 'Ø¨Ø±Ø§Ø¨Ø± Ø§Ø³Øª Ø¨Ø§ r^2 sin(phi) Ú©Ù‡ Ø¯Ø± Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø³Ù‡â€ŒÚ¯Ø§Ù†Ù‡ Ø­Ø¬Ù… Ø¸Ø§Ù‡Ø± Ù…ÛŒâ€ŒØ´ÙˆØ¯.' : 'It equals r^2 sin(phi), modulating the differential volume element.',
           formulaLatex: 'dV = r^2 \\sin\\phi \\, dr \\, d\\phi \\, d\\theta',
         },
         {
-          front: lang === 'fa' ? 'رابطه فرکانس تشدید طبیعی مدار LC چیست؟' : 'Natural resonance frequency formula for LC circuit?',
-          back: lang === 'fa' ? 'عکس ریشه ضرب ظرفیت خازن در اندوکتانس سلف.' : 'One over the square root of product L times C.',
+          front: lang === 'fa' ? 'Ø±Ø§Ø¨Ø·Ù‡ ÙØ±Ú©Ø§Ù†Ø³ ØªØ´Ø¯ÛŒØ¯ Ø·Ø¨ÛŒØ¹ÛŒ Ù…Ø¯Ø§Ø± LC Ú†ÛŒØ³ØªØŸ' : 'Natural resonance frequency formula for LC circuit?',
+          back: lang === 'fa' ? 'Ø¹Ú©Ø³ Ø±ÛŒØ´Ù‡ Ø¶Ø±Ø¨ Ø¸Ø±ÙÛŒØª Ø®Ø§Ø²Ù† Ø¯Ø± Ø§Ù†Ø¯ÙˆÚ©ØªØ§Ù†Ø³ Ø³Ù„Ù.' : 'One over the square root of product L times C.',
           formulaLatex: '\\omega_0 = \\frac{1}{\\sqrt{LC}}',
         },
       ],
       examQuestions: [
         {
-          question: lang === 'fa' ? 'یک سیستم کنترلی با تابع تبدیل مشخص را تحلیل کرده و حداکثر بالازدگی (Overshoot) را بیابید.' : 'Calculate the maximum percent overshoot for an underdamped second order system.',
-          modelAnswer: lang === 'fa' ? 'با محاسبه ضریب میرایی زتا و جایگذاری در رابطه M_p = e^(-pi*zeta / sqrt(1-zeta^2)) * 100 درصد بالازدگی استخراج می‌شود.' : 'Substitute damping ratio into M_p = exp(-pi*zeta/sqrt(1-zeta^2))*100%.',
+          question: lang === 'fa' ? 'ÛŒÚ© Ø³ÛŒØ³ØªÙ… Ú©Ù†ØªØ±Ù„ÛŒ Ø¨Ø§ ØªØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ Ù…Ø´Ø®Øµ Ø±Ø§ ØªØ­Ù„ÛŒÙ„ Ú©Ø±Ø¯Ù‡ Ùˆ Ø­Ø¯Ø§Ú©Ø«Ø± Ø¨Ø§Ù„Ø§Ø²Ø¯Ú¯ÛŒ (Overshoot) Ø±Ø§ Ø¨ÛŒØ§Ø¨ÛŒØ¯.' : 'Calculate the maximum percent overshoot for an underdamped second order system.',
+          modelAnswer: lang === 'fa' ? 'Ø¨Ø§ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¶Ø±ÛŒØ¨ Ù…ÛŒØ±Ø§ÛŒÛŒ Ø²ØªØ§ Ùˆ Ø¬Ø§ÛŒÚ¯Ø°Ø§Ø±ÛŒ Ø¯Ø± Ø±Ø§Ø¨Ø·Ù‡ M_p = e^(-pi*zeta / sqrt(1-zeta^2)) * 100 Ø¯Ø±ØµØ¯ Ø¨Ø§Ù„Ø§Ø²Ø¯Ú¯ÛŒ Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ù…ÛŒâ€ŒØ´ÙˆØ¯.' : 'Substitute damping ratio into M_p = exp(-pi*zeta/sqrt(1-zeta^2))*100%.',
           difficulty: 'intermediate',
         },
       ],
@@ -2724,7 +2855,7 @@ Return ONLY valid JSON matching this schema:
 
   // 4. Smart Quiz Generator (Multiple Choice Exam Questions with Feynman Explanations)
   if (apiPath === '/api/ai/quiz') {
-    const topic = body.topic || 'سیستم‌های کنترل خطی و مدار';
+    const topic = body.topic || 'Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ú©Ù†ØªØ±Ù„ Ø®Ø·ÛŒ Ùˆ Ù…Ø¯Ø§Ø±';
     const difficulty = body.difficulty || 'intermediate';
     const count = Math.min(Math.max(Number(body.count) || 4, 3), 6);
     const lang = body.lang || 'fa';
@@ -2732,15 +2863,15 @@ Return ONLY valid JSON matching this schema:
     const prompt = `Create ${count} multiple-choice exam questions on "${topic}" at "${difficulty}" level for university engineering students. Language: ${lang}.
 Return ONLY valid JSON matching this schema:
 {
-  "quizTitle": "عنوان آزمون تستی",
+  "quizTitle": "Ø¹Ù†ÙˆØ§Ù† Ø¢Ø²Ù…ÙˆÙ† ØªØ³ØªÛŒ",
   "questions": [
     {
       "id": "q-1",
-      "question": "متن سوال ۴ گزینه‌ای",
-      "formulaLatex": "فرمول لاتک بدون علامت $$ (اختیاری)",
-      "options": ["گزینه ۱", "گزینه ۲", "گزینه ۳", "گزینه ۴"],
+      "question": "Ù…ØªÙ† Ø³ÙˆØ§Ù„ Û´ Ú¯Ø²ÛŒÙ†Ù‡â€ŒØ§ÛŒ",
+      "formulaLatex": "ÙØ±Ù…ÙˆÙ„ Ù„Ø§ØªÚ© Ø¨Ø¯ÙˆÙ† Ø¹Ù„Ø§Ù…Øª $$ (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)",
+      "options": ["Ú¯Ø²ÛŒÙ†Ù‡ Û±", "Ú¯Ø²ÛŒÙ†Ù‡ Û²", "Ú¯Ø²ÛŒÙ†Ù‡ Û³", "Ú¯Ø²ÛŒÙ†Ù‡ Û´"],
       "correctIndex": 0,
-      "feynmanExplanation": "توضیح مفهومی شیوه حل به روش فاینمن"
+      "feynmanExplanation": "ØªÙˆØ¶ÛŒØ­ Ù…ÙÙ‡ÙˆÙ…ÛŒ Ø´ÛŒÙˆÙ‡ Ø­Ù„ Ø¨Ù‡ Ø±ÙˆØ´ ÙØ§ÛŒÙ†Ù…Ù†"
     }
   ]
 }`;
@@ -2756,17 +2887,17 @@ Return ONLY valid JSON matching this schema:
     }
 
     return jsonResponse({
-      quizTitle: lang === 'fa' ? `آزمون تسلط مفهومی: ${topic}` : `Mastery Assessment: ${topic}`,
+      quizTitle: lang === 'fa' ? `Ø¢Ø²Ù…ÙˆÙ† ØªØ³Ù„Ø· Ù…ÙÙ‡ÙˆÙ…ÛŒ: ${topic}` : `Mastery Assessment: ${topic}`,
       questions: [
         {
           id: 'q-1',
-          question: lang === 'fa' ? 'در یک مدار سری RLC، اگر مقدار مقاومت R به تدریج افزایش یابد، رفتار میرایی سیستم به چه سمتی تغییر می‌کند؟' : 'In a series RLC circuit, as resistance R increases, how does system damping evolve?',
+          question: lang === 'fa' ? 'Ø¯Ø± ÛŒÚ© Ù…Ø¯Ø§Ø± Ø³Ø±ÛŒ RLCØŒ Ø§Ú¯Ø± Ù…Ù‚Ø¯Ø§Ø± Ù…Ù‚Ø§ÙˆÙ…Øª R Ø¨Ù‡ ØªØ¯Ø±ÛŒØ¬ Ø§ÙØ²Ø§ÛŒØ´ ÛŒØ§Ø¨Ø¯ØŒ Ø±ÙØªØ§Ø± Ù…ÛŒØ±Ø§ÛŒÛŒ Ø³ÛŒØ³ØªÙ… Ø¨Ù‡ Ú†Ù‡ Ø³Ù…ØªÛŒ ØªØºÛŒÛŒØ± Ù…ÛŒâ€ŒÚ©Ù†Ø¯ØŸ' : 'In a series RLC circuit, as resistance R increases, how does system damping evolve?',
           formulaLatex: '\\alpha = \\frac{R}{2L}',
           options: lang === 'fa' ? [
-            'سیستم به سمت میرایی بحرانی و بیش‌میرایی حرکت می‌کند.',
-            'فرکانس نوسانات تشدید امگا افزایش می‌یابد.',
-            'سیستم به سمت ناپایداری و واگرایی می‌رود.',
-            'هیچ تغییری در فرکانس و تضعیف ایجاد نمی‌شود.',
+            'Ø³ÛŒØ³ØªÙ… Ø¨Ù‡ Ø³Ù…Øª Ù…ÛŒØ±Ø§ÛŒÛŒ Ø¨Ø­Ø±Ø§Ù†ÛŒ Ùˆ Ø¨ÛŒØ´â€ŒÙ…ÛŒØ±Ø§ÛŒÛŒ Ø­Ø±Ú©Øª Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+            'ÙØ±Ú©Ø§Ù†Ø³ Ù†ÙˆØ³Ø§Ù†Ø§Øª ØªØ´Ø¯ÛŒØ¯ Ø§Ù…Ú¯Ø§ Ø§ÙØ²Ø§ÛŒØ´ Ù…ÛŒâ€ŒÛŒØ§Ø¨Ø¯.',
+            'Ø³ÛŒØ³ØªÙ… Ø¨Ù‡ Ø³Ù…Øª Ù†Ø§Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ùˆ ÙˆØ§Ú¯Ø±Ø§ÛŒÛŒ Ù…ÛŒâ€ŒØ±ÙˆØ¯.',
+            'Ù‡ÛŒÚ† ØªØºÛŒÛŒØ±ÛŒ Ø¯Ø± ÙØ±Ú©Ø§Ù†Ø³ Ùˆ ØªØ¶Ø¹ÛŒÙ Ø§ÛŒØ¬Ø§Ø¯ Ù†Ù…ÛŒâ€ŒØ´ÙˆØ¯.',
           ] : [
             'The circuit shifts from underdamped toward critically damped and overdamped.',
             'The resonant ringing frequency increases indefinitely.',
@@ -2775,18 +2906,18 @@ Return ONLY valid JSON matching this schema:
           ],
           correctIndex: 0,
           feynmanExplanation: lang === 'fa'
-            ? 'مقاومت نقش اصطکاک را بازی می‌کند؛ هرچه اصطکاک بیشتر باشد انرژی مدار سریع‌تر به گرما تبدیل شده و نوسان متوقف می‌شود (افزایش آلفا).'
+            ? 'Ù…Ù‚Ø§ÙˆÙ…Øª Ù†Ù‚Ø´ Ø§ØµØ·Ú©Ø§Ú© Ø±Ø§ Ø¨Ø§Ø²ÛŒ Ù…ÛŒâ€ŒÚ©Ù†Ø¯Ø› Ù‡Ø±Ú†Ù‡ Ø§ØµØ·Ú©Ø§Ú© Ø¨ÛŒØ´ØªØ± Ø¨Ø§Ø´Ø¯ Ø§Ù†Ø±Ú˜ÛŒ Ù…Ø¯Ø§Ø± Ø³Ø±ÛŒØ¹â€ŒØªØ± Ø¨Ù‡ Ú¯Ø±Ù…Ø§ ØªØ¨Ø¯ÛŒÙ„ Ø´Ø¯Ù‡ Ùˆ Ù†ÙˆØ³Ø§Ù† Ù…ØªÙˆÙ‚Ù Ù…ÛŒâ€ŒØ´ÙˆØ¯ (Ø§ÙØ²Ø§ÛŒØ´ Ø¢Ù„ÙØ§).'
             : 'Resistance acts as mechanical friction. Higher R bleeds loop energy as heat faster, quenching oscillations.',
         },
         {
           id: 'q-2',
-          question: lang === 'fa' ? 'شار مغناطیسی کل عبوری از هر سطح بسته در فضا بر اساس قوانین ماکسول چقدر است؟' : 'According to Gauss Law for Magnetism, the total magnetic flux through any closed surface is:',
+          question: lang === 'fa' ? 'Ø´Ø§Ø± Ù…ØºÙ†Ø§Ø·ÛŒØ³ÛŒ Ú©Ù„ Ø¹Ø¨ÙˆØ±ÛŒ Ø§Ø² Ù‡Ø± Ø³Ø·Ø­ Ø¨Ø³ØªÙ‡ Ø¯Ø± ÙØ¶Ø§ Ø¨Ø± Ø§Ø³Ø§Ø³ Ù‚ÙˆØ§Ù†ÛŒÙ† Ù…Ø§Ú©Ø³ÙˆÙ„ Ú†Ù‚Ø¯Ø± Ø§Ø³ØªØŸ' : 'According to Gauss Law for Magnetism, the total magnetic flux through any closed surface is:',
           formulaLatex: '\\oint_{\\partial V} \\mathbf{B} \\cdot d\\mathbf{S} = 0',
           options: lang === 'fa' ? [
-            'همواره دقیقاً برابر صفر است (تک‌قطبی مغناطیسی وجود ندارد).',
-            'متناسب با چگالی بار الکتریکی محصور است.',
-            'برابر مشتق زمانی شار الکتریکی است.',
-            'وابسته به جنس دی‌الکتریک محیط است.',
+            'Ù‡Ù…ÙˆØ§Ø±Ù‡ Ø¯Ù‚ÛŒÙ‚Ø§Ù‹ Ø¨Ø±Ø§Ø¨Ø± ØµÙØ± Ø§Ø³Øª (ØªÚ©â€ŒÙ‚Ø·Ø¨ÛŒ Ù…ØºÙ†Ø§Ø·ÛŒØ³ÛŒ ÙˆØ¬ÙˆØ¯ Ù†Ø¯Ø§Ø±Ø¯).',
+            'Ù…ØªÙ†Ø§Ø³Ø¨ Ø¨Ø§ Ú†Ú¯Ø§Ù„ÛŒ Ø¨Ø§Ø± Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Ù…Ø­ØµÙˆØ± Ø§Ø³Øª.',
+            'Ø¨Ø±Ø§Ø¨Ø± Ù…Ø´ØªÙ‚ Ø²Ù…Ø§Ù†ÛŒ Ø´Ø§Ø± Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Ø§Ø³Øª.',
+            'ÙˆØ§Ø¨Ø³ØªÙ‡ Ø¨Ù‡ Ø¬Ù†Ø³ Ø¯ÛŒâ€ŒØ§Ù„Ú©ØªØ±ÛŒÚ© Ù…Ø­ÛŒØ· Ø§Ø³Øª.',
           ] : [
             'Always identically zero (no magnetic monopoles exist).',
             'Directly proportional to enclosed net charge.',
@@ -2795,18 +2926,18 @@ Return ONLY valid JSON matching this schema:
           ],
           correctIndex: 0,
           feynmanExplanation: lang === 'fa'
-            ? 'خطوط میدان مغناطیسی همواره حلقه‌های بسته‌اند؛ هر خطی که وارد یک سطح بسته شود باید از آن خارج شود، پس شار خالص صفر است.'
+            ? 'Ø®Ø·ÙˆØ· Ù…ÛŒØ¯Ø§Ù† Ù…ØºÙ†Ø§Ø·ÛŒØ³ÛŒ Ù‡Ù…ÙˆØ§Ø±Ù‡ Ø­Ù„Ù‚Ù‡â€ŒÙ‡Ø§ÛŒ Ø¨Ø³ØªÙ‡â€ŒØ§Ù†Ø¯Ø› Ù‡Ø± Ø®Ø·ÛŒ Ú©Ù‡ ÙˆØ§Ø±Ø¯ ÛŒÚ© Ø³Ø·Ø­ Ø¨Ø³ØªÙ‡ Ø´ÙˆØ¯ Ø¨Ø§ÛŒØ¯ Ø§Ø² Ø¢Ù† Ø®Ø§Ø±Ø¬ Ø´ÙˆØ¯ØŒ Ù¾Ø³ Ø´Ø§Ø± Ø®Ø§Ù„Øµ ØµÙØ± Ø§Ø³Øª.'
             : 'Magnetic field lines never start or end; every line entering a closed surface must exit, yielding zero net flux.',
         },
         {
           id: 'q-3',
-          question: lang === 'fa' ? 'در تبدیل لاپلاس، مشتق مرتبه اول یک تابع زمانی در حوزه s معادل کدام عملگر جبری است؟' : 'In Laplace transforms, first-order time differentiation corresponds algebraically to:',
+          question: lang === 'fa' ? 'Ø¯Ø± ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ØŒ Ù…Ø´ØªÙ‚ Ù…Ø±ØªØ¨Ù‡ Ø§ÙˆÙ„ ÛŒÚ© ØªØ§Ø¨Ø¹ Ø²Ù…Ø§Ù†ÛŒ Ø¯Ø± Ø­ÙˆØ²Ù‡ s Ù…Ø¹Ø§Ø¯Ù„ Ú©Ø¯Ø§Ù… Ø¹Ù…Ù„Ú¯Ø± Ø¬Ø¨Ø±ÛŒ Ø§Ø³ØªØŸ' : 'In Laplace transforms, first-order time differentiation corresponds algebraically to:',
           formulaLatex: '\\mathcal{L}\\{f\'(t)\\} = sF(s) - f(0^-)',
           options: lang === 'fa' ? [
-            'ضرب در متغیر s منهای مقدار شرایط اولیه f(0-)',
-            'تقسیم بر متغیر s',
-            'انتگرال‌گیری روی محور موهومی',
-            'شیفت فرکانسی به اندازه s',
+            'Ø¶Ø±Ø¨ Ø¯Ø± Ù…ØªØºÛŒØ± s Ù…Ù†Ù‡Ø§ÛŒ Ù…Ù‚Ø¯Ø§Ø± Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ f(0-)',
+            'ØªÙ‚Ø³ÛŒÙ… Ø¨Ø± Ù…ØªØºÛŒØ± s',
+            'Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒÚ¯ÛŒØ±ÛŒ Ø±ÙˆÛŒ Ù…Ø­ÙˆØ± Ù…ÙˆÙ‡ÙˆÙ…ÛŒ',
+            'Ø´ÛŒÙØª ÙØ±Ú©Ø§Ù†Ø³ÛŒ Ø¨Ù‡ Ø§Ù†Ø¯Ø§Ø²Ù‡ s',
           ] : [
             'Multiplication by s minus initial condition f(0-)',
             'Division by s',
@@ -2815,7 +2946,7 @@ Return ONLY valid JSON matching this schema:
           ],
           correctIndex: 0,
           feynmanExplanation: lang === 'fa'
-            ? 'معجزه لاپلاس در این است که عملگر دیفرانسیلی d/dt را به ضرب ساده جبری در s تبدیل می‌کند.'
+            ? 'Ù…Ø¹Ø¬Ø²Ù‡ Ù„Ø§Ù¾Ù„Ø§Ø³ Ø¯Ø± Ø§ÛŒÙ† Ø§Ø³Øª Ú©Ù‡ Ø¹Ù…Ù„Ú¯Ø± Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ÛŒ d/dt Ø±Ø§ Ø¨Ù‡ Ø¶Ø±Ø¨ Ø³Ø§Ø¯Ù‡ Ø¬Ø¨Ø±ÛŒ Ø¯Ø± s ØªØ¨Ø¯ÛŒÙ„ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.'
             : 'The core power of Laplace is converting the differential operator d/dt into standard polynomial multiplication by s.',
         },
       ],
@@ -2824,8 +2955,8 @@ Return ONLY valid JSON matching this schema:
 
   // 5. Voice Study Coach Turn-Based Conversation
   if (apiPath === '/api/ai/voice-turn') {
-    const message = body.message || 'سلام استاد';
-    const topic = body.topic || 'مهندسی دانشگاهی';
+    const message = body.message || 'Ø³Ù„Ø§Ù… Ø§Ø³ØªØ§Ø¯';
+    const topic = body.topic || 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ';
     const mode = body.mode || 'oral_exam';
     const lang = body.lang || 'fa';
 
@@ -2843,14 +2974,14 @@ Guidelines:
     try {
       const replyText = await callGemini(prompt, 'You are DaneshYar voice coach. Speak naturally and concisely.');
       return jsonResponse({
-        replyText: replyText || (lang === 'fa' ? 'آفرین، این نکته را دقیق بیان کردی! حالا بگو در شرایط مرزی چه اتفاقی می‌افتد؟' : 'Well put! Now how would this behave under extreme boundary conditions?'),
+        replyText: replyText || (lang === 'fa' ? 'Ø¢ÙØ±ÛŒÙ†ØŒ Ø§ÛŒÙ† Ù†Ú©ØªÙ‡ Ø±Ø§ Ø¯Ù‚ÛŒÙ‚ Ø¨ÛŒØ§Ù† Ú©Ø±Ø¯ÛŒ! Ø­Ø§Ù„Ø§ Ø¨Ú¯Ùˆ Ø¯Ø± Ø´Ø±Ø§ÛŒØ· Ù…Ø±Ø²ÛŒ Ú†Ù‡ Ø§ØªÙØ§Ù‚ÛŒ Ù…ÛŒâ€ŒØ§ÙØªØ¯ØŸ' : 'Well put! Now how would this behave under extreme boundary conditions?'),
         audioBase64: '',
       });
     } catch {
       return jsonResponse({
         replyText:
           lang === 'fa'
-            ? `استدلال بسیار خوبی بود! در تحلیل «${topic}»، درک شهودی رفتار سیستم قبل از نوشتن معادلات جبری اهمیت بالایی دارد. به نظرت اگر ورودی پله به سیستم اعمال کنیم، پاسخ گذرا چگونه به حالت ماندگار همگرا می‌شود؟`
+            ? `Ø§Ø³ØªØ¯Ù„Ø§Ù„ Ø¨Ø³ÛŒØ§Ø± Ø®ÙˆØ¨ÛŒ Ø¨ÙˆØ¯! Ø¯Ø± ØªØ­Ù„ÛŒÙ„ Â«${topic}Â»ØŒ Ø¯Ø±Ú© Ø´Ù‡ÙˆØ¯ÛŒ Ø±ÙØªØ§Ø± Ø³ÛŒØ³ØªÙ… Ù‚Ø¨Ù„ Ø§Ø² Ù†ÙˆØ´ØªÙ† Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¬Ø¨Ø±ÛŒ Ø§Ù‡Ù…ÛŒØª Ø¨Ø§Ù„Ø§ÛŒÛŒ Ø¯Ø§Ø±Ø¯. Ø¨Ù‡ Ù†Ø¸Ø±Øª Ø§Ú¯Ø± ÙˆØ±ÙˆØ¯ÛŒ Ù¾Ù„Ù‡ Ø¨Ù‡ Ø³ÛŒØ³ØªÙ… Ø§Ø¹Ù…Ø§Ù„ Ú©Ù†ÛŒÙ…ØŒ Ù¾Ø§Ø³Ø® Ú¯Ø°Ø±Ø§ Ú†Ú¯ÙˆÙ†Ù‡ Ø¨Ù‡ Ø­Ø§Ù„Øª Ù…Ø§Ù†Ø¯Ú¯Ø§Ø± Ù‡Ù…Ú¯Ø±Ø§ Ù…ÛŒâ€ŒØ´ÙˆØ¯ØŸ`
             : `That is a solid conceptual point on "${topic}". When an abrupt step disturbance hits this system, how do the transient modes transition into steady state?`,
         audioBase64: '',
       });
@@ -2859,8 +2990,8 @@ Guidelines:
 
   // 6. Active-Recall Flashcard Generator
   if (apiPath === '/api/ai/flashcards') {
-    const sourceText = body.sourceText || 'مدارهای الکتریکی و سیستم‌های خطی';
-    const courseTitle = body.courseTitle || 'مهندسی دانشیار';
+    const sourceText = body.sourceText || 'Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Ùˆ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ø®Ø·ÛŒ';
+    const courseTitle = body.courseTitle || 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±';
     const count = Math.min(Math.max(Number(body.count) || 5, 3), 8);
     const lang = body.lang || 'fa';
 
@@ -2871,10 +3002,10 @@ Return ONLY valid JSON matching this schema:
   "deckName": "${courseTitle}",
   "cards": [
     {
-      "front": "پرسش روی کارت",
-      "back": "پاسخ پشت کارت",
-      "formulaLatex": "فرمول لاتک بدون علامت $$",
-      "hint": "سرنخ کوتاه"
+      "front": "Ù¾Ø±Ø³Ø´ Ø±ÙˆÛŒ Ú©Ø§Ø±Øª",
+      "back": "Ù¾Ø§Ø³Ø® Ù¾Ø´Øª Ú©Ø§Ø±Øª",
+      "formulaLatex": "ÙØ±Ù…ÙˆÙ„ Ù„Ø§ØªÚ© Ø¨Ø¯ÙˆÙ† Ø¹Ù„Ø§Ù…Øª $$",
+      "hint": "Ø³Ø±Ù†Ø® Ú©ÙˆØªØ§Ù‡"
     }
   ]
 }`;
@@ -2893,22 +3024,22 @@ Return ONLY valid JSON matching this schema:
       deckName: courseTitle,
       cards: [
         {
-          front: lang === 'fa' ? `قضیه اصلی در مبحث ${sourceText} چیست؟` : `What is the core principle governing ${sourceText}?`,
-          back: lang === 'fa' ? 'تبدیل معادلات دینامیکی به جبر خطی و پایستگی انرژی در گره‌ها و شاخه‌ها.' : 'Linear algebraic transformation and conservation of energy.',
+          front: lang === 'fa' ? `Ù‚Ø¶ÛŒÙ‡ Ø§ØµÙ„ÛŒ Ø¯Ø± Ù…Ø¨Ø­Ø« ${sourceText} Ú†ÛŒØ³ØªØŸ` : `What is the core principle governing ${sourceText}?`,
+          back: lang === 'fa' ? 'ØªØ¨Ø¯ÛŒÙ„ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¯ÛŒÙ†Ø§Ù…ÛŒÚ©ÛŒ Ø¨Ù‡ Ø¬Ø¨Ø± Ø®Ø·ÛŒ Ùˆ Ù¾Ø§ÛŒØ³ØªÚ¯ÛŒ Ø§Ù†Ø±Ú˜ÛŒ Ø¯Ø± Ú¯Ø±Ù‡â€ŒÙ‡Ø§ Ùˆ Ø´Ø§Ø®Ù‡â€ŒÙ‡Ø§.' : 'Linear algebraic transformation and conservation of energy.',
           formulaLatex: 'H(s) = \\frac{Y(s)}{X(s)}',
-          hint: lang === 'fa' ? 'حوزه s و صفحه مختلط' : 'Complex s-plane',
+          hint: lang === 'fa' ? 'Ø­ÙˆØ²Ù‡ s Ùˆ ØµÙØ­Ù‡ Ù…Ø®ØªÙ„Ø·' : 'Complex s-plane',
         },
         {
-          front: lang === 'fa' ? 'چگونه ثابت زمانی مدار RC تعیین می‌شود؟' : 'How is the time constant of an RC circuit determined?',
-          back: lang === 'fa' ? 'برابر است با حاصلضرب مقاومت تونن در ظرفیت خازن (tau = R*C).' : 'Product of Thevenin resistance and capacitance (tau = R*C).',
+          front: lang === 'fa' ? 'Ú†Ú¯ÙˆÙ†Ù‡ Ø«Ø§Ø¨Øª Ø²Ù…Ø§Ù†ÛŒ Ù…Ø¯Ø§Ø± RC ØªØ¹ÛŒÛŒÙ† Ù…ÛŒâ€ŒØ´ÙˆØ¯ØŸ' : 'How is the time constant of an RC circuit determined?',
+          back: lang === 'fa' ? 'Ø¨Ø±Ø§Ø¨Ø± Ø§Ø³Øª Ø¨Ø§ Ø­Ø§ØµÙ„Ø¶Ø±Ø¨ Ù…Ù‚Ø§ÙˆÙ…Øª ØªÙˆÙ†Ù† Ø¯Ø± Ø¸Ø±ÙÛŒØª Ø®Ø§Ø²Ù† (tau = R*C).' : 'Product of Thevenin resistance and capacitance (tau = R*C).',
           formulaLatex: '\\tau = R C',
-          hint: lang === 'fa' ? 'زمان رسیدن به ۶۳.۲ درصد' : '63.2% rise time',
+          hint: lang === 'fa' ? 'Ø²Ù…Ø§Ù† Ø±Ø³ÛŒØ¯Ù† Ø¨Ù‡ Û¶Û³.Û² Ø¯Ø±ØµØ¯' : '63.2% rise time',
         },
         {
-          front: lang === 'fa' ? 'معیار پایداری راث-هرویتز چه کاربردی دارد؟' : 'What is the Routh-Hurwitz stability criterion used for?',
-          back: lang === 'fa' ? 'تشخیص تعداد قطب‌های نیم‌صفحه راست بدون نیاز به ریشه‌یابی مستقیم چندجمله‌ای مخرج.' : 'Determines number of right-half plane poles without explicitly factoring the polynomial.',
+          front: lang === 'fa' ? 'Ù…Ø¹ÛŒØ§Ø± Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ø±Ø§Ø«-Ù‡Ø±ÙˆÛŒØªØ² Ú†Ù‡ Ú©Ø§Ø±Ø¨Ø±Ø¯ÛŒ Ø¯Ø§Ø±Ø¯ØŸ' : 'What is the Routh-Hurwitz stability criterion used for?',
+          back: lang === 'fa' ? 'ØªØ´Ø®ÛŒØµ ØªØ¹Ø¯Ø§Ø¯ Ù‚Ø·Ø¨â€ŒÙ‡Ø§ÛŒ Ù†ÛŒÙ…â€ŒØµÙØ­Ù‡ Ø±Ø§Ø³Øª Ø¨Ø¯ÙˆÙ† Ù†ÛŒØ§Ø² Ø¨Ù‡ Ø±ÛŒØ´Ù‡â€ŒÛŒØ§Ø¨ÛŒ Ù…Ø³ØªÙ‚ÛŒÙ… Ú†Ù†Ø¯Ø¬Ù…Ù„Ù‡â€ŒØ§ÛŒ Ù…Ø®Ø±Ø¬.' : 'Determines number of right-half plane poles without explicitly factoring the polynomial.',
           formulaLatex: 'a_n s^n + a_{n-1} s^{n-1} + \\dots + a_0 = 0',
-          hint: lang === 'fa' ? 'جدول راث و تغییر علامت' : 'Sign changes in first column',
+          hint: lang === 'fa' ? 'Ø¬Ø¯ÙˆÙ„ Ø±Ø§Ø« Ùˆ ØªØºÛŒÛŒØ± Ø¹Ù„Ø§Ù…Øª' : 'Sign changes in first column',
         },
       ],
     });
@@ -2916,8 +3047,8 @@ Return ONLY valid JSON matching this schema:
 
   // 7. DaneshReels Micro-Question Answering
   if (apiPath === '/api/ai/reel-ask') {
-    const topic = body.topic || 'مفهوم مهندسی';
-    const question = body.question || 'این مفهوم کجا کاربرد دارد؟';
+    const topic = body.topic || 'Ù…ÙÙ‡ÙˆÙ… Ù…Ù‡Ù†Ø¯Ø³ÛŒ';
+    const question = body.question || 'Ø§ÛŒÙ† Ù…ÙÙ‡ÙˆÙ… Ú©Ø¬Ø§ Ú©Ø§Ø±Ø¨Ø±Ø¯ Ø¯Ø§Ø±Ø¯ØŸ';
     const formulaLatex = body.formulaLatex || '';
     const lang = body.lang || 'fa';
 
@@ -2927,25 +3058,88 @@ Answer in ${lang === 'fa' ? 'Persian' : 'English'} in exactly 2-3 punchy, intuit
 
     try {
       const answer = await callGemini(prompt, 'You are DaneshReels micro-learning tutor. Be punchy, accurate, and direct.');
-      return jsonResponse({ answer: answer || (lang === 'fa' ? 'این مفهوم مستقیماً رفتار دینامیکی سیستم را در لحظات بحرانی پیش‌بینی می‌کند.' : 'This fundamentally predicts dynamic behavior under critical loads.') });
+      return jsonResponse({ answer: answer || (lang === 'fa' ? 'Ø§ÛŒÙ† Ù…ÙÙ‡ÙˆÙ… Ù…Ø³ØªÙ‚ÛŒÙ…Ø§Ù‹ Ø±ÙØªØ§Ø± Ø¯ÛŒÙ†Ø§Ù…ÛŒÚ©ÛŒ Ø³ÛŒØ³ØªÙ… Ø±Ø§ Ø¯Ø± Ù„Ø­Ø¸Ø§Øª Ø¨Ø­Ø±Ø§Ù†ÛŒ Ù¾ÛŒØ´â€ŒØ¨ÛŒÙ†ÛŒ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.' : 'This fundamentally predicts dynamic behavior under critical loads.') });
     } catch {
       return jsonResponse({
         answer:
           lang === 'fa'
-            ? `در مبحث «${topic}»، این اصل نشان می‌دهد که چگونه ذخیره و تبدیل انرژی در سیستم‌های فیزیکی باعث شکل‌گیری پاسخ‌های نوسانی یا میرا می‌شود. در طراحی صنعتی، کنترل دقیق این پارامتر مانع از رزونانس مخرب می‌گردد.`
+            ? `Ø¯Ø± Ù…Ø¨Ø­Ø« Â«${topic}Â»ØŒ Ø§ÛŒÙ† Ø§ØµÙ„ Ù†Ø´Ø§Ù† Ù…ÛŒâ€ŒØ¯Ù‡Ø¯ Ú©Ù‡ Ú†Ú¯ÙˆÙ†Ù‡ Ø°Ø®ÛŒØ±Ù‡ Ùˆ ØªØ¨Ø¯ÛŒÙ„ Ø§Ù†Ø±Ú˜ÛŒ Ø¯Ø± Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ ÙÛŒØ²ÛŒÚ©ÛŒ Ø¨Ø§Ø¹Ø« Ø´Ú©Ù„â€ŒÚ¯ÛŒØ±ÛŒ Ù¾Ø§Ø³Ø®â€ŒÙ‡Ø§ÛŒ Ù†ÙˆØ³Ø§Ù†ÛŒ ÛŒØ§ Ù…ÛŒØ±Ø§ Ù…ÛŒâ€ŒØ´ÙˆØ¯. Ø¯Ø± Ø·Ø±Ø§Ø­ÛŒ ØµÙ†Ø¹ØªÛŒØŒ Ú©Ù†ØªØ±Ù„ Ø¯Ù‚ÛŒÙ‚ Ø§ÛŒÙ† Ù¾Ø§Ø±Ø§Ù…ØªØ± Ù…Ø§Ù†Ø¹ Ø§Ø² Ø±Ø²ÙˆÙ†Ø§Ù†Ø³ Ù…Ø®Ø±Ø¨ Ù…ÛŒâ€ŒÚ¯Ø±Ø¯Ø¯.`
             : `In ${topic}, this relationship dictates how energy exchange balances out to produce stable behavior rather than destructive resonance.`,
       });
     }
   }
 
-  // 8. TTS Audio
+  // 8. TTS Audio (Cloudflare Worker Gemini TTS Proxy first, then local key fallback)
   if (apiPath === '/api/ai/tts') {
+    const text = String(body.text || '').trim();
+    const voiceName = String(body.voiceName || 'Puck');
+    const style = typeof body.style === 'string' ? body.style : '';
+    if (!text) return jsonResponse({ audioBase64: '' });
+
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 16000);
+      const proxyRes = await originalFetch('https://bot.danshyar.ir/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text.slice(0, 700), voiceName, style }),
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+      if (proxyRes.ok) {
+        const proxyData = await proxyRes.json();
+        if (proxyData?.ok && proxyData.audioBase64) {
+          return jsonResponse({
+            audioBase64: proxyData.audioBase64,
+            mimeType: proxyData.mimeType || 'audio/L16;rate=24000',
+          });
+        }
+      }
+    } catch {
+      // fall through to local key
+    }
+
+    const key = getApiKey();
+    if (key) {
+      for (const ttsModel of ['gemini-2.5-flash-preview-tts', 'gemini-3.8-flash-lite-tts']) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${ttsModel}:generateContent?key=${encodeURIComponent(key)}`;
+          const ttsRes = await originalFetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: style ? `${style}:\n${text.slice(0, 600)}` : text.slice(0, 600) }] }],
+              generationConfig: {
+                responseModalities: ['AUDIO'],
+                speechConfig: {
+                  voiceConfig: {
+                    prebuiltVoiceConfig: { voiceName },
+                  },
+                },
+              },
+            }),
+          });
+          if (ttsRes.ok) {
+            const ttsData = await ttsRes.json();
+            const inline = ttsData?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+            if (inline?.data) {
+              return jsonResponse({
+                audioBase64: inline.data,
+                mimeType: inline.mimeType || 'audio/L16;rate=24000',
+              });
+            }
+          }
+        } catch {
+          // try next or fallback
+        }
+      }
+    }
     return jsonResponse({ audioBase64: '' });
   }
 
   // 9. Campus Ethics & Perspective
   if (apiPath === '/api/ai/campus-perspective') {
-    const title = body.title || 'دغدغه مهندسی';
+    const title = body.title || 'Ø¯ØºØ¯ØºÙ‡ Ù…Ù‡Ù†Ø¯Ø³ÛŒ';
     const textBody = body.body || '';
     const lang = body.lang || 'fa';
     const studentComments = Array.isArray(body.comments) && body.comments.length > 0
@@ -2955,10 +3149,10 @@ Answer in ${lang === 'fa' ? 'Persian' : 'English'} in exactly 2-3 punchy, intuit
     const prompt = `Analyze discussion topic: "${title}" - "${textBody}".${studentComments}
 Provide balanced engineering ethics perspective in ${lang || 'fa'} as JSON:
 {
-  "proPoints": ["نکته مثبت ۱", "نکته مثبت ۲"],
-  "conPoints": ["نکته چالشی ۱", "نکته چالشی ۲"],
-  "ethicsLens": "دیدگاه اخلاق مهندسی و مسئولیت اجتماعی",
-  "balancedTakeaway": "جمع‌بندی سازنده و کاربردی برای دانشجو"
+  "proPoints": ["Ù†Ú©ØªÙ‡ Ù…Ø«Ø¨Øª Û±", "Ù†Ú©ØªÙ‡ Ù…Ø«Ø¨Øª Û²"],
+  "conPoints": ["Ù†Ú©ØªÙ‡ Ú†Ø§Ù„Ø´ÛŒ Û±", "Ù†Ú©ØªÙ‡ Ú†Ø§Ù„Ø´ÛŒ Û²"],
+  "ethicsLens": "Ø¯ÛŒØ¯Ú¯Ø§Ù‡ Ø§Ø®Ù„Ø§Ù‚ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ Ù…Ø³Ø¦ÙˆÙ„ÛŒØª Ø§Ø¬ØªÙ…Ø§Ø¹ÛŒ",
+  "balancedTakeaway": "Ø¬Ù…Ø¹â€ŒØ¨Ù†Ø¯ÛŒ Ø³Ø§Ø²Ù†Ø¯Ù‡ Ùˆ Ú©Ø§Ø±Ø¨Ø±Ø¯ÛŒ Ø¨Ø±Ø§ÛŒ Ø¯Ø§Ù†Ø´Ø¬Ùˆ"
 }`;
 
     try {
@@ -2969,8 +3163,8 @@ Provide balanced engineering ethics perspective in ${lang || 'fa'} as JSON:
           perspective: {
             proPoints: parsed.proPoints,
             conPoints: parsed.conPoints,
-            ethicsLens: parsed.ethicsLens || (lang === 'fa' ? 'مسئولیت اخلاقی و فنی مهندس' : 'Engineering ethics lens'),
-            balancedTakeaway: parsed.balancedTakeaway || (lang === 'fa' ? 'جمع‌بندی متوازن' : 'Balanced takeaway'),
+            ethicsLens: parsed.ethicsLens || (lang === 'fa' ? 'Ù…Ø³Ø¦ÙˆÙ„ÛŒØª Ø§Ø®Ù„Ø§Ù‚ÛŒ Ùˆ ÙÙ†ÛŒ Ù…Ù‡Ù†Ø¯Ø³' : 'Engineering ethics lens'),
+            balancedTakeaway: parsed.balancedTakeaway || (lang === 'fa' ? 'Ø¬Ù…Ø¹â€ŒØ¨Ù†Ø¯ÛŒ Ù…ØªÙˆØ§Ø²Ù†' : 'Balanced takeaway'),
           },
         });
       }
@@ -2981,20 +3175,20 @@ Provide balanced engineering ethics perspective in ${lang || 'fa'} as JSON:
     return jsonResponse({
       perspective: {
         proPoints: [
-          lang === 'fa' ? 'تسریع نوآوری و امکان حل سریع‌تر مسائل پیچیده مهندسی' : 'Accelerated design iterations and rapid engineering problem-solving',
-          lang === 'fa' ? 'دسترسی دموکراتیک به دانش مرجع و مقالات معتبر جهانی' : 'Democratic access to premier open-access knowledge and tools',
+          lang === 'fa' ? 'ØªØ³Ø±ÛŒØ¹ Ù†ÙˆØ¢ÙˆØ±ÛŒ Ùˆ Ø§Ù…Ú©Ø§Ù† Ø­Ù„ Ø³Ø±ÛŒØ¹â€ŒØªØ± Ù…Ø³Ø§Ø¦Ù„ Ù¾ÛŒÚ†ÛŒØ¯Ù‡ Ù…Ù‡Ù†Ø¯Ø³ÛŒ' : 'Accelerated design iterations and rapid engineering problem-solving',
+          lang === 'fa' ? 'Ø¯Ø³ØªØ±Ø³ÛŒ Ø¯Ù…ÙˆÚ©Ø±Ø§ØªÛŒÚ© Ø¨Ù‡ Ø¯Ø§Ù†Ø´ Ù…Ø±Ø¬Ø¹ Ùˆ Ù…Ù‚Ø§Ù„Ø§Øª Ù…Ø¹ØªØ¨Ø± Ø¬Ù‡Ø§Ù†ÛŒ' : 'Democratic access to premier open-access knowledge and tools',
         ],
         conPoints: [
-          lang === 'fa' ? 'احتمال کاهش تسلط بر حل تحلیلی و مبانی پایه در صورت اتکای صرف' : 'Risk of foundational atrophy if analytical derivation is outsourced',
-          lang === 'fa' ? 'چالش‌های حفظ امنیت داده و اخلاق انتشار آکادمیک' : 'Data privacy, IP boundaries, and ethical citation responsibilities',
+          lang === 'fa' ? 'Ø§Ø­ØªÙ…Ø§Ù„ Ú©Ø§Ù‡Ø´ ØªØ³Ù„Ø· Ø¨Ø± Ø­Ù„ ØªØ­Ù„ÛŒÙ„ÛŒ Ùˆ Ù…Ø¨Ø§Ù†ÛŒ Ù¾Ø§ÛŒÙ‡ Ø¯Ø± ØµÙˆØ±Øª Ø§ØªÚ©Ø§ÛŒ ØµØ±Ù' : 'Risk of foundational atrophy if analytical derivation is outsourced',
+          lang === 'fa' ? 'Ú†Ø§Ù„Ø´â€ŒÙ‡Ø§ÛŒ Ø­ÙØ¸ Ø§Ù…Ù†ÛŒØª Ø¯Ø§Ø¯Ù‡ Ùˆ Ø§Ø®Ù„Ø§Ù‚ Ø§Ù†ØªØ´Ø§Ø± Ø¢Ú©Ø§Ø¯Ù…ÛŒÚ©' : 'Data privacy, IP boundaries, and ethical citation responsibilities',
         ],
         ethicsLens:
           lang === 'fa'
-            ? 'مسئولیت صحت و ایمنی هر پروژه مهندسی همواره بر دوش مهندس ناظر انسانی است و ابزارهای هوشمند صرفاً نقش شتاب‌دهنده محاسباتی را دارند.'
+            ? 'Ù…Ø³Ø¦ÙˆÙ„ÛŒØª ØµØ­Øª Ùˆ Ø§ÛŒÙ…Ù†ÛŒ Ù‡Ø± Ù¾Ø±ÙˆÚ˜Ù‡ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ù‡Ù…ÙˆØ§Ø±Ù‡ Ø¨Ø± Ø¯ÙˆØ´ Ù…Ù‡Ù†Ø¯Ø³ Ù†Ø§Ø¸Ø± Ø§Ù†Ø³Ø§Ù†ÛŒ Ø§Ø³Øª Ùˆ Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒ Ù‡ÙˆØ´Ù…Ù†Ø¯ ØµØ±ÙØ§Ù‹ Ù†Ù‚Ø´ Ø´ØªØ§Ø¨â€ŒØ¯Ù‡Ù†Ø¯Ù‡ Ù…Ø­Ø§Ø³Ø¨Ø§ØªÛŒ Ø±Ø§ Ø¯Ø§Ø±Ù†Ø¯.'
             : 'Ultimate engineering accountability and public safety rest strictly with the licensed human practitioner.',
         balancedTakeaway:
           lang === 'fa'
-            ? 'بهترین رویکرد، تسلط عمیق بر شهود فیزیکی و مبانی ریاضی در کنار استفاده هوشمندانه و اخلاقی از ابزارهای نسل جدید برای حل مسائل واقعی جامعه است.'
+            ? 'Ø¨Ù‡ØªØ±ÛŒÙ† Ø±ÙˆÛŒÚ©Ø±Ø¯ØŒ ØªØ³Ù„Ø· Ø¹Ù…ÛŒÙ‚ Ø¨Ø± Ø´Ù‡ÙˆØ¯ ÙÛŒØ²ÛŒÚ©ÛŒ Ùˆ Ù…Ø¨Ø§Ù†ÛŒ Ø±ÛŒØ§Ø¶ÛŒ Ø¯Ø± Ú©Ù†Ø§Ø± Ø§Ø³ØªÙØ§Ø¯Ù‡ Ù‡ÙˆØ´Ù…Ù†Ø¯Ø§Ù†Ù‡ Ùˆ Ø§Ø®Ù„Ø§Ù‚ÛŒ Ø§Ø² Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒ Ù†Ø³Ù„ Ø¬Ø¯ÛŒØ¯ Ø¨Ø±Ø§ÛŒ Ø­Ù„ Ù…Ø³Ø§Ø¦Ù„ ÙˆØ§Ù‚Ø¹ÛŒ Ø¬Ø§Ù…Ø¹Ù‡ Ø§Ø³Øª.'
             : 'Synthesize rigorous first-principles intuition with cutting-edge tools to maximize societal and engineering impact.',
       },
     });
@@ -3002,11 +3196,11 @@ Provide balanced engineering ethics perspective in ${lang || 'fa'} as JSON:
 
   // 10. Integrated Exam Readiness Sprint (From Student's Own Notes)
   if (apiPath === '/api/ai/exam-sprint') {
-    const courseTitle = body.courseTitle || 'مدارهای الکتریکی ۱';
-    const examDate = body.examDate || '۱۴۰۴/۰۹/۱۵';
+    const courseTitle = body.courseTitle || 'Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÛŒÚ©ÛŒ Û±';
+    const examDate = body.examDate || 'Û±Û´Û°Û´/Û°Û¹/Û±Ûµ';
     const daysRemaining = Math.min(Math.max(Number(body.daysRemaining) || 5, 1), 30);
     const notesText = body.notesText || '';
-    const sourceFileName = body.sourceFileName || 'جزوه_دانشجو.pdf';
+    const sourceFileName = body.sourceFileName || 'Ø¬Ø²ÙˆÙ‡_Ø¯Ø§Ù†Ø´Ø¬Ùˆ.pdf';
     const lang = body.lang || 'fa';
 
     const prompt = `You are DaneshYar University Exam Readiness Architect.
@@ -3023,73 +3217,73 @@ Generate a complete exam readiness sprint as JSON matching:
   "daysRemaining": ${daysRemaining},
   "sourceDocName": "${sourceFileName}",
   "overallReadinessScore": 45,
-  "syllabusTopics": ["مبحث اول", "مبحث دوم"],
+  "syllabusTopics": ["Ù…Ø¨Ø­Ø« Ø§ÙˆÙ„", "Ù…Ø¨Ø­Ø« Ø¯ÙˆÙ…"],
   "diagnosticQuiz": [
     {
       "id": "dq-1",
-      "question": "سوال ۴ گزینه‌ای تشخیصی",
-      "formulaLatex": "فرمول لاتک",
-      "options": ["گزینه ۱", "گزینه ۲", "گزینه ۳", "گزینه ۴"],
+      "question": "Ø³ÙˆØ§Ù„ Û´ Ú¯Ø²ÛŒÙ†Ù‡â€ŒØ§ÛŒ ØªØ´Ø®ÛŒØµÛŒ",
+      "formulaLatex": "ÙØ±Ù…ÙˆÙ„ Ù„Ø§ØªÚ©",
+      "options": ["Ú¯Ø²ÛŒÙ†Ù‡ Û±", "Ú¯Ø²ÛŒÙ†Ù‡ Û²", "Ú¯Ø²ÛŒÙ†Ù‡ Û³", "Ú¯Ø²ÛŒÙ†Ù‡ Û´"],
       "correctIndex": 0,
-      "sourceCitation": "جزوه جلسه ۲ · صفحه ۸",
+      "sourceCitation": "Ø¬Ø²ÙˆÙ‡ Ø¬Ù„Ø³Ù‡ Û² Â· ØµÙØ­Ù‡ Û¸",
       "confidenceLevel": "high_certainty",
-      "confidenceNote": "منطبق بر متن صریح جزوه",
-      "feynmanExplanation": "تحلیل مفهومی شیوه حل",
-      "weaknessTopic": "نام مبحث مرتبط"
+      "confidenceNote": "Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† ØµØ±ÛŒØ­ Ø¬Ø²ÙˆÙ‡",
+      "feynmanExplanation": "ØªØ­Ù„ÛŒÙ„ Ù…ÙÙ‡ÙˆÙ…ÛŒ Ø´ÛŒÙˆÙ‡ Ø­Ù„",
+      "weaknessTopic": "Ù†Ø§Ù… Ù…Ø¨Ø­Ø« Ù…Ø±ØªØ¨Ø·"
     }
   ],
   "dailySchedule": [
     {
       "dayNumber": 1,
-      "dayLabel": "روز اول",
-      "focusTopic": "موضوع تمرکز",
+      "dayLabel": "Ø±ÙˆØ² Ø§ÙˆÙ„",
+      "focusTopic": "Ù…ÙˆØ¶ÙˆØ¹ ØªÙ…Ø±Ú©Ø²",
       "estimatedMinutes": 60,
-      "highYieldTip": "نکته کلیدی",
-      "tasks": [{ "id": "t-1", "text": "وظیفه روزانه", "done": false, "sourceRef": "صفحه ۱۰" }]
+      "highYieldTip": "Ù†Ú©ØªÙ‡ Ú©Ù„ÛŒØ¯ÛŒ",
+      "tasks": [{ "id": "t-1", "text": "ÙˆØ¸ÛŒÙÙ‡ Ø±ÙˆØ²Ø§Ù†Ù‡", "done": false, "sourceRef": "ØµÙØ­Ù‡ Û±Û°" }]
     }
   ],
   "flashcards": [
     {
       "id": "fc-1",
-      "front": "پرسش روی کارت",
-      "back": "پاسخ پشت کارت",
-      "formulaLatex": "فرمول لاتک",
-      "sourceCitation": "صفحه ۱۴ جزوه",
+      "front": "Ù¾Ø±Ø³Ø´ Ø±ÙˆÛŒ Ú©Ø§Ø±Øª",
+      "back": "Ù¾Ø§Ø³Ø® Ù¾Ø´Øª Ú©Ø§Ø±Øª",
+      "formulaLatex": "ÙØ±Ù…ÙˆÙ„ Ù„Ø§ØªÚ©",
+      "sourceCitation": "ØµÙØ­Ù‡ Û±Û´ Ø¬Ø²ÙˆÙ‡",
       "confidenceLevel": "high_certainty",
-      "confidenceNote": "منطبق بر جزوه",
-      "hint": "سرنخ"
+      "confidenceNote": "Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ø¬Ø²ÙˆÙ‡",
+      "hint": "Ø³Ø±Ù†Ø®"
     }
   ],
   "guidedProblems": [
     {
       "id": "gp-1",
-      "problemTitle": "عنوان مسئله",
+      "problemTitle": "Ø¹Ù†ÙˆØ§Ù† Ù…Ø³Ø¦Ù„Ù‡",
       "difficulty": "final",
-      "sourceCitation": "امتحان ترم قبل · سوال ۲",
+      "sourceCitation": "Ø§Ù…ØªØ­Ø§Ù† ØªØ±Ù… Ù‚Ø¨Ù„ Â· Ø³ÙˆØ§Ù„ Û²",
       "confidenceLevel": "high_certainty",
-      "confidenceNote": "تایید شده",
-      "problemLatex": "معادله صورت مسئله",
-      "problemStatement": "متن صورت مسئله",
-      "socraticHint": "سرنخ قبل از مشاهده پاسخ",
+      "confidenceNote": "ØªØ§ÛŒÛŒØ¯ Ø´Ø¯Ù‡",
+      "problemLatex": "Ù…Ø¹Ø§Ø¯Ù„Ù‡ ØµÙˆØ±Øª Ù…Ø³Ø¦Ù„Ù‡",
+      "problemStatement": "Ù…ØªÙ† ØµÙˆØ±Øª Ù…Ø³Ø¦Ù„Ù‡",
+      "socraticHint": "Ø³Ø±Ù†Ø® Ù‚Ø¨Ù„ Ø§Ø² Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ù¾Ø§Ø³Ø®",
       "steps": [
-        { "stepNumber": 1, "title": "عنوان گام", "hint": "سرنخ گام", "explanation": "توضیح", "latex": "فرمول لاتک" }
+        { "stepNumber": 1, "title": "Ø¹Ù†ÙˆØ§Ù† Ú¯Ø§Ù…", "hint": "Ø³Ø±Ù†Ø® Ú¯Ø§Ù…", "explanation": "ØªÙˆØ¶ÛŒØ­", "latex": "ÙØ±Ù…ÙˆÙ„ Ù„Ø§ØªÚ©" }
       ],
-      "finalAnswerLatex": "پاسخ نهایی",
-      "commonExamTrap": "تله امتحانی"
+      "finalAnswerLatex": "Ù¾Ø§Ø³Ø® Ù†Ù‡Ø§ÛŒÛŒ",
+      "commonExamTrap": "ØªÙ„Ù‡ Ø§Ù…ØªØ­Ø§Ù†ÛŒ"
     }
   ],
   "weakSpots": [
     {
       "id": "ws-1",
-      "topicName": "نقطه ضعف احتمالی",
+      "topicName": "Ù†Ù‚Ø·Ù‡ Ø¶Ø¹Ù Ø§Ø­ØªÙ…Ø§Ù„ÛŒ",
       "currentMasteryPercent": 35,
-      "remedyRecommendation": "راهکار تقویتی",
-      "sourceCitation": "صفحه ۱۲ جزوه",
+      "remedyRecommendation": "Ø±Ø§Ù‡Ú©Ø§Ø± ØªÙ‚ÙˆÛŒØªÛŒ",
+      "sourceCitation": "ØµÙØ­Ù‡ Û±Û² Ø¬Ø²ÙˆÙ‡",
       "freshDrill": {
-        "question": "سوال تمرینی تازه",
-        "hint": "سرنخ تمرین",
-        "solutionLatex": "حل لاتک",
-        "explanation": "توضیح تشریحی"
+        "question": "Ø³ÙˆØ§Ù„ ØªÙ…Ø±ÛŒÙ†ÛŒ ØªØ§Ø²Ù‡",
+        "hint": "Ø³Ø±Ù†Ø® ØªÙ…Ø±ÛŒÙ†",
+        "solutionLatex": "Ø­Ù„ Ù„Ø§ØªÚ©",
+        "explanation": "ØªÙˆØ¶ÛŒØ­ ØªØ´Ø±ÛŒØ­ÛŒ"
       }
     }
   ]
@@ -3106,11 +3300,11 @@ Generate a complete exam readiness sprint as JSON matching:
     }
 
     // High-yield tailored fallbacks across faculties
-    const isCS = /ساختمان داده|الگوریتم|هوش مصنوعی|ماشین|عامل|کامپیوتر|data structure|algorithm|ai|machine learning|operating system|os|cs/i.test(courseTitle);
-    const isDiff = /معادلات دیفرانسیل|دیفرانسیل|لاپلاس|فوریه|ریاضیات مهندسی|pde|ode|differential/i.test(courseTitle);
-    const isMech = /مقاومت مصالح|تنش|کرنش|سیالات|ترمودینامیک|سیمپلکس|عملیات|تحقیق در عملیات|bernoulli|thermo|fluid|mechanics|operations research|simplex/i.test(courseTitle);
-    const isMath = /ریاضی|مشتق|انتگرال|استوکس|گاوس|math|calculus|فیزیک|ماکسول|هالیدی/i.test(courseTitle);
-    const isControl = /کنترل|نایکویست|ریشه|پایداری|control/i.test(courseTitle);
+    const isCS = /Ø³Ø§Ø®ØªÙ…Ø§Ù† Ø¯Ø§Ø¯Ù‡|Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…|Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ|Ù…Ø§Ø´ÛŒÙ†|Ø¹Ø§Ù…Ù„|Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ±|data structure|algorithm|ai|machine learning|operating system|os|cs/i.test(courseTitle);
+    const isDiff = /Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„|Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„|Ù„Ø§Ù¾Ù„Ø§Ø³|ÙÙˆØ±ÛŒÙ‡|Ø±ÛŒØ§Ø¶ÛŒØ§Øª Ù…Ù‡Ù†Ø¯Ø³ÛŒ|pde|ode|differential/i.test(courseTitle);
+    const isMech = /Ù…Ù‚Ø§ÙˆÙ…Øª Ù…ØµØ§Ù„Ø­|ØªÙ†Ø´|Ú©Ø±Ù†Ø´|Ø³ÛŒØ§Ù„Ø§Øª|ØªØ±Ù…ÙˆØ¯ÛŒÙ†Ø§Ù…ÛŒÚ©|Ø³ÛŒÙ…Ù¾Ù„Ú©Ø³|Ø¹Ù…Ù„ÛŒØ§Øª|ØªØ­Ù‚ÛŒÙ‚ Ø¯Ø± Ø¹Ù…Ù„ÛŒØ§Øª|bernoulli|thermo|fluid|mechanics|operations research|simplex/i.test(courseTitle);
+    const isMath = /Ø±ÛŒØ§Ø¶ÛŒ|Ù…Ø´ØªÙ‚|Ø§Ù†ØªÚ¯Ø±Ø§Ù„|Ø§Ø³ØªÙˆÚ©Ø³|Ú¯Ø§ÙˆØ³|math|calculus|ÙÛŒØ²ÛŒÚ©|Ù…Ø§Ú©Ø³ÙˆÙ„|Ù‡Ø§Ù„ÛŒØ¯ÛŒ/i.test(courseTitle);
+    const isControl = /Ú©Ù†ØªØ±Ù„|Ù†Ø§ÛŒÚ©ÙˆÛŒØ³Øª|Ø±ÛŒØ´Ù‡|Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ|control/i.test(courseTitle);
 
     if (isCS) {
       return jsonResponse({
@@ -3119,17 +3313,17 @@ Generate a complete exam readiness sprint as JSON matching:
         daysRemaining,
         sourceDocName: sourceFileName,
         overallReadinessScore: 46,
-        syllabusTopics: ['درخت‌های خودمتوازن AVL و Red-Black', 'برنامه‌نویسی پویا (DP) و کوله‌پشتی', 'کوتاه‌ترین مسیر دایکسترا و بلمن-فورد', 'جستجوی A* و تحلیل هیوریستیک'],
+        syllabusTopics: ['Ø¯Ø±Ø®Øªâ€ŒÙ‡Ø§ÛŒ Ø®ÙˆØ¯Ù…ØªÙˆØ§Ø²Ù† AVL Ùˆ Red-Black', 'Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒÙ†ÙˆÛŒØ³ÛŒ Ù¾ÙˆÛŒØ§ (DP) Ùˆ Ú©ÙˆÙ„Ù‡â€ŒÙ¾Ø´ØªÛŒ', 'Ú©ÙˆØªØ§Ù‡â€ŒØªØ±ÛŒÙ† Ù…Ø³ÛŒØ± Ø¯Ø§ÛŒÚ©Ø³ØªØ±Ø§ Ùˆ Ø¨Ù„Ù…Ù†-ÙÙˆØ±Ø¯', 'Ø¬Ø³ØªØ¬ÙˆÛŒ A* Ùˆ ØªØ­Ù„ÛŒÙ„ Ù‡ÛŒÙˆØ±ÛŒØ³ØªÛŒÚ©'],
         diagnosticQuiz: [
           {
             id: 'dq-cs1',
-            question: lang === 'fa' ? 'در درخت AVL پس از درج یک کلید جدید، اگر گره نامتوازن دارای ضریب توازن +۲ بوده و فرزند چپ آن ضریب -۱ داشته باشد، چه نوع چرخشی برای بازگرداندن توازن لازم است؟' : 'In an AVL tree, if an unbalanced node has balance factor +2 and its left child has -1, what rotation is required?',
+            question: lang === 'fa' ? 'Ø¯Ø± Ø¯Ø±Ø®Øª AVL Ù¾Ø³ Ø§Ø² Ø¯Ø±Ø¬ ÛŒÚ© Ú©Ù„ÛŒØ¯ Ø¬Ø¯ÛŒØ¯ØŒ Ø§Ú¯Ø± Ú¯Ø±Ù‡ Ù†Ø§Ù…ØªÙˆØ§Ø²Ù† Ø¯Ø§Ø±Ø§ÛŒ Ø¶Ø±ÛŒØ¨ ØªÙˆØ§Ø²Ù† +Û² Ø¨ÙˆØ¯Ù‡ Ùˆ ÙØ±Ø²Ù†Ø¯ Ú†Ù¾ Ø¢Ù† Ø¶Ø±ÛŒØ¨ -Û± Ø¯Ø§Ø´ØªÙ‡ Ø¨Ø§Ø´Ø¯ØŒ Ú†Ù‡ Ù†ÙˆØ¹ Ú†Ø±Ø®Ø´ÛŒ Ø¨Ø±Ø§ÛŒ Ø¨Ø§Ø²Ú¯Ø±Ø¯Ø§Ù†Ø¯Ù† ØªÙˆØ§Ø²Ù† Ù„Ø§Ø²Ù… Ø§Ø³ØªØŸ' : 'In an AVL tree, if an unbalanced node has balance factor +2 and its left child has -1, what rotation is required?',
             formulaLatex: '\\text{Balance Factor}(v) = h_{\\text{left}} - h_{\\text{right}} \\in \\{-1, 0, +1\\}',
             options: lang === 'fa' ? [
-              'چرخش دوگانه چپ-راست (LR Rotation)',
-              'یک چرخش ساده به راست (Right Rotation)',
-              'یک چرخش ساده به چپ (Left Rotation)',
-              'چرخش دوگانه راست-چپ (RL Rotation)',
+              'Ú†Ø±Ø®Ø´ Ø¯ÙˆÚ¯Ø§Ù†Ù‡ Ú†Ù¾-Ø±Ø§Ø³Øª (LR Rotation)',
+              'ÛŒÚ© Ú†Ø±Ø®Ø´ Ø³Ø§Ø¯Ù‡ Ø¨Ù‡ Ø±Ø§Ø³Øª (Right Rotation)',
+              'ÛŒÚ© Ú†Ø±Ø®Ø´ Ø³Ø§Ø¯Ù‡ Ø¨Ù‡ Ú†Ù¾ (Left Rotation)',
+              'Ú†Ø±Ø®Ø´ Ø¯ÙˆÚ¯Ø§Ù†Ù‡ Ø±Ø§Ø³Øª-Ú†Ù¾ (RL Rotation)',
             ] : [
               'Double Left-Right (LR) Rotation',
               'Single Right Rotation',
@@ -3137,23 +3331,23 @@ Generate a complete exam readiness sprint as JSON matching:
               'Double Right-Left (RL) Rotation',
             ],
             correctIndex: 0,
-            sourceCitation: lang === 'fa' ? 'جزوه ساختمان داده شریف · صفحه ۲۲ (درخت‌های AVL)' : 'Data Structures Notes · Page 22',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø³Ø§Ø®ØªÙ…Ø§Ù† Ø¯Ø§Ø¯Ù‡ Ø´Ø±ÛŒÙ Â· ØµÙØ­Ù‡ Û²Û² (Ø¯Ø±Ø®Øªâ€ŒÙ‡Ø§ÛŒ AVL)' : 'Data Structures Notes Â· Page 22',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر متن صریح جزوه و کتاب CLRS' : 'Direct note citation',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† ØµØ±ÛŒØ­ Ø¬Ø²ÙˆÙ‡ Ùˆ Ú©ØªØ§Ø¨ CLRS' : 'Direct note citation',
             feynmanExplanation: lang === 'fa'
-              ? 'چون شاخه به صورت شکسته به شکل "چپ سپس راست" آویزان شده، ابتدا با چرخش چپ روی فرزند آن را صاف می‌کنیم و سپس با چرخش راست روی پدر توازن را برقرار می‌سازیم.'
+              ? 'Ú†ÙˆÙ† Ø´Ø§Ø®Ù‡ Ø¨Ù‡ ØµÙˆØ±Øª Ø´Ú©Ø³ØªÙ‡ Ø¨Ù‡ Ø´Ú©Ù„ "Ú†Ù¾ Ø³Ù¾Ø³ Ø±Ø§Ø³Øª" Ø¢ÙˆÛŒØ²Ø§Ù† Ø´Ø¯Ù‡ØŒ Ø§Ø¨ØªØ¯Ø§ Ø¨Ø§ Ú†Ø±Ø®Ø´ Ú†Ù¾ Ø±ÙˆÛŒ ÙØ±Ø²Ù†Ø¯ Ø¢Ù† Ø±Ø§ ØµØ§Ù Ù…ÛŒâ€ŒÚ©Ù†ÛŒÙ… Ùˆ Ø³Ù¾Ø³ Ø¨Ø§ Ú†Ø±Ø®Ø´ Ø±Ø§Ø³Øª Ø±ÙˆÛŒ Ù¾Ø¯Ø± ØªÙˆØ§Ø²Ù† Ø±Ø§ Ø¨Ø±Ù‚Ø±Ø§Ø± Ù…ÛŒâ€ŒØ³Ø§Ø²ÛŒÙ….'
               : 'Zigzag violation requires aligning the branch linearly first before rotating the root.',
-            weaknessTopic: 'چرخش‌های دوگانه درخت‌های خودمتوازن',
+            weaknessTopic: 'Ú†Ø±Ø®Ø´â€ŒÙ‡Ø§ÛŒ Ø¯ÙˆÚ¯Ø§Ù†Ù‡ Ø¯Ø±Ø®Øªâ€ŒÙ‡Ø§ÛŒ Ø®ÙˆØ¯Ù…ØªÙˆØ§Ø²Ù†',
           },
           {
             id: 'dq-cs2',
-            question: lang === 'fa' ? 'چرا الگوریتم دایکسترا در حضور یال‌های با وزن منفی ممکن است به جواب بهینه نرسد؟' : 'Why can Dijkstra algorithm fail in graphs containing negative edge weights?',
+            question: lang === 'fa' ? 'Ú†Ø±Ø§ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ… Ø¯Ø§ÛŒÚ©Ø³ØªØ±Ø§ Ø¯Ø± Ø­Ø¶ÙˆØ± ÛŒØ§Ù„â€ŒÙ‡Ø§ÛŒ Ø¨Ø§ ÙˆØ²Ù† Ù…Ù†ÙÛŒ Ù…Ù…Ú©Ù† Ø§Ø³Øª Ø¨Ù‡ Ø¬ÙˆØ§Ø¨ Ø¨Ù‡ÛŒÙ†Ù‡ Ù†Ø±Ø³Ø¯ØŸ' : 'Why can Dijkstra algorithm fail in graphs containing negative edge weights?',
             formulaLatex: 'd[v] \\le d[u] + w(u, v)',
             options: lang === 'fa' ? [
-              'دایکسترا حریصانه گره بسته شده را نهایی فرض می‌کند و راه کوتاه‌تر بعدی را بررسی نمی‌کند.',
-              'در دایکسترا نمی‌توان صف اولویت دودویی ساخت.',
-              'دایکسترا فقط روی گراف‌های جهت‌دار کار می‌کند.',
-              'وزن منفی باعث ایجاد حلقه بی‌نهایت در مرحله اول می‌شود.',
+              'Ø¯Ø§ÛŒÚ©Ø³ØªØ±Ø§ Ø­Ø±ÛŒØµØ§Ù†Ù‡ Ú¯Ø±Ù‡ Ø¨Ø³ØªÙ‡ Ø´Ø¯Ù‡ Ø±Ø§ Ù†Ù‡Ø§ÛŒÛŒ ÙØ±Ø¶ Ù…ÛŒâ€ŒÚ©Ù†Ø¯ Ùˆ Ø±Ø§Ù‡ Ú©ÙˆØªØ§Ù‡â€ŒØªØ± Ø¨Ø¹Ø¯ÛŒ Ø±Ø§ Ø¨Ø±Ø±Ø³ÛŒ Ù†Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+              'Ø¯Ø± Ø¯Ø§ÛŒÚ©Ø³ØªØ±Ø§ Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù† ØµÙ Ø§ÙˆÙ„ÙˆÛŒØª Ø¯ÙˆØ¯ÙˆÛŒÛŒ Ø³Ø§Ø®Øª.',
+              'Ø¯Ø§ÛŒÚ©Ø³ØªØ±Ø§ ÙÙ‚Ø· Ø±ÙˆÛŒ Ú¯Ø±Ø§Ùâ€ŒÙ‡Ø§ÛŒ Ø¬Ù‡Øªâ€ŒØ¯Ø§Ø± Ú©Ø§Ø± Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+              'ÙˆØ²Ù† Ù…Ù†ÙÛŒ Ø¨Ø§Ø¹Ø« Ø§ÛŒØ¬Ø§Ø¯ Ø­Ù„Ù‚Ù‡ Ø¨ÛŒâ€ŒÙ†Ù‡Ø§ÛŒØª Ø¯Ø± Ù…Ø±Ø­Ù„Ù‡ Ø§ÙˆÙ„ Ù…ÛŒâ€ŒØ´ÙˆØ¯.',
             ] : [
               'Dijkstra greedily finalizes closed vertices and never relaxes their distances again.',
               'Priority queues fail with negative keys.',
@@ -3161,23 +3355,23 @@ Generate a complete exam readiness sprint as JSON matching:
               'Negative weights create infinite loop at step one.',
             ],
             correctIndex: 0,
-            sourceCitation: lang === 'fa' ? 'خلاصه طراحی الگوریتم CLRS · صفحه ۲۸' : 'Algorithms Notes · Page 28',
+            sourceCitation: lang === 'fa' ? 'Ø®Ù„Ø§ØµÙ‡ Ø·Ø±Ø§Ø­ÛŒ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ… CLRS Â· ØµÙØ­Ù‡ Û²Û¸' : 'Algorithms Notes Â· Page 28',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر فصل ۲۴ کتاب CLRS' : 'CLRS Chapter 24 verified',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± ÙØµÙ„ Û²Û´ Ú©ØªØ§Ø¨ CLRS' : 'CLRS Chapter 24 verified',
             feynmanExplanation: lang === 'fa'
-              ? 'دایکسترا هر گره‌ای را که از صف اولویت خارج کرد قطعی می‌داند؛ اگر در ادامه مسیری با جمع وزن منفی ظاهر شود، دایکسترا دیگر به عقب برنمی‌گردد (برای آن باید از بلمن-فورد استفاده کرد).'
+              ? 'Ø¯Ø§ÛŒÚ©Ø³ØªØ±Ø§ Ù‡Ø± Ú¯Ø±Ù‡â€ŒØ§ÛŒ Ø±Ø§ Ú©Ù‡ Ø§Ø² ØµÙ Ø§ÙˆÙ„ÙˆÛŒØª Ø®Ø§Ø±Ø¬ Ú©Ø±Ø¯ Ù‚Ø·Ø¹ÛŒ Ù…ÛŒâ€ŒØ¯Ø§Ù†Ø¯Ø› Ø§Ú¯Ø± Ø¯Ø± Ø§Ø¯Ø§Ù…Ù‡ Ù…Ø³ÛŒØ±ÛŒ Ø¨Ø§ Ø¬Ù…Ø¹ ÙˆØ²Ù† Ù…Ù†ÙÛŒ Ø¸Ø§Ù‡Ø± Ø´ÙˆØ¯ØŒ Ø¯Ø§ÛŒÚ©Ø³ØªØ±Ø§ Ø¯ÛŒÚ¯Ø± Ø¨Ù‡ Ø¹Ù‚Ø¨ Ø¨Ø±Ù†Ù…ÛŒâ€ŒÚ¯Ø±Ø¯Ø¯ (Ø¨Ø±Ø§ÛŒ Ø¢Ù† Ø¨Ø§ÛŒØ¯ Ø§Ø² Ø¨Ù„Ù…Ù†-ÙÙˆØ±Ø¯ Ø§Ø³ØªÙØ§Ø¯Ù‡ Ú©Ø±Ø¯).'
               : 'Greedy finality assumption breaks when a later negative path can undercut an already closed vertex.',
-            weaknessTopic: 'تحلیل الگوریتم‌های گراف و اوزان منفی',
+            weaknessTopic: 'ØªØ­Ù„ÛŒÙ„ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§ÛŒ Ú¯Ø±Ø§Ù Ùˆ Ø§ÙˆØ²Ø§Ù† Ù…Ù†ÙÛŒ',
           },
           {
             id: 'dq-cs3',
-            question: lang === 'fa' ? 'در جستجوی A*، شرط پذیرفتنی بودن (Admissibility) تابع ارزیابی هیوریستیک h(n) چیست؟' : 'In A* search, what defines an admissible heuristic h(n)?',
+            question: lang === 'fa' ? 'Ø¯Ø± Ø¬Ø³ØªØ¬ÙˆÛŒ A*ØŒ Ø´Ø±Ø· Ù¾Ø°ÛŒØ±ÙØªÙ†ÛŒ Ø¨ÙˆØ¯Ù† (Admissibility) ØªØ§Ø¨Ø¹ Ø§Ø±Ø²ÛŒØ§Ø¨ÛŒ Ù‡ÛŒÙˆØ±ÛŒØ³ØªÛŒÚ© h(n) Ú†ÛŒØ³ØªØŸ' : 'In A* search, what defines an admissible heuristic h(n)?',
             formulaLatex: '0 \\le h(n) \\le h^*(n)',
             options: lang === 'fa' ? [
-              'تخمین هزینه رسیدن به هدف نباید هرگز بیشتر از هزینه واقعی واقعی کمترین مسیر باشد.',
-              'باید دقیقاً برابر هزینه واقعی مسیر طی شده باشد.',
-              'باید همواره بزرگتر یا مساوی هزینه واقعی باشد.',
-              'باید متقارن باشد یعنی h(a, b) = h(b, a).',
+              'ØªØ®Ù…ÛŒÙ† Ù‡Ø²ÛŒÙ†Ù‡ Ø±Ø³ÛŒØ¯Ù† Ø¨Ù‡ Ù‡Ø¯Ù Ù†Ø¨Ø§ÛŒØ¯ Ù‡Ø±Ú¯Ø² Ø¨ÛŒØ´ØªØ± Ø§Ø² Ù‡Ø²ÛŒÙ†Ù‡ ÙˆØ§Ù‚Ø¹ÛŒ ÙˆØ§Ù‚Ø¹ÛŒ Ú©Ù…ØªØ±ÛŒÙ† Ù…Ø³ÛŒØ± Ø¨Ø§Ø´Ø¯.',
+              'Ø¨Ø§ÛŒØ¯ Ø¯Ù‚ÛŒÙ‚Ø§Ù‹ Ø¨Ø±Ø§Ø¨Ø± Ù‡Ø²ÛŒÙ†Ù‡ ÙˆØ§Ù‚Ø¹ÛŒ Ù…Ø³ÛŒØ± Ø·ÛŒ Ø´Ø¯Ù‡ Ø¨Ø§Ø´Ø¯.',
+              'Ø¨Ø§ÛŒØ¯ Ù‡Ù…ÙˆØ§Ø±Ù‡ Ø¨Ø²Ø±Ú¯ØªØ± ÛŒØ§ Ù…Ø³Ø§ÙˆÛŒ Ù‡Ø²ÛŒÙ†Ù‡ ÙˆØ§Ù‚Ø¹ÛŒ Ø¨Ø§Ø´Ø¯.',
+              'Ø¨Ø§ÛŒØ¯ Ù…ØªÙ‚Ø§Ø±Ù† Ø¨Ø§Ø´Ø¯ ÛŒØ¹Ù†ÛŒ h(a, b) = h(b, a).',
             ] : [
               'Heuristic never overestimates the true remaining cost to goal.',
               'It must equal exact past path cost.',
@@ -3185,122 +3379,122 @@ Generate a complete exam readiness sprint as JSON matching:
               'It must be symmetric.',
             ],
             correctIndex: 0,
-            sourceCitation: lang === 'fa' ? 'جزوه هوش مصنوعی راسل و نورویک · صفحه ۳۵' : 'AI Russell & Norvig · Page 35',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø±Ø§Ø³Ù„ Ùˆ Ù†ÙˆØ±ÙˆÛŒÚ© Â· ØµÙØ­Ù‡ Û³Ûµ' : 'AI Russell & Norvig Â· Page 35',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'تایید شده با منابع درسی مرجع' : 'Direct textbook citation',
+            confidenceNote: lang === 'fa' ? 'ØªØ§ÛŒÛŒØ¯ Ø´Ø¯Ù‡ Ø¨Ø§ Ù…Ù†Ø§Ø¨Ø¹ Ø¯Ø±Ø³ÛŒ Ù…Ø±Ø¬Ø¹' : 'Direct textbook citation',
             feynmanExplanation: lang === 'fa'
-              ? 'هیوریستیک خوش‌بینانه هزینه را دست‌کم می‌گیرد تا هیچ مسیر کوتاهی را پیش از موعد رد نکند؛ به این ترتیب یافتن پاسخ بهینه تضمین می‌شود.'
+              ? 'Ù‡ÛŒÙˆØ±ÛŒØ³ØªÛŒÚ© Ø®ÙˆØ´â€ŒØ¨ÛŒÙ†Ø§Ù†Ù‡ Ù‡Ø²ÛŒÙ†Ù‡ Ø±Ø§ Ø¯Ø³Øªâ€ŒÚ©Ù… Ù…ÛŒâ€ŒÚ¯ÛŒØ±Ø¯ ØªØ§ Ù‡ÛŒÚ† Ù…Ø³ÛŒØ± Ú©ÙˆØªØ§Ù‡ÛŒ Ø±Ø§ Ù¾ÛŒØ´ Ø§Ø² Ù…ÙˆØ¹Ø¯ Ø±Ø¯ Ù†Ú©Ù†Ø¯Ø› Ø¨Ù‡ Ø§ÛŒÙ† ØªØ±ØªÛŒØ¨ ÛŒØ§ÙØªÙ† Ù¾Ø§Ø³Ø® Ø¨Ù‡ÛŒÙ†Ù‡ ØªØ¶Ù…ÛŒÙ† Ù…ÛŒâ€ŒØ´ÙˆØ¯.'
               : 'An optimistic estimate prevents pruning an optimal path prematurely.',
-            weaknessTopic: 'طراحی توابع هیوریستیک و جستجوی آگاهانه',
+            weaknessTopic: 'Ø·Ø±Ø§Ø­ÛŒ ØªÙˆØ§Ø¨Ø¹ Ù‡ÛŒÙˆØ±ÛŒØ³ØªÛŒÚ© Ùˆ Ø¬Ø³ØªØ¬ÙˆÛŒ Ø¢Ú¯Ø§Ù‡Ø§Ù†Ù‡',
           },
         ],
         dailySchedule: [
           {
             dayNumber: 1,
-            dayLabel: lang === 'fa' ? 'روز اول' : 'Day 1',
-            focusTopic: lang === 'fa' ? 'درخت‌های AVL و صف اولویت (هرم)' : 'AVL Trees & Priority Heaps',
+            dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø§ÙˆÙ„' : 'Day 1',
+            focusTopic: lang === 'fa' ? 'Ø¯Ø±Ø®Øªâ€ŒÙ‡Ø§ÛŒ AVL Ùˆ ØµÙ Ø§ÙˆÙ„ÙˆÛŒØª (Ù‡Ø±Ù…)' : 'AVL Trees & Priority Heaps',
             estimatedMinutes: 80,
-            highYieldTip: lang === 'fa' ? 'چرخش‌های LL, RR, LR, RL را با رسم دستی چند کلید تمرین کن؛ هر سال در امتحان سوال مستقیم دارد.' : 'Draw rotation traces step by step.',
+            highYieldTip: lang === 'fa' ? 'Ú†Ø±Ø®Ø´â€ŒÙ‡Ø§ÛŒ LL, RR, LR, RL Ø±Ø§ Ø¨Ø§ Ø±Ø³Ù… Ø¯Ø³ØªÛŒ Ú†Ù†Ø¯ Ú©Ù„ÛŒØ¯ ØªÙ…Ø±ÛŒÙ† Ú©Ù†Ø› Ù‡Ø± Ø³Ø§Ù„ Ø¯Ø± Ø§Ù…ØªØ­Ø§Ù† Ø³ÙˆØ§Ù„ Ù…Ø³ØªÙ‚ÛŒÙ… Ø¯Ø§Ø±Ø¯.' : 'Draw rotation traces step by step.',
             tasks: [
-              { id: 't-cs1-1', text: lang === 'fa' ? 'مرور جدول انواع عدم توازن و دوران‌ها (صفحه ۲۲ جزوه)' : 'Review rotation table (Page 22)', done: false, sourceRef: 'صفحه ۲۲' },
-              { id: 't-cs1-2', text: lang === 'fa' ? 'درج ۵ کلید متوالی و رسم ساختار نهایی درخت AVL' : 'Simulate 5 key insertions in AVL', done: false, sourceRef: 'تمرین ۴' },
+              { id: 't-cs1-1', text: lang === 'fa' ? 'Ù…Ø±ÙˆØ± Ø¬Ø¯ÙˆÙ„ Ø§Ù†ÙˆØ§Ø¹ Ø¹Ø¯Ù… ØªÙˆØ§Ø²Ù† Ùˆ Ø¯ÙˆØ±Ø§Ù†â€ŒÙ‡Ø§ (ØµÙØ­Ù‡ Û²Û² Ø¬Ø²ÙˆÙ‡)' : 'Review rotation table (Page 22)', done: false, sourceRef: 'ØµÙØ­Ù‡ Û²Û²' },
+              { id: 't-cs1-2', text: lang === 'fa' ? 'Ø¯Ø±Ø¬ Ûµ Ú©Ù„ÛŒØ¯ Ù…ØªÙˆØ§Ù„ÛŒ Ùˆ Ø±Ø³Ù… Ø³Ø§Ø®ØªØ§Ø± Ù†Ù‡Ø§ÛŒÛŒ Ø¯Ø±Ø®Øª AVL' : 'Simulate 5 key insertions in AVL', done: false, sourceRef: 'ØªÙ…Ø±ÛŒÙ† Û´' },
             ],
           },
           {
             dayNumber: 2,
-            dayLabel: lang === 'fa' ? 'روز دوم' : 'Day 2',
-            focusTopic: lang === 'fa' ? 'برنامه‌نویسی پویا (DP) و کوله‌پشتی ۰/۱' : 'Dynamic Programming & 0/1 Knapsack',
+            dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø¯ÙˆÙ…' : 'Day 2',
+            focusTopic: lang === 'fa' ? 'Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒÙ†ÙˆÛŒØ³ÛŒ Ù¾ÙˆÛŒØ§ (DP) Ùˆ Ú©ÙˆÙ„Ù‡â€ŒÙ¾Ø´ØªÛŒ Û°/Û±' : 'Dynamic Programming & 0/1 Knapsack',
             estimatedMinutes: 90,
-            highYieldTip: lang === 'fa' ? 'همیشه اول رابطه بازگشتی و پایه‌های استقرا را بنویس، سپس جدول را پر کن.' : 'Define base cases and recurrence before tabulation.',
+            highYieldTip: lang === 'fa' ? 'Ù‡Ù…ÛŒØ´Ù‡ Ø§ÙˆÙ„ Ø±Ø§Ø¨Ø·Ù‡ Ø¨Ø§Ø²Ú¯Ø´ØªÛŒ Ùˆ Ù¾Ø§ÛŒÙ‡â€ŒÙ‡Ø§ÛŒ Ø§Ø³ØªÙ‚Ø±Ø§ Ø±Ø§ Ø¨Ù†ÙˆÛŒØ³ØŒ Ø³Ù¾Ø³ Ø¬Ø¯ÙˆÙ„ Ø±Ø§ Ù¾Ø± Ú©Ù†.' : 'Define base cases and recurrence before tabulation.',
             tasks: [
-              { id: 't-cs2-1', text: lang === 'fa' ? 'نوشتن کد پویای LCS و کوله‌پشتی با پیچیدگی فضا بهینه' : 'Implement space-optimized 0/1 Knapsack', done: false, sourceRef: 'صفحه ۱۶' },
-              { id: 't-cs2-2', text: lang === 'fa' ? 'حل تست‌های کنکور ارشد سال‌های اخیر در مبحث DP' : 'Solve master exam DP questions', done: false, sourceRef: 'سوال ۲ و ۳' },
+              { id: 't-cs2-1', text: lang === 'fa' ? 'Ù†ÙˆØ´ØªÙ† Ú©Ø¯ Ù¾ÙˆÛŒØ§ÛŒ LCS Ùˆ Ú©ÙˆÙ„Ù‡â€ŒÙ¾Ø´ØªÛŒ Ø¨Ø§ Ù¾ÛŒÚ†ÛŒØ¯Ú¯ÛŒ ÙØ¶Ø§ Ø¨Ù‡ÛŒÙ†Ù‡' : 'Implement space-optimized 0/1 Knapsack', done: false, sourceRef: 'ØµÙØ­Ù‡ Û±Û¶' },
+              { id: 't-cs2-2', text: lang === 'fa' ? 'Ø­Ù„ ØªØ³Øªâ€ŒÙ‡Ø§ÛŒ Ú©Ù†Ú©ÙˆØ± Ø§Ø±Ø´Ø¯ Ø³Ø§Ù„â€ŒÙ‡Ø§ÛŒ Ø§Ø®ÛŒØ± Ø¯Ø± Ù…Ø¨Ø­Ø« DP' : 'Solve master exam DP questions', done: false, sourceRef: 'Ø³ÙˆØ§Ù„ Û² Ùˆ Û³' },
             ],
           },
           {
             dayNumber: 3,
-            dayLabel: lang === 'fa' ? 'روز سوم' : 'Day 3',
-            focusTopic: lang === 'fa' ? 'الگوریتم‌های گراف و کوتاه‌ترین مسیر' : 'Graph Shortest Paths & A* Search',
+            dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø³ÙˆÙ…' : 'Day 3',
+            focusTopic: lang === 'fa' ? 'Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§ÛŒ Ú¯Ø±Ø§Ù Ùˆ Ú©ÙˆØªØ§Ù‡â€ŒØªØ±ÛŒÙ† Ù…Ø³ÛŒØ±' : 'Graph Shortest Paths & A* Search',
             estimatedMinutes: 90,
-            highYieldTip: lang === 'fa' ? 'در حضور دور منفی فقط بلمن-فورد جواب می‌دهد؛ دایکسترا وارد لوپ یا جواب غلط می‌شود.' : 'Negative cycles require Bellman-Ford.',
+            highYieldTip: lang === 'fa' ? 'Ø¯Ø± Ø­Ø¶ÙˆØ± Ø¯ÙˆØ± Ù…Ù†ÙÛŒ ÙÙ‚Ø· Ø¨Ù„Ù…Ù†-ÙÙˆØ±Ø¯ Ø¬ÙˆØ§Ø¨ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯Ø› Ø¯Ø§ÛŒÚ©Ø³ØªØ±Ø§ ÙˆØ§Ø±Ø¯ Ù„ÙˆÙ¾ ÛŒØ§ Ø¬ÙˆØ§Ø¨ ØºÙ„Ø· Ù…ÛŒâ€ŒØ´ÙˆØ¯.' : 'Negative cycles require Bellman-Ford.',
             tasks: [
-              { id: 't-cs3-1', text: lang === 'fa' ? 'مقایسه دایکسترا و بلمن-فورد در جدول صفحه ۲۸ جزوه' : 'Compare Dijkstra vs Bellman-Ford (Page 28)', done: false, sourceRef: 'صفحه ۲۸' },
-              { id: 't-cs3-2', text: lang === 'fa' ? 'اثبات بهینگی A* با هیوریستیک منسجم (Consistent)' : 'Trace A* consistency proof', done: false, sourceRef: 'صفحه ۳۷' },
+              { id: 't-cs3-1', text: lang === 'fa' ? 'Ù…Ù‚Ø§ÛŒØ³Ù‡ Ø¯Ø§ÛŒÚ©Ø³ØªØ±Ø§ Ùˆ Ø¨Ù„Ù…Ù†-ÙÙˆØ±Ø¯ Ø¯Ø± Ø¬Ø¯ÙˆÙ„ ØµÙØ­Ù‡ Û²Û¸ Ø¬Ø²ÙˆÙ‡' : 'Compare Dijkstra vs Bellman-Ford (Page 28)', done: false, sourceRef: 'ØµÙØ­Ù‡ Û²Û¸' },
+              { id: 't-cs3-2', text: lang === 'fa' ? 'Ø§Ø«Ø¨Ø§Øª Ø¨Ù‡ÛŒÙ†Ú¯ÛŒ A* Ø¨Ø§ Ù‡ÛŒÙˆØ±ÛŒØ³ØªÛŒÚ© Ù…Ù†Ø³Ø¬Ù… (Consistent)' : 'Trace A* consistency proof', done: false, sourceRef: 'ØµÙØ­Ù‡ Û³Û·' },
             ],
           },
         ],
         flashcards: [
           {
             id: 'fc-cs1',
-            front: lang === 'fa' ? 'رابطه بازگشتی برنامه‌نویسی پویای کوله‌پشتی ۰/۱ چیست؟' : 'Recurrence relation for 0/1 Knapsack DP?',
-            back: lang === 'fa' ? 'DP[i][w] = max(DP[i-1][w], DP[i-1][w - w_i] + v_i) به شرط w >= w_i' : 'DP[i][w] = max(DP[i-1][w], DP[i-1][w - w_i] + v_i)',
+            front: lang === 'fa' ? 'Ø±Ø§Ø¨Ø·Ù‡ Ø¨Ø§Ø²Ú¯Ø´ØªÛŒ Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒÙ†ÙˆÛŒØ³ÛŒ Ù¾ÙˆÛŒØ§ÛŒ Ú©ÙˆÙ„Ù‡â€ŒÙ¾Ø´ØªÛŒ Û°/Û± Ú†ÛŒØ³ØªØŸ' : 'Recurrence relation for 0/1 Knapsack DP?',
+            back: lang === 'fa' ? 'DP[i][w] = max(DP[i-1][w], DP[i-1][w - w_i] + v_i) Ø¨Ù‡ Ø´Ø±Ø· w >= w_i' : 'DP[i][w] = max(DP[i-1][w], DP[i-1][w - w_i] + v_i)',
             formulaLatex: 'DP[i][w] = \\max\\big(DP[i-1][w], \\; DP[i-1][w - w_i] + v_i\\big)',
-            sourceCitation: lang === 'fa' ? 'کتاب طراحی الگوریتم CLRS · صفحه ۱۶' : 'CLRS Algorithms · Page 16',
+            sourceCitation: lang === 'fa' ? 'Ú©ØªØ§Ø¨ Ø·Ø±Ø§Ø­ÛŒ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ… CLRS Â· ØµÙØ­Ù‡ Û±Û¶' : 'CLRS Algorithms Â· Page 16',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر متن صریح جزوه' : 'Direct note citation',
-            hint: lang === 'fa' ? 'انتخاب بین برداشتن یا برنداشتن شیء i-ام' : 'Take or leave the i-th item',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† ØµØ±ÛŒØ­ Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
+            hint: lang === 'fa' ? 'Ø§Ù†ØªØ®Ø§Ø¨ Ø¨ÛŒÙ† Ø¨Ø±Ø¯Ø§Ø´ØªÙ† ÛŒØ§ Ø¨Ø±Ù†Ø¯Ø§Ø´ØªÙ† Ø´ÛŒØ¡ i-Ø§Ù…' : 'Take or leave the i-th item',
           },
           {
             id: 'fc-cs2',
-            front: lang === 'fa' ? 'مرتبه زمانی ساخت هرم دودویی (Build-Heap) برای n عضو چقدر است؟' : 'Time complexity to build a binary heap from n elements?',
-            back: lang === 'fa' ? 'برابر O(n) است (نه O(n log n)) با روش پایین به بالا (Bottom-Up Heapify).' : 'O(n) via bottom-up heapification, not O(n log n).',
+            front: lang === 'fa' ? 'Ù…Ø±ØªØ¨Ù‡ Ø²Ù…Ø§Ù†ÛŒ Ø³Ø§Ø®Øª Ù‡Ø±Ù… Ø¯ÙˆØ¯ÙˆÛŒÛŒ (Build-Heap) Ø¨Ø±Ø§ÛŒ n Ø¹Ø¶Ùˆ Ú†Ù‚Ø¯Ø± Ø§Ø³ØªØŸ' : 'Time complexity to build a binary heap from n elements?',
+            back: lang === 'fa' ? 'Ø¨Ø±Ø§Ø¨Ø± O(n) Ø§Ø³Øª (Ù†Ù‡ O(n log n)) Ø¨Ø§ Ø±ÙˆØ´ Ù¾Ø§ÛŒÛŒÙ† Ø¨Ù‡ Ø¨Ø§Ù„Ø§ (Bottom-Up Heapify).' : 'O(n) via bottom-up heapification, not O(n log n).',
             formulaLatex: 'T(n) = \\sum_{h=0}^{\\lfloor \\lg n \\rfloor} \\left\\lceil \\frac{n}{2^{h+1}} \\right\\rceil O(h) = O(n)',
-            sourceCitation: lang === 'fa' ? 'جزوه ساختمان داده شریف · صفحه ۲۶' : 'Data Structures Notes · Page 26',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø³Ø§Ø®ØªÙ…Ø§Ù† Ø¯Ø§Ø¯Ù‡ Ø´Ø±ÛŒÙ Â· ØµÙØ­Ù‡ Û²Û¶' : 'Data Structures Notes Â· Page 26',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر مراجع درسی دانشگاهی' : 'CLRS verified',
-            hint: lang === 'fa' ? 'مجموع تصاعد هندسی وزن‌دار با ارتفاع درخت' : 'Weighted geometric sum over tree height',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…Ø±Ø§Ø¬Ø¹ Ø¯Ø±Ø³ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ' : 'CLRS verified',
+            hint: lang === 'fa' ? 'Ù…Ø¬Ù…ÙˆØ¹ ØªØµØ§Ø¹Ø¯ Ù‡Ù†Ø¯Ø³ÛŒ ÙˆØ²Ù†â€ŒØ¯Ø§Ø± Ø¨Ø§ Ø§Ø±ØªÙØ§Ø¹ Ø¯Ø±Ø®Øª' : 'Weighted geometric sum over tree height',
           },
         ],
         guidedProblems: [
           {
             id: 'gp-cs1',
-            problemTitle: lang === 'fa' ? 'یافتن بزرگترین زیردنباله مشترک (LCS) با برنامه‌نویسی پویا' : 'Longest Common Subsequence (LCS) Tabulation',
+            problemTitle: lang === 'fa' ? 'ÛŒØ§ÙØªÙ† Ø¨Ø²Ø±Ú¯ØªØ±ÛŒÙ† Ø²ÛŒØ±Ø¯Ù†Ø¨Ø§Ù„Ù‡ Ù…Ø´ØªØ±Ú© (LCS) Ø¨Ø§ Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒÙ†ÙˆÛŒØ³ÛŒ Ù¾ÙˆÛŒØ§' : 'Longest Common Subsequence (LCS) Tabulation',
             difficulty: 'final',
-            sourceCitation: lang === 'fa' ? 'امتحان پایان‌ترم طراحی الگوریتم شریف · سوال ۳' : 'Sharif Final Exam · Problem 3',
+            sourceCitation: lang === 'fa' ? 'Ø§Ù…ØªØ­Ø§Ù† Ù¾Ø§ÛŒØ§Ù†â€ŒØªØ±Ù… Ø·Ø±Ø§Ø­ÛŒ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ… Ø´Ø±ÛŒÙ Â· Ø³ÙˆØ§Ù„ Û³' : 'Sharif Final Exam Â· Problem 3',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'تایید شده با نمونه سوالات مرجع' : 'Exam question verified',
+            confidenceNote: lang === 'fa' ? 'ØªØ§ÛŒÛŒØ¯ Ø´Ø¯Ù‡ Ø¨Ø§ Ù†Ù…ÙˆÙ†Ù‡ Ø³ÙˆØ§Ù„Ø§Øª Ù…Ø±Ø¬Ø¹' : 'Exam question verified',
             problemLatex: 'X = \\langle A, B, C, B, D, A \\rangle, \\quad Y = \\langle B, D, C, A, B, A \\rangle',
-            problemStatement: lang === 'fa' ? 'طول و متن بلندترین زیردنباله مشترک دو رشته فوق را به روش جدول پویای LCS بیابید.' : 'Find the length and string of the Longest Common Subsequence of X and Y.',
-            socraticHint: lang === 'fa' ? 'یک جدول (m+1)*(n+1) بسازید: اگر کاراکترها برابر بودند قطر قبلی بعلاوه یک، در غیر این صورت ماکزیمم بالا و چپ.' : 'Construct (m+1)*(n+1) matrix: diagonal+1 if match, else max of top and left.',
+            problemStatement: lang === 'fa' ? 'Ø·ÙˆÙ„ Ùˆ Ù…ØªÙ† Ø¨Ù„Ù†Ø¯ØªØ±ÛŒÙ† Ø²ÛŒØ±Ø¯Ù†Ø¨Ø§Ù„Ù‡ Ù…Ø´ØªØ±Ú© Ø¯Ùˆ Ø±Ø´ØªÙ‡ ÙÙˆÙ‚ Ø±Ø§ Ø¨Ù‡ Ø±ÙˆØ´ Ø¬Ø¯ÙˆÙ„ Ù¾ÙˆÛŒØ§ÛŒ LCS Ø¨ÛŒØ§Ø¨ÛŒØ¯.' : 'Find the length and string of the Longest Common Subsequence of X and Y.',
+            socraticHint: lang === 'fa' ? 'ÛŒÚ© Ø¬Ø¯ÙˆÙ„ (m+1)*(n+1) Ø¨Ø³Ø§Ø²ÛŒØ¯: Ø§Ú¯Ø± Ú©Ø§Ø±Ø§Ú©ØªØ±Ù‡Ø§ Ø¨Ø±Ø§Ø¨Ø± Ø¨ÙˆØ¯Ù†Ø¯ Ù‚Ø·Ø± Ù‚Ø¨Ù„ÛŒ Ø¨Ø¹Ù„Ø§ÙˆÙ‡ ÛŒÚ©ØŒ Ø¯Ø± ØºÛŒØ± Ø§ÛŒÙ† ØµÙˆØ±Øª Ù…Ø§Ú©Ø²ÛŒÙ…Ù… Ø¨Ø§Ù„Ø§ Ùˆ Ú†Ù¾.' : 'Construct (m+1)*(n+1) matrix: diagonal+1 if match, else max of top and left.',
             steps: [
               {
                 stepNumber: 1,
-                title: lang === 'fa' ? 'فرمول‌بندی رابطه بازگشتی' : 'Recurrence Formulation',
-                hint: lang === 'fa' ? 'مقایسه آخرین نویسه‌ها' : 'Compare trailing characters',
-                explanation: lang === 'fa' ? 'اگر دو کاراکتر x_i و y_j برابر باشند، حاصل یک واحد بیشتر از LCS پیشوندهاست:' : 'If x_i equals y_j, one match is added to subproblem:',
+                title: lang === 'fa' ? 'ÙØ±Ù…ÙˆÙ„â€ŒØ¨Ù†Ø¯ÛŒ Ø±Ø§Ø¨Ø·Ù‡ Ø¨Ø§Ø²Ú¯Ø´ØªÛŒ' : 'Recurrence Formulation',
+                hint: lang === 'fa' ? 'Ù…Ù‚Ø§ÛŒØ³Ù‡ Ø¢Ø®Ø±ÛŒÙ† Ù†ÙˆÛŒØ³Ù‡â€ŒÙ‡Ø§' : 'Compare trailing characters',
+                explanation: lang === 'fa' ? 'Ø§Ú¯Ø± Ø¯Ùˆ Ú©Ø§Ø±Ø§Ú©ØªØ± x_i Ùˆ y_j Ø¨Ø±Ø§Ø¨Ø± Ø¨Ø§Ø´Ù†Ø¯ØŒ Ø­Ø§ØµÙ„ ÛŒÚ© ÙˆØ§Ø­Ø¯ Ø¨ÛŒØ´ØªØ± Ø§Ø² LCS Ù¾ÛŒØ´ÙˆÙ†Ø¯Ù‡Ø§Ø³Øª:' : 'If x_i equals y_j, one match is added to subproblem:',
                 latex: 'c[i,j] = \\begin{cases} 0 & i=0 \\text{ or } j=0 \\\\ c[i-1,j-1] + 1 & x_i = y_j \\\\ \\max(c[i-1,j], c[i,j-1]) & x_i \\neq y_j \\end{cases}',
               },
               {
                 stepNumber: 2,
-                title: lang === 'fa' ? 'پر کردن جدول مقادیر و ردیابی طول' : 'Table Tabulation',
-                hint: lang === 'fa' ? 'تکمیل سطر به سطر' : 'Fill row by row',
-                explanation: lang === 'fa' ? 'با تکمیل جدول ماتریسی، خانه c[6,6] طول بزرگترین زیردنباله مشترک را نشان می‌دهد:' : 'After table filling, c[6,6] yields optimal length:',
+                title: lang === 'fa' ? 'Ù¾Ø± Ú©Ø±Ø¯Ù† Ø¬Ø¯ÙˆÙ„ Ù…Ù‚Ø§Ø¯ÛŒØ± Ùˆ Ø±Ø¯ÛŒØ§Ø¨ÛŒ Ø·ÙˆÙ„' : 'Table Tabulation',
+                hint: lang === 'fa' ? 'ØªÚ©Ù…ÛŒÙ„ Ø³Ø·Ø± Ø¨Ù‡ Ø³Ø·Ø±' : 'Fill row by row',
+                explanation: lang === 'fa' ? 'Ø¨Ø§ ØªÚ©Ù…ÛŒÙ„ Ø¬Ø¯ÙˆÙ„ Ù…Ø§ØªØ±ÛŒØ³ÛŒØŒ Ø®Ø§Ù†Ù‡ c[6,6] Ø·ÙˆÙ„ Ø¨Ø²Ø±Ú¯ØªØ±ÛŒÙ† Ø²ÛŒØ±Ø¯Ù†Ø¨Ø§Ù„Ù‡ Ù…Ø´ØªØ±Ú© Ø±Ø§ Ù†Ø´Ø§Ù† Ù…ÛŒâ€ŒØ¯Ù‡Ø¯:' : 'After table filling, c[6,6] yields optimal length:',
                 latex: 'c[6,6] = 4 \\implies \\text{LCS Length} = 4',
               },
               {
                 stepNumber: 3,
-                title: lang === 'fa' ? 'بازسازی دنباله با حرکت به عقب (Backtracking)' : 'Backtracking Reconstruction',
-                hint: lang === 'fa' ? 'ردیابی فلش‌های مورب' : 'Trace diagonal step matches',
-                explanation: lang === 'fa' ? 'با حرکت از خانه پایانی به سمت بالا-چپ هر جا گام قطری رخ داده حرف مشترک استخراج می‌شود:' : 'Tracing back along matched transitions gives the string:',
-                latex: '\\text{LCS}(X, Y) = \\langle B, C, B, A \\rangle \\quad \\text{یا} \\quad \\langle B, D, A, B \\rangle',
+                title: lang === 'fa' ? 'Ø¨Ø§Ø²Ø³Ø§Ø²ÛŒ Ø¯Ù†Ø¨Ø§Ù„Ù‡ Ø¨Ø§ Ø­Ø±Ú©Øª Ø¨Ù‡ Ø¹Ù‚Ø¨ (Backtracking)' : 'Backtracking Reconstruction',
+                hint: lang === 'fa' ? 'Ø±Ø¯ÛŒØ§Ø¨ÛŒ ÙÙ„Ø´â€ŒÙ‡Ø§ÛŒ Ù…ÙˆØ±Ø¨' : 'Trace diagonal step matches',
+                explanation: lang === 'fa' ? 'Ø¨Ø§ Ø­Ø±Ú©Øª Ø§Ø² Ø®Ø§Ù†Ù‡ Ù¾Ø§ÛŒØ§Ù†ÛŒ Ø¨Ù‡ Ø³Ù…Øª Ø¨Ø§Ù„Ø§-Ú†Ù¾ Ù‡Ø± Ø¬Ø§ Ú¯Ø§Ù… Ù‚Ø·Ø±ÛŒ Ø±Ø® Ø¯Ø§Ø¯Ù‡ Ø­Ø±Ù Ù…Ø´ØªØ±Ú© Ø§Ø³ØªØ®Ø±Ø§Ø¬ Ù…ÛŒâ€ŒØ´ÙˆØ¯:' : 'Tracing back along matched transitions gives the string:',
+                latex: '\\text{LCS}(X, Y) = \\langle B, C, B, A \\rangle \\quad \\text{ÛŒØ§} \\quad \\langle B, D, A, B \\rangle',
               },
             ],
             finalAnswerLatex: '\\text{Length} = 4, \\quad \\text{LCS} = \\text{"BCBA"}',
-            commonExamTrap: lang === 'fa' ? 'اشتباه گرفتن زیردنباله (Subsequence که می‌تواند ناپیوسته باشد) با زیررشته (Substring که حتماً باید متوالی باشد).' : 'Confusing non-contiguous subsequence with contiguous substring.',
+            commonExamTrap: lang === 'fa' ? 'Ø§Ø´ØªØ¨Ø§Ù‡ Ú¯Ø±ÙØªÙ† Ø²ÛŒØ±Ø¯Ù†Ø¨Ø§Ù„Ù‡ (Subsequence Ú©Ù‡ Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ù†Ø§Ù¾ÛŒÙˆØ³ØªÙ‡ Ø¨Ø§Ø´Ø¯) Ø¨Ø§ Ø²ÛŒØ±Ø±Ø´ØªÙ‡ (Substring Ú©Ù‡ Ø­ØªÙ…Ø§Ù‹ Ø¨Ø§ÛŒØ¯ Ù…ØªÙˆØ§Ù„ÛŒ Ø¨Ø§Ø´Ø¯).' : 'Confusing non-contiguous subsequence with contiguous substring.',
           },
         ],
         weakSpots: [
           {
             id: 'ws-cs1',
-            topicName: lang === 'fa' ? 'بازسازی مسیر بهینه در جدول برنامه‌نویسی پویا' : 'Optimal Path Backtracking in DP',
+            topicName: lang === 'fa' ? 'Ø¨Ø§Ø²Ø³Ø§Ø²ÛŒ Ù…Ø³ÛŒØ± Ø¨Ù‡ÛŒÙ†Ù‡ Ø¯Ø± Ø¬Ø¯ÙˆÙ„ Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒÙ†ÙˆÛŒØ³ÛŒ Ù¾ÙˆÛŒØ§' : 'Optimal Path Backtracking in DP',
             currentMasteryPercent: 30,
-            remedyRecommendation: lang === 'fa' ? 'برای بازیابی جواب، فقط مقدار عددی خانه آخر کافی نیست؛ جهت حرکت (پیکان‌های بالا، چپ و قطر) را در جدول ثبت کنید و از انتهای جدول به ابتدا عقب‌گرد کنید.' : 'Store parent pointers during tabulation to trace back solution.',
-            sourceCitation: lang === 'fa' ? 'جزوه طراحی الگوریتم CLRS · صفحه ۱۸' : 'Algorithms Notes · Page 18',
+            remedyRecommendation: lang === 'fa' ? 'Ø¨Ø±Ø§ÛŒ Ø¨Ø§Ø²ÛŒØ§Ø¨ÛŒ Ø¬ÙˆØ§Ø¨ØŒ ÙÙ‚Ø· Ù…Ù‚Ø¯Ø§Ø± Ø¹Ø¯Ø¯ÛŒ Ø®Ø§Ù†Ù‡ Ø¢Ø®Ø± Ú©Ø§ÙÛŒ Ù†ÛŒØ³ØªØ› Ø¬Ù‡Øª Ø­Ø±Ú©Øª (Ù¾ÛŒÚ©Ø§Ù†â€ŒÙ‡Ø§ÛŒ Ø¨Ø§Ù„Ø§ØŒ Ú†Ù¾ Ùˆ Ù‚Ø·Ø±) Ø±Ø§ Ø¯Ø± Ø¬Ø¯ÙˆÙ„ Ø«Ø¨Øª Ú©Ù†ÛŒØ¯ Ùˆ Ø§Ø² Ø§Ù†ØªÙ‡Ø§ÛŒ Ø¬Ø¯ÙˆÙ„ Ø¨Ù‡ Ø§Ø¨ØªØ¯Ø§ Ø¹Ù‚Ø¨â€ŒÚ¯Ø±Ø¯ Ú©Ù†ÛŒØ¯.' : 'Store parent pointers during tabulation to trace back solution.',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø·Ø±Ø§Ø­ÛŒ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ… CLRS Â· ØµÙØ­Ù‡ Û±Û¸' : 'Algorithms Notes Â· Page 18',
             freshDrill: {
-              question: lang === 'fa' ? 'در کوله‌پشتی ۰/۱ با ظرفیت W=4 و سه شیء (وزن: [2, 3, 1] و ارزش: [3, 4, 2])، کدام اشیاء انتخاب می‌شوند؟' : 'In 0/1 knapsack W=4 with weights [2, 3, 1] and values [3, 4, 2], which items are chosen?',
-              hint: lang === 'fa' ? 'مجموع وزن اشیاء انتخاب شده نباید از ۴ بیشتر شود و مجموع ارزش بیشینه باشد.' : 'Select subset fitting W=4 with maximum value sum.',
-              solutionLatex: '\\text{Items } \\{1, 3\\}: \\quad W = 2 + 1 = 3 \\le 4, \\quad V = 3 + 2 = 5 \\quad \\text{یا شیء ۲ و ۳:} \\quad W=3+1=4, \\; V=4+2=6',
-              explanation: lang === 'fa' ? 'ترکیب شیء ۲ (وزن ۳، ارزش ۴) و شیء ۳ (وزن ۱، ارزش ۲) با وزن کل ۴ ارزش بیشینه ۶ را تولید می‌کند.' : 'Items 2 and 3 fit total capacity 4 giving maximum value 6.',
+              question: lang === 'fa' ? 'Ø¯Ø± Ú©ÙˆÙ„Ù‡â€ŒÙ¾Ø´ØªÛŒ Û°/Û± Ø¨Ø§ Ø¸Ø±ÙÛŒØª W=4 Ùˆ Ø³Ù‡ Ø´ÛŒØ¡ (ÙˆØ²Ù†: [2, 3, 1] Ùˆ Ø§Ø±Ø²Ø´: [3, 4, 2])ØŒ Ú©Ø¯Ø§Ù… Ø§Ø´ÛŒØ§Ø¡ Ø§Ù†ØªØ®Ø§Ø¨ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯ØŸ' : 'In 0/1 knapsack W=4 with weights [2, 3, 1] and values [3, 4, 2], which items are chosen?',
+              hint: lang === 'fa' ? 'Ù…Ø¬Ù…ÙˆØ¹ ÙˆØ²Ù† Ø§Ø´ÛŒØ§Ø¡ Ø§Ù†ØªØ®Ø§Ø¨ Ø´Ø¯Ù‡ Ù†Ø¨Ø§ÛŒØ¯ Ø§Ø² Û´ Ø¨ÛŒØ´ØªØ± Ø´ÙˆØ¯ Ùˆ Ù…Ø¬Ù…ÙˆØ¹ Ø§Ø±Ø²Ø´ Ø¨ÛŒØ´ÛŒÙ†Ù‡ Ø¨Ø§Ø´Ø¯.' : 'Select subset fitting W=4 with maximum value sum.',
+              solutionLatex: '\\text{Items } \\{1, 3\\}: \\quad W = 2 + 1 = 3 \\le 4, \\quad V = 3 + 2 = 5 \\quad \\text{ÛŒØ§ Ø´ÛŒØ¡ Û² Ùˆ Û³:} \\quad W=3+1=4, \\; V=4+2=6',
+              explanation: lang === 'fa' ? 'ØªØ±Ú©ÛŒØ¨ Ø´ÛŒØ¡ Û² (ÙˆØ²Ù† Û³ØŒ Ø§Ø±Ø²Ø´ Û´) Ùˆ Ø´ÛŒØ¡ Û³ (ÙˆØ²Ù† Û±ØŒ Ø§Ø±Ø²Ø´ Û²) Ø¨Ø§ ÙˆØ²Ù† Ú©Ù„ Û´ Ø§Ø±Ø²Ø´ Ø¨ÛŒØ´ÛŒÙ†Ù‡ Û¶ Ø±Ø§ ØªÙˆÙ„ÛŒØ¯ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.' : 'Items 2 and 3 fit total capacity 4 giving maximum value 6.',
             },
           },
         ],
@@ -3314,15 +3508,15 @@ Generate a complete exam readiness sprint as JSON matching:
         daysRemaining,
         sourceDocName: sourceFileName,
         overallReadinessScore: 47,
-        syllabusTopics: ['معادلات خطی مرتبه اول و عامل انتگرال‌ساز', 'معادلات مرتبه دوم با ضرایب ثابت و تشدید', 'تبدیل لاپلاس و قضایای انتقال', 'سری‌های فوریه و معادلات با مشتقات جزئی (PDE)'],
+        syllabusTopics: ['Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø®Ø·ÛŒ Ù…Ø±ØªØ¨Ù‡ Ø§ÙˆÙ„ Ùˆ Ø¹Ø§Ù…Ù„ Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒØ³Ø§Ø²', 'Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ… Ø¨Ø§ Ø¶Ø±Ø§ÛŒØ¨ Ø«Ø§Ø¨Øª Ùˆ ØªØ´Ø¯ÛŒØ¯', 'ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ Ùˆ Ù‚Ø¶Ø§ÛŒØ§ÛŒ Ø§Ù†ØªÙ‚Ø§Ù„', 'Ø³Ø±ÛŒâ€ŒÙ‡Ø§ÛŒ ÙÙˆØ±ÛŒÙ‡ Ùˆ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¨Ø§ Ù…Ø´ØªÙ‚Ø§Øª Ø¬Ø²Ø¦ÛŒ (PDE)'],
         diagnosticQuiz: [
           {
             id: 'dq-de1',
-            question: lang === 'fa' ? 'در معادله دیفرانسیل خطی مرتبه اول y\' + P(x)y = Q(x)، عامل انتگرال‌ساز استاندارد mu(x) چگونه محاسبه می‌شود؟' : 'In first-order linear ODE y\' + P(x)y = Q(x), what is the standard integrating factor mu(x)?',
+            question: lang === 'fa' ? 'Ø¯Ø± Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ø®Ø·ÛŒ Ù…Ø±ØªØ¨Ù‡ Ø§ÙˆÙ„ y\' + P(x)y = Q(x)ØŒ Ø¹Ø§Ù…Ù„ Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒØ³Ø§Ø² Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯ mu(x) Ú†Ú¯ÙˆÙ†Ù‡ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯ØŸ' : 'In first-order linear ODE y\' + P(x)y = Q(x), what is the standard integrating factor mu(x)?',
             formulaLatex: '\\mu(x) = \\exp\\left(\\int P(x) \\, dx\\right)',
             options: lang === 'fa' ? [
-              'mu(x) = exp( انتگرال P(x) dx )',
-              'mu(x) = انتگرال Q(x) dx',
+              'mu(x) = exp( Ø§Ù†ØªÚ¯Ø±Ø§Ù„ P(x) dx )',
+              'mu(x) = Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Q(x) dx',
               'mu(x) = P(x) * Q(x)',
               'mu(x) = 1 / P(x)',
             ] : [
@@ -3332,17 +3526,17 @@ Generate a complete exam readiness sprint as JSON matching:
               'mu(x) = 1 / P(x)',
             ],
             correctIndex: 0,
-            sourceCitation: lang === 'fa' ? 'جزوه معادلات شریف · صفحه ۸' : 'DiffEq Notes · Page 8',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø´Ø±ÛŒÙ Â· ØµÙØ­Ù‡ Û¸' : 'DiffEq Notes Â· Page 8',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر متن صریح جزوه' : 'Direct note citation',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† ØµØ±ÛŒØ­ Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
             feynmanExplanation: lang === 'fa'
-              ? 'با ضرب این عامل در معادله، سمت چپ دقیقاً مشتق حاصل‌ضرب d/dx [mu(x) * y] می‌شود و با یک انتگرال‌گیری ساده حل حاصل می‌گردد.'
+              ? 'Ø¨Ø§ Ø¶Ø±Ø¨ Ø§ÛŒÙ† Ø¹Ø§Ù…Ù„ Ø¯Ø± Ù…Ø¹Ø§Ø¯Ù„Ù‡ØŒ Ø³Ù…Øª Ú†Ù¾ Ø¯Ù‚ÛŒÙ‚Ø§Ù‹ Ù…Ø´ØªÙ‚ Ø­Ø§ØµÙ„â€ŒØ¶Ø±Ø¨ d/dx [mu(x) * y] Ù…ÛŒâ€ŒØ´ÙˆØ¯ Ùˆ Ø¨Ø§ ÛŒÚ© Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒÚ¯ÛŒØ±ÛŒ Ø³Ø§Ø¯Ù‡ Ø­Ù„ Ø­Ø§ØµÙ„ Ù…ÛŒâ€ŒÚ¯Ø±Ø¯Ø¯.'
               : 'Multiplying by mu collapses the LHS into exact product derivative d/dx [mu * y].',
-            weaknessTopic: 'عامل انتگرال‌ساز معادلات مرتبه اول',
+            weaknessTopic: 'Ø¹Ø§Ù…Ù„ Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒØ³Ø§Ø² Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ù…Ø±ØªØ¨Ù‡ Ø§ÙˆÙ„',
           },
           {
             id: 'dq-de2',
-            question: lang === 'fa' ? 'تبدیل لاپلاس مشتق مرتبه دوم تابع y(t) بر حسب شرایط اولیه چگونه بسط می‌یابد؟' : 'What is the Laplace transform of the second derivative y\'\'(t)?',
+            question: lang === 'fa' ? 'ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ Ù…Ø´ØªÙ‚ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ… ØªØ§Ø¨Ø¹ y(t) Ø¨Ø± Ø­Ø³Ø¨ Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ Ú†Ú¯ÙˆÙ†Ù‡ Ø¨Ø³Ø· Ù…ÛŒâ€ŒÛŒØ§Ø¨Ø¯ØŸ' : 'What is the Laplace transform of the second derivative y\'\'(t)?',
             formulaLatex: '\\mathcal{L}\\{y\'\'(t)\\} = s^2 Y(s) - s y(0) - y\'(0)',
             options: lang === 'fa' ? [
               's^2 Y(s) - s y(0) - y\'(0)',
@@ -3356,23 +3550,23 @@ Generate a complete exam readiness sprint as JSON matching:
               's^2 Y(s) / y(0)',
             ],
             correctIndex: 0,
-            sourceCitation: lang === 'fa' ? 'جزوه معادلات شریف · صفحه ۳۰ (تبدیل لاپلاس)' : 'DiffEq Notes · Page 30',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø´Ø±ÛŒÙ Â· ØµÙØ­Ù‡ Û³Û° (ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³)' : 'DiffEq Notes Â· Page 30',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر جدول تبدیل‌های استاندارد' : 'Standard Laplace tables',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ø¬Ø¯ÙˆÙ„ ØªØ¨Ø¯ÛŒÙ„â€ŒÙ‡Ø§ÛŒ Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯' : 'Standard Laplace tables',
             feynmanExplanation: lang === 'fa'
-              ? 'هر بار اعمال تبدیل لاپلاس روی مشتق، یک توان s اضافه کرده و مقدار اولیه همان لحظه را با علامت منفی خارج می‌کند.'
+              ? 'Ù‡Ø± Ø¨Ø§Ø± Ø§Ø¹Ù…Ø§Ù„ ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ Ø±ÙˆÛŒ Ù…Ø´ØªÙ‚ØŒ ÛŒÚ© ØªÙˆØ§Ù† s Ø§Ø¶Ø§ÙÙ‡ Ú©Ø±Ø¯Ù‡ Ùˆ Ù…Ù‚Ø¯Ø§Ø± Ø§ÙˆÙ„ÛŒÙ‡ Ù‡Ù…Ø§Ù† Ù„Ø­Ø¸Ù‡ Ø±Ø§ Ø¨Ø§ Ø¹Ù„Ø§Ù…Øª Ù…Ù†ÙÛŒ Ø®Ø§Ø±Ø¬ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.'
               : 'Each derivative order multiplies by s and subtracts the initial boundary state.',
-            weaknessTopic: 'تبدیل لاپلاس مشتقات و شرایط اولیه',
+            weaknessTopic: 'ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ Ù…Ø´ØªÙ‚Ø§Øª Ùˆ Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡',
           },
           {
             id: 'dq-de3',
-            question: lang === 'fa' ? 'اگر تابع f(x) در بازه متقارن [-L, L] یک تابع فرد باشد (f(-x) = -f(x))، ضرایب سری فوریه a_n چگونه خواهند بود؟' : 'If f(x) is an odd function on [-L, L], what are the Fourier cosine coefficients a_n?',
+            question: lang === 'fa' ? 'Ø§Ú¯Ø± ØªØ§Ø¨Ø¹ f(x) Ø¯Ø± Ø¨Ø§Ø²Ù‡ Ù…ØªÙ‚Ø§Ø±Ù† [-L, L] ÛŒÚ© ØªØ§Ø¨Ø¹ ÙØ±Ø¯ Ø¨Ø§Ø´Ø¯ (f(-x) = -f(x))ØŒ Ø¶Ø±Ø§ÛŒØ¨ Ø³Ø±ÛŒ ÙÙˆØ±ÛŒÙ‡ a_n Ú†Ú¯ÙˆÙ†Ù‡ Ø®ÙˆØ§Ù‡Ù†Ø¯ Ø¨ÙˆØ¯ØŸ' : 'If f(x) is an odd function on [-L, L], what are the Fourier cosine coefficients a_n?',
             formulaLatex: 'a_n = \\frac{1}{L}\\int_{-L}^L f(x) \\cos\\left(\\frac{n\\pi x}{L}\\right) dx = 0',
             options: lang === 'fa' ? [
-              'تمام ضرایب a_n برابر صفر خواهند بود و سری فقط شامل جملات سینوسی است.',
-              'تمام ضرایب b_n صفر می‌شوند و سری کسینوسی است.',
-              'ضرایب a_n دو برابر می‌شوند.',
-              'ضرایب به تناوب منفی و مثبت می‌شوند.',
+              'ØªÙ…Ø§Ù… Ø¶Ø±Ø§ÛŒØ¨ a_n Ø¨Ø±Ø§Ø¨Ø± ØµÙØ± Ø®ÙˆØ§Ù‡Ù†Ø¯ Ø¨ÙˆØ¯ Ùˆ Ø³Ø±ÛŒ ÙÙ‚Ø· Ø´Ø§Ù…Ù„ Ø¬Ù…Ù„Ø§Øª Ø³ÛŒÙ†ÙˆØ³ÛŒ Ø§Ø³Øª.',
+              'ØªÙ…Ø§Ù… Ø¶Ø±Ø§ÛŒØ¨ b_n ØµÙØ± Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯ Ùˆ Ø³Ø±ÛŒ Ú©Ø³ÛŒÙ†ÙˆØ³ÛŒ Ø§Ø³Øª.',
+              'Ø¶Ø±Ø§ÛŒØ¨ a_n Ø¯Ùˆ Ø¨Ø±Ø§Ø¨Ø± Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.',
+              'Ø¶Ø±Ø§ÛŒØ¨ Ø¨Ù‡ ØªÙ†Ø§ÙˆØ¨ Ù…Ù†ÙÛŒ Ùˆ Ù…Ø«Ø¨Øª Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯.',
             ] : [
               'All a_n are identically zero; series contains sine terms only.',
               'All b_n are zero; purely cosine series.',
@@ -3380,122 +3574,122 @@ Generate a complete exam readiness sprint as JSON matching:
               'a_n alternate in sign.',
             ],
             correctIndex: 0,
-            sourceCitation: lang === 'fa' ? 'فرمول‌نامه ریاضی مهندسی دانشگاه تهران · صفحه ۶' : 'Engineering Math · Page 6',
+            sourceCitation: lang === 'fa' ? 'ÙØ±Ù…ÙˆÙ„â€ŒÙ†Ø§Ù…Ù‡ Ø±ÛŒØ§Ø¶ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØªÙ‡Ø±Ø§Ù† Â· ØµÙØ­Ù‡ Û¶' : 'Engineering Math Â· Page 6',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر قضایای تقارن فوریه' : 'Fourier symmetry verified',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù‚Ø¶Ø§ÛŒØ§ÛŒ ØªÙ‚Ø§Ø±Ù† ÙÙˆØ±ÛŒÙ‡' : 'Fourier symmetry verified',
             feynmanExplanation: lang === 'fa'
-              ? 'ضرب تابع فرد در تابع زوج کسینوس یک تابع فرد تولید می‌کند و انتگرال تابع فرد روی بازه متقارن همواره صفر است.'
+              ? 'Ø¶Ø±Ø¨ ØªØ§Ø¨Ø¹ ÙØ±Ø¯ Ø¯Ø± ØªØ§Ø¨Ø¹ Ø²ÙˆØ¬ Ú©Ø³ÛŒÙ†ÙˆØ³ ÛŒÚ© ØªØ§Ø¨Ø¹ ÙØ±Ø¯ ØªÙˆÙ„ÛŒØ¯ Ù…ÛŒâ€ŒÚ©Ù†Ø¯ Ùˆ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ ØªØ§Ø¨Ø¹ ÙØ±Ø¯ Ø±ÙˆÛŒ Ø¨Ø§Ø²Ù‡ Ù…ØªÙ‚Ø§Ø±Ù† Ù‡Ù…ÙˆØ§Ø±Ù‡ ØµÙØ± Ø§Ø³Øª.'
               : 'Odd times even function is odd, integrating to zero over symmetric intervals.',
-            weaknessTopic: 'تقارن سری فوریه و توابع زوج و فرد',
+            weaknessTopic: 'ØªÙ‚Ø§Ø±Ù† Ø³Ø±ÛŒ ÙÙˆØ±ÛŒÙ‡ Ùˆ ØªÙˆØ§Ø¨Ø¹ Ø²ÙˆØ¬ Ùˆ ÙØ±Ø¯',
           },
         ],
         dailySchedule: [
           {
             dayNumber: 1,
-            dayLabel: lang === 'fa' ? 'روز اول' : 'Day 1',
-            focusTopic: lang === 'fa' ? 'معادلات مرتبه اول و معادله مشخصه مرتبه دوم' : 'First Order ODEs & Characteristic Equations',
+            dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø§ÙˆÙ„' : 'Day 1',
+            focusTopic: lang === 'fa' ? 'Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ù…Ø±ØªØ¨Ù‡ Ø§ÙˆÙ„ Ùˆ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù…Ø´Ø®ØµÙ‡ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ…' : 'First Order ODEs & Characteristic Equations',
             estimatedMinutes: 80,
-            highYieldTip: lang === 'fa' ? 'در معادله مشخصه مرتبه دوم، اگر ریشه‌ها مختلط alpha +- i beta باشند جواب e^(alpha x) در ترکیب سینوس کسینوس است.' : 'Complex roots yield oscillatory decay.',
+            highYieldTip: lang === 'fa' ? 'Ø¯Ø± Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù…Ø´Ø®ØµÙ‡ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ…ØŒ Ø§Ú¯Ø± Ø±ÛŒØ´Ù‡â€ŒÙ‡Ø§ Ù…Ø®ØªÙ„Ø· alpha +- i beta Ø¨Ø§Ø´Ù†Ø¯ Ø¬ÙˆØ§Ø¨ e^(alpha x) Ø¯Ø± ØªØ±Ú©ÛŒØ¨ Ø³ÛŒÙ†ÙˆØ³ Ú©Ø³ÛŒÙ†ÙˆØ³ Ø§Ø³Øª.' : 'Complex roots yield oscillatory decay.',
             tasks: [
-              { id: 't-de1-1', text: lang === 'fa' ? 'مرور فرمول عامل انتگرال‌ساز و روش برنولی (صفحه ۸ جزوه)' : 'Review integrating factor & Bernoulli (Page 8)', done: false, sourceRef: 'صفحه ۸' },
-              { id: 't-de1-2', text: lang === 'fa' ? 'حل ۳ معادله مرتبه دوم با ضرایب ثابت' : 'Solve 3 second-order linear ODEs', done: false, sourceRef: 'تمرین ۲ و ۴' },
+              { id: 't-de1-1', text: lang === 'fa' ? 'Ù…Ø±ÙˆØ± ÙØ±Ù…ÙˆÙ„ Ø¹Ø§Ù…Ù„ Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒØ³Ø§Ø² Ùˆ Ø±ÙˆØ´ Ø¨Ø±Ù†ÙˆÙ„ÛŒ (ØµÙØ­Ù‡ Û¸ Ø¬Ø²ÙˆÙ‡)' : 'Review integrating factor & Bernoulli (Page 8)', done: false, sourceRef: 'ØµÙØ­Ù‡ Û¸' },
+              { id: 't-de1-2', text: lang === 'fa' ? 'Ø­Ù„ Û³ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ… Ø¨Ø§ Ø¶Ø±Ø§ÛŒØ¨ Ø«Ø§Ø¨Øª' : 'Solve 3 second-order linear ODEs', done: false, sourceRef: 'ØªÙ…Ø±ÛŒÙ† Û² Ùˆ Û´' },
             ],
           },
           {
             dayNumber: 2,
-            dayLabel: lang === 'fa' ? 'روز دوم' : 'Day 2',
-            focusTopic: lang === 'fa' ? 'تبدیل لاپلاس و حل معادلات دیفرانسیل IVP' : 'Laplace Transforms & IVP Solutions',
+            dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø¯ÙˆÙ…' : 'Day 2',
+            focusTopic: lang === 'fa' ? 'ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ Ùˆ Ø­Ù„ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ IVP' : 'Laplace Transforms & IVP Solutions',
             estimatedMinutes: 90,
-            highYieldTip: lang === 'fa' ? 'قضیه انتقال اول e^(at) f(t) -> F(s-a) بیشترین تست‌های کنکور و امتحانات را به خود اختصاص می‌دهد.' : 'Master first shift theorem e^(at) f(t) -> F(s-a).',
+            highYieldTip: lang === 'fa' ? 'Ù‚Ø¶ÛŒÙ‡ Ø§Ù†ØªÙ‚Ø§Ù„ Ø§ÙˆÙ„ e^(at) f(t) -> F(s-a) Ø¨ÛŒØ´ØªØ±ÛŒÙ† ØªØ³Øªâ€ŒÙ‡Ø§ÛŒ Ú©Ù†Ú©ÙˆØ± Ùˆ Ø§Ù…ØªØ­Ø§Ù†Ø§Øª Ø±Ø§ Ø¨Ù‡ Ø®ÙˆØ¯ Ø§Ø®ØªØµØ§Øµ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯.' : 'Master first shift theorem e^(at) f(t) -> F(s-a).',
             tasks: [
-              { id: 't-de2-1', text: lang === 'fa' ? 'جدول تبدیل‌های لاپلاس توابع ضربه، پله و مثلثاتی (صفحه ۳۰ جزوه)' : 'Memorize core Laplace pairs (Page 30)', done: false, sourceRef: 'صفحه ۳۰' },
-              { id: 't-de2-2', text: lang === 'fa' ? 'حل معادله مرتبه دوم با ورودی ضربه دلتای دیراک' : 'Solve ODE with Dirac delta input', done: false, sourceRef: 'نمونه سوال ۵' },
+              { id: 't-de2-1', text: lang === 'fa' ? 'Ø¬Ø¯ÙˆÙ„ ØªØ¨Ø¯ÛŒÙ„â€ŒÙ‡Ø§ÛŒ Ù„Ø§Ù¾Ù„Ø§Ø³ ØªÙˆØ§Ø¨Ø¹ Ø¶Ø±Ø¨Ù‡ØŒ Ù¾Ù„Ù‡ Ùˆ Ù…Ø«Ù„Ø«Ø§ØªÛŒ (ØµÙØ­Ù‡ Û³Û° Ø¬Ø²ÙˆÙ‡)' : 'Memorize core Laplace pairs (Page 30)', done: false, sourceRef: 'ØµÙØ­Ù‡ Û³Û°' },
+              { id: 't-de2-2', text: lang === 'fa' ? 'Ø­Ù„ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ… Ø¨Ø§ ÙˆØ±ÙˆØ¯ÛŒ Ø¶Ø±Ø¨Ù‡ Ø¯Ù„ØªØ§ÛŒ Ø¯ÛŒØ±Ø§Ú©' : 'Solve ODE with Dirac delta input', done: false, sourceRef: 'Ù†Ù…ÙˆÙ†Ù‡ Ø³ÙˆØ§Ù„ Ûµ' },
             ],
           },
           {
             dayNumber: 3,
-            dayLabel: lang === 'fa' ? 'روز سوم' : 'Day 3',
-            focusTopic: lang === 'fa' ? 'سری فوریه و حل معادله گرما و موج (PDE)' : 'Fourier Series & Heat/Wave PDEs',
+            dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø³ÙˆÙ…' : 'Day 3',
+            focusTopic: lang === 'fa' ? 'Ø³Ø±ÛŒ ÙÙˆØ±ÛŒÙ‡ Ùˆ Ø­Ù„ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ú¯Ø±Ù…Ø§ Ùˆ Ù…ÙˆØ¬ (PDE)' : 'Fourier Series & Heat/Wave PDEs',
             estimatedMinutes: 90,
-            highYieldTip: lang === 'fa' ? 'روش جداسازی متغیرها u = X(x)T(t) را با شرایط مرزی همگن دیریکله گام به گام جلو ببر.' : 'Separate variables u = X(x)T(t) cleanly.',
+            highYieldTip: lang === 'fa' ? 'Ø±ÙˆØ´ Ø¬Ø¯Ø§Ø³Ø§Ø²ÛŒ Ù…ØªØºÛŒØ±Ù‡Ø§ u = X(x)T(t) Ø±Ø§ Ø¨Ø§ Ø´Ø±Ø§ÛŒØ· Ù…Ø±Ø²ÛŒ Ù‡Ù…Ú¯Ù† Ø¯ÛŒØ±ÛŒÚ©Ù„Ù‡ Ú¯Ø§Ù… Ø¨Ù‡ Ú¯Ø§Ù… Ø¬Ù„Ùˆ Ø¨Ø¨Ø±.' : 'Separate variables u = X(x)T(t) cleanly.',
             tasks: [
-              { id: 't-de3-1', text: lang === 'fa' ? 'محاسبه ضرایب سری فوریه تابع متناوب موج مربعی' : 'Compute square wave Fourier coefficients', done: false, sourceRef: 'صفحه ۶' },
-              { id: 't-de3-2', text: lang === 'fa' ? 'حل کامل معادله موج یک بعدی تار مرتعش' : 'Solve 1D vibrating string wave PDE', done: false, sourceRef: 'سوال امتحانی سال قبل' },
+              { id: 't-de3-1', text: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¶Ø±Ø§ÛŒØ¨ Ø³Ø±ÛŒ ÙÙˆØ±ÛŒÙ‡ ØªØ§Ø¨Ø¹ Ù…ØªÙ†Ø§ÙˆØ¨ Ù…ÙˆØ¬ Ù…Ø±Ø¨Ø¹ÛŒ' : 'Compute square wave Fourier coefficients', done: false, sourceRef: 'ØµÙØ­Ù‡ Û¶' },
+              { id: 't-de3-2', text: lang === 'fa' ? 'Ø­Ù„ Ú©Ø§Ù…Ù„ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù…ÙˆØ¬ ÛŒÚ© Ø¨Ø¹Ø¯ÛŒ ØªØ§Ø± Ù…Ø±ØªØ¹Ø´' : 'Solve 1D vibrating string wave PDE', done: false, sourceRef: 'Ø³ÙˆØ§Ù„ Ø§Ù…ØªØ­Ø§Ù†ÛŒ Ø³Ø§Ù„ Ù‚Ø¨Ù„' },
             ],
           },
         ],
         flashcards: [
           {
             id: 'fc-de1',
-            front: lang === 'fa' ? 'تبدیل لاپلاس تابع پله واحد تاخیر یافته u(t-a) چیست؟' : 'Laplace transform of delayed unit step u(t-a)?',
-            back: lang === 'fa' ? 'L{u(t-a)} = e^(-as) / s به شرط a > 0' : 'L{u(t-a)} = e^(-as) / s (a > 0)',
+            front: lang === 'fa' ? 'ØªØ¨Ø¯ÛŒÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ ØªØ§Ø¨Ø¹ Ù¾Ù„Ù‡ ÙˆØ§Ø­Ø¯ ØªØ§Ø®ÛŒØ± ÛŒØ§ÙØªÙ‡ u(t-a) Ú†ÛŒØ³ØªØŸ' : 'Laplace transform of delayed unit step u(t-a)?',
+            back: lang === 'fa' ? 'L{u(t-a)} = e^(-as) / s Ø¨Ù‡ Ø´Ø±Ø· a > 0' : 'L{u(t-a)} = e^(-as) / s (a > 0)',
             formulaLatex: '\\mathcal{L}\\{u(t-a)\\} = \\frac{e^{-as}}{s}',
-            sourceCitation: lang === 'fa' ? 'جزوه معادلات دیفرانسیل شریف · صفحه ۳۴' : 'DiffEq Notes · Page 34',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ø´Ø±ÛŒÙ Â· ØµÙØ­Ù‡ Û³Û´' : 'DiffEq Notes Â· Page 34',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر جدول لاپلاس مرجع' : 'Textbook verified',
-            hint: lang === 'fa' ? 'قضیه انتقال دوم در حوزه زمان' : 'Second shifting theorem',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ø¬Ø¯ÙˆÙ„ Ù„Ø§Ù¾Ù„Ø§Ø³ Ù…Ø±Ø¬Ø¹' : 'Textbook verified',
+            hint: lang === 'fa' ? 'Ù‚Ø¶ÛŒÙ‡ Ø§Ù†ØªÙ‚Ø§Ù„ Ø¯ÙˆÙ… Ø¯Ø± Ø­ÙˆØ²Ù‡ Ø²Ù…Ø§Ù†' : 'Second shifting theorem',
           },
           {
             id: 'fc-de2',
-            front: lang === 'fa' ? 'معادله گرما یک بعدی در طول تیر L چه فرمول دیفرانسیلی دارد؟' : '1D Heat conduction PDE formula in rod of length L?',
-            back: lang === 'fa' ? 'مشتق نسبت به زمان برابر است با آلفا بتوان دو در مشتق دوم نسبت به مکان: u_t = alpha^2 * u_xx' : 'u_t = alpha^2 * u_xx',
+            front: lang === 'fa' ? 'Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ú¯Ø±Ù…Ø§ ÛŒÚ© Ø¨Ø¹Ø¯ÛŒ Ø¯Ø± Ø·ÙˆÙ„ ØªÛŒØ± L Ú†Ù‡ ÙØ±Ù…ÙˆÙ„ Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ÛŒ Ø¯Ø§Ø±Ø¯ØŸ' : '1D Heat conduction PDE formula in rod of length L?',
+            back: lang === 'fa' ? 'Ù…Ø´ØªÙ‚ Ù†Ø³Ø¨Øª Ø¨Ù‡ Ø²Ù…Ø§Ù† Ø¨Ø±Ø§Ø¨Ø± Ø§Ø³Øª Ø¨Ø§ Ø¢Ù„ÙØ§ Ø¨ØªÙˆØ§Ù† Ø¯Ùˆ Ø¯Ø± Ù…Ø´ØªÙ‚ Ø¯ÙˆÙ… Ù†Ø³Ø¨Øª Ø¨Ù‡ Ù…Ú©Ø§Ù†: u_t = alpha^2 * u_xx' : 'u_t = alpha^2 * u_xx',
             formulaLatex: '\\frac{\\partial u}{\\partial t} = \\alpha^2 \\frac{\\partial^2 u}{\\partial x^2}',
-            sourceCitation: lang === 'fa' ? 'جزوه ریاضی مهندسی دانشگاه تهران · صفحه ۴۲' : 'Engineering Math · Page 42',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø±ÛŒØ§Ø¶ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ ØªÙ‡Ø±Ø§Ù† Â· ØµÙØ­Ù‡ Û´Û²' : 'Engineering Math Â· Page 42',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر سرفصل رسمی وزارت علوم' : 'Syllabus verified',
-            hint: lang === 'fa' ? 'انتشار حرارتی با مشتق اول زمان و مشتق دوم مکان' : 'Diffusion with first time derivative and second spatial derivative',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ø³Ø±ÙØµÙ„ Ø±Ø³Ù…ÛŒ ÙˆØ²Ø§Ø±Øª Ø¹Ù„ÙˆÙ…' : 'Syllabus verified',
+            hint: lang === 'fa' ? 'Ø§Ù†ØªØ´Ø§Ø± Ø­Ø±Ø§Ø±ØªÛŒ Ø¨Ø§ Ù…Ø´ØªÙ‚ Ø§ÙˆÙ„ Ø²Ù…Ø§Ù† Ùˆ Ù…Ø´ØªÙ‚ Ø¯ÙˆÙ… Ù…Ú©Ø§Ù†' : 'Diffusion with first time derivative and second spatial derivative',
           },
         ],
         guidedProblems: [
           {
             id: 'gp-de1',
-            problemTitle: lang === 'fa' ? 'حل تحلیلی معادله دیفرانسیل با تشدید هماهنگ (Resonance)' : 'Analytical Solution of Undamped Resonant Harmonic ODE',
+            problemTitle: lang === 'fa' ? 'Ø­Ù„ ØªØ­Ù„ÛŒÙ„ÛŒ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ø¨Ø§ ØªØ´Ø¯ÛŒØ¯ Ù‡Ù…Ø§Ù‡Ù†Ú¯ (Resonance)' : 'Analytical Solution of Undamped Resonant Harmonic ODE',
             difficulty: 'boss',
-            sourceCitation: lang === 'fa' ? 'امتحان نهایی معادلات دیفرانسیل شریف · سوال ۲' : 'Sharif Final Exam · Problem 2',
+            sourceCitation: lang === 'fa' ? 'Ø§Ù…ØªØ­Ø§Ù† Ù†Ù‡Ø§ÛŒÛŒ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ø´Ø±ÛŒÙ Â· Ø³ÙˆØ§Ù„ Û²' : 'Sharif Final Exam Â· Problem 2',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'تایید شده با سرفصل دانشگاهی' : 'Sharif verified',
+            confidenceNote: lang === 'fa' ? 'ØªØ§ÛŒÛŒØ¯ Ø´Ø¯Ù‡ Ø¨Ø§ Ø³Ø±ÙØµÙ„ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ' : 'Sharif verified',
             problemLatex: 'y\'\' + 4y = 6\\cos(2t), \\quad y(0) = 0, \\quad y\'(0) = 0',
-            problemStatement: lang === 'fa' ? 'معادله دیفرانسیل فوق را حل کرده و پاسخ کامل y(t) را به دست آورید (توجه: فرکانس ورودی با فرکانس طبیعی سیستم برابر است).' : 'Solve the IVP when forcing frequency equals natural system frequency.',
-            socraticHint: lang === 'fa' ? 'فرکانس طبیعی امگا مساوی ۲ است و ورودی هم cos(2t) است؛ جواب خصوصی را باید با یک ضرب در t در نظر بگیرید: y_p = t(A cos 2t + B sin 2t).' : 'Forcing matches natural frequency: multiply particular ansatz by t.',
+            problemStatement: lang === 'fa' ? 'Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ ÙÙˆÙ‚ Ø±Ø§ Ø­Ù„ Ú©Ø±Ø¯Ù‡ Ùˆ Ù¾Ø§Ø³Ø® Ú©Ø§Ù…Ù„ y(t) Ø±Ø§ Ø¨Ù‡ Ø¯Ø³Øª Ø¢ÙˆØ±ÛŒØ¯ (ØªÙˆØ¬Ù‡: ÙØ±Ú©Ø§Ù†Ø³ ÙˆØ±ÙˆØ¯ÛŒ Ø¨Ø§ ÙØ±Ú©Ø§Ù†Ø³ Ø·Ø¨ÛŒØ¹ÛŒ Ø³ÛŒØ³ØªÙ… Ø¨Ø±Ø§Ø¨Ø± Ø§Ø³Øª).' : 'Solve the IVP when forcing frequency equals natural system frequency.',
+            socraticHint: lang === 'fa' ? 'ÙØ±Ú©Ø§Ù†Ø³ Ø·Ø¨ÛŒØ¹ÛŒ Ø§Ù…Ú¯Ø§ Ù…Ø³Ø§ÙˆÛŒ Û² Ø§Ø³Øª Ùˆ ÙˆØ±ÙˆØ¯ÛŒ Ù‡Ù… cos(2t) Ø§Ø³ØªØ› Ø¬ÙˆØ§Ø¨ Ø®ØµÙˆØµÛŒ Ø±Ø§ Ø¨Ø§ÛŒØ¯ Ø¨Ø§ ÛŒÚ© Ø¶Ø±Ø¨ Ø¯Ø± t Ø¯Ø± Ù†Ø¸Ø± Ø¨Ú¯ÛŒØ±ÛŒØ¯: y_p = t(A cos 2t + B sin 2t).' : 'Forcing matches natural frequency: multiply particular ansatz by t.',
             steps: [
               {
                 stepNumber: 1,
-                title: lang === 'fa' ? 'یافتن جواب عمومی معادله همگن y_h(t)' : 'Homogeneous Complementary Solution',
-                hint: lang === 'fa' ? 'معادله مشخصه r^2 + 4 = 0' : 'Characteristic polynomial r^2 + 4 = 0',
-                explanation: lang === 'fa' ? 'ریشه‌های معادله مشخصه موهومی محض r = +- 2i هستند:' : 'Pure imaginary roots r = +- 2i yield sinusoids:',
+                title: lang === 'fa' ? 'ÛŒØ§ÙØªÙ† Ø¬ÙˆØ§Ø¨ Ø¹Ù…ÙˆÙ…ÛŒ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù‡Ù…Ú¯Ù† y_h(t)' : 'Homogeneous Complementary Solution',
+                hint: lang === 'fa' ? 'Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù…Ø´Ø®ØµÙ‡ r^2 + 4 = 0' : 'Characteristic polynomial r^2 + 4 = 0',
+                explanation: lang === 'fa' ? 'Ø±ÛŒØ´Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù…Ø´Ø®ØµÙ‡ Ù…ÙˆÙ‡ÙˆÙ…ÛŒ Ù…Ø­Ø¶ r = +- 2i Ù‡Ø³ØªÙ†Ø¯:' : 'Pure imaginary roots r = +- 2i yield sinusoids:',
                 latex: 'r^2 + 4 = 0 \\implies r = \\pm 2i \\implies y_h(t) = C_1 \\cos(2t) + C_2 \\sin(2t)',
               },
               {
                 stepNumber: 2,
-                title: lang === 'fa' ? 'تعیین جواب خصوصی با فرض حالت تشدید' : 'Particular Solution under Resonance',
-                hint: lang === 'fa' ? 'ضرب فرم پاسخ در t' : 'Scale particular guess by factor t',
-                explanation: lang === 'fa' ? 'حدس y_p = t (A cos 2t + B sin 2t) را در معادله جایگذاری می‌کنیم:' : 'Substituting y_p into ODE and matching coefficients:',
+                title: lang === 'fa' ? 'ØªØ¹ÛŒÛŒÙ† Ø¬ÙˆØ§Ø¨ Ø®ØµÙˆØµÛŒ Ø¨Ø§ ÙØ±Ø¶ Ø­Ø§Ù„Øª ØªØ´Ø¯ÛŒØ¯' : 'Particular Solution under Resonance',
+                hint: lang === 'fa' ? 'Ø¶Ø±Ø¨ ÙØ±Ù… Ù¾Ø§Ø³Ø® Ø¯Ø± t' : 'Scale particular guess by factor t',
+                explanation: lang === 'fa' ? 'Ø­Ø¯Ø³ y_p = t (A cos 2t + B sin 2t) Ø±Ø§ Ø¯Ø± Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø¬Ø§ÛŒÚ¯Ø°Ø§Ø±ÛŒ Ù…ÛŒâ€ŒÚ©Ù†ÛŒÙ…:' : 'Substituting y_p into ODE and matching coefficients:',
                 latex: 'y_p\'\' + 4y_p = -4A \\sin(2t) + 4B \\cos(2t) = 6\\cos(2t) \\implies A = 0, \\; B = \\frac{6}{4} = \\frac{3}{2}',
               },
               {
                 stepNumber: 3,
-                title: lang === 'fa' ? 'اعمال شرایط اولیه و پاسخ نهایی' : 'Enforce Initial Boundary Values',
-                hint: lang === 'fa' ? 'y(0) = 0 و y\'(0) = 0' : 'Apply zero initial state',
-                explanation: lang === 'fa' ? 'با اعمال مقادیر اولیه C_1 = 0 و C_2 = 0 نتیجه می‌شود:' : 'Zero initial states eliminate homogeneous terms completely:',
+                title: lang === 'fa' ? 'Ø§Ø¹Ù…Ø§Ù„ Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ Ùˆ Ù¾Ø§Ø³Ø® Ù†Ù‡Ø§ÛŒÛŒ' : 'Enforce Initial Boundary Values',
+                hint: lang === 'fa' ? 'y(0) = 0 Ùˆ y\'(0) = 0' : 'Apply zero initial state',
+                explanation: lang === 'fa' ? 'Ø¨Ø§ Ø§Ø¹Ù…Ø§Ù„ Ù…Ù‚Ø§Ø¯ÛŒØ± Ø§ÙˆÙ„ÛŒÙ‡ C_1 = 0 Ùˆ C_2 = 0 Ù†ØªÛŒØ¬Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯:' : 'Zero initial states eliminate homogeneous terms completely:',
                 latex: 'y(t) = \\frac{3}{2} t \\sin(2t)',
               },
             ],
             finalAnswerLatex: 'y(t) = \\frac{3}{2} t \\sin(2t)',
-            commonExamTrap: lang === 'fa' ? 'عدم ضرب حدس جواب خصوصی در t هنگام وقوع تشدید که منجر به خطای ۰ = ۶ کسینوس می‌گردد.' : 'Failing to multiply by t when forcing frequency matches system natural resonance.',
+            commonExamTrap: lang === 'fa' ? 'Ø¹Ø¯Ù… Ø¶Ø±Ø¨ Ø­Ø¯Ø³ Ø¬ÙˆØ§Ø¨ Ø®ØµÙˆØµÛŒ Ø¯Ø± t Ù‡Ù†Ú¯Ø§Ù… ÙˆÙ‚ÙˆØ¹ ØªØ´Ø¯ÛŒØ¯ Ú©Ù‡ Ù…Ù†Ø¬Ø± Ø¨Ù‡ Ø®Ø·Ø§ÛŒ Û° = Û¶ Ú©Ø³ÛŒÙ†ÙˆØ³ Ù…ÛŒâ€ŒÚ¯Ø±Ø¯Ø¯.' : 'Failing to multiply by t when forcing frequency matches system natural resonance.',
           },
         ],
         weakSpots: [
           {
             id: 'ws-de1',
-            topicName: lang === 'fa' ? 'تشخیص پدیده تشدید و ضرایب نامعین در معادلات مرتبه دوم' : 'Resonance Detection & Undetermined Coefficients',
+            topicName: lang === 'fa' ? 'ØªØ´Ø®ÛŒØµ Ù¾Ø¯ÛŒØ¯Ù‡ ØªØ´Ø¯ÛŒØ¯ Ùˆ Ø¶Ø±Ø§ÛŒØ¨ Ù†Ø§Ù…Ø¹ÛŒÙ† Ø¯Ø± Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ…' : 'Resonance Detection & Undetermined Coefficients',
             currentMasteryPercent: 33,
-            remedyRecommendation: lang === 'fa' ? 'قبل از نوشتن جواب خصوصی y_p، حتماً فرکانس جمله ناهمگن را با ریشه‌های معادله همگن چک کن؛ اگر جمله در جواب عمومی حضور داشت، آن را در t ضرب کن.' : 'Always check if RHS forcing overlaps with homogeneous basis; multiply by t if so.',
-            sourceCitation: lang === 'fa' ? 'جزوه معادلات شریف · صفحه ۱۹' : 'DiffEq Notes · Page 19',
+            remedyRecommendation: lang === 'fa' ? 'Ù‚Ø¨Ù„ Ø§Ø² Ù†ÙˆØ´ØªÙ† Ø¬ÙˆØ§Ø¨ Ø®ØµÙˆØµÛŒ y_pØŒ Ø­ØªÙ…Ø§Ù‹ ÙØ±Ú©Ø§Ù†Ø³ Ø¬Ù…Ù„Ù‡ Ù†Ø§Ù‡Ù…Ú¯Ù† Ø±Ø§ Ø¨Ø§ Ø±ÛŒØ´Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù‡Ù…Ú¯Ù† Ú†Ú© Ú©Ù†Ø› Ø§Ú¯Ø± Ø¬Ù…Ù„Ù‡ Ø¯Ø± Ø¬ÙˆØ§Ø¨ Ø¹Ù…ÙˆÙ…ÛŒ Ø­Ø¶ÙˆØ± Ø¯Ø§Ø´ØªØŒ Ø¢Ù† Ø±Ø§ Ø¯Ø± t Ø¶Ø±Ø¨ Ú©Ù†.' : 'Always check if RHS forcing overlaps with homogeneous basis; multiply by t if so.',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø´Ø±ÛŒÙ Â· ØµÙØ­Ù‡ Û±Û¹' : 'DiffEq Notes Â· Page 19',
             freshDrill: {
-              question: lang === 'fa' ? 'در معادله y\'\' - 2y\' + y = e^x، فرم صحیح حدس جواب خصوصی y_p چیست؟' : 'In y\'\' - 2y\' + y = e^x, what is the correct form for y_p?',
-              hint: lang === 'fa' ? 'ریشه‌های معادله مشخصه r=1 ریشه مضاعف مرتبه ۲ است.' : 'r=1 is a double characteristic root.',
+              question: lang === 'fa' ? 'Ø¯Ø± Ù…Ø¹Ø§Ø¯Ù„Ù‡ y\'\' - 2y\' + y = e^xØŒ ÙØ±Ù… ØµØ­ÛŒØ­ Ø­Ø¯Ø³ Ø¬ÙˆØ§Ø¨ Ø®ØµÙˆØµÛŒ y_p Ú†ÛŒØ³ØªØŸ' : 'In y\'\' - 2y\' + y = e^x, what is the correct form for y_p?',
+              hint: lang === 'fa' ? 'Ø±ÛŒØ´Ù‡â€ŒÙ‡Ø§ÛŒ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù…Ø´Ø®ØµÙ‡ r=1 Ø±ÛŒØ´Ù‡ Ù…Ø¶Ø§Ø¹Ù Ù…Ø±ØªØ¨Ù‡ Û² Ø§Ø³Øª.' : 'r=1 is a double characteristic root.',
               solutionLatex: '(r-1)^2 = 0 \\implies y_h = (C_1 + C_2 x)e^x \\implies y_p(x) = A x^2 e^x',
-              explanation: lang === 'fa' ? 'چون e^x و x e^x در جواب عمومی حضور دارند، برای استقلال خطی باید در x^2 ضرب شود.' : 'Both e^x and x e^x exist in homogeneous nullspace, requiring factor x^2.',
+              explanation: lang === 'fa' ? 'Ú†ÙˆÙ† e^x Ùˆ x e^x Ø¯Ø± Ø¬ÙˆØ§Ø¨ Ø¹Ù…ÙˆÙ…ÛŒ Ø­Ø¶ÙˆØ± Ø¯Ø§Ø±Ù†Ø¯ØŒ Ø¨Ø±Ø§ÛŒ Ø§Ø³ØªÙ‚Ù„Ø§Ù„ Ø®Ø·ÛŒ Ø¨Ø§ÛŒØ¯ Ø¯Ø± x^2 Ø¶Ø±Ø¨ Ø´ÙˆØ¯.' : 'Both e^x and x e^x exist in homogeneous nullspace, requiring factor x^2.',
             },
           },
         ],
@@ -3509,17 +3703,17 @@ Generate a complete exam readiness sprint as JSON matching:
         daysRemaining,
         sourceDocName: sourceFileName,
         overallReadinessScore: 45,
-        syllabusTopics: ['تنش و کرنش و دایره موهر', 'تنش خمشی تیرها و ممان اینرسی', 'قانون اول و دوم ترمودینامیک و چرخه کارنو', 'معادله برنولی و افت فشار در سیالات'],
+        syllabusTopics: ['ØªÙ†Ø´ Ùˆ Ú©Ø±Ù†Ø´ Ùˆ Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø±', 'ØªÙ†Ø´ Ø®Ù…Ø´ÛŒ ØªÛŒØ±Ù‡Ø§ Ùˆ Ù…Ù…Ø§Ù† Ø§ÛŒÙ†Ø±Ø³ÛŒ', 'Ù‚Ø§Ù†ÙˆÙ† Ø§ÙˆÙ„ Ùˆ Ø¯ÙˆÙ… ØªØ±Ù…ÙˆØ¯ÛŒÙ†Ø§Ù…ÛŒÚ© Ùˆ Ú†Ø±Ø®Ù‡ Ú©Ø§Ø±Ù†Ùˆ', 'Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø¨Ø±Ù†ÙˆÙ„ÛŒ Ùˆ Ø§ÙØª ÙØ´Ø§Ø± Ø¯Ø± Ø³ÛŒØ§Ù„Ø§Øª'],
         diagnosticQuiz: [
           {
             id: 'dq-me1',
-            question: lang === 'fa' ? 'در تحلیل تنش دوبعدی، مرکز و شعاع دایره موهر بر حسب تنش‌های نرمال و برشی به چه صورتی به دست می‌آیند؟' : 'In 2D plane stress, what are the center coordinates and radius of Mohr\'s circle?',
+            question: lang === 'fa' ? 'Ø¯Ø± ØªØ­Ù„ÛŒÙ„ ØªÙ†Ø´ Ø¯ÙˆØ¨Ø¹Ø¯ÛŒØŒ Ù…Ø±Ú©Ø² Ùˆ Ø´Ø¹Ø§Ø¹ Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø± Ø¨Ø± Ø­Ø³Ø¨ ØªÙ†Ø´â€ŒÙ‡Ø§ÛŒ Ù†Ø±Ù…Ø§Ù„ Ùˆ Ø¨Ø±Ø´ÛŒ Ø¨Ù‡ Ú†Ù‡ ØµÙˆØ±ØªÛŒ Ø¨Ù‡ Ø¯Ø³Øª Ù…ÛŒâ€ŒØ¢ÛŒÙ†Ø¯ØŸ' : 'In 2D plane stress, what are the center coordinates and radius of Mohr\'s circle?',
             formulaLatex: '\\sigma_{\\text{avg}} = \\frac{\\sigma_x + \\sigma_y}{2}, \\quad R = \\sqrt{\\left(\\frac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}',
             options: lang === 'fa' ? [
-              'مرکز در ((sigma_x + sigma_y)/2, 0) و شعاع رادیکال ((sigma_x - sigma_y)/2)^2 + tau_xy^2',
-              'مرکز در (0, 0) و شعاع برابر با مجموع تنش‌ها',
-              'شعاع برابر با میانگین جبری تنش‌های نرمال',
-              'مرکز در نقطه ماکزیمم تنش برشی',
+              'Ù…Ø±Ú©Ø² Ø¯Ø± ((sigma_x + sigma_y)/2, 0) Ùˆ Ø´Ø¹Ø§Ø¹ Ø±Ø§Ø¯ÛŒÚ©Ø§Ù„ ((sigma_x - sigma_y)/2)^2 + tau_xy^2',
+              'Ù…Ø±Ú©Ø² Ø¯Ø± (0, 0) Ùˆ Ø´Ø¹Ø§Ø¹ Ø¨Ø±Ø§Ø¨Ø± Ø¨Ø§ Ù…Ø¬Ù…ÙˆØ¹ ØªÙ†Ø´â€ŒÙ‡Ø§',
+              'Ø´Ø¹Ø§Ø¹ Ø¨Ø±Ø§Ø¨Ø± Ø¨Ø§ Ù…ÛŒØ§Ù†Ú¯ÛŒÙ† Ø¬Ø¨Ø±ÛŒ ØªÙ†Ø´â€ŒÙ‡Ø§ÛŒ Ù†Ø±Ù…Ø§Ù„',
+              'Ù…Ø±Ú©Ø² Ø¯Ø± Ù†Ù‚Ø·Ù‡ Ù…Ø§Ú©Ø²ÛŒÙ…Ù… ØªÙ†Ø´ Ø¨Ø±Ø´ÛŒ',
             ] : [
               'Center at ((sigma_x + sigma_y)/2, 0) and radius sqrt(((sigma_x - sigma_y)/2)^2 + tau_xy^2)',
               'Center at origin (0,0) and radius equals sum of stresses',
@@ -3527,23 +3721,23 @@ Generate a complete exam readiness sprint as JSON matching:
               'Center located at maximum shear',
             ],
             correctIndex: 0,
-            sourceCitation: lang === 'fa' ? 'جزوه مقاومت مصالح بیر-جانسون · صفحه ۷۲' : 'Mechanics of Materials · Page 72',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù…Ù‚Ø§ÙˆÙ…Øª Ù…ØµØ§Ù„Ø­ Ø¨ÛŒØ±-Ø¬Ø§Ù†Ø³ÙˆÙ† Â· ØµÙØ­Ù‡ Û·Û²' : 'Mechanics of Materials Â· Page 72',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر متن صریح جزوه و کتاب مرجع' : 'Direct note citation',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† ØµØ±ÛŒØ­ Ø¬Ø²ÙˆÙ‡ Ùˆ Ú©ØªØ§Ø¨ Ù…Ø±Ø¬Ø¹' : 'Direct note citation',
             feynmanExplanation: lang === 'fa'
-              ? 'دایره موهر تبدیل مختصات تنش را به یک چرخش زاویه‌ای تبدیل می‌کند؛ تنش میانگین مرکز دایره است و بیشینه برش شعاع دایره را تشکیل می‌دهد.'
+              ? 'Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø± ØªØ¨Ø¯ÛŒÙ„ Ù…Ø®ØªØµØ§Øª ØªÙ†Ø´ Ø±Ø§ Ø¨Ù‡ ÛŒÚ© Ú†Ø±Ø®Ø´ Ø²Ø§ÙˆÛŒÙ‡â€ŒØ§ÛŒ ØªØ¨Ø¯ÛŒÙ„ Ù…ÛŒâ€ŒÚ©Ù†Ø¯Ø› ØªÙ†Ø´ Ù…ÛŒØ§Ù†Ú¯ÛŒÙ† Ù…Ø±Ú©Ø² Ø¯Ø§ÛŒØ±Ù‡ Ø§Ø³Øª Ùˆ Ø¨ÛŒØ´ÛŒÙ†Ù‡ Ø¨Ø±Ø´ Ø´Ø¹Ø§Ø¹ Ø¯Ø§ÛŒØ±Ù‡ Ø±Ø§ ØªØ´Ú©ÛŒÙ„ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯.'
               : 'Mohr circle represents coordinate transformation of symmetric stress tensor geometrically.',
-            weaknessTopic: 'دایره موهر و تنش‌های اصلی',
+            weaknessTopic: 'Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø± Ùˆ ØªÙ†Ø´â€ŒÙ‡Ø§ÛŒ Ø§ØµÙ„ÛŒ',
           },
           {
             id: 'dq-me2',
-            question: lang === 'fa' ? 'حداکثر بازده نظری یک چرخه حرارتی (بازده کارنو) که بین دو منبع دمایی T_H و T_L کار می‌کند کدام است؟' : 'What is the theoretical maximum thermal efficiency (Carnot efficiency) between reservoirs T_H and T_L?',
-            formulaLatex: '\\eta_{\\text{th, Carnot}} = 1 - \\frac{T_L}{T_H} \\quad [T \\text{ بر حسب کلوین}]',
+            question: lang === 'fa' ? 'Ø­Ø¯Ø§Ú©Ø«Ø± Ø¨Ø§Ø²Ø¯Ù‡ Ù†Ø¸Ø±ÛŒ ÛŒÚ© Ú†Ø±Ø®Ù‡ Ø­Ø±Ø§Ø±ØªÛŒ (Ø¨Ø§Ø²Ø¯Ù‡ Ú©Ø§Ø±Ù†Ùˆ) Ú©Ù‡ Ø¨ÛŒÙ† Ø¯Ùˆ Ù…Ù†Ø¨Ø¹ Ø¯Ù…Ø§ÛŒÛŒ T_H Ùˆ T_L Ú©Ø§Ø± Ù…ÛŒâ€ŒÚ©Ù†Ø¯ Ú©Ø¯Ø§Ù… Ø§Ø³ØªØŸ' : 'What is the theoretical maximum thermal efficiency (Carnot efficiency) between reservoirs T_H and T_L?',
+            formulaLatex: '\\eta_{\\text{th, Carnot}} = 1 - \\frac{T_L}{T_H} \\quad [T \\text{ Ø¨Ø± Ø­Ø³Ø¨ Ú©Ù„ÙˆÛŒÙ†}]',
             options: lang === 'fa' ? [
-              'eta = 1 - (T_L / T_H) با دماهای مطلق بر حسب کلوین',
+              'eta = 1 - (T_L / T_H) Ø¨Ø§ Ø¯Ù…Ø§Ù‡Ø§ÛŒ Ù…Ø·Ù„Ù‚ Ø¨Ø± Ø­Ø³Ø¨ Ú©Ù„ÙˆÛŒÙ†',
               'eta = 1 - (T_H / T_L)',
               'eta = (T_H - T_L) / T_L',
-              'eta = 100% در غیاب اصطکاک',
+              'eta = 100% Ø¯Ø± ØºÛŒØ§Ø¨ Ø§ØµØ·Ú©Ø§Ú©',
             ] : [
               'eta = 1 - (T_L / T_H) with absolute temperatures in Kelvin',
               'eta = 1 - (T_H / T_L)',
@@ -3551,23 +3745,23 @@ Generate a complete exam readiness sprint as JSON matching:
               'eta = 100% without friction',
             ],
             correctIndex: 0,
-            sourceCitation: lang === 'fa' ? 'خلاصه ترمودینامیک سنجل · صفحه ۳۸' : 'Thermodynamics Cengel · Page 38',
+            sourceCitation: lang === 'fa' ? 'Ø®Ù„Ø§ØµÙ‡ ØªØ±Ù…ÙˆØ¯ÛŒÙ†Ø§Ù…ÛŒÚ© Ø³Ù†Ø¬Ù„ Â· ØµÙØ­Ù‡ Û³Û¸' : 'Thermodynamics Cengel Â· Page 38',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'قانون دوم ترمودینامیک تایید شده' : 'Second Law verified',
+            confidenceNote: lang === 'fa' ? 'Ù‚Ø§Ù†ÙˆÙ† Ø¯ÙˆÙ… ØªØ±Ù…ÙˆØ¯ÛŒÙ†Ø§Ù…ÛŒÚ© ØªØ§ÛŒÛŒØ¯ Ø´Ø¯Ù‡' : 'Second Law verified',
             feynmanExplanation: lang === 'fa'
-              ? 'هیچ موتوری در کائنات نمی‌تواند تمام گرما را به کار تبدیل کند بدون آنکه مقداری حرارت به منبع سرد دفع کند؛ این نسبت با کلوین محاسبه می‌شود.'
+              ? 'Ù‡ÛŒÚ† Ù…ÙˆØªÙˆØ±ÛŒ Ø¯Ø± Ú©Ø§Ø¦Ù†Ø§Øª Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ ØªÙ…Ø§Ù… Ú¯Ø±Ù…Ø§ Ø±Ø§ Ø¨Ù‡ Ú©Ø§Ø± ØªØ¨Ø¯ÛŒÙ„ Ú©Ù†Ø¯ Ø¨Ø¯ÙˆÙ† Ø¢Ù†Ú©Ù‡ Ù…Ù‚Ø¯Ø§Ø±ÛŒ Ø­Ø±Ø§Ø±Øª Ø¨Ù‡ Ù…Ù†Ø¨Ø¹ Ø³Ø±Ø¯ Ø¯ÙØ¹ Ú©Ù†Ø¯Ø› Ø§ÛŒÙ† Ù†Ø³Ø¨Øª Ø¨Ø§ Ú©Ù„ÙˆÛŒÙ† Ù…Ø­Ø§Ø³Ø¨Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯.'
               : 'Heat cannot be converted completely to work without rejecting heat to sink.',
-            weaknessTopic: 'قانون دوم ترمودینامیک و بازده کارنو',
+            weaknessTopic: 'Ù‚Ø§Ù†ÙˆÙ† Ø¯ÙˆÙ… ØªØ±Ù…ÙˆØ¯ÛŒÙ†Ø§Ù…ÛŒÚ© Ùˆ Ø¨Ø§Ø²Ø¯Ù‡ Ú©Ø§Ø±Ù†Ùˆ',
           },
           {
             id: 'dq-me3',
-            question: lang === 'fa' ? 'معادله برنولی برای یک خط جریان تحت چه فرضیاتی معتبر است؟' : 'Under which core assumptions is the Bernoulli equation valid along a streamline?',
-            formulaLatex: 'P + \\frac{1}{2}\\rho V^2 + \\rho g z = \\text{ثابت}',
+            question: lang === 'fa' ? 'Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø¨Ø±Ù†ÙˆÙ„ÛŒ Ø¨Ø±Ø§ÛŒ ÛŒÚ© Ø®Ø· Ø¬Ø±ÛŒØ§Ù† ØªØ­Øª Ú†Ù‡ ÙØ±Ø¶ÛŒØ§ØªÛŒ Ù…Ø¹ØªØ¨Ø± Ø§Ø³ØªØŸ' : 'Under which core assumptions is the Bernoulli equation valid along a streamline?',
+            formulaLatex: 'P + \\frac{1}{2}\\rho V^2 + \\rho g z = \\text{Ø«Ø§Ø¨Øª}',
             options: lang === 'fa' ? [
-              'جریان پایا، تراکم‌ناپذیر، غیرلزج (بدون اصطکاک) در امتداد یک خط جریان',
-              'جریان مغشوش با ویسکوزیته بالا',
-              'فقط برای گازهای با سرعت مافوق صوت',
-              'بدون نیاز به هیچ فرض محدودکننده',
+              'Ø¬Ø±ÛŒØ§Ù† Ù¾Ø§ÛŒØ§ØŒ ØªØ±Ø§Ú©Ù…â€ŒÙ†Ø§Ù¾Ø°ÛŒØ±ØŒ ØºÛŒØ±Ù„Ø²Ø¬ (Ø¨Ø¯ÙˆÙ† Ø§ØµØ·Ú©Ø§Ú©) Ø¯Ø± Ø§Ù…ØªØ¯Ø§Ø¯ ÛŒÚ© Ø®Ø· Ø¬Ø±ÛŒØ§Ù†',
+              'Ø¬Ø±ÛŒØ§Ù† Ù…ØºØ´ÙˆØ´ Ø¨Ø§ ÙˆÛŒØ³Ú©ÙˆØ²ÛŒØªÙ‡ Ø¨Ø§Ù„Ø§',
+              'ÙÙ‚Ø· Ø¨Ø±Ø§ÛŒ Ú¯Ø§Ø²Ù‡Ø§ÛŒ Ø¨Ø§ Ø³Ø±Ø¹Øª Ù…Ø§ÙÙˆÙ‚ ØµÙˆØª',
+              'Ø¨Ø¯ÙˆÙ† Ù†ÛŒØ§Ø² Ø¨Ù‡ Ù‡ÛŒÚ† ÙØ±Ø¶ Ù…Ø­Ø¯ÙˆØ¯Ú©Ù†Ù†Ø¯Ù‡',
             ] : [
               'Steady, incompressible, inviscid flow along a streamline',
               'Turbulent flow with high viscosity',
@@ -3575,122 +3769,122 @@ Generate a complete exam readiness sprint as JSON matching:
               'Valid universally without assumptions',
             ],
             correctIndex: 0,
-            sourceCitation: lang === 'fa' ? 'جزوه مکانیک سیالات فاکس · صفحه ۵۴' : 'Fluid Mechanics Fox · Page 54',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù…Ú©Ø§Ù†ÛŒÚ© Ø³ÛŒØ§Ù„Ø§Øª ÙØ§Ú©Ø³ Â· ØµÙØ­Ù‡ ÛµÛ´' : 'Fluid Mechanics Fox Â· Page 54',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'تایید شده با سرفصل دانشگاهی' : 'Fluid mechanics syllabus verified',
+            confidenceNote: lang === 'fa' ? 'ØªØ§ÛŒÛŒØ¯ Ø´Ø¯Ù‡ Ø¨Ø§ Ø³Ø±ÙØµÙ„ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ' : 'Fluid mechanics syllabus verified',
             feynmanExplanation: lang === 'fa'
-              ? 'برنولی همان پایستگی انرژی مکانیکی است؛ اگر اصطکاک سیال (لزجت) یا ناپایداری زمانی وارد شود انرژی هدر رفته و فرمول ساده صادق نیست.'
+              ? 'Ø¨Ø±Ù†ÙˆÙ„ÛŒ Ù‡Ù…Ø§Ù† Ù¾Ø§ÛŒØ³ØªÚ¯ÛŒ Ø§Ù†Ø±Ú˜ÛŒ Ù…Ú©Ø§Ù†ÛŒÚ©ÛŒ Ø§Ø³ØªØ› Ø§Ú¯Ø± Ø§ØµØ·Ú©Ø§Ú© Ø³ÛŒØ§Ù„ (Ù„Ø²Ø¬Øª) ÛŒØ§ Ù†Ø§Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ø²Ù…Ø§Ù†ÛŒ ÙˆØ§Ø±Ø¯ Ø´ÙˆØ¯ Ø§Ù†Ø±Ú˜ÛŒ Ù‡Ø¯Ø± Ø±ÙØªÙ‡ Ùˆ ÙØ±Ù…ÙˆÙ„ Ø³Ø§Ø¯Ù‡ ØµØ§Ø¯Ù‚ Ù†ÛŒØ³Øª.'
               : 'Bernoulli represents conservation of mechanical energy without viscous dissipation.',
-            weaknessTopic: 'معادله برنولی و فرضیات پایستگی جریان',
+            weaknessTopic: 'Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø¨Ø±Ù†ÙˆÙ„ÛŒ Ùˆ ÙØ±Ø¶ÛŒØ§Øª Ù¾Ø§ÛŒØ³ØªÚ¯ÛŒ Ø¬Ø±ÛŒØ§Ù†',
           },
         ],
         dailySchedule: [
           {
             dayNumber: 1,
-            dayLabel: lang === 'fa' ? 'روز اول' : 'Day 1',
-            focusTopic: lang === 'fa' ? 'تنش‌های اصلی و دایره موهر' : 'Principal Stresses & Mohr Circle',
+            dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø§ÙˆÙ„' : 'Day 1',
+            focusTopic: lang === 'fa' ? 'ØªÙ†Ø´â€ŒÙ‡Ø§ÛŒ Ø§ØµÙ„ÛŒ Ùˆ Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø±' : 'Principal Stresses & Mohr Circle',
             estimatedMinutes: 80,
-            highYieldTip: lang === 'fa' ? 'زاویه دوبرابر 2 theta را در دایره موهر با جهت ساعتگرد/پادساعتگرد حتماً با المان فیزیکی مطابقت بده.' : 'Always match 2*theta on circle with theta physically.',
+            highYieldTip: lang === 'fa' ? 'Ø²Ø§ÙˆÛŒÙ‡ Ø¯ÙˆØ¨Ø±Ø§Ø¨Ø± 2 theta Ø±Ø§ Ø¯Ø± Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø± Ø¨Ø§ Ø¬Ù‡Øª Ø³Ø§Ø¹ØªÚ¯Ø±Ø¯/Ù¾Ø§Ø¯Ø³Ø§Ø¹ØªÚ¯Ø±Ø¯ Ø­ØªÙ…Ø§Ù‹ Ø¨Ø§ Ø§Ù„Ù…Ø§Ù† ÙÛŒØ²ÛŒÚ©ÛŒ Ù…Ø·Ø§Ø¨Ù‚Øª Ø¨Ø¯Ù‡.' : 'Always match 2*theta on circle with theta physically.',
             tasks: [
-              { id: 't-me1-1', text: lang === 'fa' ? 'مرور فرمول‌های تنش اصلی و برش بیشینه (صفحه ۷۲ جزوه)' : 'Review principal stress formulas (Page 72)', done: false, sourceRef: 'صفحه ۷۲' },
-              { id: 't-me1-2', text: lang === 'fa' ? 'رسم دایره موهر برای المان تحت کشش و برش خالص' : 'Draw Mohr circle for pure shear & tension', done: false, sourceRef: 'تمرین ۳' },
+              { id: 't-me1-1', text: lang === 'fa' ? 'Ù…Ø±ÙˆØ± ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ ØªÙ†Ø´ Ø§ØµÙ„ÛŒ Ùˆ Ø¨Ø±Ø´ Ø¨ÛŒØ´ÛŒÙ†Ù‡ (ØµÙØ­Ù‡ Û·Û² Ø¬Ø²ÙˆÙ‡)' : 'Review principal stress formulas (Page 72)', done: false, sourceRef: 'ØµÙØ­Ù‡ Û·Û²' },
+              { id: 't-me1-2', text: lang === 'fa' ? 'Ø±Ø³Ù… Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø± Ø¨Ø±Ø§ÛŒ Ø§Ù„Ù…Ø§Ù† ØªØ­Øª Ú©Ø´Ø´ Ùˆ Ø¨Ø±Ø´ Ø®Ø§Ù„Øµ' : 'Draw Mohr circle for pure shear & tension', done: false, sourceRef: 'ØªÙ…Ø±ÛŒÙ† Û³' },
             ],
           },
           {
             dayNumber: 2,
-            dayLabel: lang === 'fa' ? 'روز دوم' : 'Day 2',
-            focusTopic: lang === 'fa' ? 'تنش خمشی تیرها و رابطه الاستیک' : 'Beam Bending Stress & Elastic Formula',
+            dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø¯ÙˆÙ…' : 'Day 2',
+            focusTopic: lang === 'fa' ? 'ØªÙ†Ø´ Ø®Ù…Ø´ÛŒ ØªÛŒØ±Ù‡Ø§ Ùˆ Ø±Ø§Ø¨Ø·Ù‡ Ø§Ù„Ø§Ø³ØªÛŒÚ©' : 'Beam Bending Stress & Elastic Formula',
             estimatedMinutes: 90,
-            highYieldTip: lang === 'fa' ? 'تار خنثی از مرکز هندسی سطح مقطع می‌گذرد و در تار خنثی تنش نرمال دقیقاً صفر است.' : 'Neutral axis passes centroid with zero normal stress.',
+            highYieldTip: lang === 'fa' ? 'ØªØ§Ø± Ø®Ù†Ø«ÛŒ Ø§Ø² Ù…Ø±Ú©Ø² Ù‡Ù†Ø¯Ø³ÛŒ Ø³Ø·Ø­ Ù…Ù‚Ø·Ø¹ Ù…ÛŒâ€ŒÚ¯Ø°Ø±Ø¯ Ùˆ Ø¯Ø± ØªØ§Ø± Ø®Ù†Ø«ÛŒ ØªÙ†Ø´ Ù†Ø±Ù…Ø§Ù„ Ø¯Ù‚ÛŒÙ‚Ø§Ù‹ ØµÙØ± Ø§Ø³Øª.' : 'Neutral axis passes centroid with zero normal stress.',
             tasks: [
-              { id: 't-me2-1', text: lang === 'fa' ? 'محاسبه ممان اینرسی مقاطع مرکب I شکل و ناودانی' : 'Calculate centroid & moment of inertia of I-beam', done: false, sourceRef: 'صفحه ۶۴' },
-              { id: 't-me2-2', text: lang === 'fa' ? 'ترسیم دیاگرام ممان خمشی و محاسبه بیشینه تنش کششی' : 'Draw bending moment diagram and find max tensile stress', done: false, sourceRef: 'نمونه سوال ۴' },
+              { id: 't-me2-1', text: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ù…Ù…Ø§Ù† Ø§ÛŒÙ†Ø±Ø³ÛŒ Ù…Ù‚Ø§Ø·Ø¹ Ù…Ø±Ú©Ø¨ I Ø´Ú©Ù„ Ùˆ Ù†Ø§ÙˆØ¯Ø§Ù†ÛŒ' : 'Calculate centroid & moment of inertia of I-beam', done: false, sourceRef: 'ØµÙØ­Ù‡ Û¶Û´' },
+              { id: 't-me2-2', text: lang === 'fa' ? 'ØªØ±Ø³ÛŒÙ… Ø¯ÛŒØ§Ú¯Ø±Ø§Ù… Ù…Ù…Ø§Ù† Ø®Ù…Ø´ÛŒ Ùˆ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¨ÛŒØ´ÛŒÙ†Ù‡ ØªÙ†Ø´ Ú©Ø´Ø´ÛŒ' : 'Draw bending moment diagram and find max tensile stress', done: false, sourceRef: 'Ù†Ù…ÙˆÙ†Ù‡ Ø³ÙˆØ§Ù„ Û´' },
             ],
           },
           {
             dayNumber: 3,
-            dayLabel: lang === 'fa' ? 'روز سوم' : 'Day 3',
-            focusTopic: lang === 'fa' ? 'قوانین ترمودینامیک و تحلیل انرژی جریان برنولی' : 'Thermodynamics Laws & Bernoulli Streamlines',
+            dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø³ÙˆÙ…' : 'Day 3',
+            focusTopic: lang === 'fa' ? 'Ù‚ÙˆØ§Ù†ÛŒÙ† ØªØ±Ù…ÙˆØ¯ÛŒÙ†Ø§Ù…ÛŒÚ© Ùˆ ØªØ­Ù„ÛŒÙ„ Ø§Ù†Ø±Ú˜ÛŒ Ø¬Ø±ÛŒØ§Ù† Ø¨Ø±Ù†ÙˆÙ„ÛŒ' : 'Thermodynamics Laws & Bernoulli Streamlines',
             estimatedMinutes: 85,
-            highYieldTip: lang === 'fa' ? 'در بازده کارنو، هرگز دما را با سانتیگراد نگذارید؛ حتماً با ۲۷۳ جمع کنید تا به کلوین برسد.' : 'Always convert Celsius to Kelvin for Carnot.',
+            highYieldTip: lang === 'fa' ? 'Ø¯Ø± Ø¨Ø§Ø²Ø¯Ù‡ Ú©Ø§Ø±Ù†ÙˆØŒ Ù‡Ø±Ú¯Ø² Ø¯Ù…Ø§ Ø±Ø§ Ø¨Ø§ Ø³Ø§Ù†ØªÛŒÚ¯Ø±Ø§Ø¯ Ù†Ú¯Ø°Ø§Ø±ÛŒØ¯Ø› Ø­ØªÙ…Ø§Ù‹ Ø¨Ø§ Û²Û·Û³ Ø¬Ù…Ø¹ Ú©Ù†ÛŒØ¯ ØªØ§ Ø¨Ù‡ Ú©Ù„ÙˆÛŒÙ† Ø¨Ø±Ø³Ø¯.' : 'Always convert Celsius to Kelvin for Carnot.',
             tasks: [
-              { id: 't-me3-1', text: lang === 'fa' ? 'حل تست بازده چرخه‌های رانکین و کارنو (صفحه ۳۸ جزوه)' : 'Solve Rankine and Carnot cycle problems', done: false, sourceRef: 'صفحه ۳۸' },
-              { id: 't-me3-2', text: lang === 'fa' ? 'محاسبه دبی جریان از لوله ونتوری با برنولی' : 'Compute flow rate in Venturi tube via Bernoulli', done: false, sourceRef: 'سوال امتحانی سال پیش' },
+              { id: 't-me3-1', text: lang === 'fa' ? 'Ø­Ù„ ØªØ³Øª Ø¨Ø§Ø²Ø¯Ù‡ Ú†Ø±Ø®Ù‡â€ŒÙ‡Ø§ÛŒ Ø±Ø§Ù†Ú©ÛŒÙ† Ùˆ Ú©Ø§Ø±Ù†Ùˆ (ØµÙØ­Ù‡ Û³Û¸ Ø¬Ø²ÙˆÙ‡)' : 'Solve Rankine and Carnot cycle problems', done: false, sourceRef: 'ØµÙØ­Ù‡ Û³Û¸' },
+              { id: 't-me3-2', text: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¯Ø¨ÛŒ Ø¬Ø±ÛŒØ§Ù† Ø§Ø² Ù„ÙˆÙ„Ù‡ ÙˆÙ†ØªÙˆØ±ÛŒ Ø¨Ø§ Ø¨Ø±Ù†ÙˆÙ„ÛŒ' : 'Compute flow rate in Venturi tube via Bernoulli', done: false, sourceRef: 'Ø³ÙˆØ§Ù„ Ø§Ù…ØªØ­Ø§Ù†ÛŒ Ø³Ø§Ù„ Ù¾ÛŒØ´' },
             ],
           },
         ],
         flashcards: [
           {
             id: 'fc-me1',
-            front: lang === 'fa' ? 'فرمول الاستیک تنش خمشی در تیرها حول محور تار خنثی چیست؟' : 'Elastic bending stress formula in beams?',
-            back: lang === 'fa' ? 'sigma = - (M * y) / I_z که y فاصله از تار خنثی و I_z ممان اینرسی است.' : 'sigma = -(M * y) / I',
+            front: lang === 'fa' ? 'ÙØ±Ù…ÙˆÙ„ Ø§Ù„Ø§Ø³ØªÛŒÚ© ØªÙ†Ø´ Ø®Ù…Ø´ÛŒ Ø¯Ø± ØªÛŒØ±Ù‡Ø§ Ø­ÙˆÙ„ Ù…Ø­ÙˆØ± ØªØ§Ø± Ø®Ù†Ø«ÛŒ Ú†ÛŒØ³ØªØŸ' : 'Elastic bending stress formula in beams?',
+            back: lang === 'fa' ? 'sigma = - (M * y) / I_z Ú©Ù‡ y ÙØ§ØµÙ„Ù‡ Ø§Ø² ØªØ§Ø± Ø®Ù†Ø«ÛŒ Ùˆ I_z Ù…Ù…Ø§Ù† Ø§ÛŒÙ†Ø±Ø³ÛŒ Ø§Ø³Øª.' : 'sigma = -(M * y) / I',
             formulaLatex: '\\sigma = -\\frac{M y}{I_z}, \\quad \\sigma_{\\max} = \\frac{M c}{I_z} = \\frac{M}{S}',
-            sourceCitation: lang === 'fa' ? 'جزوه مقاومت مصالح بیر-جانسون · صفحه ۶۱' : 'Mechanics of Materials · Page 61',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù…Ù‚Ø§ÙˆÙ…Øª Ù…ØµØ§Ù„Ø­ Ø¨ÛŒØ±-Ø¬Ø§Ù†Ø³ÙˆÙ† Â· ØµÙØ­Ù‡ Û¶Û±' : 'Mechanics of Materials Â· Page 61',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر متن صریح جزوه' : 'Direct note citation',
-            hint: lang === 'fa' ? 'گشتاور خمشی در فاصله تا تار خنثی تقسیم بر ممان اینرسی' : 'Bending moment times distance over moment of inertia',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† ØµØ±ÛŒØ­ Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
+            hint: lang === 'fa' ? 'Ú¯Ø´ØªØ§ÙˆØ± Ø®Ù…Ø´ÛŒ Ø¯Ø± ÙØ§ØµÙ„Ù‡ ØªØ§ ØªØ§Ø± Ø®Ù†Ø«ÛŒ ØªÙ‚Ø³ÛŒÙ… Ø¨Ø± Ù…Ù…Ø§Ù† Ø§ÛŒÙ†Ø±Ø³ÛŒ' : 'Bending moment times distance over moment of inertia',
           },
           {
             id: 'fc-me2',
-            front: lang === 'fa' ? 'رابطه برنولی بر حسب ارتفاع هیدرولیکی (هد فشاری، سرعتی و ارتفاعی) چیست؟' : 'Bernoulli equation in head form?',
-            back: lang === 'fa' ? 'P / (gamma) + V^2 / (2g) + z = H (هد کل = ثابت)' : 'P/gamma + V^2/(2g) + z = H_total',
-            formulaLatex: '\\frac{P}{\\rho g} + \\frac{V^2}{2g} + z = \\text{ثابت (هد کل)}',
-            sourceCitation: lang === 'fa' ? 'جزوه مکانیک سیالات فاکس · صفحه ۵۵' : 'Fluid Mechanics · Page 55',
+            front: lang === 'fa' ? 'Ø±Ø§Ø¨Ø·Ù‡ Ø¨Ø±Ù†ÙˆÙ„ÛŒ Ø¨Ø± Ø­Ø³Ø¨ Ø§Ø±ØªÙØ§Ø¹ Ù‡ÛŒØ¯Ø±ÙˆÙ„ÛŒÚ©ÛŒ (Ù‡Ø¯ ÙØ´Ø§Ø±ÛŒØŒ Ø³Ø±Ø¹ØªÛŒ Ùˆ Ø§Ø±ØªÙØ§Ø¹ÛŒ) Ú†ÛŒØ³ØªØŸ' : 'Bernoulli equation in head form?',
+            back: lang === 'fa' ? 'P / (gamma) + V^2 / (2g) + z = H (Ù‡Ø¯ Ú©Ù„ = Ø«Ø§Ø¨Øª)' : 'P/gamma + V^2/(2g) + z = H_total',
+            formulaLatex: '\\frac{P}{\\rho g} + \\frac{V^2}{2g} + z = \\text{Ø«Ø§Ø¨Øª (Ù‡Ø¯ Ú©Ù„)}',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù…Ú©Ø§Ù†ÛŒÚ© Ø³ÛŒØ§Ù„Ø§Øª ÙØ§Ú©Ø³ Â· ØµÙØ­Ù‡ ÛµÛµ' : 'Fluid Mechanics Â· Page 55',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر مراجع رسمی' : 'Textbook verified',
-            hint: lang === 'fa' ? 'تقسیم تک‌تک جملات معادله انرژی بر وزن مخصوص rho*g' : 'Dividing energy equation by specific weight rho*g',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…Ø±Ø§Ø¬Ø¹ Ø±Ø³Ù…ÛŒ' : 'Textbook verified',
+            hint: lang === 'fa' ? 'ØªÙ‚Ø³ÛŒÙ… ØªÚ©â€ŒØªÚ© Ø¬Ù…Ù„Ø§Øª Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø§Ù†Ø±Ú˜ÛŒ Ø¨Ø± ÙˆØ²Ù† Ù…Ø®ØµÙˆØµ rho*g' : 'Dividing energy equation by specific weight rho*g',
           },
         ],
         guidedProblems: [
           {
             id: 'gp-me1',
-            problemTitle: lang === 'fa' ? 'محاسبه حداکثر تنش‌های اصلی با دایره موهر' : 'Principal Stresses via Mohr Circle Transformation',
+            problemTitle: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø­Ø¯Ø§Ú©Ø«Ø± ØªÙ†Ø´â€ŒÙ‡Ø§ÛŒ Ø§ØµÙ„ÛŒ Ø¨Ø§ Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø±' : 'Principal Stresses via Mohr Circle Transformation',
             difficulty: 'final',
-            sourceCitation: lang === 'fa' ? 'امتحان پایان‌ترم مقاومت مصالح امیرکبیر · سوال ۳' : 'Amirkabir Final Exam · Problem 3',
+            sourceCitation: lang === 'fa' ? 'Ø§Ù…ØªØ­Ø§Ù† Ù¾Ø§ÛŒØ§Ù†â€ŒØªØ±Ù… Ù…Ù‚Ø§ÙˆÙ…Øª Ù…ØµØ§Ù„Ø­ Ø§Ù…ÛŒØ±Ú©Ø¨ÛŒØ± Â· Ø³ÙˆØ§Ù„ Û³' : 'Amirkabir Final Exam Â· Problem 3',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'تایید شده با سرفصل دانشگاهی' : 'Syllabus verified',
+            confidenceNote: lang === 'fa' ? 'ØªØ§ÛŒÛŒØ¯ Ø´Ø¯Ù‡ Ø¨Ø§ Ø³Ø±ÙØµÙ„ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ' : 'Syllabus verified',
             problemLatex: '\\sigma_x = 80\\,\\text{MPa}, \\quad \\sigma_y = -40\\,\\text{MPa}, \\quad \\tau_{xy} = 45\\,\\text{MPa}',
-            problemStatement: lang === 'fa' ? 'برای المان تنش مسطح فوق، مقادیر تنش‌های اصلی sigma_1 و sigma_2 و حداکثر تنش برشی صفحه tau_max را بیابید.' : 'For given plane stress element, compute principal stresses sigma_1, sigma_2 and max in-plane shear.',
-            socraticHint: lang === 'fa' ? 'ابتدا مرکز دایره موهر C = (sigma_x + sigma_y)/2 را به دست آورید و سپس با فیثاغورس شعاع دایره R را حساب کنید.' : 'Find center C = (sigma_x + sigma_y)/2 and radius R via Pythagorean hypotenuse.',
+            problemStatement: lang === 'fa' ? 'Ø¨Ø±Ø§ÛŒ Ø§Ù„Ù…Ø§Ù† ØªÙ†Ø´ Ù…Ø³Ø·Ø­ ÙÙˆÙ‚ØŒ Ù…Ù‚Ø§Ø¯ÛŒØ± ØªÙ†Ø´â€ŒÙ‡Ø§ÛŒ Ø§ØµÙ„ÛŒ sigma_1 Ùˆ sigma_2 Ùˆ Ø­Ø¯Ø§Ú©Ø«Ø± ØªÙ†Ø´ Ø¨Ø±Ø´ÛŒ ØµÙØ­Ù‡ tau_max Ø±Ø§ Ø¨ÛŒØ§Ø¨ÛŒØ¯.' : 'For given plane stress element, compute principal stresses sigma_1, sigma_2 and max in-plane shear.',
+            socraticHint: lang === 'fa' ? 'Ø§Ø¨ØªØ¯Ø§ Ù…Ø±Ú©Ø² Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø± C = (sigma_x + sigma_y)/2 Ø±Ø§ Ø¨Ù‡ Ø¯Ø³Øª Ø¢ÙˆØ±ÛŒØ¯ Ùˆ Ø³Ù¾Ø³ Ø¨Ø§ ÙÛŒØ«Ø§ØºÙˆØ±Ø³ Ø´Ø¹Ø§Ø¹ Ø¯Ø§ÛŒØ±Ù‡ R Ø±Ø§ Ø­Ø³Ø§Ø¨ Ú©Ù†ÛŒØ¯.' : 'Find center C = (sigma_x + sigma_y)/2 and radius R via Pythagorean hypotenuse.',
             steps: [
               {
                 stepNumber: 1,
-                title: lang === 'fa' ? 'محاسبه تنش متوسط و مرکز دایره موهر' : 'Mohr Circle Center Coordinate',
-                hint: lang === 'fa' ? 'میانگین تنش‌های x و y' : 'Average normal stresses',
-                explanation: lang === 'fa' ? 'مختصات مرکز دایره روی محور تنش نرمال افقی قرار دارد:' : 'Center lies on horizontal normal stress axis:',
+                title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ ØªÙ†Ø´ Ù…ØªÙˆØ³Ø· Ùˆ Ù…Ø±Ú©Ø² Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø±' : 'Mohr Circle Center Coordinate',
+                hint: lang === 'fa' ? 'Ù…ÛŒØ§Ù†Ú¯ÛŒÙ† ØªÙ†Ø´â€ŒÙ‡Ø§ÛŒ x Ùˆ y' : 'Average normal stresses',
+                explanation: lang === 'fa' ? 'Ù…Ø®ØªØµØ§Øª Ù…Ø±Ú©Ø² Ø¯Ø§ÛŒØ±Ù‡ Ø±ÙˆÛŒ Ù…Ø­ÙˆØ± ØªÙ†Ø´ Ù†Ø±Ù…Ø§Ù„ Ø§ÙÙ‚ÛŒ Ù‚Ø±Ø§Ø± Ø¯Ø§Ø±Ø¯:' : 'Center lies on horizontal normal stress axis:',
                 latex: '\\sigma_{\\text{avg}} = \\frac{80 + (-40)}{2} = \\frac{40}{2} = 20\\,\\text{MPa}',
               },
               {
                 stepNumber: 2,
-                title: lang === 'fa' ? 'محاسبه شعاع دایره موهر (حداکثر برش)' : 'Mohr Circle Radius (Max Shear)',
-                hint: lang === 'fa' ? 'رابطه شعاع دایره با تنش برشی' : 'Circle radius formula',
-                explanation: lang === 'fa' ? 'با جایگذاری مقادیر در رابطه شعاع:' : 'Substituting stress components into radius formula:',
+                title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø´Ø¹Ø§Ø¹ Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø± (Ø­Ø¯Ø§Ú©Ø«Ø± Ø¨Ø±Ø´)' : 'Mohr Circle Radius (Max Shear)',
+                hint: lang === 'fa' ? 'Ø±Ø§Ø¨Ø·Ù‡ Ø´Ø¹Ø§Ø¹ Ø¯Ø§ÛŒØ±Ù‡ Ø¨Ø§ ØªÙ†Ø´ Ø¨Ø±Ø´ÛŒ' : 'Circle radius formula',
+                explanation: lang === 'fa' ? 'Ø¨Ø§ Ø¬Ø§ÛŒÚ¯Ø°Ø§Ø±ÛŒ Ù…Ù‚Ø§Ø¯ÛŒØ± Ø¯Ø± Ø±Ø§Ø¨Ø·Ù‡ Ø´Ø¹Ø§Ø¹:' : 'Substituting stress components into radius formula:',
                 latex: 'R = \\sqrt{\\left(\\frac{80 - (-40)}{2}\\right)^2 + (45)^2} = \\sqrt{60^2 + 45^2} = \\sqrt{3600 + 2025} = \\sqrt{5625} = 75\\,\\text{MPa}',
               },
               {
                 stepNumber: 3,
-                title: lang === 'fa' ? 'تعیین تنش‌های اصلی اول و دوم' : 'Principal Stresses Calculation',
-                hint: lang === 'fa' ? 'جمع و تفریق مرکز و شعاع' : 'sigma_avg +- R',
-                explanation: lang === 'fa' ? 'تنش‌های اصلی در نقاط تقاطع دایره با محور افقی حاصل می‌شوند:' : 'Extremum points along normal stress axis:',
+                title: lang === 'fa' ? 'ØªØ¹ÛŒÛŒÙ† ØªÙ†Ø´â€ŒÙ‡Ø§ÛŒ Ø§ØµÙ„ÛŒ Ø§ÙˆÙ„ Ùˆ Ø¯ÙˆÙ…' : 'Principal Stresses Calculation',
+                hint: lang === 'fa' ? 'Ø¬Ù…Ø¹ Ùˆ ØªÙØ±ÛŒÙ‚ Ù…Ø±Ú©Ø² Ùˆ Ø´Ø¹Ø§Ø¹' : 'sigma_avg +- R',
+                explanation: lang === 'fa' ? 'ØªÙ†Ø´â€ŒÙ‡Ø§ÛŒ Ø§ØµÙ„ÛŒ Ø¯Ø± Ù†Ù‚Ø§Ø· ØªÙ‚Ø§Ø·Ø¹ Ø¯Ø§ÛŒØ±Ù‡ Ø¨Ø§ Ù…Ø­ÙˆØ± Ø§ÙÙ‚ÛŒ Ø­Ø§ØµÙ„ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯:' : 'Extremum points along normal stress axis:',
                 latex: '\\sigma_1 = 20 + 75 = 95\\,\\text{MPa}, \\quad \\sigma_2 = 20 - 75 = -55\\,\\text{MPa}, \\quad \\tau_{\\max} = 75\\,\\text{MPa}',
               },
             ],
             finalAnswerLatex: '\\sigma_1 = 95\\,\\text{MPa}, \\quad \\sigma_2 = -55\\,\\text{MPa}, \\quad \\tau_{\\max} = 75\\,\\text{MPa}',
-            commonExamTrap: lang === 'fa' ? 'دقت در علامت منفی تنش فشاری sigma_y = -40؛ در فرمول (sigma_x - sigma_y)/2 تبدیل به 80 - (-40) = +120 می‌شود.' : 'Dropping minus sign for compressive stress inside subtraction.',
+            commonExamTrap: lang === 'fa' ? 'Ø¯Ù‚Øª Ø¯Ø± Ø¹Ù„Ø§Ù…Øª Ù…Ù†ÙÛŒ ØªÙ†Ø´ ÙØ´Ø§Ø±ÛŒ sigma_y = -40Ø› Ø¯Ø± ÙØ±Ù…ÙˆÙ„ (sigma_x - sigma_y)/2 ØªØ¨Ø¯ÛŒÙ„ Ø¨Ù‡ 80 - (-40) = +120 Ù…ÛŒâ€ŒØ´ÙˆØ¯.' : 'Dropping minus sign for compressive stress inside subtraction.',
           },
         ],
         weakSpots: [
           {
             id: 'ws-me1',
-            topicName: lang === 'fa' ? 'تطبیق زاویه دوران المان با دایره موهر (زاویه 2 theta)' : 'Angle Correspondence in Mohr Circle',
+            topicName: lang === 'fa' ? 'ØªØ·Ø¨ÛŒÙ‚ Ø²Ø§ÙˆÛŒÙ‡ Ø¯ÙˆØ±Ø§Ù† Ø§Ù„Ù…Ø§Ù† Ø¨Ø§ Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø± (Ø²Ø§ÙˆÛŒÙ‡ 2 theta)' : 'Angle Correspondence in Mohr Circle',
             currentMasteryPercent: 34,
-            remedyRecommendation: lang === 'fa' ? 'دقت کنید هر دوران زاویه theta در المان واقعی، معادل دوران دوبرابر 2*theta در دایره موهر در همان جهت است.' : 'Remember a physical rotation of theta translates to 2*theta on Mohr circle.',
-            sourceCitation: lang === 'fa' ? 'جزوه مقاومت مصالح بیر-جانسون · صفحه ۷۵' : 'Mechanics of Materials · Page 75',
+            remedyRecommendation: lang === 'fa' ? 'Ø¯Ù‚Øª Ú©Ù†ÛŒØ¯ Ù‡Ø± Ø¯ÙˆØ±Ø§Ù† Ø²Ø§ÙˆÛŒÙ‡ theta Ø¯Ø± Ø§Ù„Ù…Ø§Ù† ÙˆØ§Ù‚Ø¹ÛŒØŒ Ù…Ø¹Ø§Ø¯Ù„ Ø¯ÙˆØ±Ø§Ù† Ø¯ÙˆØ¨Ø±Ø§Ø¨Ø± 2*theta Ø¯Ø± Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø± Ø¯Ø± Ù‡Ù…Ø§Ù† Ø¬Ù‡Øª Ø§Ø³Øª.' : 'Remember a physical rotation of theta translates to 2*theta on Mohr circle.',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù…Ù‚Ø§ÙˆÙ…Øª Ù…ØµØ§Ù„Ø­ Ø¨ÛŒØ±-Ø¬Ø§Ù†Ø³ÙˆÙ† Â· ØµÙØ­Ù‡ Û·Ûµ' : 'Mechanics of Materials Â· Page 75',
             freshDrill: {
-              question: lang === 'fa' ? 'اگر شعاع دایره موهر R=50 MPa باشد و مرکز در 30 MPa قرار گیرد، حداکثر تنش کششی ممکن روی هر صفحه‌ای چقدر است؟' : 'If Mohr circle radius R=50 MPa and center is 30 MPa, what is max tensile stress?',
-              hint: lang === 'fa' ? 'تنش کششی ماکزیمم همان sigma_1 است.' : 'Max tensile stress is sigma_1 = C + R.',
+              question: lang === 'fa' ? 'Ø§Ú¯Ø± Ø´Ø¹Ø§Ø¹ Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø± R=50 MPa Ø¨Ø§Ø´Ø¯ Ùˆ Ù…Ø±Ú©Ø² Ø¯Ø± 30 MPa Ù‚Ø±Ø§Ø± Ú¯ÛŒØ±Ø¯ØŒ Ø­Ø¯Ø§Ú©Ø«Ø± ØªÙ†Ø´ Ú©Ø´Ø´ÛŒ Ù…Ù…Ú©Ù† Ø±ÙˆÛŒ Ù‡Ø± ØµÙØ­Ù‡â€ŒØ§ÛŒ Ú†Ù‚Ø¯Ø± Ø§Ø³ØªØŸ' : 'If Mohr circle radius R=50 MPa and center is 30 MPa, what is max tensile stress?',
+              hint: lang === 'fa' ? 'ØªÙ†Ø´ Ú©Ø´Ø´ÛŒ Ù…Ø§Ú©Ø²ÛŒÙ…Ù… Ù‡Ù…Ø§Ù† sigma_1 Ø§Ø³Øª.' : 'Max tensile stress is sigma_1 = C + R.',
               solutionLatex: '\\sigma_1 = \\sigma_{\\text{avg}} + R = 30 + 50 = 80\\,\\text{MPa}',
-              explanation: lang === 'fa' ? 'حداکثر تنش کششی در دورترین نقطه راست دایره موهر برابر با ۸۰ مگاپاسکال حاصل می‌شود.' : 'Extreme right point of circle gives 80 MPa.',
+              explanation: lang === 'fa' ? 'Ø­Ø¯Ø§Ú©Ø«Ø± ØªÙ†Ø´ Ú©Ø´Ø´ÛŒ Ø¯Ø± Ø¯ÙˆØ±ØªØ±ÛŒÙ† Ù†Ù‚Ø·Ù‡ Ø±Ø§Ø³Øª Ø¯Ø§ÛŒØ±Ù‡ Ù…ÙˆÙ‡Ø± Ø¨Ø±Ø§Ø¨Ø± Ø¨Ø§ Û¸Û° Ù…Ú¯Ø§Ù¾Ø§Ø³Ú©Ø§Ù„ Ø­Ø§ØµÙ„ Ù…ÛŒâ€ŒØ´ÙˆØ¯.' : 'Extreme right point of circle gives 80 MPa.',
             },
           },
         ],
@@ -3704,17 +3898,17 @@ Generate a complete exam readiness sprint as JSON matching:
         daysRemaining,
         sourceDocName: sourceFileName,
         overallReadinessScore: 48,
-        syllabusTopics: ['انتگرال‌های دوگانه و سه‌گانه', 'مختصات کروی و استوانه‌ای', 'قضایای گرین، استوکس و دیورژانس'],
+        syllabusTopics: ['Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒÙ‡Ø§ÛŒ Ø¯ÙˆÚ¯Ø§Ù†Ù‡ Ùˆ Ø³Ù‡â€ŒÚ¯Ø§Ù†Ù‡', 'Ù…Ø®ØªØµØ§Øª Ú©Ø±ÙˆÛŒ Ùˆ Ø§Ø³ØªÙˆØ§Ù†Ù‡â€ŒØ§ÛŒ', 'Ù‚Ø¶Ø§ÛŒØ§ÛŒ Ú¯Ø±ÛŒÙ†ØŒ Ø§Ø³ØªÙˆÚ©Ø³ Ùˆ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³'],
         diagnosticQuiz: [
           {
             id: 'dq-1',
-            question: lang === 'fa' ? 'در انتگرال سه‌گانه روی یک کره توپر در مختصات کروی، ژاکوبین تبدیل مختصات چقدر است؟' : 'In spherical coordinates triple integration, what is the Jacobian determinant?',
+            question: lang === 'fa' ? 'Ø¯Ø± Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø³Ù‡â€ŒÚ¯Ø§Ù†Ù‡ Ø±ÙˆÛŒ ÛŒÚ© Ú©Ø±Ù‡ ØªÙˆÙ¾Ø± Ø¯Ø± Ù…Ø®ØªØµØ§Øª Ú©Ø±ÙˆÛŒØŒ Ú˜Ø§Ú©ÙˆØ¨ÛŒÙ† ØªØ¨Ø¯ÛŒÙ„ Ù…Ø®ØªØµØ§Øª Ú†Ù‚Ø¯Ø± Ø§Ø³ØªØŸ' : 'In spherical coordinates triple integration, what is the Jacobian determinant?',
             formulaLatex: 'dV = \\rho^2 \\sin\\phi \\, d\\rho \\, d\\phi \\, d\\theta',
             options: lang === 'fa' ? [
-              'برابر با r^2 sin(phi) است.',
-              'برابر با r cos(phi) است.',
-              'همواره برابر یک است (تغییری در المان حجم نیست).',
-              'برابر r^3 است.',
+              'Ø¨Ø±Ø§Ø¨Ø± Ø¨Ø§ r^2 sin(phi) Ø§Ø³Øª.',
+              'Ø¨Ø±Ø§Ø¨Ø± Ø¨Ø§ r cos(phi) Ø§Ø³Øª.',
+              'Ù‡Ù…ÙˆØ§Ø±Ù‡ Ø¨Ø±Ø§Ø¨Ø± ÛŒÚ© Ø§Ø³Øª (ØªØºÛŒÛŒØ±ÛŒ Ø¯Ø± Ø§Ù„Ù…Ø§Ù† Ø­Ø¬Ù… Ù†ÛŒØ³Øª).',
+              'Ø¨Ø±Ø§Ø¨Ø± r^3 Ø§Ø³Øª.',
             ] : [
               'It equals r^2 sin(phi).',
               'It equals r cos(phi).',
@@ -3722,23 +3916,23 @@ Generate a complete exam readiness sprint as JSON matching:
               'It equals r^3.',
             ],
             correctIndex: 0,
-            sourceCitation: lang === 'fa' ? 'جزوه ریاضی ۲ · صفحه ۱۴ (انتگرال در مختصات کروی)' : 'Calculus Notes · Page 14',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø±ÛŒØ§Ø¶ÛŒ Û² Â· ØµÙØ­Ù‡ Û±Û´ (Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø¯Ø± Ù…Ø®ØªØµØ§Øª Ú©Ø±ÙˆÛŒ)' : 'Calculus Notes Â· Page 14',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر متن صریح جزوه' : 'Direct note citation',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† ØµØ±ÛŒØ­ Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
             feynmanExplanation: lang === 'fa'
-              ? 'با دور شدن از قطب و مرکز، مساحت پوسته کروی متناسب با r^2 sin(phi) باز می‌شود و ژاکوبین این مقیاس را تنظیم می‌کند.'
+              ? 'Ø¨Ø§ Ø¯ÙˆØ± Ø´Ø¯Ù† Ø§Ø² Ù‚Ø·Ø¨ Ùˆ Ù…Ø±Ú©Ø²ØŒ Ù…Ø³Ø§Ø­Øª Ù¾ÙˆØ³ØªÙ‡ Ú©Ø±ÙˆÛŒ Ù…ØªÙ†Ø§Ø³Ø¨ Ø¨Ø§ r^2 sin(phi) Ø¨Ø§Ø² Ù…ÛŒâ€ŒØ´ÙˆØ¯ Ùˆ Ú˜Ø§Ú©ÙˆØ¨ÛŒÙ† Ø§ÛŒÙ† Ù…Ù‚ÛŒØ§Ø³ Ø±Ø§ ØªÙ†Ø¸ÛŒÙ… Ù…ÛŒâ€ŒÚ©Ù†Ø¯.'
               : 'As distance increases from the pole, spherical shell surface expands as r^2 sin(phi).',
-            weaknessTopic: 'مختصات کروی و ژاکوبین',
+            weaknessTopic: 'Ù…Ø®ØªØµØ§Øª Ú©Ø±ÙˆÛŒ Ùˆ Ú˜Ø§Ú©ÙˆØ¨ÛŒÙ†',
           },
           {
             id: 'dq-2',
-            question: lang === 'fa' ? 'قضیه دیورژانس گاوس چه تبریلی بین شار سطحی و انتگرال حجمی انجام می‌دهد؟' : 'What transformation does the Gauss Divergence Theorem perform?',
+            question: lang === 'fa' ? 'Ù‚Ø¶ÛŒÙ‡ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ú¯Ø§ÙˆØ³ Ú†Ù‡ ØªØ¨Ø±ÛŒÙ„ÛŒ Ø¨ÛŒÙ† Ø´Ø§Ø± Ø³Ø·Ø­ÛŒ Ùˆ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø­Ø¬Ù…ÛŒ Ø§Ù†Ø¬Ø§Ù… Ù…ÛŒâ€ŒØ¯Ù‡Ø¯ØŸ' : 'What transformation does the Gauss Divergence Theorem perform?',
             formulaLatex: '\\oiint_{\\partial V} \\mathbf{F} \\cdot d\\mathbf{S} = \\iiint_V (\\nabla \\cdot \\mathbf{F}) \\, dV',
             options: lang === 'fa' ? [
-              'شار خروجی از سطح بسته را به انتگرال سه‌گانه دیورژانس روی حجم تبدیل می‌کند.',
-              'انتگرال خطی دور مرز را به مساحت داخل آن تبدیل می‌کند.',
-              'میدان برداری را به پتانسیل اسکالر تبدیل می‌کند.',
-              'فقط در میدان‌های دو بعدی کاربرد دارد.',
+              'Ø´Ø§Ø± Ø®Ø±ÙˆØ¬ÛŒ Ø§Ø² Ø³Ø·Ø­ Ø¨Ø³ØªÙ‡ Ø±Ø§ Ø¨Ù‡ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø³Ù‡â€ŒÚ¯Ø§Ù†Ù‡ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ø±ÙˆÛŒ Ø­Ø¬Ù… ØªØ¨Ø¯ÛŒÙ„ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+              'Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø®Ø·ÛŒ Ø¯ÙˆØ± Ù…Ø±Ø² Ø±Ø§ Ø¨Ù‡ Ù…Ø³Ø§Ø­Øª Ø¯Ø§Ø®Ù„ Ø¢Ù† ØªØ¨Ø¯ÛŒÙ„ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+              'Ù…ÛŒØ¯Ø§Ù† Ø¨Ø±Ø¯Ø§Ø±ÛŒ Ø±Ø§ Ø¨Ù‡ Ù¾ØªØ§Ù†Ø³ÛŒÙ„ Ø§Ø³Ú©Ø§Ù„Ø± ØªØ¨Ø¯ÛŒÙ„ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+              'ÙÙ‚Ø· Ø¯Ø± Ù…ÛŒØ¯Ø§Ù†â€ŒÙ‡Ø§ÛŒ Ø¯Ùˆ Ø¨Ø¹Ø¯ÛŒ Ú©Ø§Ø±Ø¨Ø±Ø¯ Ø¯Ø§Ø±Ø¯.',
             ] : [
               'Maps outward flux from a closed surface to triple integral of divergence over enclosed volume.',
               'Converts line integral to enclosed area.',
@@ -3746,23 +3940,23 @@ Generate a complete exam readiness sprint as JSON matching:
               'Only valid in 2D planes.',
             ],
             correctIndex: 0,
-            sourceCitation: lang === 'fa' ? 'جزوه ریاضی ۲ · صفحه ۲۸ (قضایای انتگرال برداری)' : 'Calculus Notes · Page 28',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø±ÛŒØ§Ø¶ÛŒ Û² Â· ØµÙØ­Ù‡ Û²Û¸ (Ù‚Ø¶Ø§ÛŒØ§ÛŒ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø¨Ø±Ø¯Ø§Ø±ÛŒ)' : 'Calculus Notes Â· Page 28',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر متن صریح جزوه' : 'Direct note citation',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† ØµØ±ÛŒØ­ Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
             feynmanExplanation: lang === 'fa'
-              ? 'اگر کل حجم را به مکعب‌های ریز تقسیم کنیم، شار تمام دیواره‌های داخلی یکدیگر را خنثی کرده و فقط شار سطح بیرونی باقی می‌ماند.'
+              ? 'Ø§Ú¯Ø± Ú©Ù„ Ø­Ø¬Ù… Ø±Ø§ Ø¨Ù‡ Ù…Ú©Ø¹Ø¨â€ŒÙ‡Ø§ÛŒ Ø±ÛŒØ² ØªÙ‚Ø³ÛŒÙ… Ú©Ù†ÛŒÙ…ØŒ Ø´Ø§Ø± ØªÙ…Ø§Ù… Ø¯ÛŒÙˆØ§Ø±Ù‡â€ŒÙ‡Ø§ÛŒ Ø¯Ø§Ø®Ù„ÛŒ ÛŒÚ©Ø¯ÛŒÚ¯Ø± Ø±Ø§ Ø®Ù†Ø«ÛŒ Ú©Ø±Ø¯Ù‡ Ùˆ ÙÙ‚Ø· Ø´Ø§Ø± Ø³Ø·Ø­ Ø¨ÛŒØ±ÙˆÙ†ÛŒ Ø¨Ø§Ù‚ÛŒ Ù…ÛŒâ€ŒÙ…Ø§Ù†Ø¯.'
               : 'Internal wall fluxes cancel pairwise; only external boundary flux survives.',
-            weaknessTopic: 'قضیه دیورژانس گاوس',
+            weaknessTopic: 'Ù‚Ø¶ÛŒÙ‡ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ú¯Ø§ÙˆØ³',
           },
           {
             id: 'dq-3',
-            question: lang === 'fa' ? 'اگر میدان برداری F پایستار (گردابی صفر) باشد، انتگرال خطی آن روی هر مسیر بسته چقدر است؟' : 'If vector field F is conservative (curl F = 0), what is its line integral around any closed loop?',
+            question: lang === 'fa' ? 'Ø§Ú¯Ø± Ù…ÛŒØ¯Ø§Ù† Ø¨Ø±Ø¯Ø§Ø±ÛŒ F Ù¾Ø§ÛŒØ³ØªØ§Ø± (Ú¯Ø±Ø¯Ø§Ø¨ÛŒ ØµÙØ±) Ø¨Ø§Ø´Ø¯ØŒ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø®Ø·ÛŒ Ø¢Ù† Ø±ÙˆÛŒ Ù‡Ø± Ù…Ø³ÛŒØ± Ø¨Ø³ØªÙ‡ Ú†Ù‚Ø¯Ø± Ø§Ø³ØªØŸ' : 'If vector field F is conservative (curl F = 0), what is its line integral around any closed loop?',
             formulaLatex: '\\oint_C \\mathbf{F} \\cdot d\\mathbf{r} = 0',
             options: lang === 'fa' ? [
-              'دقیقاً صفر است (مستقل از مسیر بودن کار).',
-              'متناسب با مساحت محصور است.',
-              'برابر طول محیط است.',
-              'به نقطه شروع بستگی دارد.',
+              'Ø¯Ù‚ÛŒÙ‚Ø§Ù‹ ØµÙØ± Ø§Ø³Øª (Ù…Ø³ØªÙ‚Ù„ Ø§Ø² Ù…Ø³ÛŒØ± Ø¨ÙˆØ¯Ù† Ú©Ø§Ø±).',
+              'Ù…ØªÙ†Ø§Ø³Ø¨ Ø¨Ø§ Ù…Ø³Ø§Ø­Øª Ù…Ø­ØµÙˆØ± Ø§Ø³Øª.',
+              'Ø¨Ø±Ø§Ø¨Ø± Ø·ÙˆÙ„ Ù…Ø­ÛŒØ· Ø§Ø³Øª.',
+              'Ø¨Ù‡ Ù†Ù‚Ø·Ù‡ Ø´Ø±ÙˆØ¹ Ø¨Ø³ØªÚ¯ÛŒ Ø¯Ø§Ø±Ø¯.',
             ] : [
               'Identically zero (path independence).',
               'Proportional to enclosed area.',
@@ -3770,122 +3964,122 @@ Generate a complete exam readiness sprint as JSON matching:
               'Depends on starting point.',
             ],
             correctIndex: 0,
-            sourceCitation: lang === 'fa' ? 'جزوه ریاضی ۲ · صفحه ۲۱ (میدان‌های گرادیانی)' : 'Calculus Notes · Page 21',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø±ÛŒØ§Ø¶ÛŒ Û² Â· ØµÙØ­Ù‡ Û²Û± (Ù…ÛŒØ¯Ø§Ù†â€ŒÙ‡Ø§ÛŒ Ú¯Ø±Ø§Ø¯ÛŒØ§Ù†ÛŒ)' : 'Calculus Notes Â· Page 21',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر متن صریح جزوه' : 'Direct note citation',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† ØµØ±ÛŒØ­ Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
             feynmanExplanation: lang === 'fa'
-              ? 'در میدان پایستار، انرژی فقط تابع موقعیت است؛ رفتن و برگشتن به همان نقطه انرژی صفر مصرف می‌کند.'
+              ? 'Ø¯Ø± Ù…ÛŒØ¯Ø§Ù† Ù¾Ø§ÛŒØ³ØªØ§Ø±ØŒ Ø§Ù†Ø±Ú˜ÛŒ ÙÙ‚Ø· ØªØ§Ø¨Ø¹ Ù…ÙˆÙ‚Ø¹ÛŒØª Ø§Ø³ØªØ› Ø±ÙØªÙ† Ùˆ Ø¨Ø±Ú¯Ø´ØªÙ† Ø¨Ù‡ Ù‡Ù…Ø§Ù† Ù†Ù‚Ø·Ù‡ Ø§Ù†Ø±Ú˜ÛŒ ØµÙØ± Ù…ØµØ±Ù Ù…ÛŒâ€ŒÚ©Ù†Ø¯.'
               : 'In conservative fields, potential depends strictly on endpoints; closed loops do zero net work.',
-            weaknessTopic: 'میدان‌های پایستار و گرادیانی',
+            weaknessTopic: 'Ù…ÛŒØ¯Ø§Ù†â€ŒÙ‡Ø§ÛŒ Ù¾Ø§ÛŒØ³ØªØ§Ø± Ùˆ Ú¯Ø±Ø§Ø¯ÛŒØ§Ù†ÛŒ',
           },
         ],
         dailySchedule: [
           {
             dayNumber: 1,
-            dayLabel: lang === 'fa' ? 'روز اول' : 'Day 1',
-            focusTopic: lang === 'fa' ? 'مختصات قطبی، استوانه‌ای و کروی' : 'Polar, Cylindrical & Spherical Coordinates',
+            dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø§ÙˆÙ„' : 'Day 1',
+            focusTopic: lang === 'fa' ? 'Ù…Ø®ØªØµØ§Øª Ù‚Ø·Ø¨ÛŒØŒ Ø§Ø³ØªÙˆØ§Ù†Ù‡â€ŒØ§ÛŒ Ùˆ Ú©Ø±ÙˆÛŒ' : 'Polar, Cylindrical & Spherical Coordinates',
             estimatedMinutes: 75,
-            highYieldTip: lang === 'fa' ? 'همیشه اول زاویه phi را با رسم مقطع چک کن (از 0 تا pi).' : 'Always draw phi cross-section first.',
+            highYieldTip: lang === 'fa' ? 'Ù‡Ù…ÛŒØ´Ù‡ Ø§ÙˆÙ„ Ø²Ø§ÙˆÛŒÙ‡ phi Ø±Ø§ Ø¨Ø§ Ø±Ø³Ù… Ù…Ù‚Ø·Ø¹ Ú†Ú© Ú©Ù† (Ø§Ø² 0 ØªØ§ pi).' : 'Always draw phi cross-section first.',
             tasks: [
-              { id: 't1-1', text: lang === 'fa' ? 'مرور فرمول‌های ژاکوبین در صفحه ۱۴ جزوه' : 'Review Jacobian formulas (Page 14)', done: false, sourceRef: 'صفحه ۱۴' },
-              { id: 't1-2', text: lang === 'fa' ? 'حل ۲ مسئله انتگرال سه‌گانه کروی' : 'Solve 2 spherical volume integrals', done: false, sourceRef: 'تمرین ۳ و ۵' },
+              { id: 't1-1', text: lang === 'fa' ? 'Ù…Ø±ÙˆØ± ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ú˜Ø§Ú©ÙˆØ¨ÛŒÙ† Ø¯Ø± ØµÙØ­Ù‡ Û±Û´ Ø¬Ø²ÙˆÙ‡' : 'Review Jacobian formulas (Page 14)', done: false, sourceRef: 'ØµÙØ­Ù‡ Û±Û´' },
+              { id: 't1-2', text: lang === 'fa' ? 'Ø­Ù„ Û² Ù…Ø³Ø¦Ù„Ù‡ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø³Ù‡â€ŒÚ¯Ø§Ù†Ù‡ Ú©Ø±ÙˆÛŒ' : 'Solve 2 spherical volume integrals', done: false, sourceRef: 'ØªÙ…Ø±ÛŒÙ† Û³ Ùˆ Ûµ' },
             ],
           },
           {
             dayNumber: 2,
-            dayLabel: lang === 'fa' ? 'روز دوم' : 'Day 2',
-            focusTopic: lang === 'fa' ? 'انتگرال خط و قضیه گرین' : 'Line Integrals & Green Theorem',
+            dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø¯ÙˆÙ…' : 'Day 2',
+            focusTopic: lang === 'fa' ? 'Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø®Ø· Ùˆ Ù‚Ø¶ÛŒÙ‡ Ú¯Ø±ÛŒÙ†' : 'Line Integrals & Green Theorem',
             estimatedMinutes: 90,
-            highYieldTip: lang === 'fa' ? 'علامت انتگرال خطی دور مرز پادساعتگرد مثبت است.' : 'Counter-clockwise orientation is positive.',
+            highYieldTip: lang === 'fa' ? 'Ø¹Ù„Ø§Ù…Øª Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø®Ø·ÛŒ Ø¯ÙˆØ± Ù…Ø±Ø² Ù¾Ø§Ø¯Ø³Ø§Ø¹ØªÚ¯Ø±Ø¯ Ù…Ø«Ø¨Øª Ø§Ø³Øª.' : 'Counter-clockwise orientation is positive.',
             tasks: [
-              { id: 't2-1', text: lang === 'fa' ? 'تسلط بر شرط پایستاری میدان (curl F = 0)' : 'Master curl F = 0 conservative check', done: false, sourceRef: 'صفحه ۲۱' },
-              { id: 't2-2', text: lang === 'fa' ? 'محاسبه کار روی مسیر بسته با قضیه گرین' : 'Compute closed-loop work via Green Theorem', done: false, sourceRef: 'صفحه ۲۴' },
+              { id: 't2-1', text: lang === 'fa' ? 'ØªØ³Ù„Ø· Ø¨Ø± Ø´Ø±Ø· Ù¾Ø§ÛŒØ³ØªØ§Ø±ÛŒ Ù…ÛŒØ¯Ø§Ù† (curl F = 0)' : 'Master curl F = 0 conservative check', done: false, sourceRef: 'ØµÙØ­Ù‡ Û²Û±' },
+              { id: 't2-2', text: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ú©Ø§Ø± Ø±ÙˆÛŒ Ù…Ø³ÛŒØ± Ø¨Ø³ØªÙ‡ Ø¨Ø§ Ù‚Ø¶ÛŒÙ‡ Ú¯Ø±ÛŒÙ†' : 'Compute closed-loop work via Green Theorem', done: false, sourceRef: 'ØµÙØ­Ù‡ Û²Û´' },
             ],
           },
           {
             dayNumber: 3,
-            dayLabel: lang === 'fa' ? 'روز سوم' : 'Day 3',
-            focusTopic: lang === 'fa' ? 'قضایای استوکس و دیورژانس گاوس' : 'Stokes & Gauss Divergence Theorems',
+            dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø³ÙˆÙ…' : 'Day 3',
+            focusTopic: lang === 'fa' ? 'Ù‚Ø¶Ø§ÛŒØ§ÛŒ Ø§Ø³ØªÙˆÚ©Ø³ Ùˆ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ú¯Ø§ÙˆØ³' : 'Stokes & Gauss Divergence Theorems',
             estimatedMinutes: 90,
-            highYieldTip: lang === 'fa' ? 'اگر سطح بسته است اول دیورژانس گاوس را امتحان کن نه انتگرال مستقیم سطح!' : 'Always test divergence first on closed surfaces.',
+            highYieldTip: lang === 'fa' ? 'Ø§Ú¯Ø± Ø³Ø·Ø­ Ø¨Ø³ØªÙ‡ Ø§Ø³Øª Ø§ÙˆÙ„ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ú¯Ø§ÙˆØ³ Ø±Ø§ Ø§Ù…ØªØ­Ø§Ù† Ú©Ù† Ù†Ù‡ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ù…Ø³ØªÙ‚ÛŒÙ… Ø³Ø·Ø­!' : 'Always test divergence first on closed surfaces.',
             tasks: [
-              { id: 't3-1', text: lang === 'fa' ? 'اثبات قضیه دیورژانس در صفحه ۲۸ جزوه' : 'Study divergence proof (Page 28)', done: false, sourceRef: 'صفحه ۲۸' },
-              { id: 't3-2', text: lang === 'fa' ? 'شبیه‌سازی سوال سخت امتحان ترم قبل' : 'Simulate last term final exam problem', done: false, sourceRef: 'نمونه سوال ۴' },
+              { id: 't3-1', text: lang === 'fa' ? 'Ø§Ø«Ø¨Ø§Øª Ù‚Ø¶ÛŒÙ‡ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ø¯Ø± ØµÙØ­Ù‡ Û²Û¸ Ø¬Ø²ÙˆÙ‡' : 'Study divergence proof (Page 28)', done: false, sourceRef: 'ØµÙØ­Ù‡ Û²Û¸' },
+              { id: 't3-2', text: lang === 'fa' ? 'Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ø³ÙˆØ§Ù„ Ø³Ø®Øª Ø§Ù…ØªØ­Ø§Ù† ØªØ±Ù… Ù‚Ø¨Ù„' : 'Simulate last term final exam problem', done: false, sourceRef: 'Ù†Ù…ÙˆÙ†Ù‡ Ø³ÙˆØ§Ù„ Û´' },
             ],
           },
         ],
         flashcards: [
           {
             id: 'fc-m1',
-            front: lang === 'fa' ? 'المان حجم در مختصات کروی چگونه نوشته می‌شود؟' : 'Volume element in spherical coordinates?',
+            front: lang === 'fa' ? 'Ø§Ù„Ù…Ø§Ù† Ø­Ø¬Ù… Ø¯Ø± Ù…Ø®ØªØµØ§Øª Ú©Ø±ÙˆÛŒ Ú†Ú¯ÙˆÙ†Ù‡ Ù†ÙˆØ´ØªÙ‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯ØŸ' : 'Volume element in spherical coordinates?',
             back: lang === 'fa' ? 'dV = r^2 sin(phi) dr dphi dtheta' : 'dV = r^2 sin(phi) dr dphi dtheta',
             formulaLatex: 'dV = \\rho^2 \\sin\\phi \\, d\\rho \\, d\\phi \\, d\\theta',
-            sourceCitation: lang === 'fa' ? 'جزوه ریاضی ۲ · صفحه ۱۴' : 'Calculus Notes · Page 14',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø±ÛŒØ§Ø¶ÛŒ Û² Â· ØµÙØ­Ù‡ Û±Û´' : 'Calculus Notes Â· Page 14',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر جزوه' : 'Direct note citation',
-            hint: lang === 'fa' ? 'ضرب سه ضلع المان دیفرانسیلی' : 'Three orthogonal differential lengths',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
+            hint: lang === 'fa' ? 'Ø¶Ø±Ø¨ Ø³Ù‡ Ø¶Ù„Ø¹ Ø§Ù„Ù…Ø§Ù† Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ÛŒ' : 'Three orthogonal differential lengths',
           },
           {
             id: 'fc-m2',
-            front: lang === 'fa' ? 'صورت قضیه استوکس چیست؟' : 'Statement of Stokes Theorem?',
-            back: lang === 'fa' ? 'انتگرال خطی دور مرز باز برابر است با انتگرال سطحی کرل میدان.' : 'Line integral around boundary equals surface integral of curl.',
+            front: lang === 'fa' ? 'ØµÙˆØ±Øª Ù‚Ø¶ÛŒÙ‡ Ø§Ø³ØªÙˆÚ©Ø³ Ú†ÛŒØ³ØªØŸ' : 'Statement of Stokes Theorem?',
+            back: lang === 'fa' ? 'Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø®Ø·ÛŒ Ø¯ÙˆØ± Ù…Ø±Ø² Ø¨Ø§Ø² Ø¨Ø±Ø§Ø¨Ø± Ø§Ø³Øª Ø¨Ø§ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø³Ø·Ø­ÛŒ Ú©Ø±Ù„ Ù…ÛŒØ¯Ø§Ù†.' : 'Line integral around boundary equals surface integral of curl.',
             formulaLatex: '\\oint_{\\partial \\Sigma} \\mathbf{F} \\cdot d\\mathbf{r} = \\iint_\\Sigma (\\nabla \\times \\mathbf{F}) \\cdot d\\mathbf{S}',
-            sourceCitation: lang === 'fa' ? 'جزوه ریاضی ۲ · صفحه ۳۱' : 'Calculus Notes · Page 31',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø±ÛŒØ§Ø¶ÛŒ Û² Â· ØµÙØ­Ù‡ Û³Û±' : 'Calculus Notes Â· Page 31',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'منطبق بر جزوه' : 'Direct note citation',
-            hint: lang === 'fa' ? 'دوران میدان روی سطح' : 'Circulation on 3D surface',
+            confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
+            hint: lang === 'fa' ? 'Ø¯ÙˆØ±Ø§Ù† Ù…ÛŒØ¯Ø§Ù† Ø±ÙˆÛŒ Ø³Ø·Ø­' : 'Circulation on 3D surface',
           },
         ],
         guidedProblems: [
           {
             id: 'gp-m1',
-            problemTitle: lang === 'fa' ? 'محاسبه شار خروجی با قضیه دیورژانس گاوس' : 'Outward Flux Calculation via Gauss Divergence',
+            problemTitle: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø´Ø§Ø± Ø®Ø±ÙˆØ¬ÛŒ Ø¨Ø§ Ù‚Ø¶ÛŒÙ‡ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ú¯Ø§ÙˆØ³' : 'Outward Flux Calculation via Gauss Divergence',
             difficulty: 'final',
-            sourceCitation: lang === 'fa' ? 'نمونه سوال امتحانی ترم قبل · سوال ۳' : 'Past Final Exam · Problem 3',
+            sourceCitation: lang === 'fa' ? 'Ù†Ù…ÙˆÙ†Ù‡ Ø³ÙˆØ§Ù„ Ø§Ù…ØªØ­Ø§Ù†ÛŒ ØªØ±Ù… Ù‚Ø¨Ù„ Â· Ø³ÙˆØ§Ù„ Û³' : 'Past Final Exam Â· Problem 3',
             confidenceLevel: 'high_certainty',
-            confidenceNote: lang === 'fa' ? 'تایید شده با سرفصل' : 'Syllabus verified',
+            confidenceNote: lang === 'fa' ? 'ØªØ§ÛŒÛŒØ¯ Ø´Ø¯Ù‡ Ø¨Ø§ Ø³Ø±ÙØµÙ„' : 'Syllabus verified',
             problemLatex: '\\mathbf{F} = x^3 \\mathbf{i} + y^3 \\mathbf{j} + z^3 \\mathbf{k}, \\quad \\Sigma: x^2 + y^2 + z^2 = R^2',
-            problemStatement: lang === 'fa' ? 'شار خروجی میدان برداری F را از سطح کره توپر به شعاع R به دست آورید.' : 'Find total outward flux of vector field F through sphere of radius R.',
-            socraticHint: lang === 'fa' ? 'به جای انتگرال سطح دشوار، دیورژانس F را حساب کنید: آیا تقارن کروی حاصل می‌شود؟' : 'Instead of painful surface integrals, compute div F: does spherical symmetry emerge?',
+            problemStatement: lang === 'fa' ? 'Ø´Ø§Ø± Ø®Ø±ÙˆØ¬ÛŒ Ù…ÛŒØ¯Ø§Ù† Ø¨Ø±Ø¯Ø§Ø±ÛŒ F Ø±Ø§ Ø§Ø² Ø³Ø·Ø­ Ú©Ø±Ù‡ ØªÙˆÙ¾Ø± Ø¨Ù‡ Ø´Ø¹Ø§Ø¹ R Ø¨Ù‡ Ø¯Ø³Øª Ø¢ÙˆØ±ÛŒØ¯.' : 'Find total outward flux of vector field F through sphere of radius R.',
+            socraticHint: lang === 'fa' ? 'Ø¨Ù‡ Ø¬Ø§ÛŒ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø³Ø·Ø­ Ø¯Ø´ÙˆØ§Ø±ØŒ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ F Ø±Ø§ Ø­Ø³Ø§Ø¨ Ú©Ù†ÛŒØ¯: Ø¢ÛŒØ§ ØªÙ‚Ø§Ø±Ù† Ú©Ø±ÙˆÛŒ Ø­Ø§ØµÙ„ Ù…ÛŒâ€ŒØ´ÙˆØ¯ØŸ' : 'Instead of painful surface integrals, compute div F: does spherical symmetry emerge?',
             steps: [
               {
                 stepNumber: 1,
-                title: lang === 'fa' ? 'محاسبه دیورژانس میدان' : 'Divergence Computation',
-                hint: lang === 'fa' ? 'مشتقات جزئی نسبت به x, y, z' : 'Partial derivatives wrt x, y, z',
-                explanation: lang === 'fa' ? 'با اعمال عملگر دل بر میدان برداری F:' : 'Applying del operator:',
+                title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ù…ÛŒØ¯Ø§Ù†' : 'Divergence Computation',
+                hint: lang === 'fa' ? 'Ù…Ø´ØªÙ‚Ø§Øª Ø¬Ø²Ø¦ÛŒ Ù†Ø³Ø¨Øª Ø¨Ù‡ x, y, z' : 'Partial derivatives wrt x, y, z',
+                explanation: lang === 'fa' ? 'Ø¨Ø§ Ø§Ø¹Ù…Ø§Ù„ Ø¹Ù…Ù„Ú¯Ø± Ø¯Ù„ Ø¨Ø± Ù…ÛŒØ¯Ø§Ù† Ø¨Ø±Ø¯Ø§Ø±ÛŒ F:' : 'Applying del operator:',
                 latex: '\\nabla \\cdot \\mathbf{F} = \\frac{\\partial}{\\partial x}(x^3) + \\frac{\\partial}{\\partial y}(y^3) + \\frac{\\partial}{\\partial z}(z^3) = 3(x^2 + y^2 + z^2) = 3\\rho^2',
               },
               {
                 stepNumber: 2,
-                title: lang === 'fa' ? 'تبدیل به انتگرال سه‌گانه کروی' : 'Spherical Triple Integral',
-                hint: lang === 'fa' ? 'ضرب در ژاکوبین کروی' : 'Multiply by spherical Jacobian',
-                explanation: lang === 'fa' ? 'انتگرال دیورژانس روی حجم کره با تفکیک متغیرها:' : 'Volume integral over sphere with separated ranges:',
+                title: lang === 'fa' ? 'ØªØ¨Ø¯ÛŒÙ„ Ø¨Ù‡ Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø³Ù‡â€ŒÚ¯Ø§Ù†Ù‡ Ú©Ø±ÙˆÛŒ' : 'Spherical Triple Integral',
+                hint: lang === 'fa' ? 'Ø¶Ø±Ø¨ Ø¯Ø± Ú˜Ø§Ú©ÙˆØ¨ÛŒÙ† Ú©Ø±ÙˆÛŒ' : 'Multiply by spherical Jacobian',
+                explanation: lang === 'fa' ? 'Ø§Ù†ØªÚ¯Ø±Ø§Ù„ Ø¯ÛŒÙˆØ±Ú˜Ø§Ù†Ø³ Ø±ÙˆÛŒ Ø­Ø¬Ù… Ú©Ø±Ù‡ Ø¨Ø§ ØªÙÚ©ÛŒÚ© Ù…ØªØºÛŒØ±Ù‡Ø§:' : 'Volume integral over sphere with separated ranges:',
                 latex: '\\Phi = \\iiint_V 3\\rho^2 (\\rho^2 \\sin\\phi \\, d\\rho \\, d\\phi \\, d\\theta) = 3 \\int_0^{2\\pi} d\\theta \\int_0^\\pi \\sin\\phi d\\phi \\int_0^R \\rho^4 d\\rho',
               },
               {
                 stepNumber: 3,
-                title: lang === 'fa' ? 'محاسبه نهایی انتگرال' : 'Final Integration',
-                hint: lang === 'fa' ? 'انتگرال تک‌تک بخش‌ها' : 'Evaluate factors',
-                explanation: lang === 'fa' ? 'حاصلضرب ضرایب زاویه‌ای و شعاعی:' : 'Multiply angular and radial factors:',
+                title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ù†Ù‡Ø§ÛŒÛŒ Ø§Ù†ØªÚ¯Ø±Ø§Ù„' : 'Final Integration',
+                hint: lang === 'fa' ? 'Ø§Ù†ØªÚ¯Ø±Ø§Ù„ ØªÚ©â€ŒØªÚ© Ø¨Ø®Ø´â€ŒÙ‡Ø§' : 'Evaluate factors',
+                explanation: lang === 'fa' ? 'Ø­Ø§ØµÙ„Ø¶Ø±Ø¨ Ø¶Ø±Ø§ÛŒØ¨ Ø²Ø§ÙˆÛŒÙ‡â€ŒØ§ÛŒ Ùˆ Ø´Ø¹Ø§Ø¹ÛŒ:' : 'Multiply angular and radial factors:',
                 latex: '\\Phi = 3(2\\pi)(2)\\left(\\frac{R^5}{5}\\right) = \\frac{12}{5}\\pi R^5',
               },
             ],
             finalAnswerLatex: '\\Phi = \\frac{12}{5}\\pi R^5',
-            commonExamTrap: lang === 'fa' ? 'فراموش کردن ژاکوبین rho^2 sin(phi) و انتگرال‌گیری مستقیم از rho^2 بدون المان حجم کروی.' : 'Dropping the Jacobian factor rho^2 sin(phi).',
+            commonExamTrap: lang === 'fa' ? 'ÙØ±Ø§Ù…ÙˆØ´ Ú©Ø±Ø¯Ù† Ú˜Ø§Ú©ÙˆØ¨ÛŒÙ† rho^2 sin(phi) Ùˆ Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒÚ¯ÛŒØ±ÛŒ Ù…Ø³ØªÙ‚ÛŒÙ… Ø§Ø² rho^2 Ø¨Ø¯ÙˆÙ† Ø§Ù„Ù…Ø§Ù† Ø­Ø¬Ù… Ú©Ø±ÙˆÛŒ.' : 'Dropping the Jacobian factor rho^2 sin(phi).',
           },
         ],
         weakSpots: [
           {
             id: 'ws-m1',
-            topicName: lang === 'fa' ? 'تعیین حدود زاویه phi در مختصات کروی' : 'Setting Spherical Angle phi Bounds',
+            topicName: lang === 'fa' ? 'ØªØ¹ÛŒÛŒÙ† Ø­Ø¯ÙˆØ¯ Ø²Ø§ÙˆÛŒÙ‡ phi Ø¯Ø± Ù…Ø®ØªØµØ§Øª Ú©Ø±ÙˆÛŒ' : 'Setting Spherical Angle phi Bounds',
             currentMasteryPercent: 32,
-            remedyRecommendation: lang === 'fa' ? 'زاویه فی همواره از قطب شمال (محور مثبت z) تا قطب جنوب بین 0 و pi تعریف می‌شود؛ برای نیم‌کره بالایی بازه 0 تا pi/2 است.' : 'Phi measures strictly from +z axis down to -z axis (0 to pi).',
-            sourceCitation: lang === 'fa' ? 'جزوه ریاضی ۲ · صفحه ۱۵' : 'Calculus Notes · Page 15',
+            remedyRecommendation: lang === 'fa' ? 'Ø²Ø§ÙˆÛŒÙ‡ ÙÛŒ Ù‡Ù…ÙˆØ§Ø±Ù‡ Ø§Ø² Ù‚Ø·Ø¨ Ø´Ù…Ø§Ù„ (Ù…Ø­ÙˆØ± Ù…Ø«Ø¨Øª z) ØªØ§ Ù‚Ø·Ø¨ Ø¬Ù†ÙˆØ¨ Ø¨ÛŒÙ† 0 Ùˆ pi ØªØ¹Ø±ÛŒÙ Ù…ÛŒâ€ŒØ´ÙˆØ¯Ø› Ø¨Ø±Ø§ÛŒ Ù†ÛŒÙ…â€ŒÚ©Ø±Ù‡ Ø¨Ø§Ù„Ø§ÛŒÛŒ Ø¨Ø§Ø²Ù‡ 0 ØªØ§ pi/2 Ø§Ø³Øª.' : 'Phi measures strictly from +z axis down to -z axis (0 to pi).',
+            sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø±ÛŒØ§Ø¶ÛŒ Û² Â· ØµÙØ­Ù‡ Û±Ûµ' : 'Calculus Notes Â· Page 15',
             freshDrill: {
-              question: lang === 'fa' ? 'مخروط z = sqrt(x^2 + y^2) را در مختصات کروی بنویسید و زاویه phi آن را مشخص کنید.' : 'Express cone z = sqrt(x^2 + y^2) in spherical coordinates and find angle phi.',
-              hint: lang === 'fa' ? 'z = r cos(phi) و sqrt(x^2+y^2) = r sin(phi)' : 'z = r cos(phi), r_xy = r sin(phi)',
+              question: lang === 'fa' ? 'Ù…Ø®Ø±ÙˆØ· z = sqrt(x^2 + y^2) Ø±Ø§ Ø¯Ø± Ù…Ø®ØªØµØ§Øª Ú©Ø±ÙˆÛŒ Ø¨Ù†ÙˆÛŒØ³ÛŒØ¯ Ùˆ Ø²Ø§ÙˆÛŒÙ‡ phi Ø¢Ù† Ø±Ø§ Ù…Ø´Ø®Øµ Ú©Ù†ÛŒØ¯.' : 'Express cone z = sqrt(x^2 + y^2) in spherical coordinates and find angle phi.',
+              hint: lang === 'fa' ? 'z = r cos(phi) Ùˆ sqrt(x^2+y^2) = r sin(phi)' : 'z = r cos(phi), r_xy = r sin(phi)',
               solutionLatex: '\\rho \\cos\\phi = \\rho \\sin\\phi \\implies \\tan\\phi = 1 \\implies \\phi = \\frac{\\pi}{4}',
-              explanation: lang === 'fa' ? 'مخروط متقارن با شیب ۴۵ درجه دقیقاً معادل با صفحه مخروطی phi = pi/4 است.' : 'A 45-degree cone is represented simply by phi = pi/4.',
+              explanation: lang === 'fa' ? 'Ù…Ø®Ø±ÙˆØ· Ù…ØªÙ‚Ø§Ø±Ù† Ø¨Ø§ Ø´ÛŒØ¨ Û´Ûµ Ø¯Ø±Ø¬Ù‡ Ø¯Ù‚ÛŒÙ‚Ø§Ù‹ Ù…Ø¹Ø§Ø¯Ù„ Ø¨Ø§ ØµÙØ­Ù‡ Ù…Ø®Ø±ÙˆØ·ÛŒ phi = pi/4 Ø§Ø³Øª.' : 'A 45-degree cone is represented simply by phi = pi/4.',
             },
           },
         ],
@@ -3899,17 +4093,17 @@ Generate a complete exam readiness sprint as JSON matching:
       daysRemaining,
       sourceDocName: sourceFileName,
       overallReadinessScore: 44,
-      syllabusTopics: ['تحلیل گره و مش', 'قضایای تونن و نورتن', 'مدارهای گذرا مرتبه اول RC/RL', 'مدارهای مرتبه دوم RLC'],
+      syllabusTopics: ['ØªØ­Ù„ÛŒÙ„ Ú¯Ø±Ù‡ Ùˆ Ù…Ø´', 'Ù‚Ø¶Ø§ÛŒØ§ÛŒ ØªÙˆÙ†Ù† Ùˆ Ù†ÙˆØ±ØªÙ†', 'Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ú¯Ø°Ø±Ø§ Ù…Ø±ØªØ¨Ù‡ Ø§ÙˆÙ„ RC/RL', 'Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ… RLC'],
       diagnosticQuiz: [
         {
           id: 'dq-c1',
-          question: lang === 'fa' ? 'در یک مدار سری RLC، اگر مقاومت R افزایش یابد، ضریب تضعیف آلفا چه تغییری می‌کند؟' : 'In a series RLC circuit, as resistance R increases, how does damping factor alpha change?',
+          question: lang === 'fa' ? 'Ø¯Ø± ÛŒÚ© Ù…Ø¯Ø§Ø± Ø³Ø±ÛŒ RLCØŒ Ø§Ú¯Ø± Ù…Ù‚Ø§ÙˆÙ…Øª R Ø§ÙØ²Ø§ÛŒØ´ ÛŒØ§Ø¨Ø¯ØŒ Ø¶Ø±ÛŒØ¨ ØªØ¶Ø¹ÛŒÙ Ø¢Ù„ÙØ§ Ú†Ù‡ ØªØºÛŒÛŒØ±ÛŒ Ù…ÛŒâ€ŒÚ©Ù†Ø¯ØŸ' : 'In a series RLC circuit, as resistance R increases, how does damping factor alpha change?',
           formulaLatex: '\\alpha = \\frac{R}{2L}',
           options: lang === 'fa' ? [
-            'آلفا افزایش می‌یابد و مدار به سمت میرایی بحرانی و بیش‌میرایی می‌رود.',
-            'آلفا کاهش می‌یابد و مدار نوسانی‌تر می‌شود.',
-            'فرکانس تشدید امگا صفر کاهش می‌یابد.',
-            'هیچ تغییری در میرایی سیستم ایجاد نمی‌شود.',
+            'Ø¢Ù„ÙØ§ Ø§ÙØ²Ø§ÛŒØ´ Ù…ÛŒâ€ŒÛŒØ§Ø¨Ø¯ Ùˆ Ù…Ø¯Ø§Ø± Ø¨Ù‡ Ø³Ù…Øª Ù…ÛŒØ±Ø§ÛŒÛŒ Ø¨Ø­Ø±Ø§Ù†ÛŒ Ùˆ Ø¨ÛŒØ´â€ŒÙ…ÛŒØ±Ø§ÛŒÛŒ Ù…ÛŒâ€ŒØ±ÙˆØ¯.',
+            'Ø¢Ù„ÙØ§ Ú©Ø§Ù‡Ø´ Ù…ÛŒâ€ŒÛŒØ§Ø¨Ø¯ Ùˆ Ù…Ø¯Ø§Ø± Ù†ÙˆØ³Ø§Ù†ÛŒâ€ŒØªØ± Ù…ÛŒâ€ŒØ´ÙˆØ¯.',
+            'ÙØ±Ú©Ø§Ù†Ø³ ØªØ´Ø¯ÛŒØ¯ Ø§Ù…Ú¯Ø§ ØµÙØ± Ú©Ø§Ù‡Ø´ Ù…ÛŒâ€ŒÛŒØ§Ø¨Ø¯.',
+            'Ù‡ÛŒÚ† ØªØºÛŒÛŒØ±ÛŒ Ø¯Ø± Ù…ÛŒØ±Ø§ÛŒÛŒ Ø³ÛŒØ³ØªÙ… Ø§ÛŒØ¬Ø§Ø¯ Ù†Ù…ÛŒâ€ŒØ´ÙˆØ¯.',
           ] : [
             'Alpha increases, pushing the circuit toward critical and overdamping.',
             'Alpha decreases, making it more oscillatory.',
@@ -3917,23 +4111,23 @@ Generate a complete exam readiness sprint as JSON matching:
             'No variation occurs.',
           ],
           correctIndex: 0,
-          sourceCitation: lang === 'fa' ? 'جزوه جامع مدار شریف · صفحه ۲۴ (پاسخ مدارهای مرتبه دوم)' : 'Circuits Notes · Page 24',
+          sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø¬Ø§Ù…Ø¹ Ù…Ø¯Ø§Ø± Ø´Ø±ÛŒÙ Â· ØµÙØ­Ù‡ Û²Û´ (Ù¾Ø§Ø³Ø® Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ…)' : 'Circuits Notes Â· Page 24',
           confidenceLevel: 'high_certainty',
-          confidenceNote: lang === 'fa' ? 'منطبق بر متن صریح جزوه' : 'Direct note citation',
+          confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† ØµØ±ÛŒØ­ Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
           feynmanExplanation: lang === 'fa'
-            ? 'مقاومت نقش اصطکاک را در سیستم مکانیکی دارد؛ هرچه مقاومت بیشتر باشد اتلاف انرژی سریع‌تر رخ داده و میرایی بیشتر می‌شود.'
+            ? 'Ù…Ù‚Ø§ÙˆÙ…Øª Ù†Ù‚Ø´ Ø§ØµØ·Ú©Ø§Ú© Ø±Ø§ Ø¯Ø± Ø³ÛŒØ³ØªÙ… Ù…Ú©Ø§Ù†ÛŒÚ©ÛŒ Ø¯Ø§Ø±Ø¯Ø› Ù‡Ø±Ú†Ù‡ Ù…Ù‚Ø§ÙˆÙ…Øª Ø¨ÛŒØ´ØªØ± Ø¨Ø§Ø´Ø¯ Ø§ØªÙ„Ø§Ù Ø§Ù†Ø±Ú˜ÛŒ Ø³Ø±ÛŒØ¹â€ŒØªØ± Ø±Ø® Ø¯Ø§Ø¯Ù‡ Ùˆ Ù…ÛŒØ±Ø§ÛŒÛŒ Ø¨ÛŒØ´ØªØ± Ù…ÛŒâ€ŒØ´ÙˆØ¯.'
             : 'Resistance behaves like mechanical friction; higher R bleeds energy faster, damping oscillations.',
-          weaknessTopic: 'تحلیل میرایی مدارهای مرتبه دوم RLC',
+          weaknessTopic: 'ØªØ­Ù„ÛŒÙ„ Ù…ÛŒØ±Ø§ÛŒÛŒ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ… RLC',
         },
         {
           id: 'dq-c2',
-          question: lang === 'fa' ? 'برای محاسبه مقاومت معادل تونن (R_th) در شبکه‌ای که دارای منابع وابسته است، کدام روش الزامی است؟' : 'How must Thevenin equivalent resistance R_th be calculated in networks with dependent sources?',
+          question: lang === 'fa' ? 'Ø¨Ø±Ø§ÛŒ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ù…Ù‚Ø§ÙˆÙ…Øª Ù…Ø¹Ø§Ø¯Ù„ ØªÙˆÙ†Ù† (R_th) Ø¯Ø± Ø´Ø¨Ú©Ù‡â€ŒØ§ÛŒ Ú©Ù‡ Ø¯Ø§Ø±Ø§ÛŒ Ù…Ù†Ø§Ø¨Ø¹ ÙˆØ§Ø¨Ø³ØªÙ‡ Ø§Ø³ØªØŒ Ú©Ø¯Ø§Ù… Ø±ÙˆØ´ Ø§Ù„Ø²Ø§Ù…ÛŒ Ø§Ø³ØªØŸ' : 'How must Thevenin equivalent resistance R_th be calculated in networks with dependent sources?',
           formulaLatex: 'R_{\\text{th}} = \\frac{V_{\\text{test}}}{I_{\\text{test}}}',
           options: lang === 'fa' ? [
-            'خاموش کردن منابع مستقل و اعمال منبع تست ۱ ولت یا ۱ آمپر در خروجی',
-            'اتصال کوتاه کردن منابع وابسته و مستقل به طور همزمان',
-            'محاسبه مقاومت معادل فقط با جمع موازی و سری',
-            'تقسیم ولتاژ مدار باز بر صفر',
+            'Ø®Ø§Ù…ÙˆØ´ Ú©Ø±Ø¯Ù† Ù…Ù†Ø§Ø¨Ø¹ Ù…Ø³ØªÙ‚Ù„ Ùˆ Ø§Ø¹Ù…Ø§Ù„ Ù…Ù†Ø¨Ø¹ ØªØ³Øª Û± ÙˆÙ„Øª ÛŒØ§ Û± Ø¢Ù…Ù¾Ø± Ø¯Ø± Ø®Ø±ÙˆØ¬ÛŒ',
+            'Ø§ØªØµØ§Ù„ Ú©ÙˆØªØ§Ù‡ Ú©Ø±Ø¯Ù† Ù…Ù†Ø§Ø¨Ø¹ ÙˆØ§Ø¨Ø³ØªÙ‡ Ùˆ Ù…Ø³ØªÙ‚Ù„ Ø¨Ù‡ Ø·ÙˆØ± Ù‡Ù…Ø²Ù…Ø§Ù†',
+            'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ù…Ù‚Ø§ÙˆÙ…Øª Ù…Ø¹Ø§Ø¯Ù„ ÙÙ‚Ø· Ø¨Ø§ Ø¬Ù…Ø¹ Ù…ÙˆØ§Ø²ÛŒ Ùˆ Ø³Ø±ÛŒ',
+            'ØªÙ‚Ø³ÛŒÙ… ÙˆÙ„ØªØ§Ú˜ Ù…Ø¯Ø§Ø± Ø¨Ø§Ø² Ø¨Ø± ØµÙØ±',
           ] : [
             'Deactivate independent sources and apply 1V or 1A test source at port.',
             'Short-circuit dependent and independent sources together.',
@@ -3941,23 +4135,23 @@ Generate a complete exam readiness sprint as JSON matching:
             'Open circuit voltage divided by zero.',
           ],
           correctIndex: 0,
-          sourceCitation: lang === 'fa' ? 'جزوه جامع مدار شریف · صفحه ۱۲ (قضایای شبکه و تونن)' : 'Circuits Notes · Page 12',
+          sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø¬Ø§Ù…Ø¹ Ù…Ø¯Ø§Ø± Ø´Ø±ÛŒÙ Â· ØµÙØ­Ù‡ Û±Û² (Ù‚Ø¶Ø§ÛŒØ§ÛŒ Ø´Ø¨Ú©Ù‡ Ùˆ ØªÙˆÙ†Ù†)' : 'Circuits Notes Â· Page 12',
           confidenceLevel: 'high_certainty',
-          confidenceNote: lang === 'fa' ? 'منطبق بر متن صریح جزوه' : 'Direct note citation',
+          confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† ØµØ±ÛŒØ­ Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
           feynmanExplanation: lang === 'fa'
-            ? 'منابع وابسته زنده هستند و نمی‌توان مقاومت داخلی آنها را مثل مقاومت ساده جمع زد؛ باید یک سیگنال تست تزریق کرد و پاسخ جریان یا ولتاژ را اندازه گرفت.'
+            ? 'Ù…Ù†Ø§Ø¨Ø¹ ÙˆØ§Ø¨Ø³ØªÙ‡ Ø²Ù†Ø¯Ù‡ Ù‡Ø³ØªÙ†Ø¯ Ùˆ Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù† Ù…Ù‚Ø§ÙˆÙ…Øª Ø¯Ø§Ø®Ù„ÛŒ Ø¢Ù†Ù‡Ø§ Ø±Ø§ Ù…Ø«Ù„ Ù…Ù‚Ø§ÙˆÙ…Øª Ø³Ø§Ø¯Ù‡ Ø¬Ù…Ø¹ Ø²Ø¯Ø› Ø¨Ø§ÛŒØ¯ ÛŒÚ© Ø³ÛŒÚ¯Ù†Ø§Ù„ ØªØ³Øª ØªØ²Ø±ÛŒÙ‚ Ú©Ø±Ø¯ Ùˆ Ù¾Ø§Ø³Ø® Ø¬Ø±ÛŒØ§Ù† ÛŒØ§ ÙˆÙ„ØªØ§Ú˜ Ø±Ø§ Ø§Ù†Ø¯Ø§Ø²Ù‡ Ú¯Ø±ÙØª.'
             : 'Dependent sources are active and cannot be passively reduced; a test excitation must be applied.',
-          weaknessTopic: 'محاسبه مقاومت تونن با منابع وابسته',
+          weaknessTopic: 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ù…Ù‚Ø§ÙˆÙ…Øª ØªÙˆÙ†Ù† Ø¨Ø§ Ù…Ù†Ø§Ø¨Ø¹ ÙˆØ§Ø¨Ø³ØªÙ‡',
         },
         {
           id: 'dq-c3',
-          question: lang === 'fa' ? 'در لحظه t = 0+، خازن و سلف خالی (شرایط اولیه صفر) به ترتیب مانند چه المان‌هایی رفتار می‌کنند؟' : 'At t = 0+, an initially uncharged capacitor and inductor behave respectively as:',
-          formulaLatex: 'v_C(0^+) = 0\\,\\text{V} \\implies \\text{اتصال کوتاه}, \\quad i_L(0^+) = 0\\,\\text{A} \\implies \\text{مدار باز}',
+          question: lang === 'fa' ? 'Ø¯Ø± Ù„Ø­Ø¸Ù‡ t = 0+ØŒ Ø®Ø§Ø²Ù† Ùˆ Ø³Ù„Ù Ø®Ø§Ù„ÛŒ (Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ ØµÙØ±) Ø¨Ù‡ ØªØ±ØªÛŒØ¨ Ù…Ø§Ù†Ù†Ø¯ Ú†Ù‡ Ø§Ù„Ù…Ø§Ù†â€ŒÙ‡Ø§ÛŒÛŒ Ø±ÙØªØ§Ø± Ù…ÛŒâ€ŒÚ©Ù†Ù†Ø¯ØŸ' : 'At t = 0+, an initially uncharged capacitor and inductor behave respectively as:',
+          formulaLatex: 'v_C(0^+) = 0\\,\\text{V} \\implies \\text{Ø§ØªØµØ§Ù„ Ú©ÙˆØªØ§Ù‡}, \\quad i_L(0^+) = 0\\,\\text{A} \\implies \\text{Ù…Ø¯Ø§Ø± Ø¨Ø§Ø²}',
           options: lang === 'fa' ? [
-            'خازن اتصال کوتاه (ولتاژ صفر) و سلف مدار باز (جریان صفر)',
-            'خازن مدار باز و سلف اتصال کوتاه',
-            'هر دو مانند مقاومت بی‌نهایت رفتار می‌کنند.',
-            'هر دو مانند منبع ولتاژ ثابت عمل می‌کنند.',
+            'Ø®Ø§Ø²Ù† Ø§ØªØµØ§Ù„ Ú©ÙˆØªØ§Ù‡ (ÙˆÙ„ØªØ§Ú˜ ØµÙØ±) Ùˆ Ø³Ù„Ù Ù…Ø¯Ø§Ø± Ø¨Ø§Ø² (Ø¬Ø±ÛŒØ§Ù† ØµÙØ±)',
+            'Ø®Ø§Ø²Ù† Ù…Ø¯Ø§Ø± Ø¨Ø§Ø² Ùˆ Ø³Ù„Ù Ø§ØªØµØ§Ù„ Ú©ÙˆØªØ§Ù‡',
+            'Ù‡Ø± Ø¯Ùˆ Ù…Ø§Ù†Ù†Ø¯ Ù…Ù‚Ø§ÙˆÙ…Øª Ø¨ÛŒâ€ŒÙ†Ù‡Ø§ÛŒØª Ø±ÙØªØ§Ø± Ù…ÛŒâ€ŒÚ©Ù†Ù†Ø¯.',
+            'Ù‡Ø± Ø¯Ùˆ Ù…Ø§Ù†Ù†Ø¯ Ù…Ù†Ø¨Ø¹ ÙˆÙ„ØªØ§Ú˜ Ø«Ø§Ø¨Øª Ø¹Ù…Ù„ Ù…ÛŒâ€ŒÚ©Ù†Ù†Ø¯.',
           ] : [
             'Capacitor acts as short circuit (0V), inductor acts as open circuit (0A).',
             'Capacitor acts as open circuit, inductor as short circuit.',
@@ -3965,122 +4159,122 @@ Generate a complete exam readiness sprint as JSON matching:
             'Both act as DC voltage sources.',
           ],
           correctIndex: 0,
-          sourceCitation: lang === 'fa' ? 'جزوه جامع مدار شریف · صفحه ۱۸ (شرایط اولیه مدارات گذرا)' : 'Circuits Notes · Page 18',
+          sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø¬Ø§Ù…Ø¹ Ù…Ø¯Ø§Ø± Ø´Ø±ÛŒÙ Â· ØµÙØ­Ù‡ Û±Û¸ (Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ Ù…Ø¯Ø§Ø±Ø§Øª Ú¯Ø°Ø±Ø§)' : 'Circuits Notes Â· Page 18',
           confidenceLevel: 'high_certainty',
-          confidenceNote: lang === 'fa' ? 'منطبق بر متن صریح جزوه' : 'Direct note citation',
+          confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† ØµØ±ÛŒØ­ Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
           feynmanExplanation: lang === 'fa'
-            ? 'ولتاژ خازن نمی‌تواند ناگهانی بپرد، پس ولتاژش صفر مانده و اتصال کوتاه می‌شود؛ جریان سلف نیز نمی‌تواند ناگهانی بپرد، پس جریان صفر مانده و مدار باز می‌شود.'
+            ? 'ÙˆÙ„ØªØ§Ú˜ Ø®Ø§Ø²Ù† Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ù†Ø§Ú¯Ù‡Ø§Ù†ÛŒ Ø¨Ù¾Ø±Ø¯ØŒ Ù¾Ø³ ÙˆÙ„ØªØ§Ú˜Ø´ ØµÙØ± Ù…Ø§Ù†Ø¯Ù‡ Ùˆ Ø§ØªØµØ§Ù„ Ú©ÙˆØªØ§Ù‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯Ø› Ø¬Ø±ÛŒØ§Ù† Ø³Ù„Ù Ù†ÛŒØ² Ù†Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ø¯ Ù†Ø§Ú¯Ù‡Ø§Ù†ÛŒ Ø¨Ù¾Ø±Ø¯ØŒ Ù¾Ø³ Ø¬Ø±ÛŒØ§Ù† ØµÙØ± Ù…Ø§Ù†Ø¯Ù‡ Ùˆ Ù…Ø¯Ø§Ø± Ø¨Ø§Ø² Ù…ÛŒâ€ŒØ´ÙˆØ¯.'
             : 'Capacitor voltage and inductor current are state variables with continuous continuity.',
-          weaknessTopic: 'تعیین شرایط مرزی و اولیه در t=0+',
+          weaknessTopic: 'ØªØ¹ÛŒÛŒÙ† Ø´Ø±Ø§ÛŒØ· Ù…Ø±Ø²ÛŒ Ùˆ Ø§ÙˆÙ„ÛŒÙ‡ Ø¯Ø± t=0+',
         },
       ],
       dailySchedule: [
         {
           dayNumber: 1,
-          dayLabel: lang === 'fa' ? 'روز اول' : 'Day 1',
-          focusTopic: lang === 'fa' ? 'تسلط بر گره، مش و تونن/نورتن' : 'Nodal, Mesh & Thevenin Equivalence',
+          dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø§ÙˆÙ„' : 'Day 1',
+          focusTopic: lang === 'fa' ? 'ØªØ³Ù„Ø· Ø¨Ø± Ú¯Ø±Ù‡ØŒ Ù…Ø´ Ùˆ ØªÙˆÙ†Ù†/Ù†ÙˆØ±ØªÙ†' : 'Nodal, Mesh & Thevenin Equivalence',
           estimatedMinutes: 80,
-          highYieldTip: lang === 'fa' ? 'در حضور منبع وابسته، هرگز مقاومت را چشمی جمع نزنید؛ تست سورس ۱ آمپر بگذارید.' : 'Use 1A test source for dependent circuits.',
+          highYieldTip: lang === 'fa' ? 'Ø¯Ø± Ø­Ø¶ÙˆØ± Ù…Ù†Ø¨Ø¹ ÙˆØ§Ø¨Ø³ØªÙ‡ØŒ Ù‡Ø±Ú¯Ø² Ù…Ù‚Ø§ÙˆÙ…Øª Ø±Ø§ Ú†Ø´Ù…ÛŒ Ø¬Ù…Ø¹ Ù†Ø²Ù†ÛŒØ¯Ø› ØªØ³Øª Ø³ÙˆØ±Ø³ Û± Ø¢Ù…Ù¾Ø± Ø¨Ú¯Ø°Ø§Ø±ÛŒØ¯.' : 'Use 1A test source for dependent circuits.',
           tasks: [
-            { id: 't-c1-1', text: lang === 'fa' ? 'مرور فرمول محاسبه R_th با منبع وابسته (صفحه ۱۲ جزوه)' : 'Review dependent R_th method (Page 12)', done: false, sourceRef: 'صفحه ۱۲' },
-            { id: 't-c1-2', text: lang === 'fa' ? 'حل ۲ مسئله تستی تونن کنکور ارشد' : 'Solve 2 master-level Thevenin problems', done: false, sourceRef: 'نمونه سوال ۱ و ۲' },
+            { id: 't-c1-1', text: lang === 'fa' ? 'Ù…Ø±ÙˆØ± ÙØ±Ù…ÙˆÙ„ Ù…Ø­Ø§Ø³Ø¨Ù‡ R_th Ø¨Ø§ Ù…Ù†Ø¨Ø¹ ÙˆØ§Ø¨Ø³ØªÙ‡ (ØµÙØ­Ù‡ Û±Û² Ø¬Ø²ÙˆÙ‡)' : 'Review dependent R_th method (Page 12)', done: false, sourceRef: 'ØµÙØ­Ù‡ Û±Û²' },
+            { id: 't-c1-2', text: lang === 'fa' ? 'Ø­Ù„ Û² Ù…Ø³Ø¦Ù„Ù‡ ØªØ³ØªÛŒ ØªÙˆÙ†Ù† Ú©Ù†Ú©ÙˆØ± Ø§Ø±Ø´Ø¯' : 'Solve 2 master-level Thevenin problems', done: false, sourceRef: 'Ù†Ù…ÙˆÙ†Ù‡ Ø³ÙˆØ§Ù„ Û± Ùˆ Û²' },
           ],
         },
         {
           dayNumber: 2,
-          dayLabel: lang === 'fa' ? 'روز دوم' : 'Day 2',
-          focusTopic: lang === 'fa' ? 'پاسخ پله و گذرای مدارهای مرتبه اول RC و RL' : 'First-Order RC and RL Transient Responses',
+          dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø¯ÙˆÙ…' : 'Day 2',
+          focusTopic: lang === 'fa' ? 'Ù¾Ø§Ø³Ø® Ù¾Ù„Ù‡ Ùˆ Ú¯Ø°Ø±Ø§ÛŒ Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ù…Ø±ØªØ¨Ù‡ Ø§ÙˆÙ„ RC Ùˆ RL' : 'First-Order RC and RL Transient Responses',
           estimatedMinutes: 90,
-          highYieldTip: lang === 'fa' ? 'رابطه طلایی x(t) = x(inf) + [x(0+) - x(inf)] e^(-t/tau) برای تمام مرتبه اول‌ها جواب می‌دهد.' : 'Golden first-order formula solves all RC/RL steps.',
+          highYieldTip: lang === 'fa' ? 'Ø±Ø§Ø¨Ø·Ù‡ Ø·Ù„Ø§ÛŒÛŒ x(t) = x(inf) + [x(0+) - x(inf)] e^(-t/tau) Ø¨Ø±Ø§ÛŒ ØªÙ…Ø§Ù… Ù…Ø±ØªØ¨Ù‡ Ø§ÙˆÙ„â€ŒÙ‡Ø§ Ø¬ÙˆØ§Ø¨ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯.' : 'Golden first-order formula solves all RC/RL steps.',
           tasks: [
-            { id: 't-c2-1', text: lang === 'fa' ? 'تسلط بر محاسبه ثابت زمانی tau = R_th * C (صفحه ۱۹ جزوه)' : 'Master tau = R_th * C (Page 19)', done: false, sourceRef: 'صفحه ۱۹' },
-            { id: 't-c2-2', text: lang === 'fa' ? 'تمرین مدار با دو کلیدزنی متوالی در زمان‌های مختلف' : 'Solve sequential switching circuit', done: false, sourceRef: 'تمرین ۴' },
+            { id: 't-c2-1', text: lang === 'fa' ? 'ØªØ³Ù„Ø· Ø¨Ø± Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø«Ø§Ø¨Øª Ø²Ù…Ø§Ù†ÛŒ tau = R_th * C (ØµÙØ­Ù‡ Û±Û¹ Ø¬Ø²ÙˆÙ‡)' : 'Master tau = R_th * C (Page 19)', done: false, sourceRef: 'ØµÙØ­Ù‡ Û±Û¹' },
+            { id: 't-c2-2', text: lang === 'fa' ? 'ØªÙ…Ø±ÛŒÙ† Ù…Ø¯Ø§Ø± Ø¨Ø§ Ø¯Ùˆ Ú©Ù„ÛŒØ¯Ø²Ù†ÛŒ Ù…ØªÙˆØ§Ù„ÛŒ Ø¯Ø± Ø²Ù…Ø§Ù†â€ŒÙ‡Ø§ÛŒ Ù…Ø®ØªÙ„Ù' : 'Solve sequential switching circuit', done: false, sourceRef: 'ØªÙ…Ø±ÛŒÙ† Û´' },
           ],
         },
         {
           dayNumber: 3,
-          dayLabel: lang === 'fa' ? 'روز سوم' : 'Day 3',
-          focusTopic: lang === 'fa' ? 'مدارهای مرتبه دوم RLC (زیرمیرا، بحرانی و بیش‌میرا)' : 'Second-Order RLC Circuits (Under, Critical, Over)',
+          dayLabel: lang === 'fa' ? 'Ø±ÙˆØ² Ø³ÙˆÙ…' : 'Day 3',
+          focusTopic: lang === 'fa' ? 'Ù…Ø¯Ø§Ø±Ù‡Ø§ÛŒ Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ… RLC (Ø²ÛŒØ±Ù…ÛŒØ±Ø§ØŒ Ø¨Ø­Ø±Ø§Ù†ÛŒ Ùˆ Ø¨ÛŒØ´â€ŒÙ…ÛŒØ±Ø§)' : 'Second-Order RLC Circuits (Under, Critical, Over)',
           estimatedMinutes: 95,
-          highYieldTip: lang === 'fa' ? 'در مدار سری آلفا = R/2L است ولی در موازی آلفا = 1/2RC است؛ اشتباه نگیرید!' : 'Series alpha is R/2L; parallel is 1/(2RC).',
+          highYieldTip: lang === 'fa' ? 'Ø¯Ø± Ù…Ø¯Ø§Ø± Ø³Ø±ÛŒ Ø¢Ù„ÙØ§ = R/2L Ø§Ø³Øª ÙˆÙ„ÛŒ Ø¯Ø± Ù…ÙˆØ§Ø²ÛŒ Ø¢Ù„ÙØ§ = 1/2RC Ø§Ø³ØªØ› Ø§Ø´ØªØ¨Ø§Ù‡ Ù†Ú¯ÛŒØ±ÛŒØ¯!' : 'Series alpha is R/2L; parallel is 1/(2RC).',
           tasks: [
-            { id: 't-c3-1', text: lang === 'fa' ? 'مرور تفاوت فرمول‌های سری و موازی (صفحه ۲۵ جزوه)' : 'Review series vs parallel equations (Page 25)', done: false, sourceRef: 'صفحه ۲۵' },
-            { id: 't-c3-2', text: lang === 'fa' ? 'شبیه‌سازی کامل سوال غول مرحله آخر مدار RLC' : 'Simulate hardest RLC boss problem', done: false, sourceRef: 'سوال امتحانی ترم قبل' },
+            { id: 't-c3-1', text: lang === 'fa' ? 'Ù…Ø±ÙˆØ± ØªÙØ§ÙˆØª ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ø³Ø±ÛŒ Ùˆ Ù…ÙˆØ§Ø²ÛŒ (ØµÙØ­Ù‡ Û²Ûµ Ø¬Ø²ÙˆÙ‡)' : 'Review series vs parallel equations (Page 25)', done: false, sourceRef: 'ØµÙØ­Ù‡ Û²Ûµ' },
+            { id: 't-c3-2', text: lang === 'fa' ? 'Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ú©Ø§Ù…Ù„ Ø³ÙˆØ§Ù„ ØºÙˆÙ„ Ù…Ø±Ø­Ù„Ù‡ Ø¢Ø®Ø± Ù…Ø¯Ø§Ø± RLC' : 'Simulate hardest RLC boss problem', done: false, sourceRef: 'Ø³ÙˆØ§Ù„ Ø§Ù…ØªØ­Ø§Ù†ÛŒ ØªØ±Ù… Ù‚Ø¨Ù„' },
           ],
         },
       ],
       flashcards: [
         {
           id: 'fc-c1',
-          front: lang === 'fa' ? 'رابطه فرمول طلایی پاسخ مرتبه اول برای هر متغیر x(t) چیست؟' : 'What is the universal formula for first-order transient response?',
-          back: lang === 'fa' ? 'x(t) = x(حالت ماندگار) + [x(0+) - x(حالت ماندگار)] * e^(-t / tau)' : 'x(t) = x(inf) + [x(0+) - x(inf)] * e^(-t/tau)',
+          front: lang === 'fa' ? 'Ø±Ø§Ø¨Ø·Ù‡ ÙØ±Ù…ÙˆÙ„ Ø·Ù„Ø§ÛŒÛŒ Ù¾Ø§Ø³Ø® Ù…Ø±ØªØ¨Ù‡ Ø§ÙˆÙ„ Ø¨Ø±Ø§ÛŒ Ù‡Ø± Ù…ØªØºÛŒØ± x(t) Ú†ÛŒØ³ØªØŸ' : 'What is the universal formula for first-order transient response?',
+          back: lang === 'fa' ? 'x(t) = x(Ø­Ø§Ù„Øª Ù…Ø§Ù†Ø¯Ú¯Ø§Ø±) + [x(0+) - x(Ø­Ø§Ù„Øª Ù…Ø§Ù†Ø¯Ú¯Ø§Ø±)] * e^(-t / tau)' : 'x(t) = x(inf) + [x(0+) - x(inf)] * e^(-t/tau)',
           formulaLatex: 'x(t) = x(\\infty) + [x(0^+) - x(\\infty)] e^{-t/\\tau}',
-          sourceCitation: lang === 'fa' ? 'جزوه مدار شریف · صفحه ۱۸' : 'Circuits Notes · Page 18',
+          sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù…Ø¯Ø§Ø± Ø´Ø±ÛŒÙ Â· ØµÙØ­Ù‡ Û±Û¸' : 'Circuits Notes Â· Page 18',
           confidenceLevel: 'high_certainty',
-          confidenceNote: lang === 'fa' ? 'منطبق بر متن جزوه' : 'Direct note citation',
-          hint: lang === 'fa' ? 'پاسخ ماندگار به علاوه پاسخ میراشونده گذرا' : 'Steady state plus decaying transient',
+          confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
+          hint: lang === 'fa' ? 'Ù¾Ø§Ø³Ø® Ù…Ø§Ù†Ø¯Ú¯Ø§Ø± Ø¨Ù‡ Ø¹Ù„Ø§ÙˆÙ‡ Ù¾Ø§Ø³Ø® Ù…ÛŒØ±Ø§Ø´ÙˆÙ†Ø¯Ù‡ Ú¯Ø°Ø±Ø§' : 'Steady state plus decaying transient',
         },
         {
           id: 'fc-c2',
-          front: lang === 'fa' ? 'فرمول ضریب تضعیف آلفا در مدار موازی RLC چیست؟' : 'What is the damping factor alpha for a parallel RLC circuit?',
-          back: lang === 'fa' ? 'آلفا برابر است با 1 / (2RC) که برعکس مدار سری است.' : 'alpha = 1 / (2RC), inversely structured relative to series RLC.',
+          front: lang === 'fa' ? 'ÙØ±Ù…ÙˆÙ„ Ø¶Ø±ÛŒØ¨ ØªØ¶Ø¹ÛŒÙ Ø¢Ù„ÙØ§ Ø¯Ø± Ù…Ø¯Ø§Ø± Ù…ÙˆØ§Ø²ÛŒ RLC Ú†ÛŒØ³ØªØŸ' : 'What is the damping factor alpha for a parallel RLC circuit?',
+          back: lang === 'fa' ? 'Ø¢Ù„ÙØ§ Ø¨Ø±Ø§Ø¨Ø± Ø§Ø³Øª Ø¨Ø§ 1 / (2RC) Ú©Ù‡ Ø¨Ø±Ø¹Ú©Ø³ Ù…Ø¯Ø§Ø± Ø³Ø±ÛŒ Ø§Ø³Øª.' : 'alpha = 1 / (2RC), inversely structured relative to series RLC.',
           formulaLatex: '\\alpha = \\frac{1}{2RC}, \\quad \\omega_0 = \\frac{1}{\\sqrt{LC}}',
-          sourceCitation: lang === 'fa' ? 'جزوه مدار شریف · صفحه ۲۶' : 'Circuits Notes · Page 26',
+          sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ù…Ø¯Ø§Ø± Ø´Ø±ÛŒÙ Â· ØµÙØ­Ù‡ Û²Û¶' : 'Circuits Notes Â· Page 26',
           confidenceLevel: 'high_certainty',
-          confidenceNote: lang === 'fa' ? 'منطبق بر متن جزوه' : 'Direct note citation',
-          hint: lang === 'fa' ? 'مقاومت کوچکتر در موازی اتلاف بیشتری ایجاد می‌کند' : 'Smaller R draws more parallel bleed current',
+          confidenceNote: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ù…ØªÙ† Ø¬Ø²ÙˆÙ‡' : 'Direct note citation',
+          hint: lang === 'fa' ? 'Ù…Ù‚Ø§ÙˆÙ…Øª Ú©ÙˆÚ†Ú©ØªØ± Ø¯Ø± Ù…ÙˆØ§Ø²ÛŒ Ø§ØªÙ„Ø§Ù Ø¨ÛŒØ´ØªØ±ÛŒ Ø§ÛŒØ¬Ø§Ø¯ Ù…ÛŒâ€ŒÚ©Ù†Ø¯' : 'Smaller R draws more parallel bleed current',
         },
       ],
       guidedProblems: [
         {
           id: 'gp-c1',
-          problemTitle: lang === 'fa' ? 'تحلیل پاسخ گذرای مدار مرتبه اول با منبع وابسته' : 'First-Order Circuit Transient with Dependent Source',
+          problemTitle: lang === 'fa' ? 'ØªØ­Ù„ÛŒÙ„ Ù¾Ø§Ø³Ø® Ú¯Ø°Ø±Ø§ÛŒ Ù…Ø¯Ø§Ø± Ù…Ø±ØªØ¨Ù‡ Ø§ÙˆÙ„ Ø¨Ø§ Ù…Ù†Ø¨Ø¹ ÙˆØ§Ø¨Ø³ØªÙ‡' : 'First-Order Circuit Transient with Dependent Source',
           difficulty: 'final',
-          sourceCitation: lang === 'fa' ? 'نمونه سوال پایان‌ترم شریف · سوال ۲' : 'Sharif Final Exam · Problem 2',
+          sourceCitation: lang === 'fa' ? 'Ù†Ù…ÙˆÙ†Ù‡ Ø³ÙˆØ§Ù„ Ù¾Ø§ÛŒØ§Ù†â€ŒØªØ±Ù… Ø´Ø±ÛŒÙ Â· Ø³ÙˆØ§Ù„ Û²' : 'Sharif Final Exam Â· Problem 2',
           confidenceLevel: 'high_certainty',
-          confidenceNote: lang === 'fa' ? 'مطابق با استاندارد امتحان' : 'Exam syllabus verified',
+          confidenceNote: lang === 'fa' ? 'Ù…Ø·Ø§Ø¨Ù‚ Ø¨Ø§ Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯ Ø§Ù…ØªØ­Ø§Ù†' : 'Exam syllabus verified',
           problemLatex: 'R_1 = 2\\,\\Omega, \\quad R_2 = 4\\,\\Omega, \\quad C = 0.5\\,\\text{F}, \\quad i_x = 2 v_1',
-          problemStatement: lang === 'fa' ? 'در مدار شکل، کلید در t=0 بسته می‌شود. ولتاژ خازن v_c(t) را برای t > 0 بیابید در حالی که یک منبع وابسته جریان با رابطه i_x = 2v_1 در مدار قرار دارد.' : 'A switch closes at t=0. Find capacitor voltage v_c(t) for t > 0 with dependent current source i_x = 2v_1.',
-          socraticHint: lang === 'fa' ? 'کلید را نادیده نگیرید: ابتدا مدار را از دید دو سر خازن قطع کنید و مقاومت معادل تونن R_th را با اتصال منبع تست ۱ آمپر بیابید.' : 'Isolate the capacitor port and apply 1A test source to find R_th.',
+          problemStatement: lang === 'fa' ? 'Ø¯Ø± Ù…Ø¯Ø§Ø± Ø´Ú©Ù„ØŒ Ú©Ù„ÛŒØ¯ Ø¯Ø± t=0 Ø¨Ø³ØªÙ‡ Ù…ÛŒâ€ŒØ´ÙˆØ¯. ÙˆÙ„ØªØ§Ú˜ Ø®Ø§Ø²Ù† v_c(t) Ø±Ø§ Ø¨Ø±Ø§ÛŒ t > 0 Ø¨ÛŒØ§Ø¨ÛŒØ¯ Ø¯Ø± Ø­Ø§Ù„ÛŒ Ú©Ù‡ ÛŒÚ© Ù…Ù†Ø¨Ø¹ ÙˆØ§Ø¨Ø³ØªÙ‡ Ø¬Ø±ÛŒØ§Ù† Ø¨Ø§ Ø±Ø§Ø¨Ø·Ù‡ i_x = 2v_1 Ø¯Ø± Ù…Ø¯Ø§Ø± Ù‚Ø±Ø§Ø± Ø¯Ø§Ø±Ø¯.' : 'A switch closes at t=0. Find capacitor voltage v_c(t) for t > 0 with dependent current source i_x = 2v_1.',
+          socraticHint: lang === 'fa' ? 'Ú©Ù„ÛŒØ¯ Ø±Ø§ Ù†Ø§Ø¯ÛŒØ¯Ù‡ Ù†Ú¯ÛŒØ±ÛŒØ¯: Ø§Ø¨ØªØ¯Ø§ Ù…Ø¯Ø§Ø± Ø±Ø§ Ø§Ø² Ø¯ÛŒØ¯ Ø¯Ùˆ Ø³Ø± Ø®Ø§Ø²Ù† Ù‚Ø·Ø¹ Ú©Ù†ÛŒØ¯ Ùˆ Ù…Ù‚Ø§ÙˆÙ…Øª Ù…Ø¹Ø§Ø¯Ù„ ØªÙˆÙ†Ù† R_th Ø±Ø§ Ø¨Ø§ Ø§ØªØµØ§Ù„ Ù…Ù†Ø¨Ø¹ ØªØ³Øª Û± Ø¢Ù…Ù¾Ø± Ø¨ÛŒØ§Ø¨ÛŒØ¯.' : 'Isolate the capacitor port and apply 1A test source to find R_th.',
           steps: [
             {
               stepNumber: 1,
-              title: lang === 'fa' ? 'تعیین شرایط اولیه ولتاژ خازن v_C(0+)' : 'Initial Condition v_C(0+)',
-              hint: lang === 'fa' ? 'پیوستگی ولتاژ خازن' : 'Capacitor voltage continuity',
-              explanation: lang === 'fa' ? 'چون خازن قبل از بسته شدن کلید دشارژ بوده، ولتاژ در لحظه صفر مثبت صفر ولت است:' : 'Zero initial charge continuity:',
+              title: lang === 'fa' ? 'ØªØ¹ÛŒÛŒÙ† Ø´Ø±Ø§ÛŒØ· Ø§ÙˆÙ„ÛŒÙ‡ ÙˆÙ„ØªØ§Ú˜ Ø®Ø§Ø²Ù† v_C(0+)' : 'Initial Condition v_C(0+)',
+              hint: lang === 'fa' ? 'Ù¾ÛŒÙˆØ³ØªÚ¯ÛŒ ÙˆÙ„ØªØ§Ú˜ Ø®Ø§Ø²Ù†' : 'Capacitor voltage continuity',
+              explanation: lang === 'fa' ? 'Ú†ÙˆÙ† Ø®Ø§Ø²Ù† Ù‚Ø¨Ù„ Ø§Ø² Ø¨Ø³ØªÙ‡ Ø´Ø¯Ù† Ú©Ù„ÛŒØ¯ Ø¯Ø´Ø§Ø±Ú˜ Ø¨ÙˆØ¯Ù‡ØŒ ÙˆÙ„ØªØ§Ú˜ Ø¯Ø± Ù„Ø­Ø¸Ù‡ ØµÙØ± Ù…Ø«Ø¨Øª ØµÙØ± ÙˆÙ„Øª Ø§Ø³Øª:' : 'Zero initial charge continuity:',
               latex: 'v_C(0^+) = v_C(0^-) = 0\\,\\text{V}',
             },
             {
               stepNumber: 2,
-              title: lang === 'fa' ? 'محاسبه مقاومت معادل تونن دو سر خازن با منبع تست' : 'Thevenin Resistance via Test Source',
-              hint: lang === 'fa' ? 'اتصال منبع تست ۱ آمپر' : 'Apply 1A test source',
-              explanation: lang === 'fa' ? 'با اعمال منبع جریان تست 1 آمپر در دو سر ترمینال خازن و نوشتن KCL:' : 'Applying KCL at the test port with i_test = 1A:',
+              title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ù…Ù‚Ø§ÙˆÙ…Øª Ù…Ø¹Ø§Ø¯Ù„ ØªÙˆÙ†Ù† Ø¯Ùˆ Ø³Ø± Ø®Ø§Ø²Ù† Ø¨Ø§ Ù…Ù†Ø¨Ø¹ ØªØ³Øª' : 'Thevenin Resistance via Test Source',
+              hint: lang === 'fa' ? 'Ø§ØªØµØ§Ù„ Ù…Ù†Ø¨Ø¹ ØªØ³Øª Û± Ø¢Ù…Ù¾Ø±' : 'Apply 1A test source',
+              explanation: lang === 'fa' ? 'Ø¨Ø§ Ø§Ø¹Ù…Ø§Ù„ Ù…Ù†Ø¨Ø¹ Ø¬Ø±ÛŒØ§Ù† ØªØ³Øª 1 Ø¢Ù…Ù¾Ø± Ø¯Ø± Ø¯Ùˆ Ø³Ø± ØªØ±Ù…ÛŒÙ†Ø§Ù„ Ø®Ø§Ø²Ù† Ùˆ Ù†ÙˆØ´ØªÙ† KCL:' : 'Applying KCL at the test port with i_test = 1A:',
               latex: 'v_{\\text{test}} = (R_1 \\parallel R_2) \\cdot (1 - 2v_1) \\implies R_{\\text{th}} = \\frac{v_{\\text{test}}}{1\\,\\text{A}} = 3\\,\\Omega',
             },
             {
               stepNumber: 3,
-              title: lang === 'fa' ? 'محاسبه ثابت زمانی و پاسخ نهایی' : 'Time Constant & Exponential Synthesis',
+              title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø«Ø§Ø¨Øª Ø²Ù…Ø§Ù†ÛŒ Ùˆ Ù¾Ø§Ø³Ø® Ù†Ù‡Ø§ÛŒÛŒ' : 'Time Constant & Exponential Synthesis',
               hint: lang === 'fa' ? 'tau = R_th * C' : 'tau = R_th * C',
-              explanation: lang === 'fa' ? 'ثابت زمانی برابر ۳ ضرب در ۰.۵ مساوی ۱.۵ ثانیه است:' : 'Time constant tau equals 1.5s:',
+              explanation: lang === 'fa' ? 'Ø«Ø§Ø¨Øª Ø²Ù…Ø§Ù†ÛŒ Ø¨Ø±Ø§Ø¨Ø± Û³ Ø¶Ø±Ø¨ Ø¯Ø± Û°.Ûµ Ù…Ø³Ø§ÙˆÛŒ Û±.Ûµ Ø«Ø§Ù†ÛŒÙ‡ Ø§Ø³Øª:' : 'Time constant tau equals 1.5s:',
               latex: '\\tau = R_{\\text{th}} C = 3 \\cdot 0.5 = 1.5\\,\\text{s}, \\quad v_C(t) = 12(1 - e^{-t/1.5})\\,\\text{V}',
             },
           ],
           finalAnswerLatex: 'v_C(t) = 12\\left(1 - e^{-\\frac{2}{3}t}\\right)u(t) \\quad [\\text{V}]',
-          commonExamTrap: lang === 'fa' ? 'تله رایج: اشتباه گرفتن منبع وابسته با مقاومت ثابت و نادیده گرفتن وابستگی جریان i_x به ولتاژ سایر گره‌ها.' : 'Treating dependent source as an open circuit or passive resistor.',
+          commonExamTrap: lang === 'fa' ? 'ØªÙ„Ù‡ Ø±Ø§ÛŒØ¬: Ø§Ø´ØªØ¨Ø§Ù‡ Ú¯Ø±ÙØªÙ† Ù…Ù†Ø¨Ø¹ ÙˆØ§Ø¨Ø³ØªÙ‡ Ø¨Ø§ Ù…Ù‚Ø§ÙˆÙ…Øª Ø«Ø§Ø¨Øª Ùˆ Ù†Ø§Ø¯ÛŒØ¯Ù‡ Ú¯Ø±ÙØªÙ† ÙˆØ§Ø¨Ø³ØªÚ¯ÛŒ Ø¬Ø±ÛŒØ§Ù† i_x Ø¨Ù‡ ÙˆÙ„ØªØ§Ú˜ Ø³Ø§ÛŒØ± Ú¯Ø±Ù‡â€ŒÙ‡Ø§.' : 'Treating dependent source as an open circuit or passive resistor.',
         },
       ],
       weakSpots: [
         {
           id: 'ws-c1',
-          topicName: lang === 'fa' ? 'فرمول ضریب میرایی مدارات مرتبه دوم سری در برابر موازی' : 'Series vs Parallel Damping Formulas',
+          topicName: lang === 'fa' ? 'ÙØ±Ù…ÙˆÙ„ Ø¶Ø±ÛŒØ¨ Ù…ÛŒØ±Ø§ÛŒÛŒ Ù…Ø¯Ø§Ø±Ø§Øª Ù…Ø±ØªØ¨Ù‡ Ø¯ÙˆÙ… Ø³Ø±ÛŒ Ø¯Ø± Ø¨Ø±Ø§Ø¨Ø± Ù…ÙˆØ§Ø²ÛŒ' : 'Series vs Parallel Damping Formulas',
           currentMasteryPercent: 35,
-          remedyRecommendation: lang === 'fa' ? 'یادتان باشد در مدار سری مقاومت بزرگ میرایی را زیاد می‌کند (آلفا = R/2L)، اما در مدار موازی مقاومت کوچک جریان بیشتری عبور داده و اتلاف را زیاد می‌کند (آلفا = 1/2RC).' : 'Physical memory cue: series R resists current, parallel R bleeds current.',
-          sourceCitation: lang === 'fa' ? 'جزوه جامع مدار شریف · صفحه ۲۵' : 'Circuits Notes · Page 25',
+          remedyRecommendation: lang === 'fa' ? 'ÛŒØ§Ø¯ØªØ§Ù† Ø¨Ø§Ø´Ø¯ Ø¯Ø± Ù…Ø¯Ø§Ø± Ø³Ø±ÛŒ Ù…Ù‚Ø§ÙˆÙ…Øª Ø¨Ø²Ø±Ú¯ Ù…ÛŒØ±Ø§ÛŒÛŒ Ø±Ø§ Ø²ÛŒØ§Ø¯ Ù…ÛŒâ€ŒÚ©Ù†Ø¯ (Ø¢Ù„ÙØ§ = R/2L)ØŒ Ø§Ù…Ø§ Ø¯Ø± Ù…Ø¯Ø§Ø± Ù…ÙˆØ§Ø²ÛŒ Ù…Ù‚Ø§ÙˆÙ…Øª Ú©ÙˆÚ†Ú© Ø¬Ø±ÛŒØ§Ù† Ø¨ÛŒØ´ØªØ±ÛŒ Ø¹Ø¨ÙˆØ± Ø¯Ø§Ø¯Ù‡ Ùˆ Ø§ØªÙ„Ø§Ù Ø±Ø§ Ø²ÛŒØ§Ø¯ Ù…ÛŒâ€ŒÚ©Ù†Ø¯ (Ø¢Ù„ÙØ§ = 1/2RC).' : 'Physical memory cue: series R resists current, parallel R bleeds current.',
+          sourceCitation: lang === 'fa' ? 'Ø¬Ø²ÙˆÙ‡ Ø¬Ø§Ù…Ø¹ Ù…Ø¯Ø§Ø± Ø´Ø±ÛŒÙ Â· ØµÙØ­Ù‡ Û²Ûµ' : 'Circuits Notes Â· Page 25',
           freshDrill: {
-            question: lang === 'fa' ? 'در مدار موازی RLC با L=1H و C=1F، چه مقداری از مقاومت R سیستم را در وضعیت میرایی بحرانی قرار می‌دهد؟' : 'In parallel RLC with L=1H, C=1F, what value of R gives critical damping?',
-            hint: lang === 'fa' ? 'شرط میرایی بحرانی: آلفا مساوی امگا صفر' : 'Critical condition: alpha = omega_0',
+            question: lang === 'fa' ? 'Ø¯Ø± Ù…Ø¯Ø§Ø± Ù…ÙˆØ§Ø²ÛŒ RLC Ø¨Ø§ L=1H Ùˆ C=1FØŒ Ú†Ù‡ Ù…Ù‚Ø¯Ø§Ø±ÛŒ Ø§Ø² Ù…Ù‚Ø§ÙˆÙ…Øª R Ø³ÛŒØ³ØªÙ… Ø±Ø§ Ø¯Ø± ÙˆØ¶Ø¹ÛŒØª Ù…ÛŒØ±Ø§ÛŒÛŒ Ø¨Ø­Ø±Ø§Ù†ÛŒ Ù‚Ø±Ø§Ø± Ù…ÛŒâ€ŒØ¯Ù‡Ø¯ØŸ' : 'In parallel RLC with L=1H, C=1F, what value of R gives critical damping?',
+            hint: lang === 'fa' ? 'Ø´Ø±Ø· Ù…ÛŒØ±Ø§ÛŒÛŒ Ø¨Ø­Ø±Ø§Ù†ÛŒ: Ø¢Ù„ÙØ§ Ù…Ø³Ø§ÙˆÛŒ Ø§Ù…Ú¯Ø§ ØµÙØ±' : 'Critical condition: alpha = omega_0',
             solutionLatex: '\\omega_0 = \\frac{1}{\\sqrt{LC}} = 1\\,\\text{rad/s}, \\quad \\alpha = \\frac{1}{2RC} = 1 \\implies R = \\frac{1}{2(1)(1)} = 0.5\\,\\Omega',
-            explanation: lang === 'fa' ? 'در مدار موازی RLC، مقاومت ۰.۵ اهم باعث برابری آلفا و امگا صفر شده و میرایی بحرانی پدید می‌آورد.' : 'R = 0.5 ohm balances alpha and omega_0 for parallel critical damping.',
+            explanation: lang === 'fa' ? 'Ø¯Ø± Ù…Ø¯Ø§Ø± Ù…ÙˆØ§Ø²ÛŒ RLCØŒ Ù…Ù‚Ø§ÙˆÙ…Øª Û°.Ûµ Ø§Ù‡Ù… Ø¨Ø§Ø¹Ø« Ø¨Ø±Ø§Ø¨Ø±ÛŒ Ø¢Ù„ÙØ§ Ùˆ Ø§Ù…Ú¯Ø§ ØµÙØ± Ø´Ø¯Ù‡ Ùˆ Ù…ÛŒØ±Ø§ÛŒÛŒ Ø¨Ø­Ø±Ø§Ù†ÛŒ Ù¾Ø¯ÛŒØ¯ Ù…ÛŒâ€ŒØ¢ÙˆØ±Ø¯.' : 'R = 0.5 ohm balances alpha and omega_0 for parallel critical damping.',
           },
         },
       ],
@@ -4090,7 +4284,7 @@ Generate a complete exam readiness sprint as JSON matching:
   // 11. Google AI Studio Engineering Simulation & Python Code Execution
   if (apiPath === '/api/ai/studio-simulate') {
     const discipline = body.discipline || 'control'; // 'control' | 'mechanics' | 'fluids' | 'algorithms'
-    const systemName = body.systemName || 'سیستم کنترل دینامیکی درجه ۲';
+    const systemName = body.systemName || 'Ø³ÛŒØ³ØªÙ… Ú©Ù†ØªØ±Ù„ Ø¯ÛŒÙ†Ø§Ù…ÛŒÚ©ÛŒ Ø¯Ø±Ø¬Ù‡ Û²';
     const params = body.parameters || {};
     const userPrompt = body.userPrompt || '';
     const lang = body.lang || 'fa';
@@ -4105,28 +4299,28 @@ Language: "${lang}"
 Generate an authentic university engineering simulation including mathematical modeling in LaTeX, computed performance metrics, executable Python code with NumPy and SciPy, and step response/simulation coordinates.
 Output pure JSON matching this exact structure:
 {
-  "systemTitle": "عنوان سیستم مهندسی",
+  "systemTitle": "Ø¹Ù†ÙˆØ§Ù† Ø³ÛŒØ³ØªÙ… Ù…Ù‡Ù†Ø¯Ø³ÛŒ",
   "discipline": "${discipline}",
-  "mathModelLatex": "معادله حاکم بر سیستم با LaTeX",
-  "transferFunctionOrEquation": "فرمول تابع تبدیل یا رابطه تحلیلی اصلی با LaTeX",
+  "mathModelLatex": "Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø­Ø§Ú©Ù… Ø¨Ø± Ø³ÛŒØ³ØªÙ… Ø¨Ø§ LaTeX",
+  "transferFunctionOrEquation": "ÙØ±Ù…ÙˆÙ„ ØªØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ ÛŒØ§ Ø±Ø§Ø¨Ø·Ù‡ ØªØ­Ù„ÛŒÙ„ÛŒ Ø§ØµÙ„ÛŒ Ø¨Ø§ LaTeX",
   "metrics": [
-    { "label": "نام شاخص", "value": "مقدار", "unit": "واحد", "status": "optimal", "note": "توضیح فنی" }
+    { "label": "Ù†Ø§Ù… Ø´Ø§Ø®Øµ", "value": "Ù…Ù‚Ø¯Ø§Ø±", "unit": "ÙˆØ§Ø­Ø¯", "status": "optimal", "note": "ØªÙˆØ¶ÛŒØ­ ÙÙ†ÛŒ" }
   ],
-  "pythonCode": "کد پایتون قابل اجرا با import numpy as np, scipy.signal, matplotlib.pyplot",
-  "executionOutput": "متن شبیه‌سازی خروجی ترمینال پایتون",
+  "pythonCode": "Ú©Ø¯ Ù¾Ø§ÛŒØªÙˆÙ† Ù‚Ø§Ø¨Ù„ Ø§Ø¬Ø±Ø§ Ø¨Ø§ import numpy as np, scipy.signal, matplotlib.pyplot",
+  "executionOutput": "Ù…ØªÙ† Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ø®Ø±ÙˆØ¬ÛŒ ØªØ±Ù…ÛŒÙ†Ø§Ù„ Ù¾Ø§ÛŒØªÙˆÙ†",
   "plotPoints": [{ "x": 0, "y": 0 }, { "x": 1, "y": 1.2 }],
-  "plotXLabel": "زمان (ثانیه)",
-  "plotYLabel": "دامنه خروجی y(t)",
+  "plotXLabel": "Ø²Ù…Ø§Ù† (Ø«Ø§Ù†ÛŒÙ‡)",
+  "plotYLabel": "Ø¯Ø§Ù…Ù†Ù‡ Ø®Ø±ÙˆØ¬ÛŒ y(t)",
   "stabilityAnalysis": {
     "isStable": true,
     "polesLatex": "s_{1,2} = -\\alpha \\pm j\\omega_d",
     "zerosLatex": "s = -z_1",
     "gainMarginDb": "14.2 dB",
-    "phaseMarginDeg": "48.5°",
-    "verdictFa": "سیستم کاملاً پایدار است."
+    "phaseMarginDeg": "48.5Â°",
+    "verdictFa": "Ø³ÛŒØ³ØªÙ… Ú©Ø§Ù…Ù„Ø§Ù‹ Ù¾Ø§ÛŒØ¯Ø§Ø± Ø§Ø³Øª."
   },
-  "engineeringInsights": "بینش شهودی مهندسی درباره رفتار فیزیکی سیستم",
-  "practicalRecommendation": "توصیه بهینه‌سازی صنعتی برای مهندسین طراح"
+  "engineeringInsights": "Ø¨ÛŒÙ†Ø´ Ø´Ù‡ÙˆØ¯ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¯Ø±Ø¨Ø§Ø±Ù‡ Ø±ÙØªØ§Ø± ÙÛŒØ²ÛŒÚ©ÛŒ Ø³ÛŒØ³ØªÙ…",
+  "practicalRecommendation": "ØªÙˆØµÛŒÙ‡ Ø¨Ù‡ÛŒÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ ØµÙ†Ø¹ØªÛŒ Ø¨Ø±Ø§ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒÙ† Ø·Ø±Ø§Ø­"
 }`;
 
     try {
@@ -4145,15 +4339,15 @@ Output pure JSON matching this exact structure:
       const E = Number(params.E) || 200;
       const I = Number(params.I) || 8e-6;
       return jsonResponse({
-        systemTitle: lang === 'fa' ? 'شبیه‌سازی تنش، خمش و خیز تیر الاستیک (مهندسی مکانیک و عمران)' : 'Elastic Beam Stress, Bending Moment & Deflection Simulation',
+        systemTitle: lang === 'fa' ? 'Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ ØªÙ†Ø´ØŒ Ø®Ù…Ø´ Ùˆ Ø®ÛŒØ² ØªÛŒØ± Ø§Ù„Ø§Ø³ØªÛŒÚ© (Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ù…Ú©Ø§Ù†ÛŒÚ© Ùˆ Ø¹Ù…Ø±Ø§Ù†)' : 'Elastic Beam Stress, Bending Moment & Deflection Simulation',
         discipline: 'mechanics',
         mathModelLatex: 'E I \\frac{d^4 w(x)}{dx^4} = q(x), \\quad \\sigma(x, y) = -\\frac{M(x) y}{I}',
         transferFunctionOrEquation: 'M_{\\max} = \\frac{P a (L - a)}{L}, \\quad \\delta_{\\max} = \\frac{P L^3}{48 E I}',
         metrics: [
-          { label: lang === 'fa' ? 'حداکثر لنگر خمشی (M_max)' : 'Max Bending Moment', value: '16.0', unit: 'kN·m', status: 'optimal', note: lang === 'fa' ? 'در مقطع اعمال بار متمرکز رخ می‌دهد' : 'Under concentrated load point' },
-          { label: lang === 'fa' ? 'حداکثر تنش کششی نرمال (σ_max)' : 'Max Tensile Stress', value: '120.0', unit: 'MPa', status: 'optimal', note: lang === 'fa' ? 'کمتر از تنش تسلیم فولاد ساختمانی (۲۵۰ مگاپاسکال)' : 'Well below structural steel yield strength' },
-          { label: lang === 'fa' ? 'حداکثر خیز قائم (δ_max)' : 'Max Deflection', value: '8.33', unit: 'mm', status: 'nominal', note: lang === 'fa' ? 'منطبق بر استاندارد مجاز خیز L/360' : 'Permissible under L/360 deflection criterion' },
-          { label: lang === 'fa' ? 'ضریب اطمینان تسلیم (SF)' : 'Safety Factor', value: '2.08', unit: 'x', status: 'optimal', note: lang === 'fa' ? 'حاشیه اطمینان بیش از ۲ برابر بار نهایی' : 'Design factor exceeding 2.0 safety limit' },
+          { label: lang === 'fa' ? 'Ø­Ø¯Ø§Ú©Ø«Ø± Ù„Ù†Ú¯Ø± Ø®Ù…Ø´ÛŒ (M_max)' : 'Max Bending Moment', value: '16.0', unit: 'kNÂ·m', status: 'optimal', note: lang === 'fa' ? 'Ø¯Ø± Ù…Ù‚Ø·Ø¹ Ø§Ø¹Ù…Ø§Ù„ Ø¨Ø§Ø± Ù…ØªÙ…Ø±Ú©Ø² Ø±Ø® Ù…ÛŒâ€ŒØ¯Ù‡Ø¯' : 'Under concentrated load point' },
+          { label: lang === 'fa' ? 'Ø­Ø¯Ø§Ú©Ø«Ø± ØªÙ†Ø´ Ú©Ø´Ø´ÛŒ Ù†Ø±Ù…Ø§Ù„ (Ïƒ_max)' : 'Max Tensile Stress', value: '120.0', unit: 'MPa', status: 'optimal', note: lang === 'fa' ? 'Ú©Ù…ØªØ± Ø§Ø² ØªÙ†Ø´ ØªØ³Ù„ÛŒÙ… ÙÙˆÙ„Ø§Ø¯ Ø³Ø§Ø®ØªÙ…Ø§Ù†ÛŒ (Û²ÛµÛ° Ù…Ú¯Ø§Ù¾Ø§Ø³Ú©Ø§Ù„)' : 'Well below structural steel yield strength' },
+          { label: lang === 'fa' ? 'Ø­Ø¯Ø§Ú©Ø«Ø± Ø®ÛŒØ² Ù‚Ø§Ø¦Ù… (Î´_max)' : 'Max Deflection', value: '8.33', unit: 'mm', status: 'nominal', note: lang === 'fa' ? 'Ù…Ù†Ø·Ø¨Ù‚ Ø¨Ø± Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯ Ù…Ø¬Ø§Ø² Ø®ÛŒØ² L/360' : 'Permissible under L/360 deflection criterion' },
+          { label: lang === 'fa' ? 'Ø¶Ø±ÛŒØ¨ Ø§Ø·Ù…ÛŒÙ†Ø§Ù† ØªØ³Ù„ÛŒÙ… (SF)' : 'Safety Factor', value: '2.08', unit: 'x', status: 'optimal', note: lang === 'fa' ? 'Ø­Ø§Ø´ÛŒÙ‡ Ø§Ø·Ù…ÛŒÙ†Ø§Ù† Ø¨ÛŒØ´ Ø§Ø² Û² Ø¨Ø±Ø§Ø¨Ø± Ø¨Ø§Ø± Ù†Ù‡Ø§ÛŒÛŒ' : 'Design factor exceeding 2.0 safety limit' },
         ],
         pythonCode: `import numpy as np
 import matplotlib.pyplot as plt
@@ -4195,33 +4389,33 @@ Yield Safety Factor: 2.08
           { x: 2.0, y: 16.0 }, { x: 2.5, y: 14.0 }, { x: 3.0, y: 12.0 }, { x: 3.5, y: 10.0 },
           { x: 4.0, y: 8.0 }, { x: 4.5, y: 6.0 }, { x: 5.0, y: 4.0 }, { x: 5.5, y: 2.0 }, { x: 6.0, y: 0 }
         ],
-        plotXLabel: lang === 'fa' ? 'طول تیر x (متر)' : 'Beam Position x (m)',
-        plotYLabel: lang === 'fa' ? 'لنگر خمشی M(x) (kN·m)' : 'Bending Moment M(x) (kN·m)',
+        plotXLabel: lang === 'fa' ? 'Ø·ÙˆÙ„ ØªÛŒØ± x (Ù…ØªØ±)' : 'Beam Position x (m)',
+        plotYLabel: lang === 'fa' ? 'Ù„Ù†Ú¯Ø± Ø®Ù…Ø´ÛŒ M(x) (kNÂ·m)' : 'Bending Moment M(x) (kNÂ·m)',
         stabilityAnalysis: {
           isStable: true,
           polesLatex: '\\sigma_{\\text{allow}} = \\frac{250\\,\\text{MPa}}{1.5} = 166.7\\,\\text{MPa} > 120\\,\\text{MPa}',
-          verdictFa: 'تیر دارای پایداری الاستیک کامل است و هیچ‌گونه ناپایداری کمانش موضعی در بال‌ها مشاهده نمی‌شود.',
+          verdictFa: 'ØªÛŒØ± Ø¯Ø§Ø±Ø§ÛŒ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ø§Ù„Ø§Ø³ØªÛŒÚ© Ú©Ø§Ù…Ù„ Ø§Ø³Øª Ùˆ Ù‡ÛŒÚ†â€ŒÚ¯ÙˆÙ†Ù‡ Ù†Ø§Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ú©Ù…Ø§Ù†Ø´ Ù…ÙˆØ¶Ø¹ÛŒ Ø¯Ø± Ø¨Ø§Ù„â€ŒÙ‡Ø§ Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ù†Ù…ÛŒâ€ŒØ´ÙˆØ¯.',
         },
         engineeringInsights: lang === 'fa'
-          ? 'بیشترین تنش در الیاف بالایی و پایینی مقطع در فاصله ۲ متری از تکیه‌گاه چپ متمرکز است. برای بهینه‌سازی وزن سازه می‌توان مقطع را از مستطیلی به تیرآهن IPE ارتقا داد.'
+          ? 'Ø¨ÛŒØ´ØªØ±ÛŒÙ† ØªÙ†Ø´ Ø¯Ø± Ø§Ù„ÛŒØ§Ù Ø¨Ø§Ù„Ø§ÛŒÛŒ Ùˆ Ù¾Ø§ÛŒÛŒÙ†ÛŒ Ù…Ù‚Ø·Ø¹ Ø¯Ø± ÙØ§ØµÙ„Ù‡ Û² Ù…ØªØ±ÛŒ Ø§Ø² ØªÚ©ÛŒÙ‡â€ŒÚ¯Ø§Ù‡ Ú†Ù¾ Ù…ØªÙ…Ø±Ú©Ø² Ø§Ø³Øª. Ø¨Ø±Ø§ÛŒ Ø¨Ù‡ÛŒÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ ÙˆØ²Ù† Ø³Ø§Ø²Ù‡ Ù…ÛŒâ€ŒØªÙˆØ§Ù† Ù…Ù‚Ø·Ø¹ Ø±Ø§ Ø§Ø² Ù…Ø³ØªØ·ÛŒÙ„ÛŒ Ø¨Ù‡ ØªÛŒØ±Ø¢Ù‡Ù† IPE Ø§Ø±ØªÙ‚Ø§ Ø¯Ø§Ø¯.'
           : 'Peak flexural stresses concentrate at extreme fibers at x = 2m. Replacing with an I-beam profile cuts steel mass by 42%.',
         practicalRecommendation: lang === 'fa'
-          ? 'به منظور کاهش خیز قائم در وسط دهانه، پیش‌تنیدگی سبک یا استفاده از مقطع IPE200 پیشنهاد می‌گردد.'
+          ? 'Ø¨Ù‡ Ù…Ù†Ø¸ÙˆØ± Ú©Ø§Ù‡Ø´ Ø®ÛŒØ² Ù‚Ø§Ø¦Ù… Ø¯Ø± ÙˆØ³Ø· Ø¯Ù‡Ø§Ù†Ù‡ØŒ Ù¾ÛŒØ´â€ŒØªÙ†ÛŒØ¯Ú¯ÛŒ Ø³Ø¨Ú© ÛŒØ§ Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Ù…Ù‚Ø·Ø¹ IPE200 Ù¾ÛŒØ´Ù†Ù‡Ø§Ø¯ Ù…ÛŒâ€ŒÚ¯Ø±Ø¯Ø¯.'
           : 'Adopt IPE200 profile to suppress midspan deflection within strict L/500 civil tolerances.',
       });
     }
 
     if (discipline === 'fluids') {
       return jsonResponse({
-        systemTitle: lang === 'fa' ? 'شبیه‌سازی دینامیک سیالات و افت فشار اصطکاکی در لوله‌ها' : 'Fluid Dynamics & Moody Friction Pressure Loss Simulation',
+        systemTitle: lang === 'fa' ? 'Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ø¯ÛŒÙ†Ø§Ù…ÛŒÚ© Ø³ÛŒØ§Ù„Ø§Øª Ùˆ Ø§ÙØª ÙØ´Ø§Ø± Ø§ØµØ·Ú©Ø§Ú©ÛŒ Ø¯Ø± Ù„ÙˆÙ„Ù‡â€ŒÙ‡Ø§' : 'Fluid Dynamics & Moody Friction Pressure Loss Simulation',
         discipline: 'fluids',
         mathModelLatex: '\\Delta P = f \\frac{L}{D} \\frac{\\rho V^2}{2}, \\quad Re = \\frac{\\rho V D}{\\mu}',
         transferFunctionOrEquation: '\\frac{1}{\\sqrt{f}} = -2.0 \\log_{10}\\left(\\frac{\\varepsilon / D}{3.7} + \\frac{2.51}{Re \\sqrt{f}}\\right)',
         metrics: [
-          { label: lang === 'fa' ? 'عدد رینولدز (Re)' : 'Reynolds Number', value: '637,000', unit: '-', status: 'optimal', note: lang === 'fa' ? 'رژیم کاملاً توربولانت آشفته (Re > 4000)' : 'Fully turbulent boundary flow' },
-          { label: lang === 'fa' ? 'ضریب اصطکاک دارسی (f)' : 'Darcy Friction Factor', value: '0.0175', unit: '-', status: 'optimal', note: lang === 'fa' ? 'حل معادله ضمنی کولبروک' : 'Colebrook-White implicit root' },
-          { label: lang === 'fa' ? 'سرعت متوسط جریان (V)' : 'Flow Velocity', value: '6.37', unit: 'm/s', status: 'nominal', note: lang === 'fa' ? 'دبی ۵۰ لیتر بر ثانیه در لوله ۱۰ سانتی‌متری' : 'Discharge 50 L/s in 100mm pipe' },
-          { label: lang === 'fa' ? 'افت فشار طولی (ΔP/L)' : 'Pressure Gradient', value: '3.52', unit: 'kPa/m', status: 'nominal', note: lang === 'fa' ? 'افت هد اصطکاکی پیوسته' : 'Continuous hydraulic friction loss' },
+          { label: lang === 'fa' ? 'Ø¹Ø¯Ø¯ Ø±ÛŒÙ†ÙˆÙ„Ø¯Ø² (Re)' : 'Reynolds Number', value: '637,000', unit: '-', status: 'optimal', note: lang === 'fa' ? 'Ø±Ú˜ÛŒÙ… Ú©Ø§Ù…Ù„Ø§Ù‹ ØªÙˆØ±Ø¨ÙˆÙ„Ø§Ù†Øª Ø¢Ø´ÙØªÙ‡ (Re > 4000)' : 'Fully turbulent boundary flow' },
+          { label: lang === 'fa' ? 'Ø¶Ø±ÛŒØ¨ Ø§ØµØ·Ú©Ø§Ú© Ø¯Ø§Ø±Ø³ÛŒ (f)' : 'Darcy Friction Factor', value: '0.0175', unit: '-', status: 'optimal', note: lang === 'fa' ? 'Ø­Ù„ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø¶Ù…Ù†ÛŒ Ú©ÙˆÙ„Ø¨Ø±ÙˆÚ©' : 'Colebrook-White implicit root' },
+          { label: lang === 'fa' ? 'Ø³Ø±Ø¹Øª Ù…ØªÙˆØ³Ø· Ø¬Ø±ÛŒØ§Ù† (V)' : 'Flow Velocity', value: '6.37', unit: 'm/s', status: 'nominal', note: lang === 'fa' ? 'Ø¯Ø¨ÛŒ ÛµÛ° Ù„ÛŒØªØ± Ø¨Ø± Ø«Ø§Ù†ÛŒÙ‡ Ø¯Ø± Ù„ÙˆÙ„Ù‡ Û±Û° Ø³Ø§Ù†ØªÛŒâ€ŒÙ…ØªØ±ÛŒ' : 'Discharge 50 L/s in 100mm pipe' },
+          { label: lang === 'fa' ? 'Ø§ÙØª ÙØ´Ø§Ø± Ø·ÙˆÙ„ÛŒ (Î”P/L)' : 'Pressure Gradient', value: '3.52', unit: 'kPa/m', status: 'nominal', note: lang === 'fa' ? 'Ø§ÙØª Ù‡Ø¯ Ø§ØµØ·Ú©Ø§Ú©ÛŒ Ù¾ÛŒÙˆØ³ØªÙ‡' : 'Continuous hydraulic friction loss' },
         ],
         pythonCode: `import numpy as np
 from scipy.optimize import brentq
@@ -4258,33 +4452,33 @@ Pressure Gradient: 3.52 kPa/m
           { x: 1.0, y: 0.09 }, { x: 2.0, y: 0.35 }, { x: 3.0, y: 0.79 }, { x: 4.0, y: 1.41 },
           { x: 5.0, y: 2.20 }, { x: 6.0, y: 3.16 }, { x: 6.37, y: 3.52 }, { x: 7.0, y: 4.30 }, { x: 8.0, y: 5.62 }
         ],
-        plotXLabel: lang === 'fa' ? 'سرعت سیال V (متر بر ثانیه)' : 'Flow Velocity V (m/s)',
-        plotYLabel: lang === 'fa' ? 'افت فشار بر متر ΔP/L (کیلوپاسکال)' : 'Pressure Gradient ΔP/L (kPa/m)',
+        plotXLabel: lang === 'fa' ? 'Ø³Ø±Ø¹Øª Ø³ÛŒØ§Ù„ V (Ù…ØªØ± Ø¨Ø± Ø«Ø§Ù†ÛŒÙ‡)' : 'Flow Velocity V (m/s)',
+        plotYLabel: lang === 'fa' ? 'Ø§ÙØª ÙØ´Ø§Ø± Ø¨Ø± Ù…ØªØ± Î”P/L (Ú©ÛŒÙ„ÙˆÙ¾Ø§Ø³Ú©Ø§Ù„)' : 'Pressure Gradient Î”P/L (kPa/m)',
         stabilityAnalysis: {
           isStable: true,
-          polesLatex: 'Re = 6.37 \\times 10^5 \\gg 4000 \\implies \\text{پایداری رژیم جریان آشفته}',
-          verdictFa: 'جریان کاملاً توسعه‌یافته و پایدار است؛ خطر ضربه قوچ (Water Hammer) در این دبی ناچیز ارزیابی می‌شود.',
+          polesLatex: 'Re = 6.37 \\times 10^5 \\gg 4000 \\implies \\text{Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ø±Ú˜ÛŒÙ… Ø¬Ø±ÛŒØ§Ù† Ø¢Ø´ÙØªÙ‡}',
+          verdictFa: 'Ø¬Ø±ÛŒØ§Ù† Ú©Ø§Ù…Ù„Ø§Ù‹ ØªÙˆØ³Ø¹Ù‡â€ŒÛŒØ§ÙØªÙ‡ Ùˆ Ù¾Ø§ÛŒØ¯Ø§Ø± Ø§Ø³ØªØ› Ø®Ø·Ø± Ø¶Ø±Ø¨Ù‡ Ù‚ÙˆÚ† (Water Hammer) Ø¯Ø± Ø§ÛŒÙ† Ø¯Ø¨ÛŒ Ù†Ø§Ú†ÛŒØ² Ø§Ø±Ø²ÛŒØ§Ø¨ÛŒ Ù…ÛŒâ€ŒØ´ÙˆØ¯.',
         },
         engineeringInsights: lang === 'fa'
-          ? 'وابستگی افت فشار به توان دوم سرعت باعث می‌شود افزایش دبی هزینه پمپاژ را با توان سه افزایش دهد. افزایش قطر لوله به ۱۵ سانتی‌متر افت فشار را تا ۷۵ درصد کاهش می‌دهد.'
+          ? 'ÙˆØ§Ø¨Ø³ØªÚ¯ÛŒ Ø§ÙØª ÙØ´Ø§Ø± Ø¨Ù‡ ØªÙˆØ§Ù† Ø¯ÙˆÙ… Ø³Ø±Ø¹Øª Ø¨Ø§Ø¹Ø« Ù…ÛŒâ€ŒØ´ÙˆØ¯ Ø§ÙØ²Ø§ÛŒØ´ Ø¯Ø¨ÛŒ Ù‡Ø²ÛŒÙ†Ù‡ Ù¾Ù…Ù¾Ø§Ú˜ Ø±Ø§ Ø¨Ø§ ØªÙˆØ§Ù† Ø³Ù‡ Ø§ÙØ²Ø§ÛŒØ´ Ø¯Ù‡Ø¯. Ø§ÙØ²Ø§ÛŒØ´ Ù‚Ø·Ø± Ù„ÙˆÙ„Ù‡ Ø¨Ù‡ Û±Ûµ Ø³Ø§Ù†ØªÛŒâ€ŒÙ…ØªØ± Ø§ÙØª ÙØ´Ø§Ø± Ø±Ø§ ØªØ§ Û·Ûµ Ø¯Ø±ØµØ¯ Ú©Ø§Ù‡Ø´ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯.'
           : 'Quadratic dependence on velocity dictates that pumping power scales cubically with discharge. Increasing D to 150mm yields 75% power savings.',
         practicalRecommendation: lang === 'fa'
-          ? 'جهت صرفه‌جویی در توان پمپ‌های انتقال، قطر اسمی لوله را به DN125 یا DN150 ارتقا دهید.'
+          ? 'Ø¬Ù‡Øª ØµØ±ÙÙ‡â€ŒØ¬ÙˆÛŒÛŒ Ø¯Ø± ØªÙˆØ§Ù† Ù¾Ù…Ù¾â€ŒÙ‡Ø§ÛŒ Ø§Ù†ØªÙ‚Ø§Ù„ØŒ Ù‚Ø·Ø± Ø§Ø³Ù…ÛŒ Ù„ÙˆÙ„Ù‡ Ø±Ø§ Ø¨Ù‡ DN125 ÛŒØ§ DN150 Ø§Ø±ØªÙ‚Ø§ Ø¯Ù‡ÛŒØ¯.'
           : 'Upgrade pipe nominal diameter to DN125 or DN150 to trim life-cycle pumping power.',
       });
     }
 
     if (discipline === 'algorithms') {
       return jsonResponse({
-        systemTitle: lang === 'fa' ? 'شبیه‌سازی قضیه مستر و تحلیل مجانبی الگوریتم‌های تقسیم و حل' : 'Master Theorem & Divide-and-Conquer Asymptotic Simulation',
+        systemTitle: lang === 'fa' ? 'Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ù‚Ø¶ÛŒÙ‡ Ù…Ø³ØªØ± Ùˆ ØªØ­Ù„ÛŒÙ„ Ù…Ø¬Ø§Ù†Ø¨ÛŒ Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§ÛŒ ØªÙ‚Ø³ÛŒÙ… Ùˆ Ø­Ù„' : 'Master Theorem & Divide-and-Conquer Asymptotic Simulation',
         discipline: 'algorithms',
         mathModelLatex: 'T(n) = a T(n/b) + \\Theta(n^k \\log^p n), \\quad a=2, \\; b=2, \\; k=1, \\; p=0',
         transferFunctionOrEquation: 'T(n) = \\Theta(n^{\\log_b a} \\log^{p+1} n) = \\Theta(n \\log n)',
         metrics: [
-          { label: lang === 'fa' ? 'تعداد زیرمسئله‌ها (a)' : 'Subproblem Count (a)', value: '2', unit: '-', status: 'optimal', note: lang === 'fa' ? 'تقسیم به دو نیمه متقارن' : 'Two symmetric partitions' },
-          { label: lang === 'fa' ? 'ضریب کاهش اندازه (b)' : 'Size Reduction Factor (b)', value: '2', unit: '-', status: 'optimal', note: lang === 'fa' ? 'نصف شدن اندازه مسئله در هر مرحله' : 'Halving problem dimension per level' },
-          { label: lang === 'fa' ? 'نمای بحرانی (log_b a)' : 'Critical Exponent', value: '1.0', unit: '-', status: 'optimal', note: lang === 'fa' ? 'برابر با توان تابع هزینه ادغام f(n)' : 'Matches combination cost power' },
-          { label: lang === 'fa' ? 'مرتبه زمانی نهایی' : 'Asymptotic Complexity', value: 'Θ(n log n)', unit: '-', status: 'optimal', note: lang === 'fa' ? 'بهینگی طبق کران پایین اطلاعاتی مقایسه' : 'Information-theoretic lower bound' },
+          { label: lang === 'fa' ? 'ØªØ¹Ø¯Ø§Ø¯ Ø²ÛŒØ±Ù…Ø³Ø¦Ù„Ù‡â€ŒÙ‡Ø§ (a)' : 'Subproblem Count (a)', value: '2', unit: '-', status: 'optimal', note: lang === 'fa' ? 'ØªÙ‚Ø³ÛŒÙ… Ø¨Ù‡ Ø¯Ùˆ Ù†ÛŒÙ…Ù‡ Ù…ØªÙ‚Ø§Ø±Ù†' : 'Two symmetric partitions' },
+          { label: lang === 'fa' ? 'Ø¶Ø±ÛŒØ¨ Ú©Ø§Ù‡Ø´ Ø§Ù†Ø¯Ø§Ø²Ù‡ (b)' : 'Size Reduction Factor (b)', value: '2', unit: '-', status: 'optimal', note: lang === 'fa' ? 'Ù†ØµÙ Ø´Ø¯Ù† Ø§Ù†Ø¯Ø§Ø²Ù‡ Ù…Ø³Ø¦Ù„Ù‡ Ø¯Ø± Ù‡Ø± Ù…Ø±Ø­Ù„Ù‡' : 'Halving problem dimension per level' },
+          { label: lang === 'fa' ? 'Ù†Ù…Ø§ÛŒ Ø¨Ø­Ø±Ø§Ù†ÛŒ (log_b a)' : 'Critical Exponent', value: '1.0', unit: '-', status: 'optimal', note: lang === 'fa' ? 'Ø¨Ø±Ø§Ø¨Ø± Ø¨Ø§ ØªÙˆØ§Ù† ØªØ§Ø¨Ø¹ Ù‡Ø²ÛŒÙ†Ù‡ Ø§Ø¯ØºØ§Ù… f(n)' : 'Matches combination cost power' },
+          { label: lang === 'fa' ? 'Ù…Ø±ØªØ¨Ù‡ Ø²Ù…Ø§Ù†ÛŒ Ù†Ù‡Ø§ÛŒÛŒ' : 'Asymptotic Complexity', value: 'Î˜(n log n)', unit: '-', status: 'optimal', note: lang === 'fa' ? 'Ø¨Ù‡ÛŒÙ†Ú¯ÛŒ Ø·Ø¨Ù‚ Ú©Ø±Ø§Ù† Ù¾Ø§ÛŒÛŒÙ† Ø§Ø·Ù„Ø§Ø¹Ø§ØªÛŒ Ù…Ù‚Ø§ÛŒØ³Ù‡' : 'Information-theoretic lower bound' },
         ],
         pythonCode: `import numpy as np
 
@@ -4318,18 +4512,18 @@ Theoretical Speedup: 26,316x faster
           { x: 100, y: 664 }, { x: 500, y: 4482 }, { x: 1000, y: 9965 }, { x: 5000, y: 61438 },
           { x: 10000, y: 132877 }, { x: 50000, y: 780482 }, { x: 100000, y: 1660964 }
         ],
-        plotXLabel: lang === 'fa' ? 'اندازه ورودی n' : 'Input Dimension n',
-        plotYLabel: lang === 'fa' ? 'تعداد عملیات پایه‌ای مقایسه' : 'Total Base Comparisons',
+        plotXLabel: lang === 'fa' ? 'Ø§Ù†Ø¯Ø§Ø²Ù‡ ÙˆØ±ÙˆØ¯ÛŒ n' : 'Input Dimension n',
+        plotYLabel: lang === 'fa' ? 'ØªØ¹Ø¯Ø§Ø¯ Ø¹Ù…Ù„ÛŒØ§Øª Ù¾Ø§ÛŒÙ‡â€ŒØ§ÛŒ Ù…Ù‚Ø§ÛŒØ³Ù‡' : 'Total Base Comparisons',
         stabilityAnalysis: {
           isStable: true,
-          polesLatex: '\\lim_{n \\to \\infty} \\frac{n \\log n}{n^2} = 0 \\implies \\text{بهینگی قطعی}',
-          verdictFa: 'الگوریتم در تمام حالات بدترین، میانگین و بهترین دارای پایداری زمانی O(n log n) است.',
+          polesLatex: '\\lim_{n \\to \\infty} \\frac{n \\log n}{n^2} = 0 \\implies \\text{Ø¨Ù‡ÛŒÙ†Ú¯ÛŒ Ù‚Ø·Ø¹ÛŒ}',
+          verdictFa: 'Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ… Ø¯Ø± ØªÙ…Ø§Ù… Ø­Ø§Ù„Ø§Øª Ø¨Ø¯ØªØ±ÛŒÙ†ØŒ Ù…ÛŒØ§Ù†Ú¯ÛŒÙ† Ùˆ Ø¨Ù‡ØªØ±ÛŒÙ† Ø¯Ø§Ø±Ø§ÛŒ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ø²Ù…Ø§Ù†ÛŒ O(n log n) Ø§Ø³Øª.',
         },
         engineeringInsights: lang === 'fa'
-          ? 'چون توان هزینه تقسیم و ادغام f(n) = n دقیقاً با توان رشد گره‌های درخت بازگشت n^(log_b a) = n^1 برابری می‌کند، کار در تمام سطوح درخت یکنواخت توزیع شده و فاکتور لگاریتمی ظاهر می‌شود.'
+          ? 'Ú†ÙˆÙ† ØªÙˆØ§Ù† Ù‡Ø²ÛŒÙ†Ù‡ ØªÙ‚Ø³ÛŒÙ… Ùˆ Ø§Ø¯ØºØ§Ù… f(n) = n Ø¯Ù‚ÛŒÙ‚Ø§Ù‹ Ø¨Ø§ ØªÙˆØ§Ù† Ø±Ø´Ø¯ Ú¯Ø±Ù‡â€ŒÙ‡Ø§ÛŒ Ø¯Ø±Ø®Øª Ø¨Ø§Ø²Ú¯Ø´Øª n^(log_b a) = n^1 Ø¨Ø±Ø§Ø¨Ø±ÛŒ Ù…ÛŒâ€ŒÚ©Ù†Ø¯ØŒ Ú©Ø§Ø± Ø¯Ø± ØªÙ…Ø§Ù… Ø³Ø·ÙˆØ­ Ø¯Ø±Ø®Øª ÛŒÚ©Ù†ÙˆØ§Ø®Øª ØªÙˆØ²ÛŒØ¹ Ø´Ø¯Ù‡ Ùˆ ÙØ§Ú©ØªÙˆØ± Ù„Ú¯Ø§Ø±ÛŒØªÙ…ÛŒ Ø¸Ø§Ù‡Ø± Ù…ÛŒâ€ŒØ´ÙˆØ¯.'
           : 'Equal balance between work per level and tree growth distributes computational load uniformly across all log2(n) levels.',
         practicalRecommendation: lang === 'fa'
-          ? 'برای داده‌های بزرگتر از ۱۰ هزار عنصر، هرگز از الگوریتم‌های درجه دو (حبابی/درجی) استفاده نکنید؛ از الگوریتم‌های O(n log n) با حافظه نهان (Timsort/Dual-Pivot Quicksort) بهره بگیرید.'
+          ? 'Ø¨Ø±Ø§ÛŒ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ Ø¨Ø²Ø±Ú¯ØªØ± Ø§Ø² Û±Û° Ù‡Ø²Ø§Ø± Ø¹Ù†ØµØ±ØŒ Ù‡Ø±Ú¯Ø² Ø§Ø² Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§ÛŒ Ø¯Ø±Ø¬Ù‡ Ø¯Ùˆ (Ø­Ø¨Ø§Ø¨ÛŒ/Ø¯Ø±Ø¬ÛŒ) Ø§Ø³ØªÙØ§Ø¯Ù‡ Ù†Ú©Ù†ÛŒØ¯Ø› Ø§Ø² Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ…â€ŒÙ‡Ø§ÛŒ O(n log n) Ø¨Ø§ Ø­Ø§ÙØ¸Ù‡ Ù†Ù‡Ø§Ù† (Timsort/Dual-Pivot Quicksort) Ø¨Ù‡Ø±Ù‡ Ø¨Ú¯ÛŒØ±ÛŒØ¯.'
           : 'Leverage cache-aware hybrid sorting algorithms like Timsort for real-world large-scale payloads.',
       });
     }
@@ -4340,15 +4534,15 @@ Theoretical Speedup: 26,316x faster
     const K = Number(params.K) || 2.5;
 
     return jsonResponse({
-      systemTitle: lang === 'fa' ? 'شبیه‌سازی سیستم کنترل حلقه بسته درجه ۲ (برق، مکاترونیک و رباتیک)' : 'Second-Order Closed-Loop Control System Simulation',
+      systemTitle: lang === 'fa' ? 'Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ø³ÛŒØ³ØªÙ… Ú©Ù†ØªØ±Ù„ Ø­Ù„Ù‚Ù‡ Ø¨Ø³ØªÙ‡ Ø¯Ø±Ø¬Ù‡ Û² (Ø¨Ø±Ù‚ØŒ Ù…Ú©Ø§ØªØ±ÙˆÙ†ÛŒÚ© Ùˆ Ø±Ø¨Ø§ØªÛŒÚ©)' : 'Second-Order Closed-Loop Control System Simulation',
       discipline: 'control',
       mathModelLatex: '\\frac{d^2 y(t)}{dt^2} + 2\\zeta\\omega_n \\frac{dy(t)}{dt} + \\omega_n^2 y(t) = K \\omega_n^2 u(t)',
       transferFunctionOrEquation: 'T(s) = \\frac{Y(s)}{R(s)} = \\frac{K \\omega_n^2}{s^2 + 2\\zeta\\omega_n s + \\omega_n^2} = \\frac{' + (K * omega_n * omega_n).toFixed(1) + '}{s^2 + ' + (2 * zeta * omega_n).toFixed(1) + 's + ' + (omega_n * omega_n).toFixed(1) + '}',
       metrics: [
-        { label: lang === 'fa' ? 'درصد بیشینه فراجهش (Mp)' : 'Peak Overshoot (Mp)', value: '25.4', unit: '%', status: 'optimal', note: lang === 'fa' ? 'ناشی از ضریب میرایی زتا = ۰.۴' : 'Governed by damping ratio zeta = 0.4' },
-        { label: lang === 'fa' ? 'زمان نشست معیار ۲٪ (Ts)' : 'Settling Time 2% (Ts)', value: '2.00', unit: 's', status: 'optimal', note: lang === 'fa' ? 'فرمول تقریب: Ts ≈ 4 / (zeta * omega_n)' : 'Approximated via Ts ≈ 4 / (zeta * omega_n)' },
-        { label: lang === 'fa' ? 'زمان اوج (Tp)' : 'Peak Time (Tp)', value: '0.68', unit: 's', status: 'nominal', note: lang === 'fa' ? 'زمان رسیدن به اولین قله نوسان' : 'Time to reach first transient crest' },
-        { label: lang === 'fa' ? 'فرکانس نوسانات میرا (ωd)' : 'Damped Frequency', value: '4.58', unit: 'rad/s', status: 'nominal', note: lang === 'fa' ? 'امگا دی مساوی امگا ان رادیکال یک منهای زتا دو' : 'omega_d = omega_n * sqrt(1 - zeta^2)' },
+        { label: lang === 'fa' ? 'Ø¯Ø±ØµØ¯ Ø¨ÛŒØ´ÛŒÙ†Ù‡ ÙØ±Ø§Ø¬Ù‡Ø´ (Mp)' : 'Peak Overshoot (Mp)', value: '25.4', unit: '%', status: 'optimal', note: lang === 'fa' ? 'Ù†Ø§Ø´ÛŒ Ø§Ø² Ø¶Ø±ÛŒØ¨ Ù…ÛŒØ±Ø§ÛŒÛŒ Ø²ØªØ§ = Û°.Û´' : 'Governed by damping ratio zeta = 0.4' },
+        { label: lang === 'fa' ? 'Ø²Ù…Ø§Ù† Ù†Ø´Ø³Øª Ù…Ø¹ÛŒØ§Ø± Û²Ùª (Ts)' : 'Settling Time 2% (Ts)', value: '2.00', unit: 's', status: 'optimal', note: lang === 'fa' ? 'ÙØ±Ù…ÙˆÙ„ ØªÙ‚Ø±ÛŒØ¨: Ts â‰ˆ 4 / (zeta * omega_n)' : 'Approximated via Ts â‰ˆ 4 / (zeta * omega_n)' },
+        { label: lang === 'fa' ? 'Ø²Ù…Ø§Ù† Ø§ÙˆØ¬ (Tp)' : 'Peak Time (Tp)', value: '0.68', unit: 's', status: 'nominal', note: lang === 'fa' ? 'Ø²Ù…Ø§Ù† Ø±Ø³ÛŒØ¯Ù† Ø¨Ù‡ Ø§ÙˆÙ„ÛŒÙ† Ù‚Ù„Ù‡ Ù†ÙˆØ³Ø§Ù†' : 'Time to reach first transient crest' },
+        { label: lang === 'fa' ? 'ÙØ±Ú©Ø§Ù†Ø³ Ù†ÙˆØ³Ø§Ù†Ø§Øª Ù…ÛŒØ±Ø§ (Ï‰d)' : 'Damped Frequency', value: '4.58', unit: 'rad/s', status: 'nominal', note: lang === 'fa' ? 'Ø§Ù…Ú¯Ø§ Ø¯ÛŒ Ù…Ø³Ø§ÙˆÛŒ Ø§Ù…Ú¯Ø§ Ø§Ù† Ø±Ø§Ø¯ÛŒÚ©Ø§Ù„ ÛŒÚ© Ù…Ù†Ù‡Ø§ÛŒ Ø²ØªØ§ Ø¯Ùˆ' : 'omega_d = omega_n * sqrt(1 - zeta^2)' },
       ],
       pythonCode: `import numpy as np
 from scipy import signal
@@ -4385,21 +4579,21 @@ Steady-State Value: 2.50
         { x: 0.68, y: 3.13 }, { x: 0.85, y: 2.85 }, { x: 1.05, y: 2.38 }, { x: 1.30, y: 2.35 },
         { x: 1.60, y: 2.56 }, { x: 2.00, y: 2.50 }, { x: 2.50, y: 2.50 }, { x: 3.00, y: 2.50 }
       ],
-      plotXLabel: lang === 'fa' ? 'زمان t (ثانیه)' : 'Time t (s)',
-      plotYLabel: lang === 'fa' ? 'پاسخ پله y(t)' : 'Step Response y(t)',
+      plotXLabel: lang === 'fa' ? 'Ø²Ù…Ø§Ù† t (Ø«Ø§Ù†ÛŒÙ‡)' : 'Time t (s)',
+      plotYLabel: lang === 'fa' ? 'Ù¾Ø§Ø³Ø® Ù¾Ù„Ù‡ y(t)' : 'Step Response y(t)',
       stabilityAnalysis: {
         isStable: true,
-        polesLatex: 's_{1,2} = -2.00 \\pm j4.58 \\quad [\\text{قسمت حقیقی منفی}]',
+        polesLatex: 's_{1,2} = -2.00 \\pm j4.58 \\quad [\\text{Ù‚Ø³Ù…Øª Ø­Ù‚ÛŒÙ‚ÛŒ Ù…Ù†ÙÛŒ}]',
         gainMarginDb: '14.2 dB',
-        phaseMarginDeg: '48.5°',
-        verdictFa: 'سیستم دارای پایداری مجانبی مطلق در حوزه فرکانس و زمان بوده و حاشیه فاز آن در محدوده ایمن صنعتی (۴۵ تا ۶۰ درجه) قرار دارد.',
+        phaseMarginDeg: '48.5Â°',
+        verdictFa: 'Ø³ÛŒØ³ØªÙ… Ø¯Ø§Ø±Ø§ÛŒ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ù…Ø¬Ø§Ù†Ø¨ÛŒ Ù…Ø·Ù„Ù‚ Ø¯Ø± Ø­ÙˆØ²Ù‡ ÙØ±Ú©Ø§Ù†Ø³ Ùˆ Ø²Ù…Ø§Ù† Ø¨ÙˆØ¯Ù‡ Ùˆ Ø­Ø§Ø´ÛŒÙ‡ ÙØ§Ø² Ø¢Ù† Ø¯Ø± Ù…Ø­Ø¯ÙˆØ¯Ù‡ Ø§ÛŒÙ…Ù† ØµÙ†Ø¹ØªÛŒ (Û´Ûµ ØªØ§ Û¶Û° Ø¯Ø±Ø¬Ù‡) Ù‚Ø±Ø§Ø± Ø¯Ø§Ø±Ø¯.',
       },
       engineeringInsights: lang === 'fa'
-        ? 'ضریب میرایی زتا = ۰.۴ سرعت پاسخ اولیه بسیار بالایی پدید می‌آورد اما منجر به فراجهش ۲۵ درصدی می‌شود. اگر سیستم حساس به جهش مکانیکی است (مثل بازوی رباتیک)، با افزایش زتا به ۰.۷ فراجهش به زیر ۵ درصد تقلیل می‌یابد.'
+        ? 'Ø¶Ø±ÛŒØ¨ Ù…ÛŒØ±Ø§ÛŒÛŒ Ø²ØªØ§ = Û°.Û´ Ø³Ø±Ø¹Øª Ù¾Ø§Ø³Ø® Ø§ÙˆÙ„ÛŒÙ‡ Ø¨Ø³ÛŒØ§Ø± Ø¨Ø§Ù„Ø§ÛŒÛŒ Ù¾Ø¯ÛŒØ¯ Ù…ÛŒâ€ŒØ¢ÙˆØ±Ø¯ Ø§Ù…Ø§ Ù…Ù†Ø¬Ø± Ø¨Ù‡ ÙØ±Ø§Ø¬Ù‡Ø´ Û²Ûµ Ø¯Ø±ØµØ¯ÛŒ Ù…ÛŒâ€ŒØ´ÙˆØ¯. Ø§Ú¯Ø± Ø³ÛŒØ³ØªÙ… Ø­Ø³Ø§Ø³ Ø¨Ù‡ Ø¬Ù‡Ø´ Ù…Ú©Ø§Ù†ÛŒÚ©ÛŒ Ø§Ø³Øª (Ù…Ø«Ù„ Ø¨Ø§Ø²ÙˆÛŒ Ø±Ø¨Ø§ØªÛŒÚ©)ØŒ Ø¨Ø§ Ø§ÙØ²Ø§ÛŒØ´ Ø²ØªØ§ Ø¨Ù‡ Û°.Û· ÙØ±Ø§Ø¬Ù‡Ø´ Ø¨Ù‡ Ø²ÛŒØ± Ûµ Ø¯Ø±ØµØ¯ ØªÙ‚Ù„ÛŒÙ„ Ù…ÛŒâ€ŒÛŒØ§Ø¨Ø¯.'
         : 'Zeta = 0.4 yields agile rise time at the price of 25% overshoot. Increasing damping ratio to 0.7 suppresses overshoot to under 5% without excessive sluggishness.',
       practicalRecommendation: lang === 'fa'
-        ? 'پیشنهاد می‌شود یک کنترل‌کننده مشتق‌گیر (PD) یا جبران‌ساز پیش‌فاز (Lead) در مسیر پیشرو اضافه شود تا بدون کند شدن سیستم، میرایی بهبود یابد.'
-        : 'Incorporate a Lead compensator or PD controller to boost phase margin by 15° and clip transient ringing.',
+        ? 'Ù¾ÛŒØ´Ù†Ù‡Ø§Ø¯ Ù…ÛŒâ€ŒØ´ÙˆØ¯ ÛŒÚ© Ú©Ù†ØªØ±Ù„â€ŒÚ©Ù†Ù†Ø¯Ù‡ Ù…Ø´ØªÙ‚â€ŒÚ¯ÛŒØ± (PD) ÛŒØ§ Ø¬Ø¨Ø±Ø§Ù†â€ŒØ³Ø§Ø² Ù¾ÛŒØ´â€ŒÙØ§Ø² (Lead) Ø¯Ø± Ù…Ø³ÛŒØ± Ù¾ÛŒØ´Ø±Ùˆ Ø§Ø¶Ø§ÙÙ‡ Ø´ÙˆØ¯ ØªØ§ Ø¨Ø¯ÙˆÙ† Ú©Ù†Ø¯ Ø´Ø¯Ù† Ø³ÛŒØ³ØªÙ…ØŒ Ù…ÛŒØ±Ø§ÛŒÛŒ Ø¨Ù‡Ø¨ÙˆØ¯ ÛŒØ§Ø¨Ø¯.'
+        : 'Incorporate a Lead compensator or PD controller to boost phase margin by 15Â° and clip transient ringing.',
     });
   }
 
@@ -4421,21 +4615,21 @@ Language: "${lang}"
 Perform in-depth multimodal visual/schematic engineering analysis. Extract state equations, node/loop KCL/KVL, components, step-by-step mathematical derivation in KaTeX, design rule checks, and optimization advice.
 Output pure JSON matching:
 {
-  "schematicTitle": "عنوان شماتیک",
+  "schematicTitle": "Ø¹Ù†ÙˆØ§Ù† Ø´Ù…Ø§ØªÛŒÚ©",
   "category": "${schematicCategory}",
-  "detectedNodesAndLoops": ["گره ۱", "گره ۲"],
+  "detectedNodesAndLoops": ["Ú¯Ø±Ù‡ Û±", "Ú¯Ø±Ù‡ Û²"],
   "governingEquations": [
-    { "name": "نام معادله", "latex": "فرمول لاتک", "physicalLaw": "KCL/KVL/Newton", "description": "توضیح" }
+    { "name": "Ù†Ø§Ù… Ù…Ø¹Ø§Ø¯Ù„Ù‡", "latex": "ÙØ±Ù…ÙˆÙ„ Ù„Ø§ØªÚ©", "physicalLaw": "KCL/KVL/Newton", "description": "ØªÙˆØ¶ÛŒØ­" }
   ],
-  "stateSpaceOrTransferFunction": "تابع تبدیل یا فرمول اصلی با LaTeX",
+  "stateSpaceOrTransferFunction": "ØªØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ ÛŒØ§ ÙØ±Ù…ÙˆÙ„ Ø§ØµÙ„ÛŒ Ø¨Ø§ LaTeX",
   "stepByStepDerivation": [
-    { "stepNumber": 1, "title": "عنوان گام", "latex": "لاتک", "explanation": "توضیح" }
+    { "stepNumber": 1, "title": "Ø¹Ù†ÙˆØ§Ù† Ú¯Ø§Ù…", "latex": "Ù„Ø§ØªÚ©", "explanation": "ØªÙˆØ¶ÛŒØ­" }
   ],
   "designRuleChecks": [
-    { "component": "نام قطعه", "status": "pass", "message": "پیام تایید یا هشدار" }
+    { "component": "Ù†Ø§Ù… Ù‚Ø·Ø¹Ù‡", "status": "pass", "message": "Ù¾ÛŒØ§Ù… ØªØ§ÛŒÛŒØ¯ ÛŒØ§ Ù‡Ø´Ø¯Ø§Ø±" }
   ],
-  "finalEngineeringVerdict": "نتیجه‌گیری نهایی مهندسی",
-  "optimizationAdvice": "توصیه بهینه‌سازی صنعتی"
+  "finalEngineeringVerdict": "Ù†ØªÛŒØ¬Ù‡â€ŒÚ¯ÛŒØ±ÛŒ Ù†Ù‡Ø§ÛŒÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ",
+  "optimizationAdvice": "ØªÙˆØµÛŒÙ‡ Ø¨Ù‡ÛŒÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ ØµÙ†Ø¹ØªÛŒ"
 }`;
 
     try {
@@ -4454,196 +4648,256 @@ Output pure JSON matching:
 
     if (schematicCategory === 'free_body') {
       return jsonResponse({
-        schematicTitle: lang === 'fa' ? 'تحلیل دیاگرام جسم آزاد (FBD) و تعادل تیر طره تحت بارگذاری ترکیبی' : 'Free-Body Diagram (FBD) & Equilibrium of Cantilever Beam',
+        schematicTitle: lang === 'fa' ? 'ØªØ­Ù„ÛŒÙ„ Ø¯ÛŒØ§Ú¯Ø±Ø§Ù… Ø¬Ø³Ù… Ø¢Ø²Ø§Ø¯ (FBD) Ùˆ ØªØ¹Ø§Ø¯Ù„ ØªÛŒØ± Ø·Ø±Ù‡ ØªØ­Øª Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ ØªØ±Ú©ÛŒØ¨ÛŒ' : 'Free-Body Diagram (FBD) & Equilibrium of Cantilever Beam',
         category: 'free_body',
         detectedNodesAndLoops: [
-          lang === 'fa' ? 'تکیه‌گاه گیردار A (تکیه‌گاه صلب با لنگر گیرداری M_A)' : 'Fixed Support A (Reactions R_Ax, R_Ay, M_A)',
-          lang === 'fa' ? 'محل اعمال بار متمرکز مایل P در نقطه C' : 'Inclined Point Load P at node C',
-          lang === 'fa' ? 'بخش تحت بار گسترده یکنواخت w بین مقاطع A و B' : 'Uniformly Distributed Load w between A-B',
+          lang === 'fa' ? 'ØªÚ©ÛŒÙ‡â€ŒÚ¯Ø§Ù‡ Ú¯ÛŒØ±Ø¯Ø§Ø± A (ØªÚ©ÛŒÙ‡â€ŒÚ¯Ø§Ù‡ ØµÙ„Ø¨ Ø¨Ø§ Ù„Ù†Ú¯Ø± Ú¯ÛŒØ±Ø¯Ø§Ø±ÛŒ M_A)' : 'Fixed Support A (Reactions R_Ax, R_Ay, M_A)',
+          lang === 'fa' ? 'Ù…Ø­Ù„ Ø§Ø¹Ù…Ø§Ù„ Ø¨Ø§Ø± Ù…ØªÙ…Ø±Ú©Ø² Ù…Ø§ÛŒÙ„ P Ø¯Ø± Ù†Ù‚Ø·Ù‡ C' : 'Inclined Point Load P at node C',
+          lang === 'fa' ? 'Ø¨Ø®Ø´ ØªØ­Øª Ø¨Ø§Ø± Ú¯Ø³ØªØ±Ø¯Ù‡ ÛŒÚ©Ù†ÙˆØ§Ø®Øª w Ø¨ÛŒÙ† Ù…Ù‚Ø§Ø·Ø¹ A Ùˆ B' : 'Uniformly Distributed Load w between A-B',
         ],
         governingEquations: [
           {
-            name: lang === 'fa' ? 'تعادل نیروها در راستای افقی' : 'Horizontal Force Equilibrium',
+            name: lang === 'fa' ? 'ØªØ¹Ø§Ø¯Ù„ Ù†ÛŒØ±ÙˆÙ‡Ø§ Ø¯Ø± Ø±Ø§Ø³ØªØ§ÛŒ Ø§ÙÙ‚ÛŒ' : 'Horizontal Force Equilibrium',
             latex: '\\sum F_x = 0 \\implies R_{Ax} - P \\cos(\\theta) = 0 \\implies R_{Ax} = P \\cos(\\theta)',
             physicalLaw: 'Newton First Law (Static Equilibrium)',
-            description: lang === 'fa' ? 'مولفه افقی بار مایل توسط نیروی عکس‌العمل محوری در گیرداری خنثی می‌شود.' : 'Horizontal load component balanced by axial support reaction.',
+            description: lang === 'fa' ? 'Ù…ÙˆÙ„ÙÙ‡ Ø§ÙÙ‚ÛŒ Ø¨Ø§Ø± Ù…Ø§ÛŒÙ„ ØªÙˆØ³Ø· Ù†ÛŒØ±ÙˆÛŒ Ø¹Ú©Ø³â€ŒØ§Ù„Ø¹Ù…Ù„ Ù…Ø­ÙˆØ±ÛŒ Ø¯Ø± Ú¯ÛŒØ±Ø¯Ø§Ø±ÛŒ Ø®Ù†Ø«ÛŒ Ù…ÛŒâ€ŒØ´ÙˆØ¯.' : 'Horizontal load component balanced by axial support reaction.',
           },
           {
-            name: lang === 'fa' ? 'تعادل نیروها در راستای قائم' : 'Vertical Force Equilibrium',
+            name: lang === 'fa' ? 'ØªØ¹Ø§Ø¯Ù„ Ù†ÛŒØ±ÙˆÙ‡Ø§ Ø¯Ø± Ø±Ø§Ø³ØªØ§ÛŒ Ù‚Ø§Ø¦Ù…' : 'Vertical Force Equilibrium',
             latex: '\\sum F_y = 0 \\implies R_{Ay} - w \\cdot b - P \\sin(\\theta) = 0 \\implies R_{Ay} = w b + P \\sin(\\theta)',
             physicalLaw: 'Newton First Law',
-            description: lang === 'fa' ? 'مجموع بارهای ثقلی و مولفه عمودی بار متمرکز به تکیه‌گاه منتقل می‌گردد.' : 'Total vertical and gravitational loads transferred to root support.',
+            description: lang === 'fa' ? 'Ù…Ø¬Ù…ÙˆØ¹ Ø¨Ø§Ø±Ù‡Ø§ÛŒ Ø«Ù‚Ù„ÛŒ Ùˆ Ù…ÙˆÙ„ÙÙ‡ Ø¹Ù…ÙˆØ¯ÛŒ Ø¨Ø§Ø± Ù…ØªÙ…Ø±Ú©Ø² Ø¨Ù‡ ØªÚ©ÛŒÙ‡â€ŒÚ¯Ø§Ù‡ Ù…Ù†ØªÙ‚Ù„ Ù…ÛŒâ€ŒÚ¯Ø±Ø¯Ø¯.' : 'Total vertical and gravitational loads transferred to root support.',
           },
           {
-            name: lang === 'fa' ? 'تعادل لنگر حول نقطه گیرداری A' : 'Moment Equilibrium about Support A',
+            name: lang === 'fa' ? 'ØªØ¹Ø§Ø¯Ù„ Ù„Ù†Ú¯Ø± Ø­ÙˆÙ„ Ù†Ù‚Ø·Ù‡ Ú¯ÛŒØ±Ø¯Ø§Ø±ÛŒ A' : 'Moment Equilibrium about Support A',
             latex: '\\sum M_A = 0 \\implies M_A - w b \\left(\\frac{b}{2}\\right) - P \\sin(\\theta) \\cdot L = 0',
             physicalLaw: 'Moment Equilibrium Principle',
-            description: lang === 'fa' ? 'لنگر خمش حداکثر دقیقاً در دیواره گیردار ایجاد شده و کشش در تار بالایی پدید می‌آید.' : 'Maximum bending moment is borne entirely at the fixed wall.',
+            description: lang === 'fa' ? 'Ù„Ù†Ú¯Ø± Ø®Ù…Ø´ Ø­Ø¯Ø§Ú©Ø«Ø± Ø¯Ù‚ÛŒÙ‚Ø§Ù‹ Ø¯Ø± Ø¯ÛŒÙˆØ§Ø±Ù‡ Ú¯ÛŒØ±Ø¯Ø§Ø± Ø§ÛŒØ¬Ø§Ø¯ Ø´Ø¯Ù‡ Ùˆ Ú©Ø´Ø´ Ø¯Ø± ØªØ§Ø± Ø¨Ø§Ù„Ø§ÛŒÛŒ Ù¾Ø¯ÛŒØ¯ Ù…ÛŒâ€ŒØ¢ÛŒØ¯.' : 'Maximum bending moment is borne entirely at the fixed wall.',
           },
         ],
         stateSpaceOrTransferFunction: 'M_A = \\frac{1}{2} w b^2 + P L \\sin(\\theta), \\quad \\sigma_{\\max} = \\frac{M_A c}{I}',
         stepByStepDerivation: [
           {
             stepNumber: 1,
-            title: lang === 'fa' ? 'تجزیه بردار نیروی مایل P به مولفه‌های دکارتی' : 'Vector Force Decomposition',
+            title: lang === 'fa' ? 'ØªØ¬Ø²ÛŒÙ‡ Ø¨Ø±Ø¯Ø§Ø± Ù†ÛŒØ±ÙˆÛŒ Ù…Ø§ÛŒÙ„ P Ø¨Ù‡ Ù…ÙˆÙ„ÙÙ‡â€ŒÙ‡Ø§ÛŒ Ø¯Ú©Ø§Ø±ØªÛŒ' : 'Vector Force Decomposition',
             latex: '\\mathbf{P} = P \\cos(\\theta) \\hat{i} - P \\sin(\\theta) \\hat{j}',
-            explanation: lang === 'fa' ? 'نیروی زاویه‌دار به دو بخش فشاری محوری و برشی خمشی تفکیک می‌شود.' : 'Load splits into axial compression and transverse shear.',
+            explanation: lang === 'fa' ? 'Ù†ÛŒØ±ÙˆÛŒ Ø²Ø§ÙˆÛŒÙ‡â€ŒØ¯Ø§Ø± Ø¨Ù‡ Ø¯Ùˆ Ø¨Ø®Ø´ ÙØ´Ø§Ø±ÛŒ Ù…Ø­ÙˆØ±ÛŒ Ùˆ Ø¨Ø±Ø´ÛŒ Ø®Ù…Ø´ÛŒ ØªÙÚ©ÛŒÚ© Ù…ÛŒâ€ŒØ´ÙˆØ¯.' : 'Load splits into axial compression and transverse shear.',
           },
           {
             stepNumber: 2,
-            title: lang === 'fa' ? 'محاسبه لنگر گیرداری بحرانی در تکیه‌گاه' : 'Root Fixed Moment Computation',
+            title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ù„Ù†Ú¯Ø± Ú¯ÛŒØ±Ø¯Ø§Ø±ÛŒ Ø¨Ø­Ø±Ø§Ù†ÛŒ Ø¯Ø± ØªÚ©ÛŒÙ‡â€ŒÚ¯Ø§Ù‡' : 'Root Fixed Moment Computation',
             latex: 'M_A = \\frac{w b^2}{2} + P L \\sin(\\theta) = \\frac{(4)(3)^2}{2} + (10)(5)\\sin(30^\\circ) = 18 + 25 = 43\\,\\text{kN}\\cdot\\text{m}',
-            explanation: lang === 'fa' ? 'لنگر برآیند بار گسترده در بازوی نیم‌فاصله و بار متمرکز در انتهای تیر.' : 'Summing moments of distributed resultant and point load.',
+            explanation: lang === 'fa' ? 'Ù„Ù†Ú¯Ø± Ø¨Ø±Ø¢ÛŒÙ†Ø¯ Ø¨Ø§Ø± Ú¯Ø³ØªØ±Ø¯Ù‡ Ø¯Ø± Ø¨Ø§Ø²ÙˆÛŒ Ù†ÛŒÙ…â€ŒÙØ§ØµÙ„Ù‡ Ùˆ Ø¨Ø§Ø± Ù…ØªÙ…Ø±Ú©Ø² Ø¯Ø± Ø§Ù†ØªÙ‡Ø§ÛŒ ØªÛŒØ±.' : 'Summing moments of distributed resultant and point load.',
           },
           {
             stepNumber: 3,
-            title: lang === 'fa' ? 'محاسبه تنش مرکب نرمال و فشاری' : 'Combined Stress Formulation',
+            title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ ØªÙ†Ø´ Ù…Ø±Ú©Ø¨ Ù†Ø±Ù…Ø§Ù„ Ùˆ ÙØ´Ø§Ø±ÛŒ' : 'Combined Stress Formulation',
             latex: '\\sigma_{\\text{combined}} = -\\frac{R_{Ax}}{A} - \\frac{M_A y}{I}',
-            explanation: lang === 'fa' ? 'ترکیب تنش ناشی از نیروی محوری فشاری و تنش خمشی الاستیک.' : 'Superposition of uniform axial compression and flexural stress.',
+            explanation: lang === 'fa' ? 'ØªØ±Ú©ÛŒØ¨ ØªÙ†Ø´ Ù†Ø§Ø´ÛŒ Ø§Ø² Ù†ÛŒØ±ÙˆÛŒ Ù…Ø­ÙˆØ±ÛŒ ÙØ´Ø§Ø±ÛŒ Ùˆ ØªÙ†Ø´ Ø®Ù…Ø´ÛŒ Ø§Ù„Ø§Ø³ØªÛŒÚ©.' : 'Superposition of uniform axial compression and flexural stress.',
           },
         ],
         designRuleChecks: [
-          { component: lang === 'fa' ? 'مقطع ریشه تیر (گیرداری)' : 'Beam Root Cross-Section', status: 'pass', message: lang === 'fa' ? 'تنش نرمال ماکزیمم کمتر از حد مجاز ۲۵۰ مگاپاسکال فولاد ساختمانی است.' : 'Combined stress is within allowable limits.' },
-          { component: lang === 'fa' ? 'جوش اتصال تکیه‌گاه گیردار' : 'Weld Connection at Support', status: 'warning', message: lang === 'fa' ? 'لنگر ۴۳ کیلونیوتن‌متر نیاز به جوش گوشه با ضخامت حداقل ۸ میلی‌متر دارد.' : 'Fixed moment requires minimum 8mm fillet weld size.' },
+          { component: lang === 'fa' ? 'Ù…Ù‚Ø·Ø¹ Ø±ÛŒØ´Ù‡ ØªÛŒØ± (Ú¯ÛŒØ±Ø¯Ø§Ø±ÛŒ)' : 'Beam Root Cross-Section', status: 'pass', message: lang === 'fa' ? 'ØªÙ†Ø´ Ù†Ø±Ù…Ø§Ù„ Ù…Ø§Ú©Ø²ÛŒÙ…Ù… Ú©Ù…ØªØ± Ø§Ø² Ø­Ø¯ Ù…Ø¬Ø§Ø² Û²ÛµÛ° Ù…Ú¯Ø§Ù¾Ø§Ø³Ú©Ø§Ù„ ÙÙˆÙ„Ø§Ø¯ Ø³Ø§Ø®ØªÙ…Ø§Ù†ÛŒ Ø§Ø³Øª.' : 'Combined stress is within allowable limits.' },
+          { component: lang === 'fa' ? 'Ø¬ÙˆØ´ Ø§ØªØµØ§Ù„ ØªÚ©ÛŒÙ‡â€ŒÚ¯Ø§Ù‡ Ú¯ÛŒØ±Ø¯Ø§Ø±' : 'Weld Connection at Support', status: 'warning', message: lang === 'fa' ? 'Ù„Ù†Ú¯Ø± Û´Û³ Ú©ÛŒÙ„ÙˆÙ†ÛŒÙˆØªÙ†â€ŒÙ…ØªØ± Ù†ÛŒØ§Ø² Ø¨Ù‡ Ø¬ÙˆØ´ Ú¯ÙˆØ´Ù‡ Ø¨Ø§ Ø¶Ø®Ø§Ù…Øª Ø­Ø¯Ø§Ù‚Ù„ Û¸ Ù…ÛŒÙ„ÛŒâ€ŒÙ…ØªØ± Ø¯Ø§Ø±Ø¯.' : 'Fixed moment requires minimum 8mm fillet weld size.' },
         ],
         finalEngineeringVerdict: lang === 'fa'
-          ? 'دیاگرام جسم آزاد نشان می‌دهد بیشترین تمرکز تنش در تار بالایی ریشه تیر رخ می‌دهد؛ طراحی هندسی پایدار است.'
+          ? 'Ø¯ÛŒØ§Ú¯Ø±Ø§Ù… Ø¬Ø³Ù… Ø¢Ø²Ø§Ø¯ Ù†Ø´Ø§Ù† Ù…ÛŒâ€ŒØ¯Ù‡Ø¯ Ø¨ÛŒØ´ØªØ±ÛŒÙ† ØªÙ…Ø±Ú©Ø² ØªÙ†Ø´ Ø¯Ø± ØªØ§Ø± Ø¨Ø§Ù„Ø§ÛŒÛŒ Ø±ÛŒØ´Ù‡ ØªÛŒØ± Ø±Ø® Ù…ÛŒâ€ŒØ¯Ù‡Ø¯Ø› Ø·Ø±Ø§Ø­ÛŒ Ù‡Ù†Ø¯Ø³ÛŒ Ù¾Ø§ÛŒØ¯Ø§Ø± Ø§Ø³Øª.'
           : 'FBD verifies static determinacy; peak tensile stress concentrates at top fiber of fixed root.',
         optimizationAdvice: lang === 'fa'
-          ? 'با استفاده از لچکی تقویتی (Gusset plate) در زیر تکیه‌گاه گیردار، می‌توان لنگر وارده به دیواره را تا ۳۵ درصد تعدیل کرد.'
+          ? 'Ø¨Ø§ Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Ù„Ú†Ú©ÛŒ ØªÙ‚ÙˆÛŒØªÛŒ (Gusset plate) Ø¯Ø± Ø²ÛŒØ± ØªÚ©ÛŒÙ‡â€ŒÚ¯Ø§Ù‡ Ú¯ÛŒØ±Ø¯Ø§Ø±ØŒ Ù…ÛŒâ€ŒØªÙˆØ§Ù† Ù„Ù†Ú¯Ø± ÙˆØ§Ø±Ø¯Ù‡ Ø¨Ù‡ Ø¯ÛŒÙˆØ§Ø±Ù‡ Ø±Ø§ ØªØ§ Û³Ûµ Ø¯Ø±ØµØ¯ ØªØ¹Ø¯ÛŒÙ„ Ú©Ø±Ø¯.'
           : 'Add a triangular stiffener bracket below fixed root to disperse stress concentration.',
       });
     }
 
     if (schematicCategory === 'control_block') {
       return jsonResponse({
-        schematicTitle: lang === 'fa' ? 'تحلیل دیاگرام بلوکی سیستم کنترل با فیدبک منفی و جبران‌ساز پیش‌فاز (Lead)' : 'Feedback Control Block Diagram with Lead Compensator',
+        schematicTitle: lang === 'fa' ? 'ØªØ­Ù„ÛŒÙ„ Ø¯ÛŒØ§Ú¯Ø±Ø§Ù… Ø¨Ù„ÙˆÚ©ÛŒ Ø³ÛŒØ³ØªÙ… Ú©Ù†ØªØ±Ù„ Ø¨Ø§ ÙÛŒØ¯Ø¨Ú© Ù…Ù†ÙÛŒ Ùˆ Ø¬Ø¨Ø±Ø§Ù†â€ŒØ³Ø§Ø² Ù¾ÛŒØ´â€ŒÙØ§Ø² (Lead)' : 'Feedback Control Block Diagram with Lead Compensator',
         category: 'control_block',
         detectedNodesAndLoops: [
-          lang === 'fa' ? 'نقطه جمع‌کننده خطای ورودی E(s) = R(s) - Y(s)' : 'Error Summer Node E(s) = R(s) - Y(s)',
-          lang === 'fa' ? 'بلوک کنترل‌کننده پیش‌فاز G_c(s)' : 'Lead Compensator Block G_c(s)',
-          lang === 'fa' ? 'بلوک فرآیند فیزیکی موتور/پلنت G_p(s)' : 'Physical Plant Process Block G_p(s)',
-          lang === 'fa' ? 'مسیر فیدبک واحد منفی (Unity Negative Feedback)' : 'Unity Negative Feedback Path',
+          lang === 'fa' ? 'Ù†Ù‚Ø·Ù‡ Ø¬Ù…Ø¹â€ŒÚ©Ù†Ù†Ø¯Ù‡ Ø®Ø·Ø§ÛŒ ÙˆØ±ÙˆØ¯ÛŒ E(s) = R(s) - Y(s)' : 'Error Summer Node E(s) = R(s) - Y(s)',
+          lang === 'fa' ? 'Ø¨Ù„ÙˆÚ© Ú©Ù†ØªØ±Ù„â€ŒÚ©Ù†Ù†Ø¯Ù‡ Ù¾ÛŒØ´â€ŒÙØ§Ø² G_c(s)' : 'Lead Compensator Block G_c(s)',
+          lang === 'fa' ? 'Ø¨Ù„ÙˆÚ© ÙØ±Ø¢ÛŒÙ†Ø¯ ÙÛŒØ²ÛŒÚ©ÛŒ Ù…ÙˆØªÙˆØ±/Ù¾Ù„Ù†Øª G_p(s)' : 'Physical Plant Process Block G_p(s)',
+          lang === 'fa' ? 'Ù…Ø³ÛŒØ± ÙÛŒØ¯Ø¨Ú© ÙˆØ§Ø­Ø¯ Ù…Ù†ÙÛŒ (Unity Negative Feedback)' : 'Unity Negative Feedback Path',
         ],
         governingEquations: [
           {
-            name: lang === 'fa' ? 'رابطه خطای کنترلی در حوزه لاپلاس' : 'Error Signal Equation',
+            name: lang === 'fa' ? 'Ø±Ø§Ø¨Ø·Ù‡ Ø®Ø·Ø§ÛŒ Ú©Ù†ØªØ±Ù„ÛŒ Ø¯Ø± Ø­ÙˆØ²Ù‡ Ù„Ø§Ù¾Ù„Ø§Ø³' : 'Error Signal Equation',
             latex: 'E(s) = R(s) - H(s) Y(s) = R(s) - Y(s)',
             physicalLaw: 'Algebraic Signal Flow Loop',
-            description: lang === 'fa' ? 'تفاضل ورودی مرجع و خروجی واقعی که سیگنال محرک کنترلر را می‌سازد.' : 'Difference between setpoint and actual output drives the controller.',
+            description: lang === 'fa' ? 'ØªÙØ§Ø¶Ù„ ÙˆØ±ÙˆØ¯ÛŒ Ù…Ø±Ø¬Ø¹ Ùˆ Ø®Ø±ÙˆØ¬ÛŒ ÙˆØ§Ù‚Ø¹ÛŒ Ú©Ù‡ Ø³ÛŒÚ¯Ù†Ø§Ù„ Ù…Ø­Ø±Ú© Ú©Ù†ØªØ±Ù„Ø± Ø±Ø§ Ù…ÛŒâ€ŒØ³Ø§Ø²Ø¯.' : 'Difference between setpoint and actual output drives the controller.',
           },
           {
-            name: lang === 'fa' ? 'تابع تبدیل حلقه باز (Open-Loop Transfer Function)' : 'Open-Loop Transfer Function',
+            name: lang === 'fa' ? 'ØªØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ Ø­Ù„Ù‚Ù‡ Ø¨Ø§Ø² (Open-Loop Transfer Function)' : 'Open-Loop Transfer Function',
             latex: 'L(s) = G_c(s) G_p(s) = K_c \\left(\\frac{s + 1/T}{s + 1/(\\alpha T)}\\right) \\cdot \\frac{K}{s(s + a)}',
             physicalLaw: 'Series Block Multiplication',
-            description: lang === 'fa' ? 'ضرب بلوک جبران‌ساز در تابع تبدیل پلنت صنعتی.' : 'Cascaded controller and plant dynamics.',
+            description: lang === 'fa' ? 'Ø¶Ø±Ø¨ Ø¨Ù„ÙˆÚ© Ø¬Ø¨Ø±Ø§Ù†â€ŒØ³Ø§Ø² Ø¯Ø± ØªØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ Ù¾Ù„Ù†Øª ØµÙ†Ø¹ØªÛŒ.' : 'Cascaded controller and plant dynamics.',
           },
           {
-            name: lang === 'fa' ? 'تابع تبدیل حلقه بسته (Closed-Loop Transfer Function)' : 'Closed-Loop Transfer Function',
+            name: lang === 'fa' ? 'ØªØ§Ø¨Ø¹ ØªØ¨Ø¯ÛŒÙ„ Ø­Ù„Ù‚Ù‡ Ø¨Ø³ØªÙ‡ (Closed-Loop Transfer Function)' : 'Closed-Loop Transfer Function',
             latex: 'T(s) = \\frac{Y(s)}{R(s)} = \\frac{L(s)}{1 + L(s)} = \\frac{G_c(s) G_p(s)}{1 + G_c(s) G_p(s)}',
             physicalLaw: 'Mason Gain Formula for Single Loop',
-            description: lang === 'fa' ? 'فرمول فرم بسته فیدبک منفی برای تعیین قطب‌های حلقه بسته.' : 'Standard closed-loop gain under unity feedback.',
+            description: lang === 'fa' ? 'ÙØ±Ù…ÙˆÙ„ ÙØ±Ù… Ø¨Ø³ØªÙ‡ ÙÛŒØ¯Ø¨Ú© Ù…Ù†ÙÛŒ Ø¨Ø±Ø§ÛŒ ØªØ¹ÛŒÛŒÙ† Ù‚Ø·Ø¨â€ŒÙ‡Ø§ÛŒ Ø­Ù„Ù‚Ù‡ Ø¨Ø³ØªÙ‡.' : 'Standard closed-loop gain under unity feedback.',
           },
         ],
         stateSpaceOrTransferFunction: 'T(s) = \\frac{K_c K (s + z_c)}{s(s + p_c)(s + a) + K_c K (s + z_c)}',
         stepByStepDerivation: [
           {
             stepNumber: 1,
-            title: lang === 'fa' ? 'تعیین محل صفر و قطب جبران‌ساز پیش‌فاز' : 'Compensator Pole-Zero Assignment',
+            title: lang === 'fa' ? 'ØªØ¹ÛŒÛŒÙ† Ù…Ø­Ù„ ØµÙØ± Ùˆ Ù‚Ø·Ø¨ Ø¬Ø¨Ø±Ø§Ù†â€ŒØ³Ø§Ø² Ù¾ÛŒØ´â€ŒÙØ§Ø²' : 'Compensator Pole-Zero Assignment',
             latex: 'z_c = \\frac{1}{T} = 2, \\quad p_c = \\frac{1}{\\alpha T} = 10 \\implies \\alpha = 0.2',
-            explanation: lang === 'fa' ? 'در جبران‌ساز پیش‌فاز، صفر نزدیک‌تر به مبدأ مختصات نسبت به قطب قرار می‌گیرد (z_c < p_c).' : 'Zero is placed closer to origin than pole (alpha < 1).',
+            explanation: lang === 'fa' ? 'Ø¯Ø± Ø¬Ø¨Ø±Ø§Ù†â€ŒØ³Ø§Ø² Ù¾ÛŒØ´â€ŒÙØ§Ø²ØŒ ØµÙØ± Ù†Ø²Ø¯ÛŒÚ©â€ŒØªØ± Ø¨Ù‡ Ù…Ø¨Ø¯Ø£ Ù…Ø®ØªØµØ§Øª Ù†Ø³Ø¨Øª Ø¨Ù‡ Ù‚Ø·Ø¨ Ù‚Ø±Ø§Ø± Ù…ÛŒâ€ŒÚ¯ÛŒØ±Ø¯ (z_c < p_c).' : 'Zero is placed closer to origin than pole (alpha < 1).',
           },
           {
             stepNumber: 2,
-            title: lang === 'fa' ? 'محاسبه حداکثر پیش‌افتادگی فاز (Max Phase Lead)' : 'Maximum Phase Lead Angle',
+            title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø­Ø¯Ø§Ú©Ø«Ø± Ù¾ÛŒØ´â€ŒØ§ÙØªØ§Ø¯Ú¯ÛŒ ÙØ§Ø² (Max Phase Lead)' : 'Maximum Phase Lead Angle',
             latex: '\\phi_m = \\sin^{-1}\\left(\\frac{1 - \\alpha}{1 + \\alpha}\\right) = \\sin^{-1}\\left(\\frac{1 - 0.2}{1 + 0.2}\\right) = \\sin^{-1}(0.667) \\approx 41.8^\\circ',
-            explanation: lang === 'fa' ? 'افزودن ۴۱.۸ درجه فاز مثبت به حاشیه فاز سیستم برای ارتقای پایداری.' : 'Injects 41.8 degrees of positive phase margin.',
+            explanation: lang === 'fa' ? 'Ø§ÙØ²ÙˆØ¯Ù† Û´Û±.Û¸ Ø¯Ø±Ø¬Ù‡ ÙØ§Ø² Ù…Ø«Ø¨Øª Ø¨Ù‡ Ø­Ø§Ø´ÛŒÙ‡ ÙØ§Ø² Ø³ÛŒØ³ØªÙ… Ø¨Ø±Ø§ÛŒ Ø§Ø±ØªÙ‚Ø§ÛŒ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ.' : 'Injects 41.8 degrees of positive phase margin.',
           },
           {
             stepNumber: 3,
-            title: lang === 'fa' ? 'تشکیل معادله مشخصه حلقه بسته و بررسی پایداری' : 'Closed-Loop Characteristic Equation',
-            latex: '1 + G_c(s) G_p(s) = 0 \\implies s^3 + 12 s^2 + 20 s + 50 = 0 \\implies \\text{پایدار با راث-هرویتز}',
-            explanation: lang === 'fa' ? 'تمام ضرایب ستون اول جدول راث مثبت هستند؛ سیستم کاملاً پایدار است.' : 'Routh array first column is strictly positive.',
+            title: lang === 'fa' ? 'ØªØ´Ú©ÛŒÙ„ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ù…Ø´Ø®ØµÙ‡ Ø­Ù„Ù‚Ù‡ Ø¨Ø³ØªÙ‡ Ùˆ Ø¨Ø±Ø±Ø³ÛŒ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ' : 'Closed-Loop Characteristic Equation',
+            latex: '1 + G_c(s) G_p(s) = 0 \\implies s^3 + 12 s^2 + 20 s + 50 = 0 \\implies \\text{Ù¾Ø§ÛŒØ¯Ø§Ø± Ø¨Ø§ Ø±Ø§Ø«-Ù‡Ø±ÙˆÛŒØªØ²}',
+            explanation: lang === 'fa' ? 'ØªÙ…Ø§Ù… Ø¶Ø±Ø§ÛŒØ¨ Ø³ØªÙˆÙ† Ø§ÙˆÙ„ Ø¬Ø¯ÙˆÙ„ Ø±Ø§Ø« Ù…Ø«Ø¨Øª Ù‡Ø³ØªÙ†Ø¯Ø› Ø³ÛŒØ³ØªÙ… Ú©Ø§Ù…Ù„Ø§Ù‹ Ù¾Ø§ÛŒØ¯Ø§Ø± Ø§Ø³Øª.' : 'Routh array first column is strictly positive.',
           },
         ],
         designRuleChecks: [
-          { component: lang === 'fa' ? 'حاشیه فاز (Phase Margin)' : 'Phase Margin (PM)', status: 'pass', message: lang === 'fa' ? 'حاشیه فاز برابر ۵۲ درجه است که در محدوده بهینه صنعتی (۴۵ تا ۶۰) قرار دارد.' : 'Phase margin 52 deg meets robust servo specifications.' },
-          { component: lang === 'fa' ? 'خطای حالت ماندگار به ورودی شیب' : 'Ramp Steady-State Error', status: 'pass', message: lang === 'fa' ? 'پلنت دارای یک انتگرال‌گیر در مبدأ (نوع ۱) است؛ خطای پله صفر و خطای شیب محدود است.' : 'Type-1 plant guarantees zero position error.', },
+          { component: lang === 'fa' ? 'Ø­Ø§Ø´ÛŒÙ‡ ÙØ§Ø² (Phase Margin)' : 'Phase Margin (PM)', status: 'pass', message: lang === 'fa' ? 'Ø­Ø§Ø´ÛŒÙ‡ ÙØ§Ø² Ø¨Ø±Ø§Ø¨Ø± ÛµÛ² Ø¯Ø±Ø¬Ù‡ Ø§Ø³Øª Ú©Ù‡ Ø¯Ø± Ù…Ø­Ø¯ÙˆØ¯Ù‡ Ø¨Ù‡ÛŒÙ†Ù‡ ØµÙ†Ø¹ØªÛŒ (Û´Ûµ ØªØ§ Û¶Û°) Ù‚Ø±Ø§Ø± Ø¯Ø§Ø±Ø¯.' : 'Phase margin 52 deg meets robust servo specifications.' },
+          { component: lang === 'fa' ? 'Ø®Ø·Ø§ÛŒ Ø­Ø§Ù„Øª Ù…Ø§Ù†Ø¯Ú¯Ø§Ø± Ø¨Ù‡ ÙˆØ±ÙˆØ¯ÛŒ Ø´ÛŒØ¨' : 'Ramp Steady-State Error', status: 'pass', message: lang === 'fa' ? 'Ù¾Ù„Ù†Øª Ø¯Ø§Ø±Ø§ÛŒ ÛŒÚ© Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒÚ¯ÛŒØ± Ø¯Ø± Ù…Ø¨Ø¯Ø£ (Ù†ÙˆØ¹ Û±) Ø§Ø³ØªØ› Ø®Ø·Ø§ÛŒ Ù¾Ù„Ù‡ ØµÙØ± Ùˆ Ø®Ø·Ø§ÛŒ Ø´ÛŒØ¨ Ù…Ø­Ø¯ÙˆØ¯ Ø§Ø³Øª.' : 'Type-1 plant guarantees zero position error.', },
         ],
         finalEngineeringVerdict: lang === 'fa'
-          ? 'دیاگرام بلوکی نشان‌دهنده یک سیستم سروموتور پایدار با زمان نشست کم و فراجهش کنترل‌شده است.'
+          ? 'Ø¯ÛŒØ§Ú¯Ø±Ø§Ù… Ø¨Ù„ÙˆÚ©ÛŒ Ù†Ø´Ø§Ù†â€ŒØ¯Ù‡Ù†Ø¯Ù‡ ÛŒÚ© Ø³ÛŒØ³ØªÙ… Ø³Ø±ÙˆÙ…ÙˆØªÙˆØ± Ù¾Ø§ÛŒØ¯Ø§Ø± Ø¨Ø§ Ø²Ù…Ø§Ù† Ù†Ø´Ø³Øª Ú©Ù… Ùˆ ÙØ±Ø§Ø¬Ù‡Ø´ Ú©Ù†ØªØ±Ù„â€ŒØ´Ø¯Ù‡ Ø§Ø³Øª.'
           : 'Block diagram describes a well-tuned servo with tight settling and minimal overshoot.',
         optimizationAdvice: lang === 'fa'
-          ? 'برای صفر کردن خطای حالت ماندگار به ورودی‌های گشتاور اغتشاش، یک جمله انتگرال‌گیر (PI) به جبران‌ساز افزوده شود (PID کامل).'
+          ? 'Ø¨Ø±Ø§ÛŒ ØµÙØ± Ú©Ø±Ø¯Ù† Ø®Ø·Ø§ÛŒ Ø­Ø§Ù„Øª Ù…Ø§Ù†Ø¯Ú¯Ø§Ø± Ø¨Ù‡ ÙˆØ±ÙˆØ¯ÛŒâ€ŒÙ‡Ø§ÛŒ Ú¯Ø´ØªØ§ÙˆØ± Ø§ØºØªØ´Ø§Ø´ØŒ ÛŒÚ© Ø¬Ù…Ù„Ù‡ Ø§Ù†ØªÚ¯Ø±Ø§Ù„â€ŒÚ¯ÛŒØ± (PI) Ø¨Ù‡ Ø¬Ø¨Ø±Ø§Ù†â€ŒØ³Ø§Ø² Ø§ÙØ²ÙˆØ¯Ù‡ Ø´ÙˆØ¯ (PID Ú©Ø§Ù…Ù„).'
           : 'Augment with an integral pole to reject DC load torque disturbances.',
       });
     }
 
     // Default: Analog Circuit Schematic (MOSFET Common-Source Amplifier)
     return jsonResponse({
-      schematicTitle: lang === 'fa' ? 'تحلیل شماتیک مدار تقویت‌کننده سورس مشترک ماسفت (MOSFET Common-Source Amplifier)' : 'MOSFET Common-Source Amplifier Circuit Schematic Analysis',
+      schematicTitle: lang === 'fa' ? 'ØªØ­Ù„ÛŒÙ„ Ø´Ù…Ø§ØªÛŒÚ© Ù…Ø¯Ø§Ø± ØªÙ‚ÙˆÛŒØªâ€ŒÚ©Ù†Ù†Ø¯Ù‡ Ø³ÙˆØ±Ø³ Ù…Ø´ØªØ±Ú© Ù…Ø§Ø³ÙØª (MOSFET Common-Source Amplifier)' : 'MOSFET Common-Source Amplifier Circuit Schematic Analysis',
       category: 'analog_circuit',
       detectedNodesAndLoops: [
-        lang === 'fa' ? 'گره ورودی سیگنال متناوب V_in با مقاومت منبع R_sig' : 'AC Input Node V_in with source resistance R_sig',
-        lang === 'fa' ? 'گره گیت ترانزیستور V_G با شبکه بایاس مقاومتی R_1 و R_2' : 'Gate Node V_G biased via voltage divider R1-R2',
-        lang === 'fa' ? 'گره درین خروجی V_D با مقاومت بار R_D و خازن جفت‌شدگی C_C' : 'Drain Output Node V_D with load R_D and coupling capacitor C_C',
-        lang === 'fa' ? 'گره سورس متصل به زمین در سیگنال متناوب با خازن بای‌پس C_S' : 'Source Node AC grounded through bypass capacitor C_S',
+        lang === 'fa' ? 'Ú¯Ø±Ù‡ ÙˆØ±ÙˆØ¯ÛŒ Ø³ÛŒÚ¯Ù†Ø§Ù„ Ù…ØªÙ†Ø§ÙˆØ¨ V_in Ø¨Ø§ Ù…Ù‚Ø§ÙˆÙ…Øª Ù…Ù†Ø¨Ø¹ R_sig' : 'AC Input Node V_in with source resistance R_sig',
+        lang === 'fa' ? 'Ú¯Ø±Ù‡ Ú¯ÛŒØª ØªØ±Ø§Ù†Ø²ÛŒØ³ØªÙˆØ± V_G Ø¨Ø§ Ø´Ø¨Ú©Ù‡ Ø¨Ø§ÛŒØ§Ø³ Ù…Ù‚Ø§ÙˆÙ…ØªÛŒ R_1 Ùˆ R_2' : 'Gate Node V_G biased via voltage divider R1-R2',
+        lang === 'fa' ? 'Ú¯Ø±Ù‡ Ø¯Ø±ÛŒÙ† Ø®Ø±ÙˆØ¬ÛŒ V_D Ø¨Ø§ Ù…Ù‚Ø§ÙˆÙ…Øª Ø¨Ø§Ø± R_D Ùˆ Ø®Ø§Ø²Ù† Ø¬ÙØªâ€ŒØ´Ø¯Ú¯ÛŒ C_C' : 'Drain Output Node V_D with load R_D and coupling capacitor C_C',
+        lang === 'fa' ? 'Ú¯Ø±Ù‡ Ø³ÙˆØ±Ø³ Ù…ØªØµÙ„ Ø¨Ù‡ Ø²Ù…ÛŒÙ† Ø¯Ø± Ø³ÛŒÚ¯Ù†Ø§Ù„ Ù…ØªÙ†Ø§ÙˆØ¨ Ø¨Ø§ Ø®Ø§Ø²Ù† Ø¨Ø§ÛŒâ€ŒÙ¾Ø³ C_S' : 'Source Node AC grounded through bypass capacitor C_S',
       ],
       governingEquations: [
         {
-          name: lang === 'fa' ? 'جریان اشباع درین ترانزیستور ماسفت' : 'MOSFET Saturation Current Equation',
+          name: lang === 'fa' ? 'Ø¬Ø±ÛŒØ§Ù† Ø§Ø´Ø¨Ø§Ø¹ Ø¯Ø±ÛŒÙ† ØªØ±Ø§Ù†Ø²ÛŒØ³ØªÙˆØ± Ù…Ø§Ø³ÙØª' : 'MOSFET Saturation Current Equation',
           latex: 'I_D = \\frac{1}{2} \\mu_n C_{ox} \\left(\\frac{W}{L}\\right) (V_{GS} - V_{th})^2 (1 + \\lambda V_{DS})',
           physicalLaw: 'Square-Law FET Characteristic',
-          description: lang === 'fa' ? 'تعیین نقطه کار DC در ناحیه فعال اشباع ترانزیستور.' : 'Sets DC quiescent operating point in active saturation.',
+          description: lang === 'fa' ? 'ØªØ¹ÛŒÛŒÙ† Ù†Ù‚Ø·Ù‡ Ú©Ø§Ø± DC Ø¯Ø± Ù†Ø§Ø­ÛŒÙ‡ ÙØ¹Ø§Ù„ Ø§Ø´Ø¨Ø§Ø¹ ØªØ±Ø§Ù†Ø²ÛŒØ³ØªÙˆØ±.' : 'Sets DC quiescent operating point in active saturation.',
         },
         {
-          name: lang === 'fa' ? 'قانون جریان کیرشهف در گره درین سیگنال کوچک' : 'KCL at Drain Node (Small-Signal)',
+          name: lang === 'fa' ? 'Ù‚Ø§Ù†ÙˆÙ† Ø¬Ø±ÛŒØ§Ù† Ú©ÛŒØ±Ø´Ù‡Ù Ø¯Ø± Ú¯Ø±Ù‡ Ø¯Ø±ÛŒÙ† Ø³ÛŒÚ¯Ù†Ø§Ù„ Ú©ÙˆÚ†Ú©' : 'KCL at Drain Node (Small-Signal)',
           latex: 'g_m v_{gs} + \\frac{v_{out}}{r_o} + \\frac{v_{out}}{R_D} + \\frac{v_{out}}{R_L} = 0',
           physicalLaw: 'Kirchhoff Current Law (KCL)',
-          description: lang === 'fa' ? 'موازنه جریان منبع وابسته ترانزیستور با هدایت‌های خروجی.' : 'Balance of transistor transconductance with load conductances.',
+          description: lang === 'fa' ? 'Ù…ÙˆØ§Ø²Ù†Ù‡ Ø¬Ø±ÛŒØ§Ù† Ù…Ù†Ø¨Ø¹ ÙˆØ§Ø¨Ø³ØªÙ‡ ØªØ±Ø§Ù†Ø²ÛŒØ³ØªÙˆØ± Ø¨Ø§ Ù‡Ø¯Ø§ÛŒØªâ€ŒÙ‡Ø§ÛŒ Ø®Ø±ÙˆØ¬ÛŒ.' : 'Balance of transistor transconductance with load conductances.',
         },
         {
-          name: lang === 'fa' ? 'بهره ولتاژ سیگنال کوچک (Voltage Gain)' : 'Small-Signal Voltage Gain',
+          name: lang === 'fa' ? 'Ø¨Ù‡Ø±Ù‡ ÙˆÙ„ØªØ§Ú˜ Ø³ÛŒÚ¯Ù†Ø§Ù„ Ú©ÙˆÚ†Ú© (Voltage Gain)' : 'Small-Signal Voltage Gain',
           latex: 'A_v = \\frac{v_{out}}{v_{in}} = -g_m (r_o \\parallel R_D \\parallel R_L)',
           physicalLaw: 'Small-Signal Amplification',
-          description: lang === 'fa' ? 'علامت منفی نشان‌دهنده ۱۸۰ درجه اختلاف فاز بین ورودی و خروجی است.' : 'Minus sign signifies 180-degree phase inversion.',
+          description: lang === 'fa' ? 'Ø¹Ù„Ø§Ù…Øª Ù…Ù†ÙÛŒ Ù†Ø´Ø§Ù†â€ŒØ¯Ù‡Ù†Ø¯Ù‡ Û±Û¸Û° Ø¯Ø±Ø¬Ù‡ Ø§Ø®ØªÙ„Ø§Ù ÙØ§Ø² Ø¨ÛŒÙ† ÙˆØ±ÙˆØ¯ÛŒ Ùˆ Ø®Ø±ÙˆØ¬ÛŒ Ø§Ø³Øª.' : 'Minus sign signifies 180-degree phase inversion.',
         },
       ],
       stateSpaceOrTransferFunction: 'A_v(s) = -\\frac{g_m R_L\'}{1 + s R_{sig}\' C_{in}}, \\quad C_{in} = C_{gs} + C_{gd}(1 + g_m R_L\')',
       stepByStepDerivation: [
         {
           stepNumber: 1,
-          title: lang === 'fa' ? 'تحلیل نقطه کار DC و محاسبه ضریب هدایت انتقال (gm)' : 'DC Operating Point & gm Extraction',
+          title: lang === 'fa' ? 'ØªØ­Ù„ÛŒÙ„ Ù†Ù‚Ø·Ù‡ Ú©Ø§Ø± DC Ùˆ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¶Ø±ÛŒØ¨ Ù‡Ø¯Ø§ÛŒØª Ø§Ù†ØªÙ‚Ø§Ù„ (gm)' : 'DC Operating Point & gm Extraction',
           latex: 'g_m = \\sqrt{2 \\mu_n C_{ox} (W/L) I_D} = \\frac{2 I_D}{V_{GS} - V_{th}} = \\frac{2(1\\,\\text{mA})}{0.4\\,\\text{V}} = 5.0\\,\\text{mA/V}',
-          explanation: lang === 'fa' ? 'ضریب هدایت انتقال شیب مشخصه جریان-ولتاژ را در نقطه بایاس نشان می‌دهد.' : 'Transconductance represents sensitivity of drain current to gate voltage.',
+          explanation: lang === 'fa' ? 'Ø¶Ø±ÛŒØ¨ Ù‡Ø¯Ø§ÛŒØª Ø§Ù†ØªÙ‚Ø§Ù„ Ø´ÛŒØ¨ Ù…Ø´Ø®ØµÙ‡ Ø¬Ø±ÛŒØ§Ù†-ÙˆÙ„ØªØ§Ú˜ Ø±Ø§ Ø¯Ø± Ù†Ù‚Ø·Ù‡ Ø¨Ø§ÛŒØ§Ø³ Ù†Ø´Ø§Ù† Ù…ÛŒâ€ŒØ¯Ù‡Ø¯.' : 'Transconductance represents sensitivity of drain current to gate voltage.',
         },
         {
           stepNumber: 2,
-          title: lang === 'fa' ? 'محاسبه مقاومت خروجی ترانزیستور (ro)' : 'Early Resistance Calculation',
+          title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ù…Ù‚Ø§ÙˆÙ…Øª Ø®Ø±ÙˆØ¬ÛŒ ØªØ±Ø§Ù†Ø²ÛŒØ³ØªÙˆØ± (ro)' : 'Early Resistance Calculation',
           latex: 'r_o = \\frac{1}{\\lambda I_D} = \\frac{V_A}{I_D} = \\frac{50\\,\\text{V}}{1\\,\\text{mA}} = 50\\,\\text{k}\\Omega',
-          explanation: lang === 'fa' ? 'مقاومت خروجی ناشی از پدیده مدولاسیون طول کانال (Channel Length Modulation).' : 'Finite output resistance due to channel length modulation.',
+          explanation: lang === 'fa' ? 'Ù…Ù‚Ø§ÙˆÙ…Øª Ø®Ø±ÙˆØ¬ÛŒ Ù†Ø§Ø´ÛŒ Ø§Ø² Ù¾Ø¯ÛŒØ¯Ù‡ Ù…Ø¯ÙˆÙ„Ø§Ø³ÛŒÙˆÙ† Ø·ÙˆÙ„ Ú©Ø§Ù†Ø§Ù„ (Channel Length Modulation).' : 'Finite output resistance due to channel length modulation.',
         },
         {
           stepNumber: 3,
-          title: lang === 'fa' ? 'محاسبه بهره ولتاژ سیگنال کوچک' : 'Gain Evaluation with Loaded Port',
+          title: lang === 'fa' ? 'Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¨Ù‡Ø±Ù‡ ÙˆÙ„ØªØ§Ú˜ Ø³ÛŒÚ¯Ù†Ø§Ù„ Ú©ÙˆÚ†Ú©' : 'Gain Evaluation with Loaded Port',
           latex: 'R_L\' = R_D \\parallel r_o \\parallel R_L = 10\\,\\text{k} \\parallel 50\\,\\text{k} \\parallel 20\\,\\text{k} \\approx 5.88\\,\\text{k}\\Omega \\implies A_v = -(5.0)(5.88) = -29.4\\,\\text{V/V}',
-          explanation: lang === 'fa' ? 'بهره ولتاژ برابر منفی ۲۹.۴ حاصل می‌شود (تقویت حدود ۳۰ برابری با معکوس‌سازی فاز).' : 'Overall gain is -29.4 V/V (approximately 29.4 dB amplification).',
+          explanation: lang === 'fa' ? 'Ø¨Ù‡Ø±Ù‡ ÙˆÙ„ØªØ§Ú˜ Ø¨Ø±Ø§Ø¨Ø± Ù…Ù†ÙÛŒ Û²Û¹.Û´ Ø­Ø§ØµÙ„ Ù…ÛŒâ€ŒØ´ÙˆØ¯ (ØªÙ‚ÙˆÛŒØª Ø­Ø¯ÙˆØ¯ Û³Û° Ø¨Ø±Ø§Ø¨Ø±ÛŒ Ø¨Ø§ Ù…Ø¹Ú©ÙˆØ³â€ŒØ³Ø§Ø²ÛŒ ÙØ§Ø²).' : 'Overall gain is -29.4 V/V (approximately 29.4 dB amplification).',
         },
       ],
       designRuleChecks: [
-        { component: lang === 'fa' ? 'ترانزیستور M1 (ناحیه اشباع)' : 'Transistor M1 (Saturation Margin)', status: 'pass', message: lang === 'fa' ? 'شرط V_DS (2.5V) > V_GS - V_th (0.4V) با حاشیه امن ۲.۱ ولت برقرار است.' : 'Ample saturation overdrive margin of 2.1V prevents triode clipping.' },
-        { component: lang === 'fa' ? 'خازن میلر C_gd' : 'Miller Multiplication of C_gd', status: 'warning', message: lang === 'fa' ? 'ظرفیت خازنی معادل گره ورودی به علت ضریب میلر ۳۰ برابر شده و پهنای باند را به ۲ مگاهرتز محدود می‌کند.' : 'Miller multiplication expands input pole capacitance, trimming high frequency bandwidth.' },
+        { component: lang === 'fa' ? 'ØªØ±Ø§Ù†Ø²ÛŒØ³ØªÙˆØ± M1 (Ù†Ø§Ø­ÛŒÙ‡ Ø§Ø´Ø¨Ø§Ø¹)' : 'Transistor M1 (Saturation Margin)', status: 'pass', message: lang === 'fa' ? 'Ø´Ø±Ø· V_DS (2.5V) > V_GS - V_th (0.4V) Ø¨Ø§ Ø­Ø§Ø´ÛŒÙ‡ Ø§Ù…Ù† Û².Û± ÙˆÙ„Øª Ø¨Ø±Ù‚Ø±Ø§Ø± Ø§Ø³Øª.' : 'Ample saturation overdrive margin of 2.1V prevents triode clipping.' },
+        { component: lang === 'fa' ? 'Ø®Ø§Ø²Ù† Ù…ÛŒÙ„Ø± C_gd' : 'Miller Multiplication of C_gd', status: 'warning', message: lang === 'fa' ? 'Ø¸Ø±ÙÛŒØª Ø®Ø§Ø²Ù†ÛŒ Ù…Ø¹Ø§Ø¯Ù„ Ú¯Ø±Ù‡ ÙˆØ±ÙˆØ¯ÛŒ Ø¨Ù‡ Ø¹Ù„Øª Ø¶Ø±ÛŒØ¨ Ù…ÛŒÙ„Ø± Û³Û° Ø¨Ø±Ø§Ø¨Ø± Ø´Ø¯Ù‡ Ùˆ Ù¾Ù‡Ù†Ø§ÛŒ Ø¨Ø§Ù†Ø¯ Ø±Ø§ Ø¨Ù‡ Û² Ù…Ú¯Ø§Ù‡Ø±ØªØ² Ù…Ø­Ø¯ÙˆØ¯ Ù…ÛŒâ€ŒÚ©Ù†Ø¯.' : 'Miller multiplication expands input pole capacitance, trimming high frequency bandwidth.' },
       ],
       finalEngineeringVerdict: lang === 'fa'
-        ? 'شماتیک مدار تقویت‌کننده سورس مشترک کاملاً اصولی طراحی شده، نقطه کار بایاس پایدار بوده و بهره ولتاژ مناسبی برای پیش‌تقویت‌کننده‌های صوتی و سنسوری ارائه می‌دهد.'
+        ? 'Ø´Ù…Ø§ØªÛŒÚ© Ù…Ø¯Ø§Ø± ØªÙ‚ÙˆÛŒØªâ€ŒÚ©Ù†Ù†Ø¯Ù‡ Ø³ÙˆØ±Ø³ Ù…Ø´ØªØ±Ú© Ú©Ø§Ù…Ù„Ø§Ù‹ Ø§ØµÙˆÙ„ÛŒ Ø·Ø±Ø§Ø­ÛŒ Ø´Ø¯Ù‡ØŒ Ù†Ù‚Ø·Ù‡ Ú©Ø§Ø± Ø¨Ø§ÛŒØ§Ø³ Ù¾Ø§ÛŒØ¯Ø§Ø± Ø¨ÙˆØ¯Ù‡ Ùˆ Ø¨Ù‡Ø±Ù‡ ÙˆÙ„ØªØ§Ú˜ Ù…Ù†Ø§Ø³Ø¨ÛŒ Ø¨Ø±Ø§ÛŒ Ù¾ÛŒØ´â€ŒØªÙ‚ÙˆÛŒØªâ€ŒÚ©Ù†Ù†Ø¯Ù‡â€ŒÙ‡Ø§ÛŒ ØµÙˆØªÛŒ Ùˆ Ø³Ù†Ø³ÙˆØ±ÛŒ Ø§Ø±Ø§Ø¦Ù‡ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯.'
         : 'Solid common-source topology with stable bias operating point and strong 29.4 V/V midband gain.',
       optimizationAdvice: lang === 'fa'
-        ? 'برای برطرف کردن اثر میلر و افزایش پهنای باند تا ۵۰ مگاهرتز، ساختار را به تقویت‌کننده کاسکود (Cascode) تبدیل کنید.'
+        ? 'Ø¨Ø±Ø§ÛŒ Ø¨Ø±Ø·Ø±Ù Ú©Ø±Ø¯Ù† Ø§Ø«Ø± Ù…ÛŒÙ„Ø± Ùˆ Ø§ÙØ²Ø§ÛŒØ´ Ù¾Ù‡Ù†Ø§ÛŒ Ø¨Ø§Ù†Ø¯ ØªØ§ ÛµÛ° Ù…Ú¯Ø§Ù‡Ø±ØªØ²ØŒ Ø³Ø§Ø®ØªØ§Ø± Ø±Ø§ Ø¨Ù‡ ØªÙ‚ÙˆÛŒØªâ€ŒÚ©Ù†Ù†Ø¯Ù‡ Ú©Ø§Ø³Ú©ÙˆØ¯ (Cascode) ØªØ¨Ø¯ÛŒÙ„ Ú©Ù†ÛŒØ¯.'
         : 'Upgrade to a Cascode topology to shield C_gd and boost gain-bandwidth product tenfold.',
     });
   }
 
-  return jsonResponse({ error: 'مسیر یافت نشد.' }, 404);
+  // 13. AI Academic Research Synthesizer (OpenAlex + Crossref + Wikipedia Grounding)
+  if (apiPath === '/api/ai/research-synthesize') {
+    const topic = (body.topic || '').trim();
+    const sourcesText = (body.sourcesSummary || '').trim();
+    const lang = body.lang || 'fa';
+    const prompt = `Synthesize a rigorous university-level research briefing on "${topic}" grounded in these retrieved academic papers and references:
+${sourcesText.slice(0, 3500)}
+
+Language: ${lang === 'fa' ? 'Persian (keep technical terms and formulas in English/LaTeX)' : 'English'}.
+Return ONLY valid JSON:
+{
+  "headline": "Ø¹Ù†ÙˆØ§Ù† Ø¹Ù„Ù…ÛŒ Ø¬Ù…Ø¹â€ŒØ¨Ù†Ø¯ÛŒ",
+  "executiveSummary": "Ø®Ù„Ø§ØµÙ‡ Ù¾Ú˜ÙˆÙ‡Ø´ÛŒ Ø¯Ù‚ÛŒÙ‚ Ø¯Ø± Û³ ØªØ§ Û´ Ø¬Ù…Ù„Ù‡",
+  "keyFindings": ["ÛŒØ§ÙØªÙ‡ Û±", "ÛŒØ§ÙØªÙ‡ Û²", "ÛŒØ§ÙØªÙ‡ Û³"],
+  "keyFormulaLatex": "ÙØ±Ù…ÙˆÙ„ Ú©Ù„ÛŒØ¯ÛŒ Ù…Ø±ØªØ¨Ø· Ø¨Ø¯ÙˆÙ† $$",
+  "studyRoadmap": ["Ú¯Ø§Ù… Ù…Ø·Ø§Ù„Ø¹Ù‡ Û±", "Ú¯Ø§Ù… Ù…Ø·Ø§Ù„Ø¹Ù‡ Û²", "Ú¯Ø§Ù… Ù…Ø·Ø§Ù„Ø¹Ù‡ Û³"]
+}`;
+    try {
+      const raw = await callGemini(prompt, 'You are DaneshYar Academic Research Synthesizer. Return pure JSON only.');
+      const parsed = extractJson<any>(raw, null);
+      if (parsed && parsed.headline && parsed.executiveSummary) {
+        return jsonResponse(parsed);
+      }
+    } catch {
+      /* fallback below */
+    }
+    return jsonResponse({
+      headline: lang === 'fa' ? `Ø¬Ù…Ø¹â€ŒØ¨Ù†Ø¯ÛŒ Ù¾Ú˜ÙˆÙ‡Ø´ÛŒ: ${topic}` : `Research Briefing: ${topic}`,
+      executiveSummary:
+        lang === 'fa'
+          ? `Ù…Ù†Ø§Ø¨Ø¹ Ø¹Ù„Ù…ÛŒ Ø¨Ø§Ø²ÛŒØ§Ø¨ÛŒâ€ŒØ´Ø¯Ù‡ Ø¨Ø±Ø§ÛŒ Â«${topic}Â» Ø§Ø² Ù¾Ø§ÛŒÚ¯Ø§Ù‡â€ŒÙ‡Ø§ÛŒ OpenAlexØŒ Crossref Ùˆ ÙˆÛŒÚ©ÛŒâ€ŒÙ¾Ø¯ÛŒØ§ Ù†Ø´Ø§Ù†â€ŒØ¯Ù‡Ù†Ø¯Ù‡ Ù¾ÛŒÙˆÙ†Ø¯ Ù…Ø³ØªÙ‚ÛŒÙ… Ù…Ø¨Ø§Ù†ÛŒ Ù†Ø¸Ø±ÛŒ Ø§ÛŒÙ† Ù…Ø¨Ø­Ø« Ø¨Ø§ Ú©Ø§Ø±Ø¨Ø±Ø¯Ù‡Ø§ÛŒ Ù…Ø¯Ø±Ù† Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ Ù¾Ú˜ÙˆÙ‡Ø´â€ŒÙ‡Ø§ÛŒ Ø±ÙˆØ² Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ø§Ø³Øª.`
+          : `Retrieved scholarly works for "${topic}" from OpenAlex, Crossref, and Wikipedia highlight core theoretical foundations and modern engineering applications.`,
+      keyFindings:
+        lang === 'fa'
+          ? [
+              'Ø¨Ø±Ø±Ø³ÛŒ Ù…Ù‚Ø§Ù„Ø§Øª Ù¾Ø±Ø§Ø³ØªÙ†Ø§Ø¯ Ù†Ø´Ø§Ù† Ù…ÛŒâ€ŒØ¯Ù‡Ø¯ Ø¯Ø±Ú© Ù…Ø¯Ù„ Ø±ÛŒØ§Ø¶ÛŒ Ù¾Ø§ÛŒÙ‡ Ú©Ù„ÛŒØ¯ ØªØ­Ù„ÛŒÙ„ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ù¾ÛŒØ´Ø±ÙØªÙ‡ Ø§Ø³Øª.',
+              'Ø¯Ø³ØªØ±Ø³ÛŒ Ù…Ø³ØªÙ‚ÛŒÙ… Ø¨Ù‡ Ù†Ø³Ø®Ù‡â€ŒÙ‡Ø§ÛŒ Open Access Ùˆ Ø´Ù†Ø§Ø³Ù‡â€ŒÙ‡Ø§ÛŒ DOI Ø§Ù…Ú©Ø§Ù† Ù…Ø±ÙˆØ± Ø³Ø±ÛŒØ¹ Ø§Ø¯Ø¨ÛŒØ§Øª Ù¾Ú˜ÙˆÙ‡Ø´ Ø±Ø§ ÙØ±Ø§Ù‡Ù… Ù…ÛŒâ€ŒÚ©Ù†Ø¯.',
+              'ØªÙ„ÙÛŒÙ‚ Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ø¹Ø¯Ø¯ÛŒ (Ù¾Ø§ÛŒØªÙˆÙ†/Three.js) Ø¨Ø§ Ø§Ø«Ø¨Ø§Øª ØªØ­Ù„ÛŒÙ„ÛŒØŒ Ù†Ø±Ø® ÛŒØ§Ø¯Ú¯ÛŒØ±ÛŒ Ø¹Ù…ÛŒÙ‚ Ø±Ø§ Ø§ÙØ²Ø§ÛŒØ´ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯.',
+            ]
+          : [
+              'Highly cited papers emphasize foundational mathematical modeling before numerical simulation.',
+              'Direct Open Access PDFs and DOIs accelerate literature review workflows.',
+              'Combining analytical derivations with 3D/numerical simulation deepens conceptual mastery.',
+            ],
+      keyFormulaLatex: 'H(s) = \frac{Y(s)}{X(s)}',
+      studyRoadmap:
+        lang === 'fa'
+          ? [
+              'Û±. Ù…Ø·Ø§Ù„Ø¹Ù‡ Ø®Ù„Ø§ØµÙ‡ ÙˆÛŒÚ©ÛŒâ€ŒÙ¾Ø¯ÛŒØ§ Ùˆ ØªØ¹Ø§Ø±ÛŒÙ Ù¾Ø§ÛŒÙ‡ Ø¯Ø±Ø³',
+              'Û². Ø¨Ø±Ø±Ø³ÛŒ Û² Ù…Ù‚Ø§Ù„Ù‡ Ù¾Ø±Ø§Ø³ØªÙ†Ø§Ø¯ OpenAlex Ø¨Ø§ Ù„ÛŒÙ†Ú© PDF Ø¢Ø²Ø§Ø¯',
+              'Û³. Ø­Ù„ ÛŒÚ© Ù…Ø«Ø§Ù„ Ø¹Ø¯Ø¯ÛŒ Ø¯Ø± Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ùˆ Ø¨Ø±Ø±Ø³ÛŒ Ù…Ø¯Ù„ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ',
+            ]
+          : [
+              '1. Read foundational definitions and encyclopedia summary',
+              '2. Inspect top-cited OpenAlex OA papers',
+              '3. Run a numerical simulation and explore the 3D concept model',
+            ],
+    });
+  }
+
+  return jsonResponse({ error: 'Ù…Ø³ÛŒØ± ÛŒØ§ÙØª Ù†Ø´Ø¯.' }, 404);
 }
 
 // ============================================================================
@@ -4671,7 +4925,7 @@ export async function bridgedFetch(input: RequestInfo | URL, init?: RequestInit)
       }
       let realResp = await originalFetch(input, reqInit);
       if (realResp.status === 401 && apiPath.startsWith('/api/admin')) {
-        const entered = window.prompt('توکن مدیریت را وارد کنید:');
+        const entered = window.prompt('ØªÙˆÚ©Ù† Ù…Ø¯ÛŒØ±ÛŒØª Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯:');
         if (entered) {
           try { localStorage.setItem('dy_admin_token', entered.trim()); } catch { /* ignore */ }
           const h = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
@@ -4693,7 +4947,7 @@ export async function bridgedFetch(input: RequestInfo | URL, init?: RequestInit)
     } catch (err) {
       console.error('[Universal API Bridge Fallback Error]:', err);
       return jsonResponse(
-        { error: err instanceof Error ? err.message : 'خطای پردازش درخواست در پل ارتباطی هوش مصنوعی' },
+        { error: err instanceof Error ? err.message : 'Ø®Ø·Ø§ÛŒ Ù¾Ø±Ø¯Ø§Ø²Ø´ Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ø¯Ø± Ù¾Ù„ Ø§Ø±ØªØ¨Ø§Ø·ÛŒ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ' },
         500
       );
     }
@@ -4728,3 +4982,4 @@ export async function bridgedFetch(input: RequestInfo | URL, init?: RequestInit)
     // Gracefully fall back to native fetch if runtime forbids redefining window.fetch
   }
 })();
+

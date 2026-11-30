@@ -1,3 +1,4 @@
+﻿'use client';
 import React, { useEffect, useState } from 'react';
 import {
   Cpu,
@@ -66,8 +67,8 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
   const [chatLog, setChatLog] = useState<Array<{ sender: 'user' | 'strata'; text: string; stats?: any; timestamp: string }>>([
     {
       sender: 'strata',
-      text: 'هسته استنتاج محلی Strata Engine با مدل Qwen3.8-Flash-Next در وضعیت آنلاین قرار دارد. تمام استدلال‌ها و حل معادلات درون سخت‌افزار محلی (VRAM + RAM) اجرا می‌شوند و نیازی به اینترنت یا ارسال داده به خارج از سیستم نیست.',
-      timestamp: 'هم‌اکنون',
+      text: 'Ù‡Ø³ØªÙ‡ Ø§Ø³ØªÙ†ØªØ§Ø¬ Ù…Ø­Ù„ÛŒ Strata Engine Ø¨Ø§ Ù…Ø¯Ù„ Qwen3.8-Flash-Next Ø¯Ø± ÙˆØ¶Ø¹ÛŒØª Ø¢Ù†Ù„Ø§ÛŒÙ† Ù‚Ø±Ø§Ø± Ø¯Ø§Ø±Ø¯. ØªÙ…Ø§Ù… Ø§Ø³ØªØ¯Ù„Ø§Ù„â€ŒÙ‡Ø§ Ùˆ Ø­Ù„ Ù…Ø¹Ø§Ø¯Ù„Ø§Øª Ø¯Ø±ÙˆÙ† Ø³Ø®Øªâ€ŒØ§ÙØ²Ø§Ø± Ù…Ø­Ù„ÛŒ (VRAM + RAM) Ø§Ø¬Ø±Ø§ Ù…ÛŒâ€ŒØ´ÙˆÙ†Ø¯ Ùˆ Ù†ÛŒØ§Ø²ÛŒ Ø¨Ù‡ Ø§ÛŒÙ†ØªØ±Ù†Øª ÛŒØ§ Ø§Ø±Ø³Ø§Ù„ Ø¯Ø§Ø¯Ù‡ Ø¨Ù‡ Ø®Ø§Ø±Ø¬ Ø§Ø² Ø³ÛŒØ³ØªÙ… Ù†ÛŒØ³Øª.',
+      timestamp: 'Ù‡Ù…â€ŒØ§Ú©Ù†ÙˆÙ†',
       stats: {
         tokensPerSec: 32.4,
         firstTokenMs: 135,
@@ -216,9 +217,9 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-8 text-center bg-slate-950 text-slate-100">
         <Loader2 className="w-12 h-12 text-emerald-400 animate-spin mb-4" />
-        <h3 className="text-xl font-bold mb-2">در حال اتصال به هسته محلی Strata Engine...</h3>
+        <h3 className="text-xl font-bold mb-2">Ø¯Ø± Ø­Ø§Ù„ Ø§ØªØµØ§Ù„ Ø¨Ù‡ Ù‡Ø³ØªÙ‡ Ù…Ø­Ù„ÛŒ Strata Engine...</h3>
         <p className="text-sm text-slate-400 max-w-md">
-          تحلیل کارت گرافیک، محاسبه حافظه VRAM و رم سیستمی، و آماده‌سازی موتور استنتاج MoE
+          ØªØ­Ù„ÛŒÙ„ Ú©Ø§Ø±Øª Ú¯Ø±Ø§ÙÛŒÚ©ØŒ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø­Ø§ÙØ¸Ù‡ VRAM Ùˆ Ø±Ù… Ø³ÛŒØ³ØªÙ…ÛŒØŒ Ùˆ Ø¢Ù…Ø§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ù…ÙˆØªÙˆØ± Ø§Ø³ØªÙ†ØªØ§Ø¬ MoE
         </p>
       </div>
     );
@@ -231,10 +232,10 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2">
             <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-semibold text-emerald-300">Strata Local Engine · 127.0.0.1:8080 Active</span>
+            <span className="font-semibold text-emerald-300">Strata Local Engine Â· 127.0.0.1:8080 Active</span>
             <span className="text-slate-400 hidden sm:inline">|</span>
             <span className="text-slate-400 hidden sm:inline">
-              استنتاج ۱۰۰٪ محلی و بدون فیلتر مدل‌های فرانتیر (Qwen 3.8 / DeepSeek V4) روی سخت‌افزار شخصی
+              Ø§Ø³ØªÙ†ØªØ§Ø¬ Û±Û°Û°Ùª Ù…Ø­Ù„ÛŒ Ùˆ Ø¨Ø¯ÙˆÙ† ÙÛŒÙ„ØªØ± Ù…Ø¯Ù„â€ŒÙ‡Ø§ÛŒ ÙØ±Ø§Ù†ØªÛŒØ± (Qwen 3.8 / DeepSeek V4) Ø±ÙˆÛŒ Ø³Ø®Øªâ€ŒØ§ÙØ²Ø§Ø± Ø´Ø®ØµÛŒ
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -245,11 +246,11 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span>مخزن گیت‌هاب Strata</span>
+              <span>Ù…Ø®Ø²Ù† Ú¯ÛŒØªâ€ŒÙ‡Ø§Ø¨ Strata</span>
             </a>
             <div className="flex items-center gap-1.5 bg-emerald-950/60 border border-emerald-800/40 rounded-md px-2.5 py-1 text-emerald-300">
               <Lock className="w-3.5 h-3.5" />
-              <span>حفظ ۱۰۰٪ حریم خصوصی و امنیت داده</span>
+              <span>Ø­ÙØ¸ Û±Û°Û°Ùª Ø­Ø±ÛŒÙ… Ø®ØµÙˆØµÛŒ Ùˆ Ø§Ù…Ù†ÛŒØª Ø¯Ø§Ø¯Ù‡</span>
             </div>
           </div>
         </div>
@@ -266,15 +267,15 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-2xl shadow-lg shadow-emerald-500/20">
-                  ⚡
+                  âš¡
                 </div>
                 <div>
                   <h1 className="text-2xl font-black bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-                    {isFa ? 'هسته استنتاج محلی Strata' : 'Strata Local Inference Engine'}
+                    {isFa ? 'Ù‡Ø³ØªÙ‡ Ø§Ø³ØªÙ†ØªØ§Ø¬ Ù…Ø­Ù„ÛŒ Strata' : 'Strata Local Inference Engine'}
                   </h1>
                   <p className="text-xs text-slate-400">
                     {isFa
-                      ? 'اجرای غول‌های هوش مصنوعی (مدل‌های ۱۱۰ تا ۱۲۸ میلیارد پارامتری MoE) روی کارت‌های گرافیک و رم معمولی از طریق لایه‌بندی حافظه و استریم اکسپرت‌ها'
+                      ? 'Ø§Ø¬Ø±Ø§ÛŒ ØºÙˆÙ„â€ŒÙ‡Ø§ÛŒ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ (Ù…Ø¯Ù„â€ŒÙ‡Ø§ÛŒ Û±Û±Û° ØªØ§ Û±Û²Û¸ Ù…ÛŒÙ„ÛŒØ§Ø±Ø¯ Ù¾Ø§Ø±Ø§Ù…ØªØ±ÛŒ MoE) Ø±ÙˆÛŒ Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ú¯Ø±Ø§ÙÛŒÚ© Ùˆ Ø±Ù… Ù…Ø¹Ù…ÙˆÙ„ÛŒ Ø§Ø² Ø·Ø±ÛŒÙ‚ Ù„Ø§ÛŒÙ‡â€ŒØ¨Ù†Ø¯ÛŒ Ø­Ø§ÙØ¸Ù‡ Ùˆ Ø§Ø³ØªØ±ÛŒÙ… Ø§Ú©Ø³Ù¾Ø±Øªâ€ŒÙ‡Ø§'
                       : 'Run massive Mixture-of-Experts frontier models on consumer GPUs using tiered VRAM/RAM/NVMe offloading.'}
                   </p>
                 </div>
@@ -285,17 +286,17 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
             <div className="flex items-center gap-3 self-start md:self-auto flex-wrap">
               <div className="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center gap-2 text-xs">
                 <Gauge className="w-4 h-4 text-emerald-400" />
-                <span className="text-slate-400">{isFa ? 'سرعت استنتاج:' : 'Speed:'}</span>
+                <span className="text-slate-400">{isFa ? 'Ø³Ø±Ø¹Øª Ø§Ø³ØªÙ†ØªØ§Ø¬:' : 'Speed:'}</span>
                 <span className="font-bold text-white font-mono">{config?.currentTokensPerSec || 31.4} t/s</span>
               </div>
               <div className="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center gap-2 text-xs">
                 <Cpu className="w-4 h-4 text-cyan-400" />
-                <span className="text-slate-400">{isFa ? 'حافظه VRAM تخصیص‌یافته:' : 'VRAM:'}</span>
+                <span className="text-slate-400">{isFa ? 'Ø­Ø§ÙØ¸Ù‡ VRAM ØªØ®ØµÛŒØµâ€ŒÛŒØ§ÙØªÙ‡:' : 'VRAM:'}</span>
                 <span className="font-bold text-white font-mono">{config?.vramAllocatedGb || 12.8} GB</span>
               </div>
               <div className="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60 flex items-center gap-2 text-xs">
                 <HardDrive className="w-4 h-4 text-amber-400" />
-                <span className="text-slate-400">{isFa ? 'رم سیستم:' : 'System RAM:'}</span>
+                <span className="text-slate-400">{isFa ? 'Ø±Ù… Ø³ÛŒØ³ØªÙ…:' : 'System RAM:'}</span>
                 <span className="font-bold text-white font-mono">{config?.ramAllocatedGb || 38.2} GB</span>
               </div>
             </div>
@@ -313,7 +314,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
             }`}
           >
             <Play className="w-4 h-4" />
-            <span>{isFa ? 'محیط آزمون زنده (Playground)' : 'Live Playground'}</span>
+            <span>{isFa ? 'Ù…Ø­ÛŒØ· Ø¢Ø²Ù…ÙˆÙ† Ø²Ù†Ø¯Ù‡ (Playground)' : 'Live Playground'}</span>
           </button>
           <button
             onClick={() => setActiveTab('planner')}
@@ -324,7 +325,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
             }`}
           >
             <Layers className="w-4 h-4" />
-            <span>{isFa ? 'برنامه‌ریز سخت‌افزار و لایه‌بندی حافظه' : 'Hardware & Offload Planner'}</span>
+            <span>{isFa ? 'Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒØ±ÛŒØ² Ø³Ø®Øªâ€ŒØ§ÙØ²Ø§Ø± Ùˆ Ù„Ø§ÛŒÙ‡â€ŒØ¨Ù†Ø¯ÛŒ Ø­Ø§ÙØ¸Ù‡' : 'Hardware & Offload Planner'}</span>
           </button>
           <button
             onClick={() => setActiveTab('models')}
@@ -335,7 +336,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
             }`}
           >
             <Box className="w-4 h-4" />
-            <span>{isFa ? 'کاتالوگ مدل‌های MoE' : 'MoE Model Catalog'}</span>
+            <span>{isFa ? 'Ú©Ø§ØªØ§Ù„ÙˆÚ¯ Ù…Ø¯Ù„â€ŒÙ‡Ø§ÛŒ MoE' : 'MoE Model Catalog'}</span>
           </button>
           <button
             onClick={() => setActiveTab('setup')}
@@ -346,7 +347,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
             }`}
           >
             <Terminal className="w-4 h-4" />
-            <span>{isFa ? 'دستورات نصب سریع و اتصال ابزارها' : 'Quick Install & Connect'}</span>
+            <span>{isFa ? 'Ø¯Ø³ØªÙˆØ±Ø§Øª Ù†ØµØ¨ Ø³Ø±ÛŒØ¹ Ùˆ Ø§ØªØµØ§Ù„ Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§' : 'Quick Install & Connect'}</span>
           </button>
         </div>
 
@@ -363,7 +364,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                   <div>
                     <h3 className="font-bold text-xs text-white">{activeModel?.name}</h3>
                     <p className="text-[10px] text-slate-400 font-mono">
-                      Pack: {activeModel?.recommendedPack} · Localhost:8080
+                      Pack: {activeModel?.recommendedPack} Â· Localhost:8080
                     </p>
                   </div>
                 </div>
@@ -382,8 +383,8 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                     className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                   >
                     <div className="flex items-center gap-2 mb-1 px-1 text-[10px] text-slate-500">
-                      <span>{msg.sender === 'user' ? (isFa ? 'شما' : 'You') : 'Strata Local Engine'}</span>
-                      <span>·</span>
+                      <span>{msg.sender === 'user' ? (isFa ? 'Ø´Ù…Ø§' : 'You') : 'Strata Local Engine'}</span>
+                      <span>Â·</span>
                       <span>{msg.timestamp}</span>
                     </div>
 
@@ -422,28 +423,28 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
               {/* Chat Input */}
               <div className="p-3 border-t border-slate-800 bg-slate-900/95 space-y-2">
                 <div className="flex items-center gap-2 overflow-x-auto text-[11px] pb-1 no-scrollbar">
-                  <span className="text-slate-500 shrink-0">{isFa ? 'پرسش‌های نمونه:' : 'Examples:'}</span>
+                  <span className="text-slate-500 shrink-0">{isFa ? 'Ù¾Ø±Ø³Ø´â€ŒÙ‡Ø§ÛŒ Ù†Ù…ÙˆÙ†Ù‡:' : 'Examples:'}</span>
                   <button
                     onClick={() =>
                       handleSendPrompt(
                         undefined,
-                        'معادله حالت یک سیستم غیرخطی را با روش خطی‌سازی لیاپانوف و فرمول‌های LaTeX بررسی کن.'
+                        'Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø­Ø§Ù„Øª ÛŒÚ© Ø³ÛŒØ³ØªÙ… ØºÛŒØ±Ø®Ø·ÛŒ Ø±Ø§ Ø¨Ø§ Ø±ÙˆØ´ Ø®Ø·ÛŒâ€ŒØ³Ø§Ø²ÛŒ Ù„ÛŒØ§Ù¾Ø§Ù†ÙˆÙ Ùˆ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ LaTeX Ø¨Ø±Ø±Ø³ÛŒ Ú©Ù†.'
                       )
                     }
                     className="shrink-0 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors"
                   >
-                    🧮 تحلیل پایداری لیاپانوف
+                    ðŸ§® ØªØ­Ù„ÛŒÙ„ Ù¾Ø§ÛŒØ¯Ø§Ø±ÛŒ Ù„ÛŒØ§Ù¾Ø§Ù†ÙˆÙ
                   </button>
                   <button
                     onClick={() =>
                       handleSendPrompt(
                         undefined,
-                        'یک تابع بهینه پایتون برای حل معادله دیفرانسیل عددی رانگ-کوتا مرتبه ۴ بنویس.'
+                        'ÛŒÚ© ØªØ§Ø¨Ø¹ Ø¨Ù‡ÛŒÙ†Ù‡ Ù¾Ø§ÛŒØªÙˆÙ† Ø¨Ø±Ø§ÛŒ Ø­Ù„ Ù…Ø¹Ø§Ø¯Ù„Ù‡ Ø¯ÛŒÙØ±Ø§Ù†Ø³ÛŒÙ„ Ø¹Ø¯Ø¯ÛŒ Ø±Ø§Ù†Ú¯-Ú©ÙˆØªØ§ Ù…Ø±ØªØ¨Ù‡ Û´ Ø¨Ù†ÙˆÛŒØ³.'
                       )
                     }
                     className="shrink-0 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors"
                   >
-                    💻 الگوریتم رانگ-کوتا (RK4)
+                    ðŸ’» Ø§Ù„Ú¯ÙˆØ±ÛŒØªÙ… Ø±Ø§Ù†Ú¯-Ú©ÙˆØªØ§ (RK4)
                   </button>
                 </div>
 
@@ -454,7 +455,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                     onChange={(e) => setPrompt(e.target.value)}
                     placeholder={
                       isFa
-                        ? 'ارسال پرسش، مسئله ریاضی یا درخواست کد به هسته محلی Strata...'
+                        ? 'Ø§Ø±Ø³Ø§Ù„ Ù¾Ø±Ø³Ø´ØŒ Ù…Ø³Ø¦Ù„Ù‡ Ø±ÛŒØ§Ø¶ÛŒ ÛŒØ§ Ø¯Ø±Ø®ÙˆØ§Ø³Øª Ú©Ø¯ Ø¨Ù‡ Ù‡Ø³ØªÙ‡ Ù…Ø­Ù„ÛŒ Strata...'
                         : 'Prompt local Strata engine...'
                     }
                     className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
@@ -478,7 +479,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                   <div className="flex items-center gap-2">
                     <Layers className="w-4 h-4 text-emerald-400" />
                     <h3 className="font-bold text-xs text-white">
-                      {isFa ? 'معماری لایه‌بندی حافظه در Strata' : 'Tiered Memory Architecture'}
+                      {isFa ? 'Ù…Ø¹Ù…Ø§Ø±ÛŒ Ù„Ø§ÛŒÙ‡â€ŒØ¨Ù†Ø¯ÛŒ Ø­Ø§ÙØ¸Ù‡ Ø¯Ø± Strata' : 'Tiered Memory Architecture'}
                     </h3>
                   </div>
                   <span className="text-[10px] text-emerald-400 font-mono">Realtime Stream</span>
@@ -489,7 +490,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-emerald-300 flex items-center gap-1.5">
                       <Cpu className="w-3.5 h-3.5" />
-                      <span>Tier 1: GPU VRAM (تایرهای فعال)</span>
+                      <span>Tier 1: GPU VRAM (ØªØ§ÛŒØ±Ù‡Ø§ÛŒ ÙØ¹Ø§Ù„)</span>
                     </span>
                     <span className="font-mono text-[11px] text-emerald-400 font-bold">
                       {config?.vramAllocatedGb || 12.8} / {hardware?.vramTotalGb || 16} GB
@@ -504,7 +505,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                     />
                   </div>
                   <p className="text-[10px] text-slate-400">
-                    نگهداری لایه‌های اولیه، Attention، ماتریس‌های تعبیه و حافظه موقت KV Cache برای سرعت حداکثری
+                    Ù†Ú¯Ù‡Ø¯Ø§Ø±ÛŒ Ù„Ø§ÛŒÙ‡â€ŒÙ‡Ø§ÛŒ Ø§ÙˆÙ„ÛŒÙ‡ØŒ AttentionØŒ Ù…Ø§ØªØ±ÛŒØ³â€ŒÙ‡Ø§ÛŒ ØªØ¹Ø¨ÛŒÙ‡ Ùˆ Ø­Ø§ÙØ¸Ù‡ Ù…ÙˆÙ‚Øª KV Cache Ø¨Ø±Ø§ÛŒ Ø³Ø±Ø¹Øª Ø­Ø¯Ø§Ú©Ø«Ø±ÛŒ
                   </p>
                 </div>
 
@@ -513,7 +514,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-cyan-300 flex items-center gap-1.5">
                       <HardDrive className="w-3.5 h-3.5" />
-                      <span>Tier 2: System RAM (اکسپرت‌های MoE)</span>
+                      <span>Tier 2: System RAM (Ø§Ú©Ø³Ù¾Ø±Øªâ€ŒÙ‡Ø§ÛŒ MoE)</span>
                     </span>
                     <span className="font-mono text-[11px] text-cyan-400 font-bold">
                       {config?.ramAllocatedGb || 38.2} / {hardware?.ramTotalGb || 64} GB
@@ -528,7 +529,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                     />
                   </div>
                   <p className="text-[10px] text-slate-400">
-                    ذخیره‌سازی وزن‌های تخصص‌یافته اکسپرت‌ها و فراخوانی دینامیک در گذرگاه PCIe بر اساس نیاز هر توکن
+                    Ø°Ø®ÛŒØ±Ù‡â€ŒØ³Ø§Ø²ÛŒ ÙˆØ²Ù†â€ŒÙ‡Ø§ÛŒ ØªØ®ØµØµâ€ŒÛŒØ§ÙØªÙ‡ Ø§Ú©Ø³Ù¾Ø±Øªâ€ŒÙ‡Ø§ Ùˆ ÙØ±Ø§Ø®ÙˆØ§Ù†ÛŒ Ø¯ÛŒÙ†Ø§Ù…ÛŒÚ© Ø¯Ø± Ú¯Ø°Ø±Ú¯Ø§Ù‡ PCIe Ø¨Ø± Ø§Ø³Ø§Ø³ Ù†ÛŒØ§Ø² Ù‡Ø± ØªÙˆÚ©Ù†
                   </p>
                 </div>
 
@@ -537,14 +538,14 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-amber-300 flex items-center gap-1.5">
                       <Database className="w-3.5 h-3.5" />
-                      <span>Tier 3: NVMe Cache (استریم آنی)</span>
+                      <span>Tier 3: NVMe Cache (Ø§Ø³ØªØ±ÛŒÙ… Ø¢Ù†ÛŒ)</span>
                     </span>
                     <span className="font-mono text-[11px] text-amber-400 font-bold">
                       {config?.nvmeStreamBandwidthGbS || 5.8} GB/s Stream
                     </span>
                   </div>
                   <p className="text-[10px] text-slate-400">
-                    امکان اجرای مدل‌های فراتر از ظرفیت رم فیزیکی با بارگذاری هم‌زمان بلوک‌های کم‌استفاده روی NVMe PCIe 4.0
+                    Ø§Ù…Ú©Ø§Ù† Ø§Ø¬Ø±Ø§ÛŒ Ù…Ø¯Ù„â€ŒÙ‡Ø§ÛŒ ÙØ±Ø§ØªØ± Ø§Ø² Ø¸Ø±ÙÛŒØª Ø±Ù… ÙÛŒØ²ÛŒÚ©ÛŒ Ø¨Ø§ Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ù‡Ù…â€ŒØ²Ù…Ø§Ù† Ø¨Ù„ÙˆÚ©â€ŒÙ‡Ø§ÛŒ Ú©Ù…â€ŒØ§Ø³ØªÙØ§Ø¯Ù‡ Ø±ÙˆÛŒ NVMe PCIe 4.0
                   </p>
                 </div>
               </div>
@@ -554,7 +555,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-white flex items-center gap-1.5">
                     <Server className="w-4 h-4 text-emerald-400" />
-                    <span>{isFa ? 'درگاه اتصال سازگار با OpenAI / Anthropic' : 'Local Compatible Endpoints'}</span>
+                    <span>{isFa ? 'Ø¯Ø±Ú¯Ø§Ù‡ Ø§ØªØµØ§Ù„ Ø³Ø§Ø²Ú¯Ø§Ø± Ø¨Ø§ OpenAI / Anthropic' : 'Local Compatible Endpoints'}</span>
                   </span>
                   <span className="text-[10px] text-emerald-400 font-mono">Port 8080</span>
                 </div>
@@ -570,7 +571,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                 </div>
 
                 <p className="text-[10px] text-slate-400">
-                  می‌توانید ابزارهایی مانند Claude Code، Codex CLI، Cursor و آزمایشگاه هوش مصنوعی دانشیار را مستقیماً به این درگاه وصل کنید.
+                  Ù…ÛŒâ€ŒØªÙˆØ§Ù†ÛŒØ¯ Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒÛŒ Ù…Ø§Ù†Ù†Ø¯ Claude CodeØŒ Codex CLIØŒ Cursor Ùˆ Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ø±Ø§ Ù…Ø³ØªÙ‚ÛŒÙ…Ø§Ù‹ Ø¨Ù‡ Ø§ÛŒÙ† Ø¯Ø±Ú¯Ø§Ù‡ ÙˆØµÙ„ Ú©Ù†ÛŒØ¯.
                 </p>
               </div>
             </div>
@@ -585,17 +586,17 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
               <div>
                 <h3 className="font-bold text-sm text-white mb-1 flex items-center gap-2">
                   <Sliders className="w-4 h-4 text-emerald-400" />
-                  <span>{isFa ? 'مشخصات سخت‌افزاری شما' : 'Your Hardware Specs'}</span>
+                  <span>{isFa ? 'Ù…Ø´Ø®ØµØ§Øª Ø³Ø®Øªâ€ŒØ§ÙØ²Ø§Ø±ÛŒ Ø´Ù…Ø§' : 'Your Hardware Specs'}</span>
                 </h3>
                 <p className="text-xs text-slate-400">
-                  ظرفیت کارت گرافیک و رم سیستم خود را مشخص کنید تا تخصیص لایه‌ها و سرعت دقیق محاسبه شود.
+                  Ø¸Ø±ÙÛŒØª Ú©Ø§Ø±Øª Ú¯Ø±Ø§ÙÛŒÚ© Ùˆ Ø±Ù… Ø³ÛŒØ³ØªÙ… Ø®ÙˆØ¯ Ø±Ø§ Ù…Ø´Ø®Øµ Ú©Ù†ÛŒØ¯ ØªØ§ ØªØ®ØµÛŒØµ Ù„Ø§ÛŒÙ‡â€ŒÙ‡Ø§ Ùˆ Ø³Ø±Ø¹Øª Ø¯Ù‚ÛŒÙ‚ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø´ÙˆØ¯.
                 </p>
               </div>
 
               {/* VRAM Slider */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-300 font-semibold">{isFa ? 'حافظه کارت گرافیک (VRAM):' : 'GPU VRAM:'}</span>
+                  <span className="text-slate-300 font-semibold">{isFa ? 'Ø­Ø§ÙØ¸Ù‡ Ú©Ø§Ø±Øª Ú¯Ø±Ø§ÙÛŒÚ© (VRAM):' : 'GPU VRAM:'}</span>
                   <span className="font-mono text-emerald-400 font-bold text-sm">{plannerVram} GB</span>
                 </div>
                 <input
@@ -618,7 +619,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
               {/* System RAM Slider */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-300 font-semibold">{isFa ? 'رم سیستم (System RAM):' : 'System RAM:'}</span>
+                  <span className="text-slate-300 font-semibold">{isFa ? 'Ø±Ù… Ø³ÛŒØ³ØªÙ… (System RAM):' : 'System RAM:'}</span>
                   <span className="font-mono text-cyan-400 font-bold text-sm">{plannerRam} GB</span>
                 </div>
                 <input
@@ -633,7 +634,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                 <div className="flex justify-between text-[10px] text-slate-500 font-mono">
                   <span>16 GB</span>
                   <span>32 GB</span>
-                  <span>64 GB (توصیه‌شده)</span>
+                  <span>64 GB (ØªÙˆØµÛŒÙ‡â€ŒØ´Ø¯Ù‡)</span>
                   <span>128 GB</span>
                 </div>
               </div>
@@ -641,7 +642,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
               {/* Model Choice */}
               <div className="space-y-2">
                 <label className="text-xs text-slate-300 font-semibold block">
-                  {isFa ? 'انتخاب مدل جهت تحلیل تناسب:' : 'Target Model:'}
+                  {isFa ? 'Ø§Ù†ØªØ®Ø§Ø¨ Ù…Ø¯Ù„ Ø¬Ù‡Øª ØªØ­Ù„ÛŒÙ„ ØªÙ†Ø§Ø³Ø¨:' : 'Target Model:'}
                 </label>
                 <select
                   value={plannerModelId}
@@ -663,7 +664,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                 <div className="flex items-center gap-2">
                   <Activity className="w-5 h-5 text-emerald-400" />
                   <h3 className="font-bold text-sm text-white">
-                    {isFa ? 'نتیجه تحلیل و برنامه آف‌لودینگ Strata' : 'Strata Offloading Plan'}
+                    {isFa ? 'Ù†ØªÛŒØ¬Ù‡ ØªØ­Ù„ÛŒÙ„ Ùˆ Ø¨Ø±Ù†Ø§Ù…Ù‡ Ø¢Ùâ€ŒÙ„ÙˆØ¯ÛŒÙ†Ú¯ Strata' : 'Strata Offloading Plan'}
                   </h3>
                 </div>
                 {planResult && (
@@ -686,15 +687,15 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                   {/* Allocation Meters */}
                   <div className="grid grid-cols-3 gap-3 text-center">
                     <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-                      <div className="text-[10px] text-slate-400 mb-1">{isFa ? 'تخصیص به VRAM' : 'VRAM Allocation'}</div>
+                      <div className="text-[10px] text-slate-400 mb-1">{isFa ? 'ØªØ®ØµÛŒØµ Ø¨Ù‡ VRAM' : 'VRAM Allocation'}</div>
                       <div className="font-mono text-base font-bold text-emerald-400">{planResult.vramAllocatedGb} GB</div>
                     </div>
                     <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-                      <div className="text-[10px] text-slate-400 mb-1">{isFa ? 'تخصیص به رم سیستم' : 'RAM Allocation'}</div>
+                      <div className="text-[10px] text-slate-400 mb-1">{isFa ? 'ØªØ®ØµÛŒØµ Ø¨Ù‡ Ø±Ù… Ø³ÛŒØ³ØªÙ…' : 'RAM Allocation'}</div>
                       <div className="font-mono text-base font-bold text-cyan-400">{planResult.ramAllocatedGb} GB</div>
                     </div>
                     <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-                      <div className="text-[10px] text-slate-400 mb-1">{isFa ? 'سرعت تخمینی' : 'Estimated Speed'}</div>
+                      <div className="text-[10px] text-slate-400 mb-1">{isFa ? 'Ø³Ø±Ø¹Øª ØªØ®Ù…ÛŒÙ†ÛŒ' : 'Estimated Speed'}</div>
                       <div className="font-mono text-base font-bold text-white">{planResult.estimatedTokensPerSec} t/s</div>
                     </div>
                   </div>
@@ -706,23 +707,23 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                       <span>
                         {planResult.isFullFit
                           ? isFa
-                            ? 'سخت‌افزار شما توانایی اجرای کامل و با حداکثر سرعت این مدل را دارد.'
+                            ? 'Ø³Ø®Øªâ€ŒØ§ÙØ²Ø§Ø± Ø´Ù…Ø§ ØªÙˆØ§Ù†Ø§ÛŒÛŒ Ø§Ø¬Ø±Ø§ÛŒ Ú©Ø§Ù…Ù„ Ùˆ Ø¨Ø§ Ø­Ø¯Ø§Ú©Ø«Ø± Ø³Ø±Ø¹Øª Ø§ÛŒÙ† Ù…Ø¯Ù„ Ø±Ø§ Ø¯Ø§Ø±Ø¯.'
                             : 'Hardware fully fits in RAM/VRAM with zero paging slowdown.'
                           : isFa
-                          ? `مدل نیازمند ${planResult.nvmeStreamingGb} گیگابایت استریم لایه‌ای از حافظه NVMe است.`
+                          ? `Ù…Ø¯Ù„ Ù†ÛŒØ§Ø²Ù…Ù†Ø¯ ${planResult.nvmeStreamingGb} Ú¯ÛŒÚ¯Ø§Ø¨Ø§ÛŒØª Ø§Ø³ØªØ±ÛŒÙ… Ù„Ø§ÛŒÙ‡â€ŒØ§ÛŒ Ø§Ø² Ø­Ø§ÙØ¸Ù‡ NVMe Ø§Ø³Øª.`
                           : `Tiered NVMe streaming active for remaining ${planResult.nvmeStreamingGb} GB.`}
                       </span>
                     </div>
                     <p className="text-slate-400 text-[11px] leading-relaxed">
-                      بسته کوانتیزه‌سازی پیشنهادی: <strong className="text-white font-mono">{planResult.recommendedPack}</strong>.
-                      پنجره بافت تا ۶۴,۰۰۰ توکن بدون افت کیفیت محاسباتی پشتیبانی می‌شود.
+                      Ø¨Ø³ØªÙ‡ Ú©ÙˆØ§Ù†ØªÛŒØ²Ù‡â€ŒØ³Ø§Ø²ÛŒ Ù¾ÛŒØ´Ù†Ù‡Ø§Ø¯ÛŒ: <strong className="text-white font-mono">{planResult.recommendedPack}</strong>.
+                      Ù¾Ù†Ø¬Ø±Ù‡ Ø¨Ø§ÙØª ØªØ§ Û¶Û´,Û°Û°Û° ØªÙˆÚ©Ù† Ø¨Ø¯ÙˆÙ† Ø§ÙØª Ú©ÛŒÙÛŒØª Ù…Ø­Ø§Ø³Ø¨Ø§ØªÛŒ Ù¾Ø´ØªÛŒØ¨Ø§Ù†ÛŒ Ù…ÛŒâ€ŒØ´ÙˆØ¯.
                     </p>
                   </div>
 
                   {/* Terminal Launch Command */}
                   <div>
                     <label className="text-xs text-slate-400 font-semibold mb-1 block">
-                      {isFa ? 'دستور اجرای این مدل در ترمینال:' : 'Terminal Launch Command:'}
+                      {isFa ? 'Ø¯Ø³ØªÙˆØ± Ø§Ø¬Ø±Ø§ÛŒ Ø§ÛŒÙ† Ù…Ø¯Ù„ Ø¯Ø± ØªØ±Ù…ÛŒÙ†Ø§Ù„:' : 'Terminal Launch Command:'}
                     </label>
                     <div className="bg-black p-3 rounded-xl font-mono text-xs text-emerald-400 border border-slate-800 flex items-center justify-between" dir="ltr">
                       <span className="truncate">$ {planResult.launchCommand}</span>
@@ -737,7 +738,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                 </div>
               ) : (
                 <div className="text-center py-12 text-slate-500 text-xs">
-                  در حال محاسبه برنامه بهینه آف‌لودینگ...
+                  Ø¯Ø± Ø­Ø§Ù„ Ù…Ø­Ø§Ø³Ø¨Ù‡ Ø¨Ø±Ù†Ø§Ù…Ù‡ Ø¨Ù‡ÛŒÙ†Ù‡ Ø¢Ùâ€ŒÙ„ÙˆØ¯ÛŒÙ†Ú¯...
                 </div>
               )}
             </div>
@@ -764,7 +765,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                       {isSelected && (
                         <span className="text-[10px] text-emerald-300 font-semibold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>فعال در لوکال</span>
+                          <span>ÙØ¹Ø§Ù„ Ø¯Ø± Ù„ÙˆÚ©Ø§Ù„</span>
                         </span>
                       )}
                     </div>
@@ -801,7 +802,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                         : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-900/30'
                     }`}
                   >
-                    {isSelected ? (isFa ? 'مدل جاری هسته' : 'Currently Active') : (isFa ? 'بارگذاری در هسته محلی' : 'Load into Engine')}
+                    {isSelected ? (isFa ? 'Ù…Ø¯Ù„ Ø¬Ø§Ø±ÛŒ Ù‡Ø³ØªÙ‡' : 'Currently Active') : (isFa ? 'Ø¨Ø§Ø±Ú¯Ø°Ø§Ø±ÛŒ Ø¯Ø± Ù‡Ø³ØªÙ‡ Ù…Ø­Ù„ÛŒ' : 'Load into Engine')}
                   </button>
                 </div>
               );
@@ -817,16 +818,16 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
               <div>
                 <h3 className="font-bold text-sm text-white mb-1 flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-emerald-400" />
-                  <span>{isFa ? 'دستور نصب تک‌خطی Strata در کامپیوتر' : 'One-Line Install Commands'}</span>
+                  <span>{isFa ? 'Ø¯Ø³ØªÙˆØ± Ù†ØµØ¨ ØªÚ©â€ŒØ®Ø·ÛŒ Strata Ø¯Ø± Ú©Ø§Ù…Ù¾ÛŒÙˆØªØ±' : 'One-Line Install Commands'}</span>
                 </h3>
                 <p className="text-xs text-slate-400">
-                  نیازی به دسترسی ادمین ندارد. با اجرای یک فرمان، موتور بر اساس کارت گرافیک شما کامپایل و راه‌اندازی می‌شود.
+                  Ù†ÛŒØ§Ø²ÛŒ Ø¨Ù‡ Ø¯Ø³ØªØ±Ø³ÛŒ Ø§Ø¯Ù…ÛŒÙ† Ù†Ø¯Ø§Ø±Ø¯. Ø¨Ø§ Ø§Ø¬Ø±Ø§ÛŒ ÛŒÚ© ÙØ±Ù…Ø§Ù†ØŒ Ù…ÙˆØªÙˆØ± Ø¨Ø± Ø§Ø³Ø§Ø³ Ú©Ø§Ø±Øª Ú¯Ø±Ø§ÙÛŒÚ© Ø´Ù…Ø§ Ú©Ø§Ù…Ù¾Ø§ÛŒÙ„ Ùˆ Ø±Ø§Ù‡â€ŒØ§Ù†Ø¯Ø§Ø²ÛŒ Ù…ÛŒâ€ŒØ´ÙˆØ¯.
                 </p>
               </div>
 
               {/* Windows PowerShell */}
               <div className="space-y-1.5">
-                <span className="text-xs font-semibold text-slate-300">ویندوز (PowerShell):</span>
+                <span className="text-xs font-semibold text-slate-300">ÙˆÛŒÙ†Ø¯ÙˆØ² (PowerShell):</span>
                 <div className="bg-black p-3 rounded-xl font-mono text-[11px] text-cyan-400 border border-slate-800 flex items-center justify-between" dir="ltr">
                   <span className="truncate">irm -TimeoutSec 120 https://github.com/Niko1221/Strata/releases/latest/download/install.ps1 | iex</span>
                   <button
@@ -845,7 +846,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
 
               {/* Linux / macOS */}
               <div className="space-y-1.5">
-                <span className="text-xs font-semibold text-slate-300">لینوکس و مک‌او‌اس (Bash / Zsh):</span>
+                <span className="text-xs font-semibold text-slate-300">Ù„ÛŒÙ†ÙˆÚ©Ø³ Ùˆ Ù…Ú©â€ŒØ§Ùˆâ€ŒØ§Ø³ (Bash / Zsh):</span>
                 <div className="bg-black p-3 rounded-xl font-mono text-[11px] text-emerald-400 border border-slate-800 flex items-center justify-between" dir="ltr">
                   <span className="truncate">curl -fsSL https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh && sh install.sh</span>
                   <button
@@ -864,7 +865,7 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
 
               {/* Launch & Serve */}
               <div className="space-y-1.5">
-                <span className="text-xs font-semibold text-slate-300">{isFa ? 'راه‌اندازی مدل در پس‌زمینه:' : 'Launch and Serve:'}</span>
+                <span className="text-xs font-semibold text-slate-300">{isFa ? 'Ø±Ø§Ù‡â€ŒØ§Ù†Ø¯Ø§Ø²ÛŒ Ù…Ø¯Ù„ Ø¯Ø± Ù¾Ø³â€ŒØ²Ù…ÛŒÙ†Ù‡:' : 'Launch and Serve:'}</span>
                 <div className="bg-black p-3 rounded-xl font-mono text-[11px] text-amber-400 border border-slate-800 flex items-center justify-between" dir="ltr">
                   <span>strata launch --family qwen --model q2_0 --context 64k</span>
                   <button
@@ -884,10 +885,10 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
               <div>
                 <h3 className="font-bold text-sm text-white mb-1 flex items-center gap-2">
                   <Server className="w-4 h-4 text-emerald-400" />
-                  <span>{isFa ? 'اتصال ابزارهای برنامه‌نویسی به Strata' : 'Connect Your Coding Tools'}</span>
+                  <span>{isFa ? 'Ø§ØªØµØ§Ù„ Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒ Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒÙ†ÙˆÛŒØ³ÛŒ Ø¨Ù‡ Strata' : 'Connect Your Coding Tools'}</span>
                 </h3>
                 <p className="text-xs text-slate-400">
-                  استفاده از هوش مصنوعی محلی در ابزارهایی مانند Claude Code، Codex CLI و دانشیار بدون پرداخت هزینه اشتراک.
+                  Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ Ù…Ø­Ù„ÛŒ Ø¯Ø± Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒÛŒ Ù…Ø§Ù†Ù†Ø¯ Claude CodeØŒ Codex CLI Ùˆ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± Ø¨Ø¯ÙˆÙ† Ù¾Ø±Ø¯Ø§Ø®Øª Ù‡Ø²ÛŒÙ†Ù‡ Ø§Ø´ØªØ±Ø§Ú©.
                 </p>
               </div>
 
@@ -907,9 +908,9 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
                 </div>
 
                 <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-                  <div className="font-semibold text-white mb-1">اتصال به دستیارهای دانشیار:</div>
+                  <div className="font-semibold text-white mb-1">Ø§ØªØµØ§Ù„ Ø¨Ù‡ Ø¯Ø³ØªÛŒØ§Ø±Ù‡Ø§ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø±:</div>
                   <p className="text-[11px] text-slate-400">
-                    هاب آزمایشگاه AI دانشیار، ماوس‌بات و مرکیوری می‌توانند روی سخت‌افزار خودتان بدون محدودیت سهمیه (Quota) پردازش شوند.
+                    Ù‡Ø§Ø¨ Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡ AI Ø¯Ø§Ù†Ø´ÛŒØ§Ø±ØŒ Ù…Ø§ÙˆØ³â€ŒØ¨Ø§Øª Ùˆ Ù…Ø±Ú©ÛŒÙˆØ±ÛŒ Ù…ÛŒâ€ŒØªÙˆØ§Ù†Ù†Ø¯ Ø±ÙˆÛŒ Ø³Ø®Øªâ€ŒØ§ÙØ²Ø§Ø± Ø®ÙˆØ¯ØªØ§Ù† Ø¨Ø¯ÙˆÙ† Ù…Ø­Ø¯ÙˆØ¯ÛŒØª Ø³Ù‡Ù…ÛŒÙ‡ (Quota) Ù¾Ø±Ø¯Ø§Ø²Ø´ Ø´ÙˆÙ†Ø¯.
                   </p>
                 </div>
               </div>
@@ -920,3 +921,4 @@ export const StrataHub: React.FC<StrataHubProps> = ({ lang, onNavigate }) => {
     </div>
   );
 };
+

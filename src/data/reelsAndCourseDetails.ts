@@ -1,4 +1,6 @@
 import {
+  Concept3DModelType,
+  Course3DExample,
   CourseItem,
   CourseRichDetail,
   CuratedVideoLecture,
@@ -297,6 +299,390 @@ export const DANESH_REELS: ReelLesson[] = [
     likes: 1410,
     saves: 475,
     shares: 210,
+  },
+  {
+    id: 'reel-signals',
+    courseCode: 'EE-310',
+    storyTitleFa: 'سیگنال و فوریه',
+    storyTitleEn: 'Fourier & DSP',
+    titleFa: 'جادوی تبدیل فوریه (FFT) و قضیه نمونه‌برداری نایکوئیست در ۳۰ ثانیه',
+    titleEn: 'Fourier Transform & Nyquist Sampling Intuition in 30s',
+    categoryFa: 'برق — مخابرات',
+    categoryEn: 'Signal Processing',
+    fieldId: 'ee-telecom',
+    image: '/src/assets/images/reel_circuits_oscilloscope_1795019066028.jpg',
+    ringGradient: 'from-violet-500 via-sky-500 to-cyan-400',
+    visualType: 'oscilloscope',
+    formulaLatex: 'X(\\omega) = \\int_{-\\infty}^{\\infty} x(t) e^{-j\\omega t}\\,dt, \\quad f_s \\ge 2 f_{\\max}',
+    feynmanBulletsFa: [
+      'هر موج پیچیده صوتی یا مخابراتی مثل یک اسموتی میوه‌ای است که از ترکیب موج‌های سینوسی خالص ساخته شده است.',
+      'تبدیل فوریه همان دستگاه جداکننده‌ای است که دقیقاً می‌گوید چه مقدار از هر فرکانس درون سیگنال وجود دارد.',
+      'طبق قضیه نایکوئیست، برای بازسازی کامل سیگنال باید با سرعتی حداقل دو برابر بیشترین فرکانس نمونه‌برداری کنیم.',
+    ],
+    feynmanBulletsEn: [
+      'Any complex audio or radio waveform is a smoothie blended from pure sine-wave frequencies.',
+      'The Fourier Transform un-blends that waveform to reveal every constituent frequency spike.',
+      'Nyquist’s theorem proves you must sample at least twice the highest frequency to avoid aliasing.',
+    ],
+    narrationFa:
+      'تبدیل فوریه مثل یک منشور نوری برای صدا و سیگنال است؛ موج زمان را می‌گیرد و طیف فرکانس‌های سازنده آن را نشان می‌دهد. برای اینکه در تبدیل دیجیتال هیچ اطلاعاتی گم نشود، نرخ نمونه‌برداری باید حداقل دو برابر بیشترین فرکانس باشد.',
+    narrationEn:
+      'The Fourier Transform acts like an optical prism for time-domain signals, splitting any waveform into its pure frequencies while Nyquist sampling guarantees lossless digital capture.',
+    likes: 1980,
+    saves: 720,
+    shares: 340,
+  },
+  {
+    id: 'reel-structures',
+    courseCode: 'CE-205',
+    storyTitleFa: 'سازه و عمران',
+    storyTitleEn: 'Structures',
+    titleFa: 'چرا ستون‌های بلند ناگهان کمانش می‌کنند؟ (فرمول بحرانی اویلر)',
+    titleEn: 'Why Slender Columns Snap Sideways: Euler Buckling Limit',
+    categoryFa: 'مهندسی عمران',
+    categoryEn: 'Civil Engineering',
+    fieldId: 'ce-structures',
+    image: '/src/assets/images/hero_engineering_lab_1795017177911.jpg',
+    ringGradient: 'from-amber-500 via-orange-500 to-yellow-400',
+    visualType: 'thermo',
+    formulaLatex: 'P_{\\text{cr}} = \\frac{\\pi^2 E I}{(K L)^2}',
+    feynmanBulletsFa: [
+      'ستون‌های ضخیم در اثر له‌شدن می‌شکنند، اما ستون‌های بلند قبل از رسیدن به تنش تسلیم ناگهان به پهلو خم می‌شوند.',
+      'بار بحرانی اویلر با توان دوم طول موثر (KL) نسبت عکس دارد؛ دو برابر کردن ارتفاع، تحمل ستون را یک‌چهارم می‌کند.',
+      'با مهاربندی میانی می‌توان طول موثر K را نصف کرد و مقاومت کمانشی سازه را چهار برابر افزایش داد.',
+    ],
+    feynmanBulletsEn: [
+      'Short columns fail by crushing, whereas slender columns suddenly bow sideways before material yielding.',
+      'Critical buckling load scales inversely with squared effective length (KL)—doubling height quarters capacity.',
+      'Mid-span bracing halves effective length and quadruples buckling stability.',
+    ],
+    narrationFa:
+      'اگر یک خط‌کش پلاستیکی را از دو سر فشار دهید، قبل از اینکه بشکند ناگهان به یک سمت خم می‌شود؛ این پدیده کمانش اویلر است. در مهندسی عمران دو برابر شدن طول ستون، ظرفیت کمانش آن را چهار برابر کاهش می‌دهد.',
+    narrationEn:
+      'Press a plastic ruler from both ends and it snaps sideways long before crushing—that is Euler buckling, where doubling unsupported length drops load capacity fourfold.',
+    likes: 1350,
+    saves: 460,
+    shares: 185,
+  },
+  {
+    id: 'reel-fluids',
+    courseCode: 'ME-302',
+    storyTitleFa: 'سیالات و برنولی',
+    storyTitleEn: 'Fluid Mech.',
+    titleFa: 'رابطه سرعت و فشار در لوله و انتقال جریان آرام به آشفته (برنولی و رینولدز)',
+    titleEn: 'Bernoulli Pressure Trade-off & Reynolds Turbulence Transition',
+    categoryFa: 'مهندسی مکانیک',
+    categoryEn: 'Fluid Mechanics',
+    fieldId: 'me-fluids',
+    image: '/src/assets/images/course_thermodynamics_mech_1795017177354.jpg',
+    ringGradient: 'from-sky-400 via-cyan-500 to-blue-600',
+    visualType: 'thermo',
+    formulaLatex: 'P + \\frac{1}{2}\\rho v^2 + \\rho g h = \\text{const}, \\quad Re = \\frac{\\rho v D}{\\mu}',
+    feynmanBulletsFa: [
+      'در یک جریان پایا هرجا لوله تنگ‌تر شود، سیال مجبور است سریع‌تر حرکت کند و در نتیجه فشار استاتیک افت می‌کند.',
+      'عدد بدون‌بعد رینولدز رقابت بین نیروی اینرسی (تمایل به بی‌نظمی) و ویسکوزیته (چسبندگی آرام‌کننده) را می‌سنجد.',
+      'در لوله‌ها وقتی عدد رینولدز از حدود ۲۳۰۰ عبور کند، جریان لایه‌ای آرام ناگهان به گردابه‌های توربولانس تبدیل می‌شود.',
+    ],
+    feynmanBulletsEn: [
+      'As a pipe narrows, fluid accelerates to conserve mass, trading static pressure for kinetic energy.',
+      'The Reynolds number pits inertial momentum against calming viscous friction.',
+      'Crossing Re ~ 2300 in pipes triggers the abrupt transition from smooth laminar layers to turbulent eddies.',
+    ],
+    narrationFa:
+      'معادله برنولی قانون پایستگی انرژی در سیالات است؛ هرجا سرعت سیال بالا برود فشارش کم می‌شود. عدد رینولدز هم مشخص می‌کند جریان مثل شیره عسل آرام و لایه‌ای است یا مثل رودخانه خروشان پر از گردابه.',
+    narrationEn:
+      'Bernoulli’s equation captures fluid energy balance—higher speed drops static pressure—while the Reynolds number predicts when smooth laminar flow erupts into turbulence.',
+    likes: 1490,
+    saves: 512,
+    shares: 204,
+  },
+  {
+    id: 'reel-aerospace',
+    courseCode: 'AE-301',
+    storyTitleFa: 'هوافضا و پرواز',
+    storyTitleEn: 'Aerodynamics',
+    titleFa: 'چگونه بال هواپیما صدها تن وزن را در آسمان نگه می‌دارد؟',
+    titleEn: 'How Airfoils Generate Lift & What Happens at Mach 1',
+    categoryFa: 'مهندسی هوافضا',
+    categoryEn: 'Aerospace Eng.',
+    fieldId: 'aerospace-aero',
+    image: '/src/assets/images/reel_quantum_wave_1795019065831.jpg',
+    ringGradient: 'from-indigo-400 via-sky-500 to-cyan-400',
+    visualType: 'thermo',
+    formulaLatex: 'L = \\frac{1}{2}\\rho v^2 S C_L, \\quad M = \\frac{v}{a}',
+    feynmanBulletsFa: [
+      'زاویه حمله (Angle of Attack) و انحنای بال هوا را به سمت پایین منحرف می‌کند و طبق قانون سوم نیوتن نیروی برا رو به بالا می‌سازد.',
+      'اختلاف فشار بین سطح بالایی (فشار کمتر) و پایینی (فشار بیشتر) روی مساحت بال انتگرال‌گیری می‌شود.',
+      'با نزدیک‌شدن سرعت به عدد ماخ ۱، امواج ضربه‌ای (Shock Waves) شکل می‌گیرند و پسا ناگهان جهش می‌کند.',
+    ],
+    feynmanBulletsEn: [
+      'Airfoil camber and angle of attack deflect incoming air downward, generating upward lift via Newton and pressure gradients.',
+      'Lift scales with air density, wing area, and velocity squared.',
+      'Near Mach 1, compressibility creates shock waves that sharply spike aerodynamic drag.',
+    ],
+    narrationFa:
+      'بال هواپیما با زاویه حمله مناسب، جریان هوا را به سمت پایین هدایت می‌کند و اختلاف فشار زیر و روی بال نیروی لیفت را می‌سازد. نکته کلیدی این است که نیروی برا با مجذور سرعت پرواز رشد می‌کند.',
+    narrationEn:
+      'An airfoil deflects airflow downward and creates a low-pressure upper surface, generating lift proportional to velocity squared until transonic shock waves appear near Mach 1.',
+    likes: 1840,
+    saves: 675,
+    shares: 312,
+  },
+  {
+    id: 'reel-robotics',
+    courseCode: 'ROB-301',
+    storyTitleFa: 'رباتیک و بازو',
+    storyTitleEn: 'Robotics',
+    titleFa: 'سینماتیک معکوس و ماتریس‌های ژاکوبین در کنترل بازوی رباتیک',
+    titleEn: 'Inverse Kinematics & Jacobian Control in Robotic Arms',
+    categoryFa: 'مهندسی رباتیک',
+    categoryEn: 'Robotics',
+    fieldId: 'robotics',
+    image: '/src/assets/images/hero_engineering_lab_1795017177911.jpg',
+    ringGradient: 'from-rose-500 via-fuchsia-500 to-indigo-500',
+    visualType: 'graph',
+    formulaLatex: '\\dot{\\mathbf{x}} = J(\\mathbf{q})\\dot{\\mathbf{q}} \\implies \\dot{\\mathbf{q}} = J^{+}(\\mathbf{q})\\dot{\\mathbf{x}}',
+    feynmanBulletsFa: [
+      'در سینماتیک مستقیم زوایای موتورها را داریم و جای نوک بازو را می‌یابیم، اما ربات برای برداشتن لیوان باید برعکس عمل کند.',
+      'ماتریس ژاکوبین سرعت حرکت هر مفصل را به سرعت حرکت دست ربات در فضای سه‌بعدی وصل می‌کند.',
+      'در نقاط تکین (Singularities) دترمینان ژاکوبین صفر می‌شود و بازو یک جهت حرکتی را موقتاً از دست می‌دهد.',
+    ],
+    feynmanBulletsEn: [
+      'Forward kinematics maps joint angles to hand position, whereas grasping an object requires inverse kinematics.',
+      'The Jacobian matrix links joint angular velocities directly to 3D end-effector velocity.',
+      'At kinematic singularities, the Jacobian loses rank and the arm momentarily locks along one axis.',
+    ],
+    narrationFa:
+      'وقتی دست ما لیوانی را برمی‌دارد، مغز فوراً زوایای شانه و آرنج را محاسبه می‌کند؛ در رباتیک به این کار سینماتیک معکوس می‌گوییم و ماتریس ژاکوبین نقشه راه تبدیل حرکت مفصل‌ها به مسیر دقیق نوک بازو است.',
+    narrationEn:
+      'Picking up a cup requires inverse kinematics—computing joint angles from a 3D target—guided instantaneously by the Jacobian velocity matrix.',
+    likes: 1620,
+    saves: 580,
+    shares: 230,
+  },
+  {
+    id: 'reel-crypto',
+    courseCode: 'CS-412',
+    storyTitleFa: 'امنیت و RSA',
+    storyTitleEn: 'Cryptography',
+    titleFa: 'چطور با یک قفل باز، پیام محرمانه می‌فرستیم؟ (رمزنگاری کلید عمومی RSA)',
+    titleEn: 'How Public-Key Cryptography (RSA) Secures the Internet',
+    categoryFa: 'امنیت سایبری',
+    categoryEn: 'Cybersecurity',
+    fieldId: 'cs-security',
+    image: '/src/assets/images/reel_code_algorithms_1795019066671.jpg',
+    ringGradient: 'from-emerald-500 via-green-500 to-teal-400',
+    visualType: 'graph',
+    formulaLatex: 'c \\equiv m^e \\pmod{n}, \\quad m \\equiv c^d \\pmod{n}, \\quad e\\cdot d \\equiv 1 \\pmod{\\varphi(n)}',
+    feynmanBulletsFa: [
+      'ضرب دو عدد اول ۳۰۰ رقمی برای کامپیوتر میلی‌ثانیه طول می‌کشد، اما پیدا کردن عامل‌های اول از روی حاصل‌ضرب میلیاردها سال زمان می‌برد.',
+      'کلید عمومی (e, n) مثل قفل بازی است که به همه می‌دهید تا پیام را قفل کنند، ولی فقط کلید خصوصی (d) می‌تواند آن را باز کند.',
+      'امضای دیجیتال دقیقاً برعکس عمل می‌کند: شما با کلید خصوصی امضا می‌کنید و همه با کلید عمومی اصالت آن را می‌سنجند.',
+    ],
+    feynmanBulletsEn: [
+      'Multiplying two massive primes takes milliseconds, while factoring their product takes millennia.',
+      'Your public key acts like an open padlock anyone can snap shut, but only your private key unlocks.',
+      'Digital signatures invert the flow: sign with your private key so anyone can verify with your public key.',
+    ],
+    narrationFa:
+      'رمزنگاری RSA روی یک خیابان یک‌طرفه ریاضی بنا شده: ضرب دو عدد اول بسیار بزرگ ساده است، اما تجزیه حاصل‌ضرب آن عملاً غیرممکن است. همین نامتقارن‌بودن باعث می‌شود بدون تبادل رمز قبلی، ارتباط امن بانکی و HTTPS برقرار شود.',
+    narrationEn:
+      'RSA relies on a mathematical one-way trapdoor: multiplying giant primes is trivial, factoring them is intractable, enabling secure HTTPS without sharing secrets beforehand.',
+    likes: 2150,
+    saves: 840,
+    shares: 410,
+  },
+  {
+    id: 'reel-os',
+    courseCode: 'CS-350',
+    storyTitleFa: 'سیستم‌عامل',
+    storyTitleEn: 'OS & Deadlock',
+    titleFa: 'شرایط چهارگانه بن‌بست (Deadlock) در سیستم‌عامل و راه‌حل بانکدار',
+    titleEn: 'The 4 Coffman Conditions of OS Deadlock & How to Break Them',
+    categoryFa: 'مهندسی کامپیوتر',
+    categoryEn: 'Operating Systems',
+    fieldId: 'cs-systems',
+    image: '/src/assets/images/course_algorithms_cs_1795017178932.jpg',
+    ringGradient: 'from-slate-500 via-sky-500 to-indigo-500',
+    visualType: 'graph',
+    formulaLatex: '\\text{Deadlock} \\iff \\text{Mutex} \\land \\text{Hold\\&Wait} \\land \\text{NoPreempt} \\land \\text{CircularWait}',
+    feynmanBulletsFa: [
+      'فرض کنید دو نفر می‌خواهند سوپ بخورند ولی یک قاشق و یک چنگال دارند و هرکدام یکی را نگه داشته و منتظر دیگری است!',
+      'بن‌بست فقط وقتی رخ می‌دهد که هر ۴ شرط (انحصار متقابل، نگهداری و انتظار، عدم پس‌گیری و انتظار چرخشی) هم‌زمان برقرار باشند.',
+      'با شکستن حتی یکی از این ۴ شرط (مثلاً ترتیب‌گذاری شماره‌ای روی قفل‌ها) بن‌بست برای همیشه غیرممکن می‌شود.',
+    ],
+    feynmanBulletsEn: [
+      'Like two threads each holding one lock while waiting forever for the other’s lock, progress freezes.',
+      'Deadlock requires all four Coffman conditions simultaneously: mutual exclusion, hold-and-wait, no preemption, and circular wait.',
+      'Breaking just circular wait via strict lock ordering eliminates deadlock completely.',
+    ],
+    narrationFa:
+      'بن‌بست در سیستم‌عامل مثل چهارراهی است که چهار خودرو هم‌زمان وارد آن شده و هیچ‌کس راه عقب‌نشینی ندارد. اگر فقط یک شرط یعنی انتظار حلقوی را با شماره‌گذاری منابع بشکنیم، سیستم هرگز قفل نمی‌شود.',
+    narrationEn:
+      'OS deadlock is a four-way traffic gridlock; enforcing a global lock hierarchy breaks the circular wait condition so threads never freeze forever.',
+    likes: 1580,
+    saves: 530,
+    shares: 198,
+  },
+  {
+    id: 'reel-calculus',
+    courseCode: 'MATH-101',
+    storyTitleFa: 'ریاضی و تیلور',
+    storyTitleEn: 'Taylor Series',
+    titleFa: 'چگونه ماشین‌حساب sin(x) و e^x را با چندجمع ساده حساب می‌کند؟ (سری تیلور)',
+    titleEn: 'How Calculators Compute sin(x) & e^x Using Taylor Polynomials',
+    categoryFa: 'ریاضی مهندسی',
+    categoryEn: 'Calculus',
+    fieldId: 'math',
+    image: '/src/assets/images/reel_ai_neural_1795019066672.jpg',
+    ringGradient: 'from-amber-400 via-rose-500 to-purple-600',
+    visualType: 'neural',
+    formulaLatex: 'f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x - a)^n',
+    feynmanBulletsFa: [
+      'کامپیوترها جدول مثلثاتی حفظ نمی‌کنند؛ توابع پیچیده را با چندجمله‌ای‌های ساده جمع و ضرب تقریب می‌زنند.',
+      'جمله اول مقدار تابع در نقطه مبدا را هماهنگ می‌کند، مشتق اول شیب را، مشتق دوم انحنا را و الی آخر.',
+      'با اضافه کردن فقط ۴ تا ۵ جمله تیلور، تقریب سینوس در نزدیکی صفر با دقتی بیش از ۹۹.۹۹٪ بر منحنی واقعی منطبق می‌شود.',
+    ],
+    feynmanBulletsEn: [
+      'CPUs only add and multiply natively, so transcendental curves are rebuilt from simple polynomials.',
+      'Each derivative term matches height, slope, curvature, and higher bends around point a.',
+      'Just a handful of Taylor terms match sin(x) near zero to astonishing precision.',
+    ],
+    narrationFa:
+      'تراشه‌های کامپیوتری فقط جمع و ضرب بلدند! پس چطور سینوس و لگاریتم حساب می‌کنند؟ با سری تیلور! یعنی یک منحنی پیچیده را با تطبیق شیب و انحنا در یک نقطه، به یک چندجمله‌ای ساده تبدیل می‌کنند.',
+    narrationEn:
+      'Silicon chips only add and multiply, yet Taylor series turn curvy functions like sine and exponential into simple polynomials by matching derivatives at a point.',
+    likes: 2290,
+    saves: 910,
+    shares: 450,
+  },
+  {
+    id: 'reel-linalg',
+    courseCode: 'MATH-201',
+    storyTitleFa: 'جبر خطی و SVD',
+    storyTitleEn: 'Eigenvalues',
+    titleFa: 'مقادیر ویژه (Eigenvalues) و تجزیه SVD در فشرده‌سازی تصویر و هوش مصنوعی',
+    titleEn: 'Eigenvalues & SVD: The Hidden Geometry Behind PCA & Compression',
+    categoryFa: 'جبر خطی و علم داده',
+    categoryEn: 'Linear Algebra',
+    fieldId: 'data-sci',
+    image: '/src/assets/images/reel_quantum_wave_1795019065831.jpg',
+    ringGradient: 'from-cyan-500 via-blue-500 to-indigo-600',
+    visualType: 'neural',
+    formulaLatex: 'A\\mathbf{v} = \\lambda\\mathbf{v}, \\quad A = U\\Sigma V^T',
+    feynmanBulletsFa: [
+      'هر ماتریس مثل یک دستگاه تغییر شکل فضاست که بردارها را می‌چرخاند و کش می‌دهد؛ بردارهای ویژه جهت‌هایی هستند که اصلاً نمی‌چرخند.',
+      'مقدار ویژه (λ) نشان می‌دهد ماتریس آن جهت خاص را چند برابر کشیده یا فشرده کرده است.',
+      'در تجزیه SVD با نگه‌داشتن فقط بزرگ‌ترین مقادیر تکین، می‌توان حجم یک تصویر یا مدل زبانی را تا ۸۰٪ بدون افت محسوس کم کرد.',
+    ],
+    feynmanBulletsEn: [
+      'Matrices warp space, rotating and stretching vectors—eigenvectors are the rare axes that stay aligned.',
+      'Each eigenvalue λ measures the exact stretch factor along its invariant axis.',
+      'Keeping only top singular values in SVD compresses massive images and neural layers cleanly.',
+    ],
+    narrationFa:
+      'وقتی ماتریسی را در بردارها ضرب می‌کنید جهتشان عوض می‌شود، اما بردارهای ویژه جهت‌های استثنایی و ثابتی هستند که فقط کش می‌آیند. در هوش مصنوعی با کشف همین محورهای اصلی داده‌های میلیونی را فشرده می‌کنند.',
+    narrationEn:
+      'Eigenvectors mark the invariant axes of a linear transformation, and SVD lets AI compress high-dimensional datasets by preserving only the strongest singular directions.',
+    likes: 1870,
+    saves: 740,
+    shares: 325,
+  },
+  {
+    id: 'reel-genetics',
+    courseCode: 'BIOL-302',
+    storyTitleFa: 'ژنتیک و CRISPR',
+    storyTitleEn: 'Biotech & DNA',
+    titleFa: 'قیچی مولکولی CRISPR-Cas9 چگونه خطاهای ژنتیکی DNA را ویرایش می‌کند؟',
+    titleEn: 'How CRISPR-Cas9 Acts as a Programmable DNA Word Processor',
+    categoryFa: 'زیست‌فناوری و ژنتیک',
+    categoryEn: 'Biotechnology',
+    fieldId: 'biotech',
+    image: '/src/assets/images/reel_ai_neural_1795019066672.jpg',
+    ringGradient: 'from-lime-400 via-emerald-500 to-teal-600',
+    visualType: 'quantum',
+    formulaLatex: '\\text{gRNA (20 nt)} + \\text{PAM (5\'-NGG-3\')} \\xrightarrow{\\text{Cas9}} \\text{Target Cleavage}',
+    feynmanBulletsFa: [
+      'سیستم CRISPR در اصل سیستم ایمنی باکتری‌ها در برابر ویروس‌هاست که دانشمندان آن را برنامه‌پذیر کرده‌اند.',
+      'یک رشته RNA راهنما (gRNA) به طول ۲۰ حرف مثل جستجوی Ctrl+F دقیقاً آدرس ژن معیوب را روی ۳ میلیارد حرف DNA پیدا می‌کند.',
+      'آنزیم Cas9 به عنوان قیچی دقیق، DNA را فقط کنار توالی PAM برش می‌دهد تا سلول نسخه سالم را جایگزین کند.',
+    ],
+    feynmanBulletsEn: [
+      'CRISPR began as a bacterial immune defense against phages before being reprogrammed for genome editing.',
+      'A 20-nucleotide guide RNA acts like Ctrl+F across 3 billion base pairs to locate the exact target.',
+      'The Cas9 nuclease slices both DNA strands next to a PAM motif so cellular repair can insert healthy code.',
+    ],
+    narrationFa:
+      'تصور کنید در یک کتاب سه‌میلیارد حرفی بخواهید یک غلط املایی را پیدا و اصلاح کنید! در تکنولوژی کریسپر، RNA راهنما نقش جستجوی هوشمند را بازی می‌کند و آنزیم Cas9 دقیقاً همان نقطه را برش و ویرایش می‌دهد.',
+    narrationEn:
+      'Think of CRISPR as Ctrl+F for a 3-billion-letter genome: guide RNA locates the exact sequence and Cas9 snips it cleanly for precision repair.',
+    likes: 1710,
+    saves: 620,
+    shares: 295,
+  },
+  {
+    id: 'reel-materials',
+    courseCode: 'MAT-201',
+    storyTitleFa: 'علم مواد و فلزات',
+    storyTitleEn: 'Materials',
+    titleFa: 'منحنی تنش-کرنش، مدول یانگ و راز تبدیل تغییر شکل الاستیک به پلاستیک',
+    titleEn: 'Stress-Strain Curves, Young’s Modulus & Plastic Yielding',
+    categoryFa: 'مهندسی مواد و متالورژی',
+    categoryEn: 'Materials Science',
+    fieldId: 'materials-met',
+    image: '/src/assets/images/hero_engineering_lab_1795017177911.jpg',
+    ringGradient: 'from-orange-500 via-amber-500 to-red-500',
+    visualType: 'thermo',
+    formulaLatex: '\\sigma = E\\,\\varepsilon \\quad (\\text{Elastic}), \\qquad U_T = \\int_0^{\\varepsilon_f} \\sigma\\,d\\varepsilon',
+    feynmanBulletsFa: [
+      'در ناحیه خطی اولیه (قانون هوک)، اتم‌ها مثل فنر کش می‌آیند و با رها شدن نیرو دقیقاً به جای اول برمی‌گردند.',
+      'شیب این خط همان مدول یانگ (E) است که سفتی ذاتی ماده (مثلاً فولاد در برابر آلومینیوم) را نشان می‌دهد.',
+      'پس از عبور از تنش تسلیم، صفحات اتمی روی هم سر می‌خورند (نابجایی‌ها) و تغییر شکل دائمی می‌شود.',
+    ],
+    feynmanBulletsEn: [
+      'In the initial linear Hooke region, atomic bonds stretch like springs and snap back when unloaded.',
+      'The slope defines Young’s modulus E—a measure of intrinsic stiffness.',
+      'Beyond yield stress, dislocation planes slip permanently, storing toughness until fracture.',
+    ],
+    narrationFa:
+      'اگر یک گیره کاغذ را کم خم کنید برمی‌گردد، اما کمی بیشتر فشار دهید برای همیشه کج می‌ماند. مرز این دو رفتار همان تنش تسلیم است که در نمودار تنش-کرنش سرنوشت پل‌ها و موتورهای هواپیما را تعیین می‌کند.',
+    narrationEn:
+      'Bend a paperclip slightly and it springs back; bend past its yield point and dislocations slip permanently—the core curve governing structural design.',
+    likes: 1290,
+    saves: 430,
+    shares: 162,
+  },
+  {
+    id: 'reel-economics',
+    courseCode: 'ECON-301',
+    storyTitleFa: 'نظریه بازی‌ها',
+    storyTitleEn: 'Game Theory',
+    titleFa: 'معمای زندانی و تعادل نش (Nash Equilibrium) در تصمیم‌گیری اقتصادی و استراتژیک',
+    titleEn: 'Nash Equilibrium & Prisoner’s Dilemma in 30 Seconds',
+    categoryFa: 'اقتصاد و مدیریت مهندسی',
+    categoryEn: 'Economics & Strategy',
+    fieldId: 'econ-pure',
+    image: '/src/assets/images/reel_code_algorithms_1795019066671.jpg',
+    ringGradient: 'from-emerald-400 via-sky-500 to-blue-600',
+    visualType: 'graph',
+    formulaLatex: 'u_i(s_i^*, s_{-i}^*) \\ge u_i(s_i, s_{-i}^*) \\quad \\forall s_i \\in S_i',
+    feynmanBulletsFa: [
+      'در تعادل نش، با فرض ثابت ماندن انتخاب بقیه بازیکنان، هیچ‌کس با تغییر یک‌طرفه استراتژی خود سود بیشتری نمی‌برد.',
+      'در معمای زندانی، اگرچه همکاری برای هر دو بهتر است، اما نفع شخصی تک‌تک افراد هر دو را به نقطه بدتری می‌کشاند.',
+      'در طراحی مزایده‌ها، قیمت‌گذاری پلتفرم‌ها و الگوریتم‌های مسیریابی شبکه از تعادل نش برای پایداری سیستم استفاده می‌شود.',
+    ],
+    feynmanBulletsEn: [
+      'At a Nash Equilibrium, no player can gain by unilaterally changing strategy given what others play.',
+      'In the Prisoner’s Dilemma, individual rationality leads both parties away from the socially optimal outcome.',
+      'Auction design, traffic routing, and multi-agent AI rely on mechanism design to align incentives.',
+    ],
+    narrationFa:
+      'تعادل نش نقطه‌ای در یک رقابت است که هیچ بازیکنی پشیمان نیست و با تغییر یک‌جانبه تصمیمش سودی نمی‌برد. این مفهوم کلیدی در اقتصاد، استراتژی کسب‌وکار و حتی آموزش هوش مصنوعی چندعاملی کاربرد مستقیم دارد.',
+    narrationEn:
+      'A Nash Equilibrium is a strategic stalemate where no player gains by switching alone—a cornerstone of modern economics, auctions, and multi-agent AI.',
+    likes: 1540,
+    saves: 560,
+    shares: 245,
   },
 ];
 
@@ -1046,6 +1432,114 @@ function getDefaultPrerequisitesForField(fieldId: string): string[] {
   return ['MATH-101', 'PHYS-101'];
 }
 
+
+function resolveCourse3DModel(course: CourseItem, fallback: Concept3DModelType): Concept3DModelType {
+  if (course.model3d) return course.model3d;
+  const fid = (course.fieldId || '').toLowerCase();
+  const title = `${course.titleEn || ''} ${course.titleFa || ''}`.toLowerCase();
+  if (fid === 'nuclear' || fid.startsWith('nuclear-') || title.includes('reactor') || title.includes('هسته‌ای')) return 'nuclear_reactor';
+  if (fid.startsWith('med-') || fid === 'bio-cell' || fid === 'vet-med' || fid === 'food-sci' || fid === 'agri-agronomy' || /dna|gene|bio|anatomy|pharma|پزشکی|زیست|ژنتیک/.test(title)) return 'dna_helix';
+  if (fid === 'math' || fid === 'physics' || fid === 'astronomy' || /calculus|differential|fourier|laplace|wave|quantum|signal|probability|statistics|ریاضی|دیفرانسیل|موج|کوانتوم|سیگنال|آمار/.test(title)) return 'wave_surface';
+  if (fid.startsWith('cs-') || fid === 'data-sci' || /algorithm|neural|machine learning|data|هوش مصنوعی|الگوریتم/.test(title)) return 'neural_network';
+  if (fid.startsWith('ee-') || fid === 'embedded' || fid === 'optics' || fid === 'bme-bioelectric') return 'electromagnetic';
+  if (fid.startsWith('me-') || fid.startsWith('aerospace-') || fid === 'robotics' || fid === 'petroleum' || fid.startsWith('ce-')) return 'mechanical_piston';
+  if (fid === 'chem-pure' || fid === 'materials' || fid === 'geology' || fid === 'arch') return 'crystal_lattice';
+  return fallback;
+}
+
+function buildCourse3DExample(course: CourseItem, modelType: Concept3DModelType): Course3DExample {
+  if (course.example3d) return course.example3d;
+  const topicFa = course.topicsFa?.[0] || course.titleFa;
+  const topicEn = course.topicsEn?.[0] || course.titleEn;
+  const templates: Record<Concept3DModelType, Omit<Course3DExample, 'modelType' | 'formulaLatex'>> = {
+    wave_surface: {
+      titleFa: `شبیه‌ساز سطح موج و میدان سه‌بعدی برای ${course.titleFa}`,
+      titleEn: `3D Wave & Surface Field Example for ${course.titleEn}`,
+      explanationFa: `در این مدل تعاملی Three.js، رفتار تابع چندمتغیره و توزیع موجی مبحث «${topicFa}» در درس ${course.titleFa} به‌صورت یک سطح پویا نمایش داده شده است تا گرادیان، قله‌ها و همگرایی را شهودی درک کنید.`,
+      explanationEn: `This Three.js dynamic surface visualizes "${topicEn}" in ${course.titleEn}, showing live gradients, interference peaks, and curvature.`,
+      scenarioFa: `اسلایدر فرکانس و دامنه را جابجا کنید و اثر آن بر شیب سطح و موج‌های درس ${course.titleFa} را ببینید.`,
+      scenarioEn: `Drag the speed/frequency slider to inspect how gradients and wave amplitudes evolve in ${course.titleEn}.`,
+      keyParamLabelFa: 'فرکانس و دامنه موج',
+      keyParamLabelEn: 'Wave Frequency',
+    },
+    dna_helix: {
+      titleFa: `مدل سه‌بعدی مارپیچ زیستی و مولکولی برای ${course.titleFa}`,
+      titleEn: `3D Molecular Double-Helix Example for ${course.titleEn}`,
+      explanationFa: `این مدل Three.js ساختار مارپیچ دوگانه، جفت‌بازهای مکمل و پیوندهای فضایی مرتبط با «${topicFa}» در درس ${course.titleFa} را به شکل زنده نمایش می‌دهد.`,
+      explanationEn: `This Three.js molecular double-helix illustrates spatial bonding and biological pathways for "${topicEn}" in ${course.titleEn}.`,
+      scenarioFa: `مارپیچ را بچرخانید و سرعت جنبش مولکولی را تغییر دهید تا شیار بزرگ و پیوندهای هیدروژنی در ${course.titleFa} را بررسی کنید.`,
+      scenarioEn: `Orbit the double helix and tune kinetic speed to explore base pairs and binding grooves in ${course.titleEn}.`,
+      keyParamLabelFa: 'سرعت جنبش مولکولی',
+      keyParamLabelEn: 'Kinetic Speed',
+    },
+    electromagnetic: {
+      titleFa: `مثال سه‌بعدی میدان الکترومغناطیسی برای ${course.titleFa}`,
+      titleEn: `3D Electromagnetic Field Example for ${course.titleEn}`,
+      explanationFa: `در این مدل سه‌بعدی، جریان سیم‌پیچ، حلقه‌های بسته شار مغناطیسی و نیروی لورنتس برای مبحث «${topicFa}» در درس ${course.titleFa} شبیه‌سازی شده است.`,
+      explanationEn: `This Three.js solenoid simulation demonstrates current flow, closed magnetic flux loops, and Lorentz force for "${topicEn}" in ${course.titleEn}.`,
+      scenarioFa: `شدت شبیه‌سازی را تغییر دهید و انحراف مارپیچی ذرات باردار را در درس ${course.titleFa} بررسی کنید.`,
+      scenarioEn: `Vary field intensity to observe spiraling charge trajectories in ${course.titleEn}.`,
+      keyParamLabelFa: 'شدت جریان و میدان',
+      keyParamLabelEn: 'Field Intensity',
+    },
+    mechanical_piston: {
+      titleFa: `مثال سه‌بعدی سینماتیک پیستون و تنش خمشی برای ${course.titleFa}`,
+      titleEn: `3D Kinematics & Bending Stress Example for ${course.titleEn}`,
+      explanationFa: `این شبیه‌ساز سه‌بعدی مکانیزم لنگ-لغزنده و گرادیان تنش در تیر گیردار را برای درک عینی «${topicFa}» در درس ${course.titleFa} ترکیب کرده است.`,
+      explanationEn: `This Three.js assembly pairs crank-slider motion with a color-mapped stressed beam for "${topicEn}" in ${course.titleEn}.`,
+      scenarioFa: `سرعت چرخه را تغییر دهید و هم‌زمان جابجایی پیستون و خیز تیر را در ${course.titleFa} مقایسه کنید.`,
+      scenarioEn: `Adjust cycle speed to compare piston stroke and beam tip deflection in ${course.titleEn}.`,
+      keyParamLabelFa: 'سرعت چرخه و بار',
+      keyParamLabelEn: 'Cycle Speed',
+    },
+    neural_network: {
+      titleFa: `مثال سه‌بعدی شبکه عصبی و جریان داده برای ${course.titleFa}`,
+      titleEn: `3D Neural Graph & Dataflow Example for ${course.titleEn}`,
+      explanationFa: `در این گراف سه‌بعدی، جریان پیش‌رو (پالس آبی) و پس‌انتشار گرادیان (پالس طلایی) برای مبحث «${topicFa}» در درس ${course.titleFa} به تصویر کشیده شده است.`,
+      explanationEn: `This 4-layer 3D network animates forward activations and backward gradient pulses for "${topicEn}" in ${course.titleEn}.`,
+      scenarioFa: `نرخ انتشار پالس‌ها را تنظیم کنید و روی پین‌های هر لایه کلیک کنید تا جریان اطلاعات در ${course.titleFa} را ببینید.`,
+      scenarioEn: `Tune signal speed and click layer pins to inspect activations in ${course.titleEn}.`,
+      keyParamLabelFa: 'نرخ انتشار سیگنال',
+      keyParamLabelEn: 'Signal Rate',
+    },
+    crystal_lattice: {
+      titleFa: `مثال سه‌بعدی شبکه بلوری (FCC) برای ${course.titleFa}`,
+      titleEn: `3D Crystal Lattice (FCC) Example for ${course.titleEn}`,
+      explanationFa: `این مدل سه‌بعدی آرایش اتم‌های گوشه و مرکز وجه و صفحه پراش براگ (111) را برای درک شهودی «${topicFa}» در درس ${course.titleFa} نمایش می‌دهد.`,
+      explanationEn: `This Three.js FCC unit cell displays atomic packing and the (111) Bragg plane for "${topicEn}" in ${course.titleEn}.`,
+      scenarioFa: `سلول واحد را بچرخانید و حفره هشت‌وجهی مرکزی را در درس ${course.titleFa} تحلیل کنید.`,
+      scenarioEn: `Orbit the crystal cell to inspect atomic packing density and interstitial voids in ${course.titleEn}.`,
+      keyParamLabelFa: 'نوسان حرارتی شبکه',
+      keyParamLabelEn: 'Lattice Motion',
+    },
+    nuclear_reactor: {
+      titleFa: `مثال سه‌بعدی قلب راکتور (PWR) برای ${course.titleFa}`,
+      titleEn: `3D PWR Nuclear Core Example for ${course.titleEn}`,
+      explanationFa: `در این مدل سه‌بعدی، میله‌های سوخت UO₂، میله‌های کنترل جاذب نوترون و تابش چرنکوف برای مبحث «${topicFa}» در درس ${course.titleFa} شبیه‌سازی شده است.`,
+      explanationEn: `This Three.js PWR core renders fuel assemblies, control rod insertion, and Cherenkov glow for "${topicEn}" in ${course.titleEn}.`,
+      scenarioFa: `شدت شار نوترونی را تغییر دهید و حرکت میله‌های کنترل را در درس ${course.titleFa} بررسی کنید.`,
+      scenarioEn: `Adjust neutron flux speed to inspect control rod dynamics in ${course.titleEn}.`,
+      keyParamLabelFa: 'شدت شار نوترونی',
+      keyParamLabelEn: 'Neutron Flux',
+    },
+    geopolitical_globe: {
+      titleFa: `مثال سه‌بعدی شبکه جهانی و تعادل سیستمی برای ${course.titleFa}`,
+      titleEn: `3D Global Systems Network Example for ${course.titleEn}`,
+      explanationFa: `این کره تعاملی Three.js گره‌های کلیدی، مسیرهای تبادل و حلقه‌های نهادی مرتبط با «${topicFa}» در درس ${course.titleFa} را به‌صورت یک شبکه سه‌بعدی نمایش می‌دهد.`,
+      explanationEn: `This Three.js interactive globe visualizes global nodes, exchange corridors, and institutional rings for "${topicEn}" in ${course.titleEn}.`,
+      scenarioFa: `سرعت جریان تبادلات را تغییر دهید و تعادل میان گره‌های اصلی را در درس ${course.titleFa} تحلیل کنید.`,
+      scenarioEn: `Adjust flow speed to inspect exchange arcs and equilibrium rings in ${course.titleEn}.`,
+      keyParamLabelFa: 'سرعت جریان تبادلات',
+      keyParamLabelEn: 'Flow Speed',
+    },
+  };
+  return {
+    modelType,
+    ...templates[modelType],
+    formulaLatex: course.keyFormula,
+  };
+}
+
 export function getCourseRichDetail(course: CourseItem, allCourses: CourseItem[]): CourseRichDetail {
   const bp = selectBlueprint(course.fieldId);
 
@@ -1153,10 +1647,14 @@ export function getCourseRichDetail(course: CourseItem, allCourses: CourseItem[]
       : deep.hardestExam.steps,
   };
 
+  const resolved3dModel = resolveCourse3DModel(course, deep.model3dType);
+  const example3d = buildCourse3DExample(course, resolved3dModel);
+
   return {
     feynmanChild5Fa,
     feynmanChild5En,
-    model3dType: deep.model3dType,
+    model3dType: resolved3dModel,
+    example3d,
     historicalOriginFa: deep.historicalOriginFa,
     historicalOriginEn: deep.historicalOriginEn,
     mathematicalProof: deep.mathematicalProof,

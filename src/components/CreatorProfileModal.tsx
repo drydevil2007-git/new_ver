@@ -1,0 +1,221 @@
+﻿'use client';
+import React, { useEffect } from 'react';
+import { motion } from 'motion/react';
+import {
+  X,
+  Crown,
+  Code2,
+  Sparkles,
+  Pencil,
+  ExternalLink,
+  ShieldCheck,
+} from 'lucide-react';
+import { Lang, UserSession } from '../types/app';
+
+interface CreatorProfileModalProps {
+  lang: Lang;
+  isOpen: boolean;
+  currentUser: UserSession | null;
+  onClose: () => void;
+  onEditOwnProfile?: () => void;
+}
+
+const CREATOR_EMAIL = 'drydevil2007@gmail.com';
+
+const DEFAULT_CREATOR = {
+  nameFa: 'dry_devill',
+  nameEn: 'dry_devill',
+  bioFa:
+    'Ø·Ø±Ø§Ø­ Ùˆ ØªÙˆØ³Ø¹Ù‡â€ŒØ¯Ù‡Ù†Ø¯Ù‡ Ù¾Ù„ØªÙØ±Ù… Ø¢Ù…ÙˆØ²Ø´ÛŒ Ø¯Ø§Ù†Ø´ÛŒØ§Ø± â€” Ø¨Ø§ÙˆØ±Ù…Ù†Ø¯ Ø¨Ù‡ Ø¢Ø²Ø§Ø¯ÛŒ Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø±ØŒ Ø¯Ø³ØªØ±Ø³ÛŒ Ø¢Ø²Ø§Ø¯ Ø¨Ù‡ Ø¯Ø§Ù†Ø´ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ Ø³Ø§Ø®Øª Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§ÛŒ Ø¹Ù„Ù…ÛŒ Ø¨Ø¯ÙˆÙ† Ù…Ø±Ø².',
+  bioEn:
+    'Creator & lead developer of DaneshYar â€” committed to free software, open engineering education, and accessible scientific tools.',
+  avatarInitials: 'DD',
+};
+
+export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
+  lang,
+  isOpen,
+  currentUser,
+  onClose,
+  onEditOwnProfile,
+}) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  const isCreatorLoggedIn =
+    currentUser?.email?.toLowerCase() === CREATOR_EMAIL || currentUser?.role === 'admin';
+
+  // Pull live profile edits if the creator updated their profile locally
+  let storedCreator: Partial<UserSession> | null = isCreatorLoggedIn ? currentUser : null;
+  if (!storedCreator) {
+    try {
+      const raw = localStorage.getItem('daneshyar_registered_users_v1');
+      if (raw) {
+        const list = JSON.parse(raw);
+        if (Array.isArray(list)) {
+          storedCreator = list.find((u: any) => String(u.email || '').toLowerCase() === CREATOR_EMAIL) || null;
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  const displayName =
+    storedCreator?.name || (lang === 'fa' ? DEFAULT_CREATOR.nameFa : DEFAULT_CREATOR.nameEn);
+  const displayBio =
+    storedCreator?.bio || (lang === 'fa' ? DEFAULT_CREATOR.bioFa : DEFAULT_CREATOR.bioEn);
+  const displayPhoto = storedCreator?.photoURL || '/images/dry_devill.jpg';
+  const displayInitials = storedCreator?.avatarInitials || DEFAULT_CREATOR.avatarInitials;
+
+  return (
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-[110] bg-slate-950/75 backdrop-blur-xl flex items-start sm:items-center justify-center p-3 sm:p-5 overflow-y-auto"
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 12 }}
+        transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={lang === 'fa' ? 'Ù¾Ø±ÙˆÙØ§ÛŒÙ„ Ø·Ø±Ø§Ø­ ÙˆØ¨â€ŒØ³Ø§ÛŒØª (dry_devil)' : 'Creator Profile (dry_devil)'}
+        className="my-auto glass-surface bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl border border-white/60 dark:border-white/10"
+      >
+        {/* Top Bar */}
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-slate-800/80">
+          <div className="flex items-center gap-2 text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
+            <ShieldCheck className="w-4 h-4" />
+            <span>{lang === 'fa' ? 'Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø± Ø¢Ø²Ø§Ø¯ØŒ Ø¬Ø§Ù…Ø¹Ù‡ Ø¢Ø²Ø§Ø¯' : 'Free Software, Free Society'}</span>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={lang === 'fa' ? 'Ø¨Ø³ØªÙ†' : 'Close'}
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Creator Avatar & Identity */}
+        <div className="flex flex-col items-center text-center space-y-3">
+          <div className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center text-2xl font-extrabold text-white shadow-xl ring-4 ring-amber-400/40 bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-600">
+            {displayPhoto ? (
+              <img
+                src={displayPhoto}
+                alt={displayName}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <span>{displayInitials}</span>
+            )}
+          </div>
+
+          <div className="space-y-1">
+            <div className="flex items-center justify-center gap-1.5">
+              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                {displayName}
+              </h3>
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold">
+              <Crown className="w-3.5 h-3.5" />
+              <span>
+                {lang === 'fa' ? 'Ø·Ø±Ø§Ø­ Ùˆ Ø¨Ù†ÛŒØ§Ù†â€ŒÚ¯Ø°Ø§Ø± Ø¯Ø§Ù†Ø´ÛŒØ§Ø±' : 'Creator & Architect of DaneshYar'}
+              </span>
+              <span className="font-mono text-sky-600 dark:text-sky-400">@dry_devil</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bio Details */}
+        <div className="rounded-2xl bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 p-4 text-xs sm:text-sm">
+          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            {displayBio}
+          </p>
+        </div>
+
+        {/* Social Links & Actions */}
+        <div className="space-y-3 pt-1">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <a
+              href="https://github.com/drydevil2007-git"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors"
+            >
+              <Code2 className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://x.com/dry_devil2007"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors"
+            >
+              <span className="font-mono font-black text-slate-900 dark:text-white">ð•</span>
+              <span>X</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/dry_devil2007?bqrl=Mnlram83dGZ4YThn"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-rose-200/80 dark:border-rose-900/50 bg-rose-50/60 dark:bg-rose-950/30 hover:bg-rose-100/80 dark:hover:bg-rose-900/40 text-xs font-bold text-rose-700 dark:text-rose-300 transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              <span>Instagram</span>
+            </a>
+
+            <a
+              href="https://t.me/dry_devil_himself"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-sky-200/80 dark:border-sky-900/50 bg-sky-50/70 dark:bg-sky-950/30 hover:bg-sky-100/80 dark:hover:bg-sky-900/40 text-xs font-bold text-sky-700 dark:text-sky-300 transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              <span>Telegram</span>
+            </a>
+          </div>
+
+          <div className="flex items-center justify-end gap-2">
+            {isCreatorLoggedIn && onEditOwnProfile && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onEditOwnProfile();
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer shadow-sm"
+              >
+                <Pencil className="w-3.5 h-3.5" />
+                <span>{lang === 'fa' ? 'ÙˆÛŒØ±Ø§ÛŒØ´ Ù¾Ø±ÙˆÙØ§ÛŒÙ„ Ù…Ù†' : 'Edit My Profile'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>{lang === 'fa' ? 'Ø¨Ø³ØªÙ†' : 'Close'}</span>
+            </button>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+};
+

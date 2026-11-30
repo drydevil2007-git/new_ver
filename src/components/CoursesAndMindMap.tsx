@@ -1,3 +1,4 @@
+﻿'use client';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -502,9 +503,9 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
   }, [courses, searchQuery, selectedFacultyGroup, selectedFieldId, difficultyFilter, fieldMap]);
 
   const difficultyLabel = (d: DifficultyLevel) => {
-    if (d === 'introductory') return lang === 'fa' ? 'پایه' : 'Introductory';
-    if (d === 'intermediate') return lang === 'fa' ? 'تخصصی' : 'Intermediate';
-    return lang === 'fa' ? 'پیشرفته' : 'Advanced';
+    if (d === 'introductory') return lang === 'fa' ? 'Ù¾Ø§ÛŒÙ‡' : 'Introductory';
+    if (d === 'intermediate') return lang === 'fa' ? 'ØªØ®ØµØµÛŒ' : 'Intermediate';
+    return lang === 'fa' ? 'Ù¾ÛŒØ´Ø±ÙØªÙ‡' : 'Advanced';
   };
 
   const resolveSelectedNodeCourse = (): CourseItem => {
@@ -547,12 +548,12 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
         <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {lang === 'fa'
-              ? 'بانک جامع دروس دانشگاهی (از مهندسی هسته‌ای تا علوم سیاسی)'
+              ? 'Ø¨Ø§Ù†Ú© Ø¬Ø§Ù…Ø¹ Ø¯Ø±ÙˆØ³ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ (Ø§Ø² Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ù‡Ø³ØªÙ‡â€ŒØ§ÛŒ ØªØ§ Ø¹Ù„ÙˆÙ… Ø³ÛŒØ§Ø³ÛŒ)'
               : 'All-Discipline University Catalog (Nuclear Eng. to Political Science)'}
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
             {lang === 'fa'
-              ? `${courses.length} درس سرفصل رسمی در ${ENGINEERING_FIELDS.length} رشته و ۱۰ دانشکده همراه با نقشه سه‌بعدی پیش‌نیازها`
+              ? `${courses.length} Ø¯Ø±Ø³ Ø³Ø±ÙØµÙ„ Ø±Ø³Ù…ÛŒ Ø¯Ø± ${ENGINEERING_FIELDS.length} Ø±Ø´ØªÙ‡ Ùˆ Û±Û° Ø¯Ø§Ù†Ø´Ú©Ø¯Ù‡ Ù‡Ù…Ø±Ø§Ù‡ Ø¨Ø§ Ù†Ù‚Ø´Ù‡ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ Ù¾ÛŒØ´â€ŒÙ†ÛŒØ§Ø²Ù‡Ø§`
               : `${courses.length} curriculum courses across ${ENGINEERING_FIELDS.length} disciplines & 10 faculties with 3D prerequisite graphs`}
           </p>
         </div>
@@ -568,7 +569,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
             }`}
           >
             <Network className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'نقشه سه‌بعدی دروس' : '3D Mind Map'}</span>
+            <span>{lang === 'fa' ? 'Ù†Ù‚Ø´Ù‡ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ Ø¯Ø±ÙˆØ³' : '3D Mind Map'}</span>
           </button>
           <button
             type="button"
@@ -580,7 +581,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
             }`}
           >
             <BookOpen className="w-4 h-4" />
-            <span>{lang === 'fa' ? `بانک ${courses.length} درس` : `${courses.length} Courses`}</span>
+            <span>{lang === 'fa' ? `Ø¨Ø§Ù†Ú© ${courses.length} Ø¯Ø±Ø³` : `${courses.length} Courses`}</span>
           </button>
           <button
             type="button"
@@ -592,16 +593,16 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
             }`}
           >
             <Box className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'مدل‌های سه‌بعدی مفاهیم' : '3D Engineering Models'}</span>
+            <span>{lang === 'fa' ? 'Ù…Ø¯Ù„â€ŒÙ‡Ø§ÛŒ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ Ù…ÙØ§Ù‡ÛŒÙ…' : '3D Engineering Models'}</span>
           </button>
           <button
             type="button"
             onClick={() => exportCourseDatabaseAsJson()}
-            title={lang === 'fa' ? 'دانلود بانک جامع دروس دانشگاهی در قالب استاندارد JSON' : 'Export Full Course Database as JSON'}
+            title={lang === 'fa' ? 'Ø¯Ø§Ù†Ù„ÙˆØ¯ Ø¨Ø§Ù†Ú© Ø¬Ø§Ù…Ø¹ Ø¯Ø±ÙˆØ³ Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ Ø¯Ø± Ù‚Ø§Ù„Ø¨ Ø§Ø³ØªØ§Ù†Ø¯Ø§Ø±Ø¯ JSON' : 'Export Full Course Database as JSON'}
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10"
           >
             <Download className="w-4 h-4" />
-            <span>{lang === 'fa' ? 'دریافت بانک داده (JSON)' : 'Export JSON DB'}</span>
+            <span>{lang === 'fa' ? 'Ø¯Ø±ÛŒØ§ÙØª Ø¨Ø§Ù†Ú© Ø¯Ø§Ø¯Ù‡ (JSON)' : 'Export JSON DB'}</span>
           </button>
         </div>
       </div>
@@ -638,8 +639,8 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                   className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   {viewMode === '3d'
-                    ? lang === 'fa' ? 'نمای جدولی دو‌بعدی' : '2D Topology View'
-                    : lang === 'fa' ? 'نمای سه‌بعدی WebGL' : '3D WebGL View'}
+                    ? lang === 'fa' ? 'Ù†Ù…Ø§ÛŒ Ø¬Ø¯ÙˆÙ„ÛŒ Ø¯Ùˆâ€ŒØ¨Ø¹Ø¯ÛŒ' : '2D Topology View'
+                    : lang === 'fa' ? 'Ù†Ù…Ø§ÛŒ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ WebGL' : '3D WebGL View'}
                 </button>
                 {viewMode === '3d' && (
                   <button
@@ -647,7 +648,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                     onClick={() => {
                       orbitRef.current = { theta: 0.3, phi: 1.25, radius: 11.5, dragging: false, lastX: 0, lastY: 0 };
                     }}
-                    title={lang === 'fa' ? 'بازنشانی دوربین' : 'Reset camera'}
+                    title={lang === 'fa' ? 'Ø¨Ø§Ø²Ù†Ø´Ø§Ù†ÛŒ Ø¯ÙˆØ±Ø¨ÛŒÙ†' : 'Reset camera'}
                     className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -691,15 +692,15 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                 <div className="pointer-events-none absolute bottom-3 inset-x-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300 bg-slate-950/90 px-3 py-1.5 rounded-lg border border-slate-700/70">
                   <span>
                     {lang === 'fa'
-                      ? 'چرخش: کشیدن ماوس · بزرگنمایی: اسکرول · انتخاب درس: کلیک روی گره'
-                      : 'Orbit: Drag · Zoom: Scroll · Inspect: Click node'}
+                      ? 'Ú†Ø±Ø®Ø´: Ú©Ø´ÛŒØ¯Ù† Ù…Ø§ÙˆØ³ Â· Ø¨Ø²Ø±Ú¯Ù†Ù…Ø§ÛŒÛŒ: Ø§Ø³Ú©Ø±ÙˆÙ„ Â· Ø§Ù†ØªØ®Ø§Ø¨ Ø¯Ø±Ø³: Ú©Ù„ÛŒÚ© Ø±ÙˆÛŒ Ú¯Ø±Ù‡'
+                      : 'Orbit: Drag Â· Zoom: Scroll Â· Inspect: Click node'}
                   </span>
                   <div className="flex items-center gap-3">
-                    <span>{lang === 'fa' ? 'آبی: انتخاب‌شده' : 'Blue: Selected'}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{lang === 'fa' ? 'نارنجی: پیش‌نیاز' : 'Amber: Prerequisite'}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{lang === 'fa' ? 'سبز: پاس‌شده' : 'Green: Mastered'}</span>
+                    <span>{lang === 'fa' ? 'Ø¢Ø¨ÛŒ: Ø§Ù†ØªØ®Ø§Ø¨â€ŒØ´Ø¯Ù‡' : 'Blue: Selected'}</span>
+                    <span aria-hidden="true">Â·</span>
+                    <span>{lang === 'fa' ? 'Ù†Ø§Ø±Ù†Ø¬ÛŒ: Ù¾ÛŒØ´â€ŒÙ†ÛŒØ§Ø²' : 'Amber: Prerequisite'}</span>
+                    <span aria-hidden="true">Â·</span>
+                    <span>{lang === 'fa' ? 'Ø³Ø¨Ø²: Ù¾Ø§Ø³â€ŒØ´Ø¯Ù‡' : 'Green: Mastered'}</span>
                   </div>
                 </div>
               </div>
@@ -712,7 +713,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                   return (
                     <div key={sem} className="space-y-2">
                       <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                        {lang === 'fa' ? `ترم ${sem}` : `Semester ${sem}`}
+                        {lang === 'fa' ? `ØªØ±Ù… ${sem}` : `Semester ${sem}`}
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {semNodes.map((node) => {
@@ -758,8 +759,8 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                  {selectedNode.code} · {lang === 'fa' ? `ترم ${selectedNode.semester}` : `Sem ${selectedNode.semester}`} ·{' '}
-                  {selectedNode.credits} {lang === 'fa' ? 'واحد' : 'Credits'}
+                  {selectedNode.code} Â· {lang === 'fa' ? `ØªØ±Ù… ${selectedNode.semester}` : `Sem ${selectedNode.semester}`} Â·{' '}
+                  {selectedNode.credits} {lang === 'fa' ? 'ÙˆØ§Ø­Ø¯' : 'Credits'}
                 </span>
                 <button
                   type="button"
@@ -777,8 +778,8 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                   )}
                   <span>
                     {masteredIds.includes(selectedNode.id)
-                      ? lang === 'fa' ? 'پاس‌شده' : 'Mastered'
-                      : lang === 'fa' ? 'ثبت تسلط' : 'Mark Mastered'}
+                      ? lang === 'fa' ? 'Ù¾Ø§Ø³â€ŒØ´Ø¯Ù‡' : 'Mastered'
+                      : lang === 'fa' ? 'Ø«Ø¨Øª ØªØ³Ù„Ø·' : 'Mark Mastered'}
                   </span>
                 </button>
               </div>
@@ -794,7 +795,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
 
               <div className="rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3">
                 <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">
-                  {lang === 'fa' ? 'فرمول کلیدی درس' : 'Core Governing Equation'}
+                  {lang === 'fa' ? 'ÙØ±Ù…ÙˆÙ„ Ú©Ù„ÛŒØ¯ÛŒ Ø¯Ø±Ø³' : 'Core Governing Equation'}
                 </div>
                 <LatexBlock math={selectedNode.keyFormula} displayMode={true} className="text-sm text-slate-900 dark:text-slate-100 my-0" />
               </div>
@@ -803,11 +804,11 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
               <div className="space-y-3 pt-1">
                 <div>
                   <div className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-1.5">
-                    {lang === 'fa' ? 'پیش‌نیازهای مستقیم:' : 'Direct Prerequisites:'}
+                    {lang === 'fa' ? 'Ù¾ÛŒØ´â€ŒÙ†ÛŒØ§Ø²Ù‡Ø§ÛŒ Ù…Ø³ØªÙ‚ÛŒÙ…:' : 'Direct Prerequisites:'}
                   </div>
                   {selectedNode.prereqs.length === 0 ? (
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {lang === 'fa' ? 'درس پایه بدون پیش‌نیاز' : 'Foundational course (no prerequisites)'}
+                      {lang === 'fa' ? 'Ø¯Ø±Ø³ Ù¾Ø§ÛŒÙ‡ Ø¨Ø¯ÙˆÙ† Ù¾ÛŒØ´â€ŒÙ†ÛŒØ§Ø²' : 'Foundational course (no prerequisites)'}
                     </p>
                   ) : (
                     <div className="flex flex-wrap gap-2">
@@ -831,11 +832,11 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
 
                 <div>
                   <div className="text-xs font-semibold text-sky-700 dark:text-sky-400 mb-1.5">
-                    {lang === 'fa' ? 'دروس بازشونده بعدی:' : 'Unlocks Downstream Courses:'}
+                    {lang === 'fa' ? 'Ø¯Ø±ÙˆØ³ Ø¨Ø§Ø²Ø´ÙˆÙ†Ø¯Ù‡ Ø¨Ø¹Ø¯ÛŒ:' : 'Unlocks Downstream Courses:'}
                   </div>
                   {relatedSets.unlockedIds.size === 0 ? (
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {lang === 'fa' ? 'درس تخصصی پایانی در این مسیر' : 'Capstone course in this track'}
+                      {lang === 'fa' ? 'Ø¯Ø±Ø³ ØªØ®ØµØµÛŒ Ù¾Ø§ÛŒØ§Ù†ÛŒ Ø¯Ø± Ø§ÛŒÙ† Ù…Ø³ÛŒØ±' : 'Capstone course in this track'}
                     </p>
                   ) : (
                     <div className="flex flex-wrap gap-2">
@@ -868,7 +869,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>{lang === 'fa' ? 'ریلز ۳۰ ثانیه‌ای' : 'Watch 30s Reel'}</span>
+                  <span>{lang === 'fa' ? 'Ø±ÛŒÙ„Ø² Û³Û° Ø«Ø§Ù†ÛŒÙ‡â€ŒØ§ÛŒ' : 'Watch 30s Reel'}</span>
                 </button>
                 <button
                   type="button"
@@ -876,7 +877,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-sky-300 dark:border-sky-700 bg-sky-50/70 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 text-xs font-semibold hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-colors cursor-pointer"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
-                  <span>{lang === 'fa' ? 'درس‌نامه عمیق و اثبات' : 'Deep Guide & Proof'}</span>
+                  <span>{lang === 'fa' ? 'Ø¯Ø±Ø³â€ŒÙ†Ø§Ù…Ù‡ Ø¹Ù…ÛŒÙ‚ Ùˆ Ø§Ø«Ø¨Ø§Øª' : 'Deep Guide & Proof'}</span>
                 </button>
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -886,7 +887,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-indigo-300 dark:border-indigo-700/70 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors cursor-pointer"
                 >
                   <Box className="w-3.5 h-3.5" />
-                  <span>{lang === 'fa' ? 'مدل سه‌بعدی تعاملی' : '3D Concept Model'}</span>
+                  <span>{lang === 'fa' ? 'Ù…Ø¯Ù„ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ ØªØ¹Ø§Ù…Ù„ÛŒ' : '3D Concept Model'}</span>
                 </button>
                 <button
                   type="button"
@@ -894,7 +895,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-rose-300 dark:border-rose-700/70 bg-rose-50/70 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-xs font-semibold hover:bg-rose-100 dark:hover:bg-rose-900/60 transition-colors cursor-pointer"
                 >
                   <Swords className="w-3.5 h-3.5" />
-                  <span>{lang === 'fa' ? 'غول مرحله آخر' : 'Hardest Exam'}</span>
+                  <span>{lang === 'fa' ? 'ØºÙˆÙ„ Ù…Ø±Ø­Ù„Ù‡ Ø¢Ø®Ø±' : 'Hardest Exam'}</span>
                 </button>
               </div>
               <button
@@ -903,7 +904,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition-colors cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
-                <span>{lang === 'fa' ? 'آموزش فاینمن برای این درس' : 'Feynman AI Explanation'}</span>
+                <span>{lang === 'fa' ? 'Ø¢Ù…ÙˆØ²Ø´ ÙØ§ÛŒÙ†Ù…Ù† Ø¨Ø±Ø§ÛŒ Ø§ÛŒÙ† Ø¯Ø±Ø³' : 'Feynman AI Explanation'}</span>
               </button>
               <div className="grid grid-cols-2 gap-2">
                 <button
@@ -912,7 +913,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   <BrainCircuit className="w-3.5 h-3.5" />
-                  <span>{lang === 'fa' ? 'آزمون هوشمند' : 'Smart Quiz'}</span>
+                  <span>{lang === 'fa' ? 'Ø¢Ø²Ù…ÙˆÙ† Ù‡ÙˆØ´Ù…Ù†Ø¯' : 'Smart Quiz'}</span>
                 </button>
                 <button
                   type="button"
@@ -920,7 +921,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   <Layers className="w-3.5 h-3.5" />
-                  <span>{lang === 'fa' ? 'ساخت فلش‌کارت' : 'Flashcards'}</span>
+                  <span>{lang === 'fa' ? 'Ø³Ø§Ø®Øª ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øª' : 'Flashcards'}</span>
                 </button>
               </div>
             </div>
@@ -981,7 +982,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                 }}
                 placeholder={
                   lang === 'fa'
-                    ? 'جستجوی درس، رشته یا کد (مثلاً NUC-301، POL-301، MED-201)...'
+                    ? 'Ø¬Ø³ØªØ¬ÙˆÛŒ Ø¯Ø±Ø³ØŒ Ø±Ø´ØªÙ‡ ÛŒØ§ Ú©Ø¯ (Ù…Ø«Ù„Ø§Ù‹ NUC-301ØŒ POL-301ØŒ MED-201)...'
                     : 'Search course, field, or code (e.g. NUC-301, POL-301, MED-201)...'
                 }
                 className="w-full ps-10 pe-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -999,7 +1000,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
               >
                 <option value="all">
                   {lang === 'fa'
-                    ? `همه ${facultyFields.length} رشته این گروه (${facultyCounts[selectedFacultyGroup] || 0} درس)`
+                    ? `Ù‡Ù…Ù‡ ${facultyFields.length} Ø±Ø´ØªÙ‡ Ø§ÛŒÙ† Ú¯Ø±ÙˆÙ‡ (${facultyCounts[selectedFacultyGroup] || 0} Ø¯Ø±Ø³)`
                     : `All ${facultyFields.length} Fields in Group (${facultyCounts[selectedFacultyGroup] || 0} Courses)`}
                 </option>
                 {facultyFields.map((field) => (
@@ -1025,7 +1026,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
                   }`}
                 >
-                  {lvl === 'all' ? (lang === 'fa' ? 'همه سطوح' : 'All') : difficultyLabel(lvl)}
+                  {lvl === 'all' ? (lang === 'fa' ? 'Ù‡Ù…Ù‡ Ø³Ø·ÙˆØ­' : 'All') : difficultyLabel(lvl)}
                 </button>
               ))}
             </div>
@@ -1035,7 +1036,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
             <span className="tabular-nums">
               {lang === 'fa'
-                ? `نمایش ${Math.min(visibleCount, filteredCourses.length)} از ${filteredCourses.length} درس منطبق`
+                ? `Ù†Ù…Ø§ÛŒØ´ ${Math.min(visibleCount, filteredCourses.length)} Ø§Ø² ${filteredCourses.length} Ø¯Ø±Ø³ Ù…Ù†Ø·Ø¨Ù‚`
                 : `Showing ${Math.min(visibleCount, filteredCourses.length)} of ${filteredCourses.length} matching courses`}
             </span>
             {(searchQuery || selectedFacultyGroup !== 'all' || selectedFieldId !== 'all' || difficultyFilter !== 'all') && (
@@ -1049,7 +1050,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                 }}
                 className="text-sky-600 dark:text-sky-400 hover:underline font-medium cursor-pointer"
               >
-                {lang === 'fa' ? 'پاک‌کردن فیلترها' : 'Reset filters'}
+                {lang === 'fa' ? 'Ù¾Ø§Ú©â€ŒÚ©Ø±Ø¯Ù† ÙÛŒÙ„ØªØ±Ù‡Ø§' : 'Reset filters'}
               </button>
             )}
           </div>
@@ -1067,12 +1068,12 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 min-w-0 truncate">
                         <span className="font-mono font-semibold text-sky-700 dark:text-sky-400">{course.code}</span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true">Â·</span>
                         <span className="truncate">{lang === 'fa' ? field?.nameFa : field?.nameEn}</span>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true">Â·</span>
                         <span>{difficultyLabel(course.difficulty)}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{course.credits} {lang === 'fa' ? 'واحد' : 'Cr'}</span>
+                        <span aria-hidden="true">Â·</span>
+                        <span className="tabular-nums">{course.credits} {lang === 'fa' ? 'ÙˆØ§Ø­Ø¯' : 'Cr'}</span>
                       </div>
 
                       <button
@@ -1081,7 +1082,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-600/10 hover:bg-sky-600 text-sky-700 dark:text-sky-300 hover:text-white text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                       >
                         <Play className="w-3 h-3 fill-current" />
-                        <span>{lang === 'fa' ? 'ریلز ۳۰ث' : '30s Reel'}</span>
+                        <span>{lang === 'fa' ? 'Ø±ÛŒÙ„Ø² Û³Û°Ø«' : '30s Reel'}</span>
                       </button>
                     </div>
 
@@ -1096,7 +1097,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                     </button>
 
                     <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {(lang === 'fa' ? course.topicsFa : course.topicsEn).join(' · ')}
+                      {(lang === 'fa' ? course.topicsFa : course.topicsEn).join(' Â· ')}
                     </p>
 
                     <div className="rounded-xl bg-slate-100/80 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 px-3 py-2">
@@ -1119,8 +1120,8 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                         <Box className="w-3.5 h-3.5" />
                         <span>
                           {inline3dCourseId === course.id
-                            ? lang === 'fa' ? 'بستن مدل سه‌بعدی' : 'Close 3D Model'
-                            : lang === 'fa' ? 'مدل سه‌بعدی داخل کارت' : 'Inline 3D Model'}
+                            ? lang === 'fa' ? 'Ø¨Ø³ØªÙ† Ù…Ø¯Ù„ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ' : 'Close 3D Model'
+                            : lang === 'fa' ? 'Ù…Ø¯Ù„ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ Ø¯Ø§Ø®Ù„ Ú©Ø§Ø±Øª' : 'Inline 3D Model'}
                         </span>
                       </button>
 
@@ -1130,7 +1131,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                         className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-rose-200/80 dark:border-rose-800/70 bg-rose-50/70 dark:bg-rose-950/35 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors cursor-pointer"
                       >
                         <Swords className="w-3.5 h-3.5" />
-                        <span>{lang === 'fa' ? 'غول مرحله آخر (امتحان)' : 'Hardest Exam'}</span>
+                        <span>{lang === 'fa' ? 'ØºÙˆÙ„ Ù…Ø±Ø­Ù„Ù‡ Ø¢Ø®Ø± (Ø§Ù…ØªØ­Ø§Ù†)' : 'Hardest Exam'}</span>
                       </button>
                     </div>
 
@@ -1154,7 +1155,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                       className="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
-                      <span>{lang === 'fa' ? 'درس‌نامه عمیق و اثبات' : 'Deep Guide & Proof'}</span>
+                      <span>{lang === 'fa' ? 'Ø¯Ø±Ø³â€ŒÙ†Ø§Ù…Ù‡ Ø¹Ù…ÛŒÙ‚ Ùˆ Ø§Ø«Ø¨Ø§Øª' : 'Deep Guide & Proof'}</span>
                     </button>
                     <div className="flex items-center gap-3">
                       <button
@@ -1162,21 +1163,21 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                         onClick={() => onAskFeynman(lang === 'fa' ? course.titleFa : course.titleEn)}
                         className="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                       >
-                        {lang === 'fa' ? 'فاینمن' : 'Feynman'}
+                        {lang === 'fa' ? 'ÙØ§ÛŒÙ†Ù…Ù†' : 'Feynman'}
                       </button>
                       <button
                         type="button"
                         onClick={() => onGenerateFlashcards(lang === 'fa' ? course.titleFa : course.titleEn)}
                         className="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                       >
-                        {lang === 'fa' ? 'فلش‌کارت' : 'Cards'}
+                        {lang === 'fa' ? 'ÙÙ„Ø´â€ŒÚ©Ø§Ø±Øª' : 'Cards'}
                       </button>
                       <button
                         type="button"
                         onClick={() => onStartQuiz(lang === 'fa' ? course.titleFa : course.titleEn)}
                         className="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                       >
-                        {lang === 'fa' ? 'آزمون' : 'Quiz'}
+                        {lang === 'fa' ? 'Ø¢Ø²Ù…ÙˆÙ†' : 'Quiz'}
                       </button>
                     </div>
                   </div>
@@ -1193,7 +1194,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
                 className="px-6 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold text-slate-800 dark:text-slate-100 transition-colors cursor-pointer"
               >
                 {lang === 'fa'
-                  ? `نمایش دروس بیشتر (${filteredCourses.length - visibleCount} درس باقی‌مانده)`
+                  ? `Ù†Ù…Ø§ÛŒØ´ Ø¯Ø±ÙˆØ³ Ø¨ÛŒØ´ØªØ± (${filteredCourses.length - visibleCount} Ø¯Ø±Ø³ Ø¨Ø§Ù‚ÛŒâ€ŒÙ…Ø§Ù†Ø¯Ù‡)`
                   : `Load More Courses (${filteredCourses.length - visibleCount} remaining)`}
               </button>
             </div>
@@ -1210,12 +1211,12 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                 {lang === 'fa'
-                  ? 'آزمایشگاه سه‌بعدی تعاملی علوم دانشگاهی (از راکتور هسته‌ای تا ژئوپلیتیک)'
+                  ? 'Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ ØªØ¹Ø§Ù…Ù„ÛŒ Ø¹Ù„ÙˆÙ… Ø¯Ø§Ù†Ø´Ú¯Ø§Ù‡ÛŒ (Ø§Ø² Ø±Ø§Ú©ØªÙˆØ± Ù‡Ø³ØªÙ‡â€ŒØ§ÛŒ ØªØ§ Ú˜Ø¦ÙˆÙ¾Ù„ÛŒØªÛŒÚ©)'
                   : 'Interactive 3D University Concept Lab (Nuclear Reactor to Geopolitics)'}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
                 {lang === 'fa'
-                  ? '۶ مدل سه‌بعدی تعاملی (الکترومغناطیس، پیستون و تیر، شبکه عصبی، بلور، راکتور هسته‌ای PWR و کره ژئوپلیتیک) با پین‌های آموزشی و فرمول‌های LaTeX.'
+                  ? 'Û¶ Ù…Ø¯Ù„ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ ØªØ¹Ø§Ù…Ù„ÛŒ (Ø§Ù„Ú©ØªØ±ÙˆÙ…ØºÙ†Ø§Ø·ÛŒØ³ØŒ Ù¾ÛŒØ³ØªÙˆÙ† Ùˆ ØªÛŒØ±ØŒ Ø´Ø¨Ú©Ù‡ Ø¹ØµØ¨ÛŒØŒ Ø¨Ù„ÙˆØ±ØŒ Ø±Ø§Ú©ØªÙˆØ± Ù‡Ø³ØªÙ‡â€ŒØ§ÛŒ PWR Ùˆ Ú©Ø±Ù‡ Ú˜Ø¦ÙˆÙ¾Ù„ÛŒØªÛŒÚ©) Ø¨Ø§ Ù¾ÛŒÙ†â€ŒÙ‡Ø§ÛŒ Ø¢Ù…ÙˆØ²Ø´ÛŒ Ùˆ ÙØ±Ù…ÙˆÙ„â€ŒÙ‡Ø§ÛŒ LaTeX.'
                   : '6 interactive 3D models (EM Coil, Piston & Beam, Neural Net, Crystal Lattice, PWR Nuclear Reactor, and Geopolitical Globe) with clickable pins.'}
               </p>
             </div>
@@ -1232,3 +1233,4 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
     </div>
   );
 };
+

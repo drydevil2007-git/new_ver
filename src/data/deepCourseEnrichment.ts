@@ -109,7 +109,14 @@ export function infer3DModelForCourse(fieldId: string, code: string): Concept3DM
   return 'electromagnetic';
 }
 
-const DOMAIN_ENRICHMENT: Record<Concept3DModelType, DeepEnrichmentBundle> = {
+const DOMAIN_ENRICHMENT: Partial<Record<Concept3DModelType, DeepEnrichmentBundle>> & {
+  electromagnetic: DeepEnrichmentBundle;
+  mechanical_piston: DeepEnrichmentBundle;
+  neural_network: DeepEnrichmentBundle;
+  crystal_lattice: DeepEnrichmentBundle;
+  nuclear_reactor: DeepEnrichmentBundle;
+  geopolitical_globe: DeepEnrichmentBundle;
+} = {
   electromagnetic: {
     model3dType: 'electromagnetic',
     historicalOriginFa:
@@ -935,7 +942,7 @@ const DOMAIN_ENRICHMENT: Record<Concept3DModelType, DeepEnrichmentBundle> = {
 
 export function getDeepEnrichmentForCourse(course: CourseItem): DeepEnrichmentBundle {
   const model3d = infer3DModelForCourse(course.fieldId, course.code);
-  const base = DOMAIN_ENRICHMENT[model3d];
+  const base = DOMAIN_ENRICHMENT[model3d] || DOMAIN_ENRICHMENT.electromagnetic;
 
   // Tailor the theorem and exam framing subtly to the specific course code/title while retaining mathematical rigor
   return {

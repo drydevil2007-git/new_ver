@@ -81,10 +81,8 @@ export async function loadCourseDatabase(): Promise<CourseDatabasePayload> {
     cachedDatabase = data;
     return data;
   } catch (error) {
-    console.error('Failed to load courses_database.json from public directory, trying dynamic import:', error);
-    const mod = await import('../data/courses_database.json');
-    cachedDatabase = mod.default as CourseDatabasePayload;
-    return cachedDatabase;
+    console.error('Failed to load /data/courses_database.json:', error);
+    throw error;
   }
 }
 
