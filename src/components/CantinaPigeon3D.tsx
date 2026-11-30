@@ -422,7 +422,10 @@ export const CantinaPigeon3D: React.FC<CantinaPigeon3DProps> = ({
           if (ctx) {
             try {
               if (ctx.state === 'suspended') {
-                await ctx.resume();
+                await Promise.race([
+                  ctx.resume().catch(() => {}),
+                  new Promise((r) => window.setTimeout(r, 250)),
+                ]);
               }
               const arrBuf = base64ToPlayableBuffer(ttsData.audioBase64, ttsData.mimeType);
               const decoded = await ctx.decodeAudioData(arrBuf);

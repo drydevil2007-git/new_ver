@@ -4912,34 +4912,43 @@ export async function bridgedFetch(input: RequestInfo | URL, init?: RequestInit)
     const parsedUrl = new URL(url, window.location.origin);
     const apiPath = parsedUrl.pathname;
 
-    try {
-      let reqInit = init;
-      if (apiPath.startsWith('/api/admin')) {
-        let token = '';
-        try { token = localStorage.getItem('dy_admin_token') || ''; } catch { /* ignore */ }
-        if (token) {
-          const h = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
-          h.set('x-admin-token', token);
-          reqInit = { ...init, headers: h };
+    const host = window.location.hostname;
+    const isStaticFirebaseHost =
+      host === 'danshyar.ir' ||
+      host === 'www.danshyar.ir' ||
+      host.endsWith('.web.app') ||
+      host.endsWith('.firebaseapp.com');
+
+    if (!isStaticFirebaseHost) {
+      try {
+        let reqInit = init;
+        if (apiPath.startsWith('/api/admin')) {
+          let token = '';
+          try { token = localStorage.getItem('dy_admin_token') || ''; } catch { /* ignore */ }
+          if (token) {
+            const h = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
+            h.set('x-admin-token', token);
+            reqInit = { ...init, headers: h };
+          }
         }
-      }
-      let realResp = await originalFetch(input, reqInit);
-      if (realResp.status === 401 && apiPath.startsWith('/api/admin')) {
-        const entered = window.prompt('توکن مدیریت را وارد کنید:');
-        if (entered) {
-          try { localStorage.setItem('dy_admin_token', entered.trim()); } catch { /* ignore */ }
-          const h = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
-          h.set('x-admin-token', entered.trim());
-          realResp = await originalFetch(input, { ...init, headers: h });
+        let realResp = await originalFetch(input, reqInit);
+        if (realResp.status === 401 && apiPath.startsWith('/api/admin')) {
+          const entered = window.prompt('توکن مدیریت را وارد کنید:');
+          if (entered) {
+            try { localStorage.setItem('dy_admin_token', entered.trim()); } catch { /* ignore */ }
+            const h = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
+            h.set('x-admin-token', entered.trim());
+            realResp = await originalFetch(input, { ...init, headers: h });
+          }
         }
+        const contentType = realResp.headers.get('content-type') || '';
+        // If server responded with a non-404 JSON/stream response, use it
+        if (realResp.status !== 404 && !contentType.includes('text/html')) {
+          return realResp;
+        }
+      } catch {
+        // Offline or static host fallback below
       }
-      const contentType = realResp.headers.get('content-type') || '';
-      // If server responded with a non-404 JSON/stream response, use it
-      if (realResp.status !== 404 && !contentType.includes('text/html')) {
-        return realResp;
-      }
-    } catch {
-      // Offline or static host fallback below
     }
 
     try {
