@@ -2606,21 +2606,24 @@ Language: ${lang === 'fa' ? 'Persian (Farsi), friendly & funny yet 100% scientif
     const problem = String(body.problem || 'تحلیل تابع درجه دوم و مشتق').trim();
     const lang = body.lang === 'en' ? 'en' : 'fa';
 
-    const prompt = `You are an expert interactive Whiteboard AI Tutor (like ahaboard.ai) who draws every step on a 600x360 whiteboard while explaining clearly.
+    const prompt = `You are an expert university professor & interactive Whiteboard AI Tutor (like ahaboard.ai).
 Topic/Problem: ${problem}
-Language: ${lang === 'fa' ? 'Persian (Farsi) for titles, spokenText, and annotations; English/LaTeX for formulas and short graph labels' : 'English'}
+Language: ${lang === 'fa' ? 'Persian (Farsi) for topicTitle, summary, step titles, spokenText, boardNotes, and annotations; pure LaTeX for formulas and short English/math labels in drawings' : 'English'}
 
-Output ONLY a valid JSON object with keys:
+IMPORTANT: Do NOT give brief or half-finished explanations. Every step must be complete, mathematically rigorous, and clearly explained for a university student.
+
+Output ONLY a valid JSON object (no markdown fences needed, no trailing text) with keys:
 - topicTitle (string)
-- summary (string: 1 sentence overview)
-- steps (array of 3 to 5 objects), each with:
-  - title (string: short step title)
-  - spokenText (string: 1-2 clear conversational sentences to be read aloud)
-  - latex (string: pure LaTeX equation without $$)
-  - annotation (string: short handwritten margin note)
-  - drawings (array of 2 to 6 SVG primitives in 600x360 coordinates):
+- summary (string: 2 clear sentences summarizing the whole solution method)
+- steps (array of 4 to 5 thorough steps), each with:
+  - title (string: clear step heading)
+  - spokenText (string: 3 to 4 complete, detailed conversational sentences explaining every algebraic/physical step and why it works)
+  - latex (string: complete LaTeX equation for this step without $$)
+  - boardNotes (array of 2 short bullet strings to display on the whiteboard under the formula)
+  - annotation (string: short margin tip)
+  - drawings (array of 3 to 6 SVG primitives in 600x360 coordinates, placed mainly on x: 40..360 so the right side has room for formulas):
     - type: "axis" | "line" | "arrow" | "rect" | "circle" | "curve" | "text"
-    - For axis: x1, y1 (origin, e.g. 300, 180)
+    - For axis: x1, y1 (origin, e.g. 200, 200)
     - For line/arrow: x1, y1, x2, y2, color (hex like "#2563eb", "#dc2626", "#059669", "#0f172a"), label (optional)
     - For curve (quadratic bezier): x1, y1, cx, cy, x2, y2, color, label
     - For rect: x1, y1, w, h, color, label
@@ -2630,7 +2633,7 @@ Output ONLY a valid JSON object with keys:
     try {
       const raw = await callGemini(
         prompt,
-        'You are an interactive AI Whiteboard Tutor. Output pure JSON only.'
+        'You are a thorough, step-by-step university engineering & math Whiteboard Tutor. Always output complete, valid JSON with detailed Persian explanations.'
       );
       const parsed = extractJson<any>(raw, null);
       if (parsed && Array.isArray(parsed.steps) && parsed.steps.length > 0) {

@@ -41,6 +41,7 @@ export interface WhiteboardStep {
   title: string;
   spokenText: string;
   latex?: string;
+  boardNotes?: string[];
   annotation?: string;
   drawings: WhiteboardDrawing[];
 }
@@ -567,20 +568,55 @@ export const AiWhiteboardTutor: React.FC<AiWhiteboardTutorProps> = ({ lang }) =>
             </div>
           </div>
 
-          {/* Whiteboard Grid + Animated Vector Layer + Freehand Canvas Layer */}
+          {/* Whiteboard Grid + Animated Vector Layer + Formula On-Board + Freehand Canvas Layer */}
           <div
-            className="relative w-full aspect-[5/3] select-none"
+            className="relative w-full min-h-[410px] sm:min-h-[470px] select-none overflow-hidden"
             style={{
               backgroundImage:
                 'linear-gradient(to right, rgba(148,163,184,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.16) 1px, transparent 1px)',
               backgroundSize: '24px 24px',
             }}
           >
+            {/* On-Board Formula & Step Notes Card (Directly Inside the Whiteboard!) */}
+            {activeStep && (
+              <div className="relative z-10 p-3 sm:p-4 pointer-events-none flex flex-col sm:flex-row items-start justify-between gap-2.5">
+                <div className="rounded-2xl bg-white/92 backdrop-blur-sm border-2 border-sky-500/35 px-3.5 py-2.5 shadow-md max-w-full sm:max-w-[58%]">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10px] font-black">
+                      {lang === 'fa' ? `گام ${stepIdx + 1}` : `Step ${stepIdx + 1}`}
+                    </span>
+                    <span className="text-xs font-black text-slate-900">{activeStep.title}</span>
+                  </div>
+                  {activeStep.latex && (
+                    <div
+                      dir="ltr"
+                      className="rounded-xl bg-slate-950 text-white px-3 py-2 text-xs sm:text-sm overflow-x-auto border border-slate-800 shadow-inner"
+                    >
+                      <LatexBlock latex={activeStep.latex} />
+                    </div>
+                  )}
+                  {Array.isArray(activeStep.boardNotes) && activeStep.boardNotes.length > 0 && (
+                    <ul className="mt-2 space-y-0.5 text-[11px] font-bold text-slate-700 list-disc list-inside">
+                      {activeStep.boardNotes.map((note, nIdx) => (
+                        <li key={nIdx}>{note}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {activeStep.annotation && (
+                  <div className="px-3 py-1.5 rounded-xl bg-amber-100/95 border border-amber-300 text-amber-900 text-[11px] font-extrabold shadow-sm shrink-0">
+                    ✎ {activeStep.annotation}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Animated AI Drawing SVG */}
             <svg
               key={`${stepIdx}-${drawNonce}`}
               viewBox="0 0 600 360"
-              className="absolute inset-0 w-full h-full pointer-events-none"
+              className="w-full h-[250px] sm:h-[300px] pointer-events-none"
             >
               <defs>
                 <marker id="wb-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
@@ -771,10 +807,12 @@ export const AiWhiteboardTutor: React.FC<AiWhiteboardTutorProps> = ({ lang }) =>
               }`}
             />
 
-            {/* Handwritten Margin Annotation */}
-            {activeStep?.annotation && (
-              <div className="absolute top-3 left-3 pointer-events-none px-3 py-1 rounded-xl bg-amber-100/90 border border-amber-300 text-amber-900 text-[11px] font-extrabold shadow-sm">
-                ✎ {activeStep.annotation}
+            {/* On-Board Full Spoken Explanation Strip */}
+            {activeStep?.spokenText && (
+              <div className="relative z-10 px-3 pb-3 pointer-events-none">
+                <div className="rounded-2xl bg-slate-900/90 backdrop-blur-md text-white px-4 py-2.5 text-xs sm:text-sm font-medium leading-relaxed shadow-lg border border-slate-700/70">
+                  {activeStep.spokenText}
+                </div>
               </div>
             )}
           </div>
