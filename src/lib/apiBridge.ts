@@ -2637,7 +2637,31 @@ Output ONLY a valid JSON object (no markdown fences needed, no trailing text) wi
       );
       const parsed = extractJson<any>(raw, null);
       if (parsed && Array.isArray(parsed.steps) && parsed.steps.length > 0) {
-        return jsonResponse(parsed);
+        const normalizedSteps = parsed.steps.map((st: any, idx: number) => {
+          let latex = typeof st?.latex === 'string' ? st.latex.trim().replace(/^\$\$?|\$\$?$/g, '') : '';
+          if (!latex && typeof st?.spokenText === 'string') {
+            const mathMatch = st.spokenText.match(/\$([^$]+)\$/);
+            if (mathMatch) latex = mathMatch[1].trim();
+          }
+          if (!latex) {
+            latex = `\\text{Step ${idx + 1}: } ${String(problem).slice(0, 42).replace(/[^\w\s+\-*/=^().]/g, '') || 'f(x)'}`;
+          }
+          const drawings = Array.isArray(st?.drawings) && st.drawings.length > 0
+            ? st.drawings
+            : [
+                { type: 'axis', x1: 220, y1: 190 },
+                { type: 'curve', x1: 90, y1: 240, cx: 220, cy: 70, x2: 360, y2: 240, color: '#2563eb', label: `Step ${idx + 1}` },
+              ];
+          return {
+            title: String(st?.title || `گام ${idx + 1}`),
+            spokenText: String(st?.spokenText || st?.title || ''),
+            latex,
+            boardNotes: Array.isArray(st?.boardNotes) ? st.boardNotes : [],
+            annotation: st?.annotation ? String(st.annotation) : undefined,
+            drawings,
+          };
+        });
+        return jsonResponse({ ...parsed, steps: normalizedSteps });
       }
     } catch {
       // Fall through to rich domain-specific whiteboard fallback

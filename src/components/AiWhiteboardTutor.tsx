@@ -577,26 +577,45 @@ export const AiWhiteboardTutor: React.FC<AiWhiteboardTutorProps> = ({ lang }) =>
               backgroundSize: '24px 24px',
             }}
           >
-            {/* On-Board Formula & Step Notes Card (Directly Inside the Whiteboard!) */}
-            {activeStep && (
+            {/* On-Board Accumulated Formulas & Active Step Card (Directly Inside the Whiteboard!) */}
+            {lesson && activeStep && (
               <div className="relative z-10 p-3 sm:p-4 pointer-events-none flex flex-col sm:flex-row items-start justify-between gap-2.5">
-                <div className="rounded-2xl bg-white/92 backdrop-blur-sm border-2 border-sky-500/35 px-3.5 py-2.5 shadow-md max-w-full sm:max-w-[58%]">
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10px] font-black">
-                      {lang === 'fa' ? `گام ${stepIdx + 1}` : `Step ${stepIdx + 1}`}
-                    </span>
-                    <span className="text-xs font-black text-slate-900">{activeStep.title}</span>
-                  </div>
-                  {activeStep.latex && (
-                    <div
-                      dir="ltr"
-                      className="rounded-xl bg-slate-950 text-white px-3 py-2 text-xs sm:text-sm overflow-x-auto border border-slate-800 shadow-inner"
-                    >
-                      <LatexBlock latex={activeStep.latex} />
+                <div className="rounded-2xl bg-white/94 backdrop-blur-sm border-2 border-sky-500/40 px-3.5 py-2.5 shadow-md w-full sm:max-w-[64%] space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10px] font-black">
+                        {lang === 'fa' ? `گام ${stepIdx + 1}` : `Step ${stepIdx + 1}`}
+                      </span>
+                      <span className="text-xs font-black text-slate-900">{activeStep.title}</span>
                     </div>
-                  )}
+                    <span className="text-[10px] font-bold text-sky-700">
+                      {lang === 'fa' ? 'فرمول‌های تخته' : 'Board Formulas'}
+                    </span>
+                  </div>
+
+                  {/* Stack all formulas from Step 1 up to current stepIdx like a real whiteboard */}
+                  <div className="space-y-1.5 max-h-[175px] overflow-y-auto pr-0.5">
+                    {lesson.steps.slice(0, stepIdx + 1).map((st, fIdx) => {
+                      if (!st.latex) return null;
+                      const isCurrent = fIdx === stepIdx;
+                      return (
+                        <div
+                          key={fIdx}
+                          dir="ltr"
+                          className={`rounded-xl px-3 py-1.5 text-xs sm:text-sm overflow-x-auto border transition-all ${
+                            isCurrent
+                              ? 'bg-slate-950 text-white border-sky-400 shadow-sm ring-1 ring-sky-400/50'
+                              : 'bg-slate-900/80 text-slate-200 border-slate-700/70 opacity-85'
+                          }`}
+                        >
+                          <LatexBlock latex={st.latex} />
+                        </div>
+                      );
+                    })}
+                  </div>
+
                   {Array.isArray(activeStep.boardNotes) && activeStep.boardNotes.length > 0 && (
-                    <ul className="mt-2 space-y-0.5 text-[11px] font-bold text-slate-700 list-disc list-inside">
+                    <ul className="pt-1 space-y-0.5 text-[11px] font-bold text-slate-700 list-disc list-inside">
                       {activeStep.boardNotes.map((note, nIdx) => (
                         <li key={nIdx}>{note}</li>
                       ))}
