@@ -140,10 +140,21 @@ export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
         </div>
 
         {/* Bio Details */}
-        <div className="rounded-2xl bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 p-4 text-xs sm:text-sm">
+        <div className="rounded-2xl bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 p-4 text-xs sm:text-sm space-y-2.5">
           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             {displayBio}
           </p>
+          <div
+            dir="ltr"
+            className="pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-2 text-left"
+          >
+            <span className="font-mono text-[11px] font-bold text-slate-700 dark:text-slate-200">
+              What really happened to Aaron Swartz?
+            </span>
+            <span className="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+              Open Access
+            </span>
+          </div>
         </div>
 
         {/* Social Links & Actions */}
