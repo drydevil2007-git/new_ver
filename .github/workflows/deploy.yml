@@ -16,9 +16,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: '${{ secrets.GITHUB_TOKEN }}'
-          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_DANSHYAR_EDU }}'
-          channelId: live
-          projectId: danshyar-edu
+      - name: Deploy to Firebase Hosting
+        env:
+          FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DANSHYAR_EDU }}
+        run: |
+          if [ -z "$FIREBASE_SA_JSON" ]; then
+            echo "ERROR: FIREBASE_SERVICE_ACCOUNT_DANSHYAR_EDU secret is empty or not set!"
+            exit 1
+          fi
+          echo "$FIREBASE_SA_JSON" > /tmp/firebase-sa.json
+          export GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json
+          npx --yes firebase-tools@latest deploy --only hosting --project danshyar-edu
+          rm -f /tmp/firebase-sa.json
