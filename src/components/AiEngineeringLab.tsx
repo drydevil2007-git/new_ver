@@ -36,8 +36,9 @@ import { ReportIssueButton, AiGeneratedBadge } from './ReportIssueButton';
 import { ACADEMIC_PLATFORMS, LiveAcademicSearchResult, searchLiveAcademicSources } from '../lib/academicSources';
 import { ClaudableHub } from './ClaudableHub';
 import { CantinaPigeon3D, PigeonVideoScene, unlockPigeonAudio } from './CantinaPigeon3D';
+import { AiWhiteboardTutor } from './AiWhiteboardTutor';
 
-export type LabTab = 'solver' | 'simulation' | 'schematics' | 'feynman' | 'pdf' | 'research' | 'templates' | 'pigeon';
+export type LabTab = 'solver' | 'simulation' | 'schematics' | 'feynman' | 'pdf' | 'research' | 'templates' | 'pigeon' | 'whiteboard';
 
 interface AiEngineeringLabProps {
   lang: Lang;
@@ -871,6 +872,19 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
           >
             <Box className="w-4 h-4" />
             <span>{lang === 'fa' ? 'کبوتر کانتینا (۳بعدی)' : 'Cantina Pigeon 3D'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onChangeTab('whiteboard')}
+            className={`inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap transition-colors cursor-pointer ${
+              activeTab === 'whiteboard'
+                ? 'bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            <Sparkles className="w-4 h-4 text-amber-400" />
+            <span>{lang === 'fa' ? 'تخته سفید هوشمند' : 'AI Whiteboard'}</span>
           </button>
         </div>
       </div>
@@ -2409,6 +2423,11 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
           <ClaudableHub lang={lang} />
         </div>
       )}
+
+      {/* ===================================================================== */}
+      {/* TAB 9: AI WHITEBOARD TUTOR (STEP-BY-STEP DRAWING + VOICE)              */}
+      {/* ===================================================================== */}
+      {activeTab === 'whiteboard' && <AiWhiteboardTutor lang={lang} />}
 
       {/* ===================================================================== */}
       {/* TAB 8: CANTINA PIGEON 3D AI PROBLEM EXPLAINER                         */}
