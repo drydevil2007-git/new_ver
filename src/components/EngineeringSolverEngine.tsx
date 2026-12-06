@@ -567,7 +567,7 @@ export const EngineeringSolverEngine: React.FC<EngineeringSolverEngineProps> = (
             </div>
           </div>
         </div>
-      ) : (
+      ) : mode === 'beam' ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Beam Inputs */}
           <div className="lg:col-span-4 glass-surface rounded-3xl p-5 space-y-4 text-xs">
@@ -692,7 +692,7 @@ export const EngineeringSolverEngine: React.FC<EngineeringSolverEngineProps> = (
             </div>
           </div>
         </div>
-      )}
+      ) : null}
 
       {mode === 'code' && (
         <div className="glass-surface rounded-3xl p-5 space-y-4">
