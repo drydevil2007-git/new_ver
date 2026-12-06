@@ -201,6 +201,20 @@ export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
             </a>
           </div>
 
+          {/* Free Forever & Charity Support Notice */}
+          <div className="rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/60 p-3.5 text-center space-y-1">
+            <p className="text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
+              {lang === 'fa'
+                ? 'این سایت رایگان هست و رایگان می‌مونه 🌱'
+                : 'This platform is free and will always remain free 🌱'}
+            </p>
+            <p className="text-[11px] text-emerald-700/90 dark:text-emerald-200/90 leading-relaxed">
+              {lang === 'fa'
+                ? 'در صورتی که می‌خواید از سایت حمایت کنید، به خیریه و بیماران خاص واریز کنید و فیش رو به مدیر سایت بفرستید. تشکر از همه شما ❤️'
+                : 'If you wish to support this site, please donate to a charity for patients with special medical needs and send the receipt to the site admin. Thank you all ❤️'}
+            </p>
+          </div>
+
           <div className="flex items-center justify-end gap-2">
             {isCreatorLoggedIn && onEditOwnProfile && (
               <button
