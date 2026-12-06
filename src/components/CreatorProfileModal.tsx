@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   X,
@@ -22,6 +22,27 @@ interface CreatorProfileModalProps {
 
 const CREATOR_EMAIL = 'drydevil2007@gmail.com';
 
+const EMOJI_BURST_ITEMS = [
+  { emoji: '❤️', x: -165, y: -145, r: -28, delay: 0.02, scale: 1.25 },
+  { emoji: '✨', x: 170, y: -135, r: 35, delay: 0.04, scale: 1.15 },
+  { emoji: '🚀', x: -210, y: -45, r: -42, delay: 0.06, scale: 1.3 },
+  { emoji: '👑', x: 205, y: -55, r: 24, delay: 0.03, scale: 1.25 },
+  { emoji: '🌱', x: -155, y: 95, r: -20, delay: 0.08, scale: 1.15 },
+  { emoji: '💻', x: 165, y: 105, r: 30, delay: 0.05, scale: 1.2 },
+  { emoji: '🎓', x: -95, y: -195, r: -18, delay: 0.07, scale: 1.25 },
+  { emoji: '🔥', x: 100, y: -190, r: 22, delay: 0.09, scale: 1.2 },
+  { emoji: '⚡', x: -230, y: 40, r: -50, delay: 0.1, scale: 1.1 },
+  { emoji: '🌟', x: 225, y: 35, r: 48, delay: 0.07, scale: 1.2 },
+  { emoji: '🎉', x: -115, y: 175, r: -35, delay: 0.11, scale: 1.25 },
+  { emoji: '💙', x: 115, y: 180, r: 32, delay: 0.09, scale: 1.15 },
+  { emoji: '🕊️', x: 0, y: -215, r: 12, delay: 0.05, scale: 1.3 },
+  { emoji: '💎', x: -50, y: 200, r: -25, delay: 0.12, scale: 1.1 },
+  { emoji: '📚', x: 55, y: 195, r: 28, delay: 0.1, scale: 1.15 },
+  { emoji: '🙌', x: -190, y: -110, r: -15, delay: 0.13, scale: 1.1 },
+  { emoji: '🌈', x: 195, y: -105, r: 20, delay: 0.14, scale: 1.15 },
+  { emoji: '🛠️', x: 0, y: 215, r: 40, delay: 0.08, scale: 1.15 },
+];
+
 const DEFAULT_CREATOR = {
   nameFa: 'dry_devill',
   nameEn: 'dry_devill',
@@ -39,8 +60,11 @@ export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
   onClose,
   onEditOwnProfile,
 }) => {
+  const [burstKey, setBurstKey] = useState(0);
+
   useEffect(() => {
     if (!isOpen) return;
+    setBurstKey((k) => k + 1);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -90,8 +114,36 @@ export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label={lang === 'fa' ? 'پروفایل طراح وب‌سایت (dry_devil)' : 'Creator Profile (dry_devil)'}
-        className="my-auto glass-surface bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl border border-white/60 dark:border-white/10"
+        className="relative my-auto glass-surface bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl border border-white/60 dark:border-white/10"
       >
+        {/* Emoji Burst Animation on Open */}
+        <div
+          key={burstKey}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-28 z-30 -translate-x-1/2 -translate-y-1/2"
+        >
+          {EMOJI_BURST_ITEMS.map((item, idx) => (
+            <motion.span
+              key={idx}
+              initial={{ x: 0, y: 0, scale: 0.2, opacity: 0, rotate: 0 }}
+              animate={{
+                x: [0, item.x * 0.72, item.x],
+                y: [0, item.y * 0.85 - 24, item.y + 28],
+                scale: [0.2, item.scale, 0.75],
+                opacity: [0, 1, 1, 0],
+                rotate: [0, item.r, item.r * 1.4],
+              }}
+              transition={{
+                duration: 1.45,
+                delay: item.delay,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="absolute text-xl sm:text-2xl select-none drop-shadow-md"
+            >
+              {item.emoji}
+            </motion.span>
+          ))}
+        </div>
         {/* Top Bar */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-slate-800/80">
           <div className="flex items-center gap-2 text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
@@ -110,7 +162,11 @@ export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
 
         {/* Creator Avatar & Identity */}
         <div className="flex flex-col items-center text-center space-y-3">
-          <div className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center text-2xl font-extrabold text-white shadow-xl ring-4 ring-amber-400/40 bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-600">
+          <div
+            onClick={() => setBurstKey((k) => k + 1)}
+            title={lang === 'fa' ? 'کلیک برای تکرار انیمیشن' : 'Click to replay emoji burst'}
+            className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center text-2xl font-extrabold text-white shadow-xl ring-4 ring-amber-400/40 bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-600 cursor-pointer hover:scale-105 transition-transform"
+          >
             {displayPhoto ? (
               <img
                 src={displayPhoto}
