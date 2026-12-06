@@ -43,6 +43,17 @@ const EMOJI_BURST_ITEMS = [
   { emoji: '🛠️', x: 0, y: 215, r: 40, delay: 0.08, scale: 1.15 },
 ];
 
+const FLOATING_EMOJIS = [
+  { emoji: '✨', top: '6%', left: '7%', dx: 8, dy: -14, dur: 3.4, delay: 0 },
+  { emoji: '❤️', top: '12%', right: '8%', dx: -10, dy: -16, dur: 4.1, delay: 0.4 },
+  { emoji: '🚀', top: '38%', left: '-4%', dx: 10, dy: -18, dur: 4.5, delay: 0.2 },
+  { emoji: '👑', top: '36%', right: '-4%', dx: -9, dy: -15, dur: 3.8, delay: 0.6 },
+  { emoji: '🌱', bottom: '18%', left: '5%', dx: 12, dy: -12, dur: 4.3, delay: 0.3 },
+  { emoji: '💻', bottom: '16%', right: '6%', dx: -11, dy: -14, dur: 3.9, delay: 0.5 },
+  { emoji: '🕊️', top: '-4%', left: '22%', dx: 14, dy: -10, dur: 4.8, delay: 0.1 },
+  { emoji: '⚡', bottom: '-3%', right: '22%', dx: -10, dy: -12, dur: 3.6, delay: 0.7 },
+];
+
 const DEFAULT_CREATOR = {
   nameFa: 'dry_devill',
   nameEn: 'dry_devill',
@@ -116,6 +127,40 @@ export const CreatorProfileModal: React.FC<CreatorProfileModalProps> = ({
         aria-label={lang === 'fa' ? 'پروفایل طراح وب‌سایت (dry_devil)' : 'Creator Profile (dry_devil)'}
         className="relative my-auto glass-surface bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl border border-white/60 dark:border-white/10"
       >
+        {/* Continuous Floating Ambient Emojis while Profile is Open */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible z-20">
+          {FLOATING_EMOJIS.map((f, idx) => (
+            <motion.span
+              key={idx}
+              style={{
+                position: 'absolute',
+                top: f.top,
+                bottom: f.bottom,
+                left: f.left,
+                right: f.right,
+              }}
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{
+                opacity: [0.45, 0.95, 0.55],
+                scale: [0.92, 1.12, 0.96],
+                x: [0, f.dx, -f.dx * 0.5, 0],
+                y: [0, f.dy, f.dy * 0.35, 0],
+                rotate: [-8, 10, -6],
+              }}
+              transition={{
+                duration: f.dur,
+                delay: f.delay,
+                repeat: Infinity,
+                repeatType: 'mirror',
+                ease: 'easeInOut',
+              }}
+              className="text-lg sm:text-xl select-none drop-shadow-md"
+            >
+              {f.emoji}
+            </motion.span>
+          ))}
+        </div>
+
         {/* Emoji Burst Animation on Open */}
         <div
           key={burstKey}
