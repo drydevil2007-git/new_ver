@@ -1,6 +1,6 @@
 'use client';
 import React, { useMemo, useState } from 'react';
-import { Calculator, Ruler, Activity, Volume2, ShieldCheck, AlertTriangle } from 'lucide-react';
+import { Calculator, Ruler, Activity, Volume2, ShieldCheck, AlertTriangle, Terminal, Play, Loader2 } from 'lucide-react';
 import { Lang } from '../types/app';
 import { LatexBlock } from './MathRenderer';
 import { unlockPigeonAudio } from './CantinaPigeon3D';
@@ -11,7 +11,59 @@ interface EngineeringSolverEngineProps {
 }
 
 type SectionShape = 'ibeam' | 'rect' | 'hollow';
-type EngineMode = 'section' | 'beam';
+type EngineMode = 'section' | 'beam' | 'code';
+type CodeLang = 'python' | 'cpp' | 'javascript' | 'java';
+
+const PISTON_TEMPLATES: Record<CodeLang, { version: string; filename: string; code: string }> = {
+  python: {
+    version: '3.10.0',
+    filename: 'main.py',
+    code: `# محاسبه ممان اینرسی و تنش خمشی مقطع I-Beam
+H, B, tf, tw = 300, 150, 12, 8  # mm
+M_kNm = 65
+Ix = (B * H**3 - (B - tw) * (H - 2 * tf)**3) / 12
+sigma_max = (M_kNm * 1e6 * (H / 2)) / Ix
+print(f"Ix = {Ix / 1e4:.2f} cm^4")
+print(f"Max Bending Stress = {sigma_max:.2f} MPa")`,
+  },
+  cpp: {
+    version: '10.2.0',
+    filename: 'main.cpp',
+    code: `#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double w = 20.0, L = 6.0; // kN/m, m
+    double Mmax = (w * L * L) / 8.0;
+    double Vmax = (w * L) / 2.0;
+    cout << "Vmax = " << Vmax << " kN\\n";
+    cout << "Mmax = " << Mmax << " kN.m\\n";
+    return 0;
+}`,
+  },
+  javascript: {
+    version: '18.15.0',
+    filename: 'main.js',
+    code: `// Natural frequency of SDOF system: omega_n = sqrt(k / m)
+const k = 4500; // N/m
+const m = 12;   // kg
+const omega_n = Math.sqrt(k / m);
+const freq_Hz = omega_n / (2 * Math.PI);
+console.log("omega_n =", omega_n.toFixed(2), "rad/s");
+console.log("f_n =", freq_Hz.toFixed(2), "Hz");`,
+  },
+  java: {
+    version: '15.0.2',
+    filename: 'Main.java',
+    code: `public class Main {
+    public static void main(String[] args) {
+        double P = 50.0, L = 4.0;
+        System.out.println("Mmax = " + (P * L / 4.0) + " kN.m");
+    }
+}`,
+  },
+};
 
 export const EngineeringSolverEngine: React.FC<EngineeringSolverEngineProps> = ({ lang, onSpeakText }) => {
   const [mode, setMode] = useState<EngineMode>('section');
@@ -32,6 +84,46 @@ export const EngineeringSolverEngine: React.FC<EngineeringSolverEngineProps> = (
   const [beamLen, setBeamLen] = useState(6); // m
   const [loadType, setLoadType] = useState<'point' | 'udl'>('udl');
   const [loadVal, setLoadVal] = useState(20); // kN or kN/m
+
+  // Piston Live Code Runner State
+  const [codeLang, setCodeLang] = useState<CodeLang>('python');
+  const [codeSource, setCodeSource] = useState(PISTON_TEMPLATES.python.code);
+  const [codeOutput, setCodeOutput] = useState('');
+  const [codeRunning, setCodeRunning] = useState(false);
+
+  const handleRunPistonCode = async () => {
+    if (!codeSource.trim() || codeRunning) return;
+    setCodeRunning(true);
+    setCodeOutput('');
+    const meta = PISTON_TEMPLATES[codeLang];
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+    try {
+      const res = await fetch('https://emkc.org/api/v2/piston/execute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          language: codeLang,
+          version: meta.version,
+          files: [{ name: meta.filename, content: codeSource }],
+        }),
+        signal: controller.signal,
+      });
+      if (!res.ok) throw new Error(`Piston API status ${res.status}`);
+      const data = await res.json();
+      const out = `${data?.run?.stdout || ''}${data?.run?.stderr ? `\n[STDERR]\n${data.run.stderr}` : ''}`.trim();
+      setCodeOutput(out || (lang === 'fa' ? '(خروجی خالی)' : '(Empty output)'));
+    } catch (e: any) {
+      setCodeOutput(
+        e?.name === 'AbortError'
+          ? lang === 'fa' ? 'زمان اجرای کد تمام شد.' : 'Execution timed out.'
+          : `${lang === 'fa' ? 'خطا در اجرای کد:' : 'Execution error:'} ${e?.message || String(e)}`
+      );
+    } finally {
+      window.clearTimeout(timeoutId);
+      setCodeRunning(false);
+    }
+  };
 
   const sec = useMemo(() => {
     let areaMm2 = 1;
@@ -161,6 +253,18 @@ export const EngineeringSolverEngine: React.FC<EngineeringSolverEngineProps> = (
           >
             <Activity className="w-3.5 h-3.5 inline mx-1" />
             {lang === 'fa' ? 'نمودار برش و لنگر تیر' : 'Beam SFD & BMD'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('code')}
+            className={`px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer transition-colors ${
+              mode === 'code'
+                ? 'bg-indigo-600 text-white shadow'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+            }`}
+          >
+            <Terminal className="w-3.5 h-3.5 inline mx-1" />
+            {lang === 'fa' ? 'اجرای کد (Python/C++)' : 'Run Code (Piston)'}
           </button>
           {onSpeakText && (
             <button
@@ -585,6 +689,61 @@ export const EngineeringSolverEngine: React.FC<EngineeringSolverEngineProps> = (
                   <polygon points="60,150 280,205 500,150" fill="#10b981" fillOpacity="0.28" stroke="#10b981" strokeWidth="2.5" />
                 )}
               </svg>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {mode === 'code' && (
+        <div className="glass-surface rounded-3xl p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+              {(['python', 'cpp', 'javascript', 'java'] as const).map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => {
+                    setCodeLang(l);
+                    setCodeSource(PISTON_TEMPLATES[l].code);
+                    setCodeOutput('');
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase cursor-pointer ${
+                    codeLang === l
+                      ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                      : 'text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  {l === 'cpp' ? 'C++' : l}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => void handleRunPistonCode()}
+              disabled={codeRunning}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer disabled:opacity-60"
+            >
+              {codeRunning ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4 fill-current" />}
+              <span>{codeRunning ? (lang === 'fa' ? 'در حال اجرا...' : 'Running...') : (lang === 'fa' ? 'اجرای زنده کد (Piston API)' : 'Run Code (Piston)')}</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <textarea
+              rows={11}
+              dir="ltr"
+              value={codeSource}
+              onChange={(e) => setCodeSource(e.target.value)}
+              className="lg:col-span-7 w-full rounded-2xl border border-slate-800 bg-slate-950 text-sky-100 font-mono text-xs p-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <div dir="ltr" className="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-950 p-4 flex flex-col">
+              <div className="text-[11px] font-mono font-bold text-slate-400 mb-2">
+                STDOUT / Output
+              </div>
+              <pre className="flex-1 text-xs font-mono text-emerald-300 whitespace-pre-wrap overflow-auto">
+                {codeOutput || (lang === 'fa' ? '// برای دیدن خروجی دکمه «اجرای زنده کد» را بزنید' : '// Click Run Code to see output')}
+              </pre>
             </div>
           </div>
         </div>
