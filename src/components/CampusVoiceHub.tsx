@@ -56,6 +56,7 @@ export const CampusVoiceHub: React.FC<CampusVoiceHubProps> = ({ lang, user, onOp
   });
 
   const [upvotedThreads, setUpvotedThreads] = useState<string[]>(() => {
+    if (typeof window === 'undefined') return [];
     try {
       const saved = localStorage.getItem('daneshyar_campus_upvoted_threads');
       return saved ? JSON.parse(saved) : [];
@@ -63,6 +64,8 @@ export const CampusVoiceHub: React.FC<CampusVoiceHubProps> = ({ lang, user, onOp
       return [];
     }
   });
+  const [searchQuery, setSearchQuery] = useState('');
+  const [campusError, setCampusError] = useState<string | null>(null);
   const [expandedThreadId, setExpandedThreadId] = useState<string | null>('cmp-1');
   const [replyTargetId, setReplyTargetId] = useState<string | null>(null);
   const [commentInputs, setCommentInputs] = useState<Record<string, string>>({});
@@ -142,9 +145,18 @@ export const CampusVoiceHub: React.FC<CampusVoiceHubProps> = ({ lang, user, onOp
   }, []);
 
   const filteredThreads = useMemo(() => {
-    if (categoryFilter === 'all') return threads;
-    return threads.filter((t) => t.category === categoryFilter);
-  }, [threads, categoryFilter]);
+    const q = searchQuery.trim().toLowerCase();
+    return threads.filter((t) => {
+      if (categoryFilter !== 'all' && t.category !== categoryFilter) return false;
+      if (!q) return true;
+      return (
+        (t.titleFa || '').toLowerCase().includes(q) ||
+        (t.titleEn || '').toLowerCase().includes(q) ||
+        (t.bodyFa || '').toLowerCase().includes(q) ||
+        (t.author || '').toLowerCase().includes(q)
+      );
+    });
+  }, [threads, categoryFilter, searchQuery]);
 
   const categoryName = (cat: CampusCategory) => {
     const found = CATEGORY_LABELS.find((c) => c.id === cat);
@@ -335,7 +347,10 @@ export const CampusVoiceHub: React.FC<CampusVoiceHubProps> = ({ lang, user, onOp
         }),
       });
       const data = await resp.json();
-      if (data.thread) {
+      if (!resp.ok || !data.thread) {
+        setCampusError(data?.error || (lang === 'fa' ? 'خطا در ثبت گفتگو' : 'Failed to create discussion'));
+      } else {
+        setCampusError(null);
         setThreads((prev) => [data.thread, ...prev]);
         setExpandedThreadId(data.thread.id);
         setCategoryFilter('all');
@@ -344,7 +359,7 @@ export const CampusVoiceHub: React.FC<CampusVoiceHubProps> = ({ lang, user, onOp
         setComposerOpen(false);
       }
     } catch {
-      // ignore
+      setCampusError(lang === 'fa' ? 'ارتباط با سرور برقرار نشد' : 'Network error');
     } finally {
       setSubmittingThread(false);
     }
@@ -493,30 +508,40 @@ export const CampusVoiceHub: React.FC<CampusVoiceHubProps> = ({ lang, user, onOp
         </form>
       )}
 
-      {/* Category Filter Tabs */}
-      <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80 overflow-x-auto no-scrollbar">
-        {CATEGORY_LABELS.map((cat) => {
-          const active = categoryFilter === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setCategoryFilter(cat.id)}
-              className={`px-3.5 py-2 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                active
-                  ? 'bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {lang === 'fa' ? cat.fa : cat.en}
-            </button>
-          );
-        })}
+      {/* Category Filter Tabs + Search */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80 overflow-x-auto no-scrollbar">
+          {CATEGORY_LABELS.map((cat) => {
+            const active = categoryFilter === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setCategoryFilter(cat.id)}
+                className={`px-3.5 py-2 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {lang === 'fa' ? cat.fa : cat.en}
+              </button>
+            );
+          })}
+        </div>
+
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder={lang === 'fa' ? 'جستجو در گفتگوهای هم‌دانشگاهی...' : 'Search campus discussions...'}
+          className="sm:w-64 px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+        />
       </div>
 
-      {perspectiveError && (
+      {(perspectiveError || campusError) && (
         <div className="rounded-2xl border border-rose-300 dark:border-rose-800 bg-rose-50/80 dark:bg-rose-950/40 px-4 py-3 text-xs text-rose-800 dark:text-rose-200">
-          {perspectiveError}
+          {campusError || perspectiveError}
         </div>
       )}
 

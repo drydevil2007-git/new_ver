@@ -104,7 +104,95 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
 
   const clientIdRef = useRef<string>(`stu-${Math.random().toString(36).slice(2, 8)}`);
   const wsRef = useRef<WebSocket | null>(null);
+  const bcRef = useRef<BroadcastChannel | null>(null);
   const scratchpadTimerRef = useRef<number | null>(null);
+
+  const buildDefaultRoomState = (roomId: string): StudyRoomState => {
+    const meta = roomsList.find((r) => r.id === roomId);
+    return {
+      id: roomId,
+      nameFa: meta?.nameFa || (lang === 'fa' ? 'اتاق مطالعه مهندسی' : 'Engineering Study Room'),
+      nameEn: meta?.nameEn || 'Engineering Study Room',
+      topicFa: meta?.topicFa || (lang === 'fa' ? 'تمرکز عمیق و حل تمرین' : 'Deep Focus & Problem Solving'),
+      topicEn: meta?.topicEn || 'Deep Focus & Problem Solving',
+      pomodoro: {
+        phase: 'focus',
+        durationSec: 1500,
+        remainingSec: 1500,
+        isRunning: false,
+        updatedBy: studentName,
+      },
+      goals: [
+        {
+          id: `g-init-${roomId}`,
+          text: lang === 'fa' ? 'مرور ۱ فصل و حل ۳ تمرین نمونه' : 'Review 1 chapter & solve 3 practice problems',
+          author: studentName,
+          completed: false,
+        },
+      ],
+      scratchpad: {
+        content: lang === 'fa'
+          ? 'یادداشت مشترک اتاق مطالعه — فرمول‌ها، نکات امتحان و لینک‌های مفید را اینجا بنویسید.'
+          : 'Shared study room scratchpad — write formulas, exam notes, and key takeaways here.',
+        lastEditedBy: studentName,
+        updatedAt: 'هم‌اکنون',
+      },
+      chat: [
+        {
+          id: `c-init-${roomId}`,
+          sender: lang === 'fa' ? 'سیستم دانشیار' : 'DaneshYar Room',
+          text: lang === 'fa' ? 'تایمر پومودورو و تخته یادداشت آماده است. موفق باشید!' : 'Pomodoro timer and scratchpad are ready. Happy studying!',
+          timestamp: new Date().toLocaleTimeString(lang === 'fa' ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit' }),
+        },
+      ],
+      members: [
+        {
+          clientId: clientIdRef.current,
+          name: studentName,
+          major: studentMajor,
+        },
+      ],
+    };
+  };
+
+  const persistRoomState = (roomId: string, next: StudyRoomState, broadcast = true) => {
+    try {
+      localStorage.setItem(`dy_study_room_${roomId}`, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+    if (broadcast && bcRef.current) {
+      try {
+        bcRef.current.postMessage({ type: 'room:sync', room: next });
+      } catch {
+        // ignore
+      }
+    }
+  };
+
+  const playPomodoroChime = () => {
+    try {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+        gain.gain.linearRampToValueAtTime(0.16, now + idx * 0.12 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.12);
+        osc.stop(now + idx * 0.12 + 0.38);
+      });
+    } catch {
+      // ignore
+    }
+  };
 
   const fetchRooms = async () => {
     try {
@@ -121,47 +209,176 @@ export const StudyRoomsAndTools: React.FC<StudyRoomsAndToolsProps> = ({ lang }) 
   }, []);
 
   useEffect(() => {
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${protocol}//${window.location.host}/ws/study-room?roomId=${encodeURIComponent(
-      activeRoomId
-    )}&clientId=${encodeURIComponent(clientIdRef.current)}&name=${encodeURIComponent(
-      studentName
-    )}&major=${encodeURIComponent(studentMajor)}`;
-
-    const ws = new WebSocket(wsUrl);
-    wsRef.current = ws;
-
-    ws.onmessage = (event) => {
-      try {
-        const msg = JSON.parse(event.data);
-        if (msg.type === 'room:init' && msg.room) {
-          setRoomState(msg.room);
-        } else if (msg.type === 'timer:sync' && msg.pomodoro) {
-          setRoomState((prev) => (prev ? { ...prev, pomodoro: msg.pomodoro } : prev));
-        } else if (msg.type === 'goals:sync' && msg.goals) {
-          setRoomState((prev) => (prev ? { ...prev, goals: msg.goals } : prev));
-        } else if (msg.type === 'scratchpad:sync' && msg.scratchpad) {
-          setRoomState((prev) => (prev ? { ...prev, scratchpad: msg.scratchpad } : prev));
-        } else if (msg.type === 'chat:sync' && msg.chat) {
-          setRoomState((prev) => (prev ? { ...prev, chat: msg.chat } : prev));
-        } else if (msg.type === 'presence:sync' && msg.members) {
-          setRoomState((prev) => (prev ? { ...prev, members: msg.members } : prev));
+    // Load persisted local state immediately so Pomodoro/Goals/Chat work offline & on Firebase Hosting
+    try {
+      const raw = localStorage.getItem(`dy_study_room_${activeRoomId}`);
+      if (raw) {
+        const parsed = JSON.parse(raw) as StudyRoomState;
+        if (parsed && parsed.pomodoro) {
+          setRoomState({
+            ...parsed,
+            members: parsed.members?.length ? parsed.members : [{ clientId: clientIdRef.current, name: studentName, major: studentMajor }],
+          });
+        } else {
+          setRoomState(buildDefaultRoomState(activeRoomId));
         }
-      } catch {
-        // ignore
+      } else {
+        setRoomState(buildDefaultRoomState(activeRoomId));
       }
-    };
+    } catch {
+      setRoomState(buildDefaultRoomState(activeRoomId));
+    }
+
+    if (typeof BroadcastChannel !== 'undefined') {
+      const bc = new BroadcastChannel(`danshyar_study_room_${activeRoomId}`);
+      bcRef.current = bc;
+      bc.onmessage = (ev) => {
+        if (ev?.data?.type === 'room:sync' && ev.data.room) {
+          setRoomState(ev.data.room);
+        }
+      };
+    }
+
+    // Only attempt WebSocket when running on a local Node server (skip noisy WS errors on static Firebase Hosting)
+    const host = window.location.hostname;
+    const canUseWs = host === 'localhost' || host === '127.0.0.1';
+    let ws: WebSocket | null = null;
+    if (canUseWs) {
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const wsUrl = `${protocol}//${window.location.host}/ws/study-room?roomId=${encodeURIComponent(
+        activeRoomId
+      )}&clientId=${encodeURIComponent(clientIdRef.current)}&name=${encodeURIComponent(
+        studentName
+      )}&major=${encodeURIComponent(studentMajor)}`;
+
+      ws = new WebSocket(wsUrl);
+      wsRef.current = ws;
+
+      ws.onmessage = (event) => {
+        try {
+          const msg = JSON.parse(event.data);
+          if (msg.type === 'room:init' && msg.room) {
+            setRoomState(msg.room);
+          } else if (msg.type === 'timer:sync' && msg.pomodoro) {
+            setRoomState((prev) => (prev ? { ...prev, pomodoro: msg.pomodoro } : prev));
+          } else if (msg.type === 'goals:sync' && msg.goals) {
+            setRoomState((prev) => (prev ? { ...prev, goals: msg.goals } : prev));
+          } else if (msg.type === 'scratchpad:sync' && msg.scratchpad) {
+            setRoomState((prev) => (prev ? { ...prev, scratchpad: msg.scratchpad } : prev));
+          } else if (msg.type === 'chat:sync' && msg.chat) {
+            setRoomState((prev) => (prev ? { ...prev, chat: msg.chat } : prev));
+          } else if (msg.type === 'presence:sync' && msg.members) {
+            setRoomState((prev) => (prev ? { ...prev, members: msg.members } : prev));
+          }
+        } catch {
+          // ignore
+        }
+      };
+    }
 
     return () => {
-      ws.close();
-      wsRef.current = null;
+      if (ws) {
+        ws.close();
+        wsRef.current = null;
+      }
+      if (bcRef.current) {
+        bcRef.current.close();
+        bcRef.current = null;
+      }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeRoomId, studentName, studentMajor]);
+
+  // Real 1-second Pomodoro countdown engine when running locally / on static hosting
+  useEffect(() => {
+    if (!roomState?.pomodoro?.isRunning) return;
+    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) return;
+
+    const timer = window.setInterval(() => {
+      setRoomState((prev) => {
+        if (!prev || !prev.pomodoro.isRunning) return prev;
+        const nextSec = prev.pomodoro.remainingSec - 1;
+        let nextPomodoro = { ...prev.pomodoro, remainingSec: nextSec };
+        if (nextSec <= 0) {
+          playPomodoroChime();
+          const nextPhase: 'focus' | 'break' = prev.pomodoro.phase === 'focus' ? 'break' : 'focus';
+          const nextDur = nextPhase === 'focus' ? 1500 : 300;
+          nextPomodoro = {
+            phase: nextPhase,
+            durationSec: nextDur,
+            remainingSec: nextDur,
+            isRunning: false,
+            updatedBy: studentName,
+          };
+        }
+        const nextRoom = { ...prev, pomodoro: nextPomodoro };
+        persistRoomState(activeRoomId, nextRoom, nextSec <= 0);
+        return nextRoom;
+      });
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [roomState?.pomodoro?.isRunning, activeRoomId, studentName]);
 
   const sendRoomEvent = (payload: Record<string, unknown>) => {
     if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify(payload));
+      return;
     }
+
+    setRoomState((prev) => {
+      const base = prev || buildDefaultRoomState(activeRoomId);
+      let next: StudyRoomState = base;
+
+      if (payload.type === 'timer:action') {
+        const action = String(payload.action || '');
+        if (action === 'start') {
+          next = {
+            ...base,
+            pomodoro: { ...base.pomodoro, isRunning: true, updatedBy: studentName },
+          };
+        } else if (action === 'pause') {
+          next = {
+            ...base,
+            pomodoro: { ...base.pomodoro, isRunning: false, updatedBy: studentName },
+          };
+        } else if (action === 'reset') {
+          const resetSec = base.pomodoro.phase === 'break' ? 300 : 1500;
+          next = {
+            ...base,
+            pomodoro: { ...base.pomodoro, durationSec: resetSec, remainingSec: resetSec, isRunning: false, updatedBy: studentName },
+          };
+        } else if (action === 'set_phase') {
+          const nextPhase: 'focus' | 'break' = payload.phase === 'break' ? 'break' : 'focus';
+          const customSec = typeof payload.durationSec === 'number' ? payload.durationSec : nextPhase === 'break' ? 300 : 1500;
+          next = {
+            ...base,
+            pomodoro: { phase: nextPhase, durationSec: customSec, remainingSec: customSec, isRunning: false, updatedBy: studentName },
+          };
+        }
+      } else if (payload.type === 'goal:create' && payload.goal) {
+        next = { ...base, goals: [...base.goals, payload.goal as StudyGoal] };
+      } else if (payload.type === 'goal:toggle' && payload.goalId) {
+        next = {
+          ...base,
+          goals: base.goals.map((g: StudyGoal) => (g.id === payload.goalId ? { ...g, completed: !g.completed } : g)),
+        };
+      } else if (payload.type === 'scratchpad:update' && typeof payload.content === 'string') {
+        next = {
+          ...base,
+          scratchpad: { ...base.scratchpad, content: payload.content, lastEditedBy: studentName },
+        };
+      } else if (payload.type === 'chat:send' && payload.message) {
+        next = {
+          ...base,
+          chat: [...base.chat.slice(-49), payload.message as RoomChatMessage],
+        };
+      }
+
+      persistRoomState(activeRoomId, next);
+      return next;
+    });
   };
 
   const handleCreateRoom = async (e: React.FormEvent) => {

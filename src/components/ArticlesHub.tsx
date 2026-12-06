@@ -288,6 +288,8 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
   const [codeTitle, setCodeTitle] = useState('');
   const [codeBody, setCodeBody] = useState('');
   const [takeawaysInput, setTakeawaysInput] = useState('');
+  const [publishing, setPublishing] = useState(false);
+  const [publishError, setPublishError] = useState<string | null>(null);
 
   useEffect(() => {
     fetch('/api/articles')
@@ -321,7 +323,9 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
 
   const handlePublishArticle = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!titleFa.trim() || !markdownFa.trim()) return;
+    if (!titleFa.trim() || !markdownFa.trim() || publishing) return;
+    setPublishing(true);
+    setPublishError(null);
     try {
       const takeawaysFa = takeawaysInput
         .split('\n')
@@ -347,7 +351,9 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
         }),
       });
       const data = await resp.json();
-      if (data.article) {
+      if (!resp.ok || !data.article) {
+        setPublishError(data?.error || (lang === 'fa' ? 'خطا در انتشار مقاله' : 'Failed to publish article'));
+      } else {
         setArticles((prev) => [data.article, ...prev]);
         setShowEditor(false);
         setTitleFa('');
@@ -358,7 +364,9 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
         setActiveArticle(data.article);
       }
     } catch {
-      // ignore
+      setPublishError(lang === 'fa' ? 'ارتباط با سرور برقرار نشد' : 'Network error while publishing');
+    } finally {
+      setPublishing(false);
     }
   };
 
@@ -540,7 +548,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
               onError={(e) => {
-                e.currentTarget.src = 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&q=80';
+                e.currentTarget.src = '/src/assets/images/hero_engineering_lab_1795017177911.jpg';
               }}
             />
           </div>
@@ -694,7 +702,7 @@ export const ArticlesHub: React.FC<ArticlesHubProps> = ({ lang, user, onOpenAuth
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                       onError={(e) => {
-                        e.currentTarget.src = 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80';
+                        e.currentTarget.src = '/src/assets/images/hero_engineering_lab_1795017177911.jpg';
                       }}
                     />
                   </div>
