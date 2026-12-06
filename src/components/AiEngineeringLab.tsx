@@ -37,8 +37,10 @@ import { ACADEMIC_PLATFORMS, LiveAcademicSearchResult, searchLiveAcademicSources
 import { ClaudableHub } from './ClaudableHub';
 import { CantinaPigeon3D, PigeonVideoScene, unlockPigeonAudio } from './CantinaPigeon3D';
 import { AiWhiteboardTutor } from './AiWhiteboardTutor';
+import { EngineeringSolverEngine } from './EngineeringSolverEngine';
+import { PdfChatAndQuizPanel } from './PdfChatAndQuizPanel';
 
-export type LabTab = 'solver' | 'simulation' | 'schematics' | 'feynman' | 'pdf' | 'research' | 'templates' | 'pigeon' | 'whiteboard';
+export type LabTab = 'solver' | 'simulation' | 'schematics' | 'feynman' | 'pdf' | 'research' | 'templates' | 'pigeon' | 'whiteboard' | 'engine';
 
 interface AiEngineeringLabProps {
   lang: Lang;
@@ -277,6 +279,83 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
       setFeynmanTopic(initialFeynmanTopic);
     }
   }, [initialFeynmanTopic]);
+
+  // Shared Audio Tutor ("استاد صوتی") using /api/ai/tts + Web Audio API
+  const [audioTutorPlaying, setAudioTutorPlaying] = useState(false);
+  const audioTutorRef = React.useRef<{ stop: () => void } | null>(null);
+
+  const stopAudioTutor = () => {
+    if (audioTutorRef.current) {
+      audioTutorRef.current.stop();
+      audioTutorRef.current = null;
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setAudioTutorPlaying(false);
+  };
+
+  const handleSpeakAudioTutor = async (textToSpeak: string) => {
+    unlockPigeonAudio();
+    stopAudioTutor();
+    const clean = textToSpeak.trim().slice(0, 750);
+    if (!clean) return;
+    setAudioTutorPlaying(true);
+
+    try {
+      const res = await fetch('/api/ai/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: clean,
+          voiceName: 'Puck',
+          style: lang === 'fa' ? 'با لحن استاد دانشگاه واضح و شمرده بخوان' : 'Read clearly like an engineering professor',
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.audioBase64) {
+          const bin = atob(data.audioBase64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const AudioCtx =
+            window.AudioContext ||
+            (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+          if (AudioCtx) {
+            const ctx = new AudioCtx();
+            if (ctx.state === 'suspended') await ctx.resume().catch(() => {});
+            const decoded = await ctx.decodeAudioData(bytes.buffer.slice(0));
+            const src = ctx.createBufferSource();
+            src.buffer = decoded;
+            src.connect(ctx.destination);
+            audioTutorRef.current = {
+              stop: () => {
+                try {
+                  src.stop();
+                  ctx.close();
+                } catch {}
+              },
+            };
+            src.onended = () => setAudioTutorPlaying(false);
+            src.start(0);
+            return;
+          }
+        }
+      }
+    } catch {
+      // fall back to speechSynthesis
+    }
+
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = lang === 'fa' ? 'fa-IR' : 'en-US';
+      utter.onend = () => setAudioTutorPlaying(false);
+      utter.onerror = () => setAudioTutorPlaying(false);
+      window.speechSynthesis.speak(utter);
+    } else {
+      setAudioTutorPlaying(false);
+    }
+  };
 
   // Initial trigger for simulation if empty
   useEffect(() => {
@@ -886,6 +965,19 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
             <Sparkles className="w-4 h-4 text-amber-400" />
             <span>{lang === 'fa' ? 'تخته سفید هوشمند' : 'AI Whiteboard'}</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => onChangeTab('engine')}
+            className={`inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap transition-colors cursor-pointer ${
+              activeTab === 'engine'
+                ? 'bg-gradient-to-r from-indigo-600 to-emerald-600 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            <Calculator className="w-4 h-4" />
+            <span>{lang === 'fa' ? 'موتور حل مهندسی' : 'Engineering Engine'}</span>
+          </button>
         </div>
       </div>
 
@@ -1011,13 +1103,31 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
             {solverResult && !solverLoading && (
               <div className="space-y-6">
-                <div>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">
-                    {solverResult.detectedDomain}
-                  </span>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-2">
-                    {solverResult.problemTitle}
-                  </h3>
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">
+                      {solverResult.detectedDomain}
+                    </span>
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-2">
+                      {solverResult.problemTitle}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (audioTutorPlaying) stopAudioTutor();
+                      else {
+                        const speech = `${solverResult.problemTitle}. ${solverResult.steps
+                          .map((s) => `${s.title}: ${s.explanation}`)
+                          .join(' ')} ${solverResult.physicalIntuition || ''}`;
+                        void handleSpeakAudioTutor(speech);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+                  >
+                    {audioTutorPlaying ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                    <span>{audioTutorPlaying ? (lang === 'fa' ? 'توقف صدا' : 'Stop Audio') : (lang === 'fa' ? 'استاد صوتی' : 'Audio Tutor')}</span>
+                  </button>
                 </div>
 
                 {solverResult.givenLatex && (
@@ -1935,6 +2045,7 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
       {/* TAB 5: PDF SLIDE & NOTE EXTRACTOR (ORIGINAL)                         */}
       {/* ===================================================================== */}
       {activeTab === 'pdf' && (
+        <div className="space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-5 glass-surface rounded-3xl p-6 space-y-4">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -2075,6 +2186,19 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
 
                 {pdfViewTab === 'summary' && (
                   <div className="space-y-4">
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (audioTutorPlaying) stopAudioTutor();
+                          else void handleSpeakAudioTutor(`${pdfResult.documentTitle}. ${pdfResult.summary}`);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+                      >
+                        {audioTutorPlaying ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                        <span>{audioTutorPlaying ? (lang === 'fa' ? 'توقف صدا' : 'Stop Audio') : (lang === 'fa' ? 'استاد صوتی' : 'Audio Tutor')}</span>
+                      </button>
+                    </div>
                     <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                       {pdfResult.summary}
                     </p>
@@ -2198,6 +2322,15 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
             )}
           </div>
         </div>
+
+        {/* Interactive Chat with PDF + Smart Quiz Generator (5/10/20 Qs) + Private Tutor Analytics */}
+        <PdfChatAndQuizPanel
+          lang={lang}
+          fileName={uploadedFile?.name || pdfResult?.documentTitle || ''}
+          notesText={pastedNotes || uploadedFile?.textContent || pdfResult?.summary || ''}
+          onSpeakText={handleSpeakAudioTutor}
+        />
+      </div>
       )}
 
       {/* ===================================================================== */}
@@ -2428,6 +2561,13 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
       {/* TAB 9: AI WHITEBOARD TUTOR (STEP-BY-STEP DRAWING + VOICE)              */}
       {/* ===================================================================== */}
       {activeTab === 'whiteboard' && <AiWhiteboardTutor lang={lang} />}
+
+      {/* ===================================================================== */}
+      {/* TAB 10: DETERMINISTIC ENGINEERING SOLVER ENGINE                        */}
+      {/* ===================================================================== */}
+      {activeTab === 'engine' && (
+        <EngineeringSolverEngine lang={lang} onSpeakText={handleSpeakAudioTutor} />
+      )}
 
       {/* ===================================================================== */}
       {/* TAB 8: CANTINA PIGEON 3D AI PROBLEM EXPLAINER                         */}

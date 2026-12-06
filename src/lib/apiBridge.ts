@@ -2975,6 +2975,155 @@ Return ONLY a valid JSON object matching this schema:
     });
   }
 
+  // 2b. Chat with PDF / Lecture Notes
+  if (apiPath === '/api/ai/pdf-chat') {
+    const fileName = String(body.fileName || 'جزوه درسی');
+    const textContent = String(body.textContent || '').trim();
+    const question = String(body.question || '').trim();
+    const lang = body.lang === 'en' ? 'en' : 'fa';
+    const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
+
+    if (!question) {
+      return jsonResponse({ error: lang === 'fa' ? 'لطفاً سوال خود را بنویسید.' : 'Question is required.' }, 400);
+    }
+
+    const historyText = history
+      .map((m: any) => `${m.role === 'user' ? 'Student' : 'Tutor'}: ${String(m.text || '').slice(0, 300)}`)
+      .join('\n');
+
+    const prompt = `You are a private university engineering tutor answering questions strictly based on the student's uploaded PDF/lecture notes.
+File: ${fileName}
+Uploaded Notes Excerpt:
+"""
+${textContent.slice(0, 8000)}
+"""
+${historyText ? `Recent Conversation:\n${historyText}\n` : ''}
+Student Question: ${question}
+Language: ${lang === 'fa' ? 'Persian (Farsi), clear, structured, with step-by-step reasoning and LaTeX formulas inside $...$' : 'English, clear and structured'}
+
+Output ONLY valid JSON:
+{
+  "answer": "پاسخ کامل، دقیق و آموزشی بر اساس جزوه",
+  "citedSection": "بخش یا موضوع مرتبط در جزوه",
+  "formulas": ["LaTeX formula without $$"]
+}`;
+
+    try {
+      const raw = await callGemini(
+        prompt,
+        'You are DaneshYar PDF Tutor. Answer accurately based on the provided notes. Output pure JSON only.'
+      );
+      const parsed = extractJson<any>(raw, null);
+      if (parsed && typeof parsed.answer === 'string' && parsed.answer.trim()) {
+        return jsonResponse({
+          answer: parsed.answer.trim(),
+          citedSection: parsed.citedSection || fileName,
+          formulas: Array.isArray(parsed.formulas) ? parsed.formulas : [],
+        });
+      }
+    } catch {
+      // Fallback below
+    }
+
+    const snippet = textContent ? textContent.slice(0, 260).replace(/\s+/g, ' ') : '';
+    return jsonResponse({
+      answer:
+        lang === 'fa'
+          ? `بر اساس جزوه «${fileName}» درباره «${question}»:\n\n۱) ابتدا مفاهیم پایه و فرضیات حاکم بر این بخش از جزوه را مشخص کنید.\n۲) روابط تعادل، تنش یا معادله حاکم را با واحدهای استاندارد SI بنویسید.\n${snippet ? `\nبخشی از متن جزوه شما:\n«${snippet}...»` : ''}`
+          : `Based on "${fileName}" regarding "${question}":\n1) Identify governing assumptions and boundary conditions.\n2) Apply the core balance/stress equation in SI units.`,
+      citedSection: fileName,
+      formulas: ['\\sigma = \\frac{M y}{I}, \\quad \\tau = \\frac{V Q}{I t}'],
+    });
+  }
+
+  // 2c. Smart Quiz Generator from PDF / Notes / Chapter
+  if (apiPath === '/api/ai/pdf-quiz') {
+    const fileName = String(body.fileName || 'جزوه مهندسی');
+    const textContent = String(body.textContent || '').trim();
+    const topic = String(body.topic || fileName).trim();
+    const count = Math.min(20, Math.max(5, Number(body.count) || 10));
+    const difficulty = String(body.difficulty || 'medium');
+    const lang = body.lang === 'en' ? 'en' : 'fa';
+
+    const prompt = `Generate ${count} multiple-choice university engineering questions at "${difficulty}" difficulty.
+Topic / Chapter: ${topic}
+Notes Content (use this if provided):
+"""
+${textContent.slice(0, 6500)}
+"""
+Language: ${lang === 'fa' ? 'Persian (Farsi)' : 'English'}
+
+Output ONLY valid JSON:
+{
+  "quizTitle": "عنوان آزمون",
+  "questions": [
+    {
+      "id": "q-1",
+      "question": "متن سوال",
+      "options": ["گزینه ۱", "گزینه ۲", "گزینه ۳", "گزینه ۴"],
+      "correctIndex": 0,
+      "explanation": "توضیح کوتاه پاسخ صحیح",
+      "topicTag": "موضوع کوتاه مثل خمش تیرها یا تنش برشی"
+    }
+  ]
+}`;
+
+    try {
+      const raw = await callGemini(
+        prompt,
+        'You are DaneshYar Smart Exam Generator. Output pure JSON only.'
+      );
+      const parsed = extractJson<any>(raw, null);
+      if (parsed && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+        return jsonResponse({
+          quizTitle: parsed.quizTitle || topic,
+          questions: parsed.questions.slice(0, count),
+        });
+      }
+    } catch {
+      // Fallback below
+    }
+
+    const baseTopics = lang === 'fa'
+      ? ['خمش تیرها', 'تنش برشی', 'ممان اینرسی', 'تحلیل تغییرشکل', 'پایداری و کمانش']
+      : ['Beam Bending', 'Shear Stress', 'Moment of Inertia', 'Deflection', 'Buckling'];
+    const fallbackQuestions = Array.from({ length: count }, (_, i) => {
+      const tag = baseTopics[i % baseTopics.length];
+      return {
+        id: `q-fb-${i + 1}`,
+        question:
+          lang === 'fa'
+            ? `سوال ${i + 1} (${difficulty === 'easy' ? 'آسان' : difficulty === 'hard' ? 'سخت' : 'متوسط'}) درباره ${tag} در «${topic}»: کدام رابطه یا مفهوم صحیح است؟`
+            : `Question ${i + 1} (${difficulty}) on ${tag} in "${topic}": Which statement is correct?`,
+        options:
+          lang === 'fa'
+            ? [
+                `در ${tag} مقدار بیشینه در تارهای دورتر از محور خنثی یا ناحیه بحرانی رخ می‌دهد`,
+                `مقدار تنش همیشه مستقل از هندسه سطح مقطع است`,
+                `ممان اینرسی بر حسب توان دوم طول تعریف می‌شود`,
+                `هیچ‌کدام از موارد بالا`,
+              ]
+            : [
+                `In ${tag}, peak normal stress occurs farthest from the neutral axis`,
+                `Stress is independent of cross-section geometry`,
+                `Moment of inertia has units of length squared`,
+                `None of the above`,
+              ],
+        correctIndex: 0,
+        explanation:
+          lang === 'fa'
+            ? `طبق رابطه σ = My/I در ${tag}، با افزایش فاصله y از محور خنثی، تنش خطی افزایش می‌یابد.`
+            : `By σ = My/I, bending stress increases linearly with distance y from the neutral axis.`,
+        topicTag: tag,
+      };
+    });
+
+    return jsonResponse({
+      quizTitle: lang === 'fa' ? `آزمون ${count} سوالی: ${topic}` : `${count}-Question Quiz: ${topic}`,
+      questions: fallbackQuestions,
+    });
+  }
+
   // 3. Smart PDF Slide / Note Extractor
   if (apiPath === '/api/ai/extract-pdf') {
     const fileName = body.fileName || 'Lecture Notes';
