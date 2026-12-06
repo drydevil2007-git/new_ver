@@ -47,13 +47,26 @@ export async function POST(req: NextRequest) {
     }
 
     // Fallback to secure Cloudflare Worker Proxy
-    const proxyRes = await fetch('https://bot.danshyar.ir/api/gemini', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    const proxyData = await proxyRes.json();
-    return NextResponse.json(proxyData, { status: proxyRes.status });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+    try {
+      const proxyRes = await fetch('https://bot.danshyar.ir/api/gemini', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+      if (!proxyRes.ok) {
+        return NextResponse.json(
+          { ok: false, error: `Proxy error (${proxyRes.status})` },
+          { status: proxyRes.status }
+        );
+      }
+      const proxyData = await proxyRes.json();
+      return NextResponse.json(proxyData, { status: proxyRes.status });
+    } finally {
+      clearTimeout(timeoutId);
+    }
   } catch (err: any) {
     return NextResponse.json(
       { ok: false, error: err?.message || 'Internal AI route error' },

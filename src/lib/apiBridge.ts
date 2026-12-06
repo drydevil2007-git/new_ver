@@ -75,9 +75,9 @@ async function callGemini(
   const temperature = typeof aiCfg.temperature === 'number' ? aiCfg.temperature : 0.4;
 
   // 1. Primary path: Secure Cloudflare Worker AI Proxy (works in Iran without VPN, keeps key hidden)
+  const proxyController = new AbortController();
+  const proxyTimeoutId = setTimeout(() => proxyController.abort(), 8000);
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 18000);
     const proxyRes = await originalFetch(CLOUDFLARE_AI_PROXY_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -88,9 +88,8 @@ async function callGemini(
         temperature,
         models,
       }),
-      signal: controller.signal,
+      signal: proxyController.signal,
     });
-    clearTimeout(timeoutId);
 
     if (proxyRes.ok) {
       const proxyData = await proxyRes.json();
@@ -100,6 +99,8 @@ async function callGemini(
     }
   } catch {
     // Fall through to user-provided key if available
+  } finally {
+    clearTimeout(proxyTimeoutId);
   }
 
   // 2. Secondary fallback: User's own custom API key (if configured in Admin/Settings)
@@ -133,10 +134,10 @@ async function callGemini(
   let lastError: Error | null = null;
 
   for (const model of models) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
     try {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
 
       const res = await originalFetch(url, {
         method: 'POST',
@@ -144,8 +145,6 @@ async function callGemini(
         body: JSON.stringify(body),
         signal: controller.signal,
       });
-
-      clearTimeout(timeoutId);
 
       if (!res.ok) {
         throw new Error(`Model ${model} returned status ${res.status}`);
@@ -159,6 +158,8 @@ async function callGemini(
     } catch (err) {
       lastError = err instanceof Error ? err : new Error(String(err));
       // continue to next candidate model
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
 

@@ -34,8 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
-# vercel
+# vercel & firebase cache
 .vercel
+.firebase/
 
 # typescript
 *.tsbuildinfo

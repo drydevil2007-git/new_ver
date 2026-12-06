@@ -8,8 +8,6 @@
     "start": "next start"
   },
   "dependencies": {
-    "@types/katex": "^0.16.8",
-    "@types/three": "^0.187.0",
     "firebase": "^13.4.0",
     "katex": "^0.19.1",
     "lucide-react": "^1.84.0",
@@ -20,9 +18,11 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/katex": "^0.16.8",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
     "typescript": "^5"
   }
 }

@@ -125,20 +125,51 @@ export const AiWhiteboardTutor: React.FC<AiWhiteboardTutorProps> = ({ lang }) =>
     const target = (customPrompt ?? problem).trim();
     if (!target) return;
     if (customPrompt) setProblem(customPrompt);
-    setLoading(true);
     setError(null);
     stopVoice();
     setIsPlaying(false);
+
+    // Check sessionStorage cache first for instant load on repeated topics
+    const cacheKey = `dy_wb_cache_${lang}:${target}`;
+    try {
+      const cachedRaw = sessionStorage.getItem(cacheKey);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw) as WhiteboardLesson;
+        if (cached && Array.isArray(cached.steps) && cached.steps.length > 0) {
+          setLesson(cached);
+          setStepIdx(0);
+          setDrawNonce((n) => n + 1);
+          clearCanvas();
+          if (autoPlay) setIsPlaying(true);
+          return;
+        }
+      }
+    } catch {
+      // ignore cache errors
+    }
+
+    setLoading(true);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 14000);
 
     try {
       const res = await fetch('/api/ai/whiteboard', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ problem: target, lang }),
+        signal: controller.signal,
       });
+      if (!res.ok) {
+        throw new Error(`خطای سرور (${res.status}) در تولید تخته سفید`);
+      }
       const data = await res.json();
-      if (!res.ok || !Array.isArray(data?.steps)) {
+      if (!Array.isArray(data?.steps) || data.steps.length === 0) {
         throw new Error(data?.error || 'خطا در تولید تخته سفید هوشمند');
+      }
+      try {
+        sessionStorage.setItem(cacheKey, JSON.stringify(data));
+      } catch {
+        // ignore quota errors
       }
       setLesson(data);
       setStepIdx(0);
@@ -146,8 +177,13 @@ export const AiWhiteboardTutor: React.FC<AiWhiteboardTutorProps> = ({ lang }) =>
       clearCanvas();
       if (autoPlay) setIsPlaying(true);
     } catch (e: any) {
-      setError(e?.message || 'خطای ارتباط با سرور');
+      if (e?.name === 'AbortError') {
+        setError(lang === 'fa' ? 'زمان پاسخگویی هوش مصنوعی تمام شد؛ لطفاً دوباره تلاش کنید.' : 'AI request timed out; please retry.');
+      } else {
+        setError(e?.message || 'خطای ارتباط با سرور');
+      }
     } finally {
+      window.clearTimeout(timeoutId);
       setLoading(false);
     }
   };
