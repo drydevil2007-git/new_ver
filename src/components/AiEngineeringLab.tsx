@@ -39,8 +39,9 @@ import { CantinaPigeon3D, PigeonVideoScene, unlockPigeonAudio } from './CantinaP
 import { AiWhiteboardTutor } from './AiWhiteboardTutor';
 import { EngineeringSolverEngine } from './EngineeringSolverEngine';
 import { PdfChatAndQuizPanel } from './PdfChatAndQuizPanel';
+import { PhysicsSimulationsHub } from './PhysicsSimulationsHub';
 
-export type LabTab = 'solver' | 'simulation' | 'schematics' | 'feynman' | 'pdf' | 'research' | 'templates' | 'pigeon' | 'whiteboard' | 'engine';
+export type LabTab = 'solver' | 'simulation' | 'schematics' | 'feynman' | 'pdf' | 'research' | 'templates' | 'pigeon' | 'whiteboard' | 'engine' | 'physics';
 
 interface AiEngineeringLabProps {
   lang: Lang;
@@ -977,6 +978,19 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
           >
             <Calculator className="w-4 h-4" />
             <span>{lang === 'fa' ? 'موتور حل مهندسی' : 'Engineering Engine'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onChangeTab('physics')}
+            className={`inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap transition-colors cursor-pointer ${
+              activeTab === 'physics'
+                ? 'bg-gradient-to-r from-sky-600 to-cyan-500 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            <Activity className="w-4 h-4" />
+            <span>{lang === 'fa' ? 'شبیه‌سازی فیزیک' : 'Physics Lab'}</span>
           </button>
         </div>
       </div>
@@ -2567,6 +2581,13 @@ export const AiEngineeringLab: React.FC<AiEngineeringLabProps> = ({
       {/* ===================================================================== */}
       {activeTab === 'engine' && (
         <EngineeringSolverEngine lang={lang} onSpeakText={handleSpeakAudioTutor} />
+      )}
+
+      {/* ===================================================================== */}
+      {/* TAB 11: INTERACTIVE PHYSICS SIMULATIONS LAB (PHYSICSHUB INSPIRED)     */}
+      {/* ===================================================================== */}
+      {activeTab === 'physics' && (
+        <PhysicsSimulationsHub lang={lang} onSpeakText={handleSpeakAudioTutor} />
       )}
 
       {/* ===================================================================== */}
