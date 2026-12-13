@@ -637,11 +637,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     try {
       const raw = localStorage.getItem('daneshyar_registered_users_v1');
       const list = raw ? JSON.parse(raw) : [];
+      const randBytes = new Uint8Array(12);
+      crypto.getRandomValues(randBytes);
+      const randomTempPass = Array.from(randBytes, (b) => b.toString(16).padStart(2, '0')).join('');
       const newRegUser = {
         id: `usr-${Date.now()}`,
         name: newUserName.trim(),
         email: newUserEmail.trim().toLowerCase(),
-        password: '1234',
+        password: `locked:${randomTempPass}`,
         university: 'دانشگاه صنعتی شریف',
         field: 'مهندسی کامپیوتر',
         role: newUserRole === 'Professor' ? 'professor' : newUserRole === 'Admin' ? 'admin' : 'student',

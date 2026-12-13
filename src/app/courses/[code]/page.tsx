@@ -22,9 +22,13 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
   if (!course) {
     return { title: 'درس یافت نشد | دانشیار' };
   }
+  const canonicalUrl = `https://danshyar.ir/courses/${encodeURIComponent(course.code)}`;
   return {
     title: `${course.code} — ${course.titleFa} | دانشیار`,
-    description: course.feynmanAnalogyFa || course.titleFa,
+    description: course.feynmanAnalogyFa || `${course.titleFa} (${course.titleEn}) — آموزش شهودی فاینمن، فرمول‌های کلیدی و نمونه سوال امتحانی در دانشیار.`,
+    alternates: {
+      canonical: canonicalUrl,
+    },
   };
 }
 
@@ -40,9 +44,28 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
   }
 
   const detail = getCourseRichDetail(course, ENGINEERING_COURSES);
+  const courseJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: course.titleFa,
+    alternateName: course.titleEn,
+    courseCode: course.code,
+    description: course.feynmanAnalogyFa || detail.feynmanChild5Fa || course.titleFa,
+    inLanguage: 'fa',
+    isAccessibleForFree: true,
+    provider: {
+      '@type': 'Organization',
+      name: 'دانشیار (DaneshYar)',
+      url: 'https://danshyar.ir',
+    },
+  };
 
   return (
     <div className="min-h-screen canvas-backdrop py-8 px-4 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+      />
       <div className="max-w-4xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <Link
@@ -52,7 +75,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
             ← بازگشت به پلتفرم دانشیار
           </Link>
           <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 text-xs font-mono font-bold">
-            Next.js SSR · {course.code}
+            کد درس · {course.code}
           </span>
         </div>
 

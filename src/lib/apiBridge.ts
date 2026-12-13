@@ -28,7 +28,8 @@ function getApiKey(): string {
   } catch {
     /* ignore */
   }
-  return (typeof import.meta !== 'undefined' && process.env.NEXT_PUBLIC_GEMINI_API_KEY) || '';
+  // Never bundle NEXT_PUBLIC_GEMINI_API_KEY in client JS; default AI goes through bot.danshyar.ir proxy
+  return '';
 }
 
 function getLocal<T>(key: string, fallback: T): T {

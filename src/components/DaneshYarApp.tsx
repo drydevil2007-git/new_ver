@@ -224,10 +224,18 @@ export default function App() {
   // Complete any pending Google Redirect sign-in on boot
   useEffect(() => {
     completeGoogleRedirectSignIn()
-      .then((gUser) => {
+      .then(async (gUser) => {
         if (!gUser) return;
         const email = gUser.email.toLowerCase();
-        const isAdmin = ['hashssshdh@gmail.com', 'drydevil2007@gmail.com', 'admin@danshyar.ir', 'admin@gmail.com'].includes(email);
+        // Admin role must come from Firebase Custom Claims / server verification, never hardcoded emails
+        let isAdmin = false;
+        try {
+          const { getAuth } = await import('firebase/auth');
+          const tokenRes = await getAuth().currentUser?.getIdTokenResult();
+          isAdmin = tokenRes?.claims?.admin === true;
+        } catch {
+          isAdmin = false;
+        }
         const initials = (gUser.name || email).trim().slice(0, 2).toUpperCase();
         handleLoginSuccess(
           {
