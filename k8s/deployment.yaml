@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: danshyar-web
+  namespace: danshyar
+  labels:
+    app: danshyar-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: danshyar-web
+  template:
+    metadata:
+      labels:
+        app: danshyar-web
+    spec:
+      containers:
+        - name: danshyar-web
+          image: ghcr.io/drydevil2007-git/danshyar-web:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: danshyar-secrets
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 20

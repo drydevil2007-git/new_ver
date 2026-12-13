@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: danshyar-web
+  namespace: danshyar
+spec:
+  type: ClusterIP
+  selector:
+    app: danshyar-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
