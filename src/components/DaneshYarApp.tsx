@@ -730,7 +730,6 @@ export default function App() {
 
         {/* Main Active View */}
         <main id="main-content" className="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 pb-24 lg:pb-6">
-          <Suspense fallback={<div role="status" aria-live="polite" className="py-24 text-center text-sm text-slate-500">در حال بارگذاری…</div>}>
           {activeSection === 'overview' && (
             <OverviewHero
               lang={lang}
@@ -748,6 +747,8 @@ export default function App() {
               viewedReelIds={viewedReelIds}
             />
           )}
+
+          <Suspense fallback={<div aria-hidden="true" className="py-24 flex justify-center"><div className="w-6 h-6 rounded-full border-2 border-sky-600 border-t-transparent animate-spin" /></div>}>
 
           {activeSection === 'exam-sprint' && (
             <ExamSprintHub

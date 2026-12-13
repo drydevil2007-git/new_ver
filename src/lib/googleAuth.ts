@@ -5,6 +5,9 @@ import {
   signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
   browserLocalPersistence,
   setPersistence,
   onAuthStateChanged,
@@ -125,4 +128,31 @@ export async function signOutGoogle(): Promise<void> {
   } catch {
     // Ignore if user wasn't signed in via Firebase
   }
+}
+
+export async function signInWithEmailAccount(
+  email: string,
+  password: string
+): Promise<GoogleAuthResult & { isAdmin: boolean }> {
+  const cred = await signInWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
+  const tokenRes = await cred.user.getIdTokenResult();
+  return {
+    ...mapFirebaseUser(cred.user),
+    isAdmin: tokenRes?.claims?.admin === true,
+  };
+}
+
+export async function registerWithEmailAccount(
+  name: string,
+  email: string,
+  password: string
+): Promise<GoogleAuthResult> {
+  const cred = await createUserWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
+  if (name.trim()) {
+    await updateProfile(cred.user, { displayName: name.trim() }).catch(() => {});
+  }
+  return {
+    ...mapFirebaseUser(cred.user),
+    name: name.trim() || cred.user.email?.split('@')[0] || 'Student',
+  };
 }

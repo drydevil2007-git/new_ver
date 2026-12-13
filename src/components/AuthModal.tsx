@@ -22,7 +22,11 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { Lang, UserRole, UserSession } from '../types/app';
-import { signInWithGoogleAccount } from '../lib/googleAuth';
+import {
+  signInWithGoogleAccount,
+  signInWithEmailAccount,
+  registerWithEmailAccount,
+} from '../lib/googleAuth';
 
 interface AuthModalProps {
   lang: Lang;
@@ -46,28 +50,27 @@ function normalizeDigits(input: string): string {
 }
 
 async function hashPassword(password: string): Promise<string> {
-  try {
-    if (typeof crypto !== 'undefined' && crypto.subtle) {
-      const data = new TextEncoder().encode(`dy_salt_v2::${password}`);
-      const buf = await crypto.subtle.digest('SHA-256', data);
-      return 'sha256:' + Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-    }
-  } catch {
-    // Fallback below if insecure HTTP context disables crypto.subtle
+  if (typeof crypto !== 'undefined' && crypto.subtle) {
+    const data = new TextEncoder().encode(`dy_salt_v2::${password}`);
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return 'sha256:' + Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
   }
-  return `plain:${password}`;
+  // Deterministic non-plaintext digest fallback when WebCrypto is unavailable
+  let h1 = 0x811c9dc5;
+  const salted = `dy_salt_v2::${password}`;
+  for (let i = 0; i < salted.length; i++) {
+    h1 ^= salted.charCodeAt(i);
+    h1 = Math.imul(h1, 0x01000193);
+  }
+  return `fnv1a:${(h1 >>> 0).toString(16).padStart(8, '0')}`;
 }
 
 async function verifyPassword(stored: string, candidate: string): Promise<boolean> {
   if (!stored) return false;
-  if (stored.startsWith('sha256:')) {
+  if (stored.startsWith('sha256:') || stored.startsWith('fnv1a:')) {
     return (await hashPassword(candidate)) === stored;
   }
-  if (stored.startsWith('plain:')) {
-    return stored === `plain:${candidate}`;
-  }
-  // Backward compatibility with legacy plaintext entries
-  return stored === candidate;
+  return false;
 }
 
 // Alphanumeric CAPTCHA generator excluding visually ambiguous characters (0, O, 1, I)
@@ -369,6 +372,36 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       return;
     }
 
+    // Primary: Firebase Authentication (Email & Password, synced across devices)
+    try {
+      const fbUser = await signInWithEmailAccount(email, pass);
+      const existing = getStoredUsers().find((u) => u.email.toLowerCase() === email);
+      const session: UserSession = existing
+        ? { ...existing, id: fbUser.uid, role: fbUser.isAdmin ? 'admin' : 'student' }
+        : {
+            id: fbUser.uid,
+            name: fbUser.name,
+            email: fbUser.email,
+            university: lang === 'fa' ? 'دانشگاه صنعتی شریف' : 'Sharif University',
+            field: lang === 'fa' ? 'مهندسی و علوم پایه' : 'Engineering',
+            role: fbUser.isAdmin ? 'admin' : 'student',
+            avatarInitials: computeInitials(fbUser.name),
+            joinedAt: new Date().toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US'),
+            photoURL: fbUser.photoURL || REG_AVATAR_PRESETS[0].url,
+          };
+      onLoginSuccess(session, false);
+      onClose();
+      return;
+    } catch (fbErr: any) {
+      const code = fbErr?.code || '';
+      if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
+        setErrorMsg(lang === 'fa' ? 'ایمیل یا رمز عبور نادرست است.' : 'Incorrect email or password.');
+        regenerateLoginCaptcha();
+        return;
+      }
+      // Fall through to local hashed user store if Firebase Email/Password isn't enabled or user is offline
+    }
+
     const stored = getStoredUsers();
     const matched = stored.find((u) => u.email.toLowerCase() === email);
 
@@ -445,11 +478,27 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
 
     // Standard registration strictly assigns student or professor role with full auto-created profile
+    let firebaseUid = `usr-${Date.now()}`;
+    try {
+      const createdFb = await registerWithEmailAccount(name, email, pass);
+      firebaseUid = createdFb.uid;
+    } catch (fbErr: any) {
+      if (fbErr?.code === 'auth/email-already-in-use') {
+        setErrorMsg(
+          lang === 'fa'
+            ? 'این ایمیل قبلاً ثبت‌نام شده است. لطفاً به تب «ورود» بروید یا با گوگل وارد شوید.'
+            : 'This email is already registered. Please switch to Sign In or use Google.'
+        );
+        return;
+      }
+      // Continue with local hashed account if Firebase Email/Password is disabled or offline
+    }
+
     const defaultAvatarUrl = selectedAvatar || REG_AVATAR_PRESETS[0].url;
     const studentId = `DY-${Math.floor(10000 + Math.random() * 90000)}`;
 
     const session: UserSession = {
-      id: `usr-${Date.now()}`,
+      id: firebaseUid,
       name,
       email,
       university: regUniversity.trim() || (lang === 'fa' ? 'دانشگاه صنعتی امیرکبیر' : 'Amirkabir University'),
