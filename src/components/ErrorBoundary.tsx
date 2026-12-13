@@ -1,5 +1,7 @@
 'use client';
 import React from 'react';
+import * as Sentry from '@sentry/browser';
+import { initSentryClient } from './SentryInit';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -25,6 +27,8 @@ export class ErrorBoundary extends React.Component<
   componentDidCatch(error: Error) {
     // Keep console telemetry for debugging without crashing the entire root
     console.error('[DaneshYar ErrorBoundary]', error);
+    initSentryClient();
+    Sentry.captureException(error);
   }
 
   render() {

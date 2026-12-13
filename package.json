@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@sentry/browser": "^11.27.0",
     "firebase": "^13.4.0",
     "katex": "^0.19.1",
     "lucide-react": "^1.84.0",

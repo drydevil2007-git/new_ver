@@ -2,6 +2,8 @@
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
+import * as Sentry from '@sentry/browser';
+import { initSentryClient } from '@/components/SentryInit';
 
 export default function GlobalError({
   error,
@@ -12,6 +14,8 @@ export default function GlobalError({
 }) {
   useEffect(() => {
     console.error('[DaneshYar Route Error]:', error);
+    initSentryClient();
+    Sentry.captureException(error);
   }, [error]);
 
   return (
