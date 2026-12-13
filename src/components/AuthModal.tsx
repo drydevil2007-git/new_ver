@@ -80,13 +80,7 @@ function createRandomCaptcha(): string {
   return result;
 }
 
-// Authorized system administrator accounts (recognized strictly upon standard email + password or verified Google sign-in)
-const AUTHORIZED_ADMIN_EMAILS = [
-  'hashssshdh@gmail.com',
-  'drydevil2007@gmail.com',
-  'admin@danshyar.ir',
-  'admin@gmail.com',
-];
+// Admin privileges are verified strictly via Firebase Auth Custom Claims (`claims.admin === true`).
 
 const makeSvgAvatar = (bg: string, fg: string, symbol: string) =>
   `data:image/svg+xml;utf8,${encodeURIComponent(
@@ -210,7 +204,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       const gUser = await signInWithGoogleAccount();
       if (!gUser) return; // Redirecting to Google Sign-In
       const email = gUser.email.toLowerCase();
-      const isAuthorizedAdmin = AUTHORIZED_ADMIN_EMAILS.includes(email);
+      let isAuthorizedAdmin = false;
+      try {
+        const { getAuth } = await import('firebase/auth');
+        const tokenRes = await getAuth().currentUser?.getIdTokenResult();
+        isAuthorizedAdmin = tokenRes?.claims?.admin === true;
+      } catch {
+        isAuthorizedAdmin = false;
+      }
 
       if (isAuthorizedAdmin) {
         const adminSession: UserSession = {
@@ -388,19 +389,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         return;
       }
       const { password: _pwd, ...session } = matched;
-      const isAdmin = AUTHORIZED_ADMIN_EMAILS.includes(email);
-      onLoginSuccess({ ...session, role: isAdmin ? 'admin' : (session.role === 'admin' ? 'student' : session.role) }, false);
+      // Local email/password accounts can never self-elevate to admin
+      onLoginSuccess({ ...session, role: session.role === 'admin' ? 'student' : session.role }, false);
       onClose();
-      return;
-    }
-
-    if (AUTHORIZED_ADMIN_EMAILS.includes(email)) {
-      setErrorMsg(
-        lang === 'fa'
-          ? 'برای ورود به حساب مدیریت، از «ورود با حساب گوگل» استفاده کنید یا ابتدا در تب ثبت‌نام رمز عبور تنظیم نمایید.'
-          : 'For administrator login, please sign in with Google or register a password first.'
-      );
-      regenerateLoginCaptcha();
       return;
     }
 

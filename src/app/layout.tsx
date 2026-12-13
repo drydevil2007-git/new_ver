@@ -32,13 +32,6 @@ export default function RootLayout({
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="manifest" href="/manifest.webmanifest" />
-        <link
-          rel="preload"
-          as="font"
-          type="font/woff2"
-          href="/fonts/Vazirmatn-Variable.woff2"
-          crossOrigin="anonymous"
-        />
         <link rel="stylesheet" href="/katex/katex.min.css" />
         <script src="/scripts/tailwindcss.js" />
         <script

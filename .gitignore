@@ -34,9 +34,10 @@ yarn-error.log*
 .env*
 !.env.example
 
-# vercel & firebase cache
+# vercel & firebase & k8s secrets
 .vercel
 .firebase/
+k8s/secret.yaml
 
 # typescript
 *.tsbuildinfo
