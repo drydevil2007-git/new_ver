@@ -10,7 +10,6 @@ import {
   Mic,
   Network,
   Users,
-  Sparkles,
   Landmark,
   Box,
   Target,
@@ -40,8 +39,6 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
   onOpenReelStory,
   viewedReelIds = [],
 }) => {
-  const DirArrow = lang === 'fa' ? ArrowLeft : ArrowRight;
-
   const capabilities = [
     {
       id: 'exam-sprint',
@@ -137,12 +134,12 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
 
   const stats = [
     {
-      value: `${ENGINEERING_COURSES.length}+`,
-      label: lang === 'fa' ? 'درس از هسته‌ای تا علوم سیاسی' : 'Courses: Nuclear to Political Sci.',
+      value: `${ENGINEERING_COURSES.length}`,
+      label: lang === 'fa' ? 'راهنمای درسیِ گزیده' : 'Curated course guides',
     },
     {
       value: `${ENGINEERING_FIELDS.length}`,
-      label: lang === 'fa' ? 'رشته دانشگاهی در ۱۰ دانشکده' : 'University Fields · 10 Faculties',
+      label: lang === 'fa' ? 'حوزهٔ موضوعی در ۱۰ دانشکده' : 'Subject areas · 10 faculties',
     },
     {
       value: lang === 'fa' ? '۶ مدل سه‌بعدی' : '6 3D Labs',
@@ -204,9 +201,7 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
 
   const primaryBtn =
     'inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 text-white dark:bg-amber-300 dark:text-slate-950 text-sm font-bold shadow-[0_3px_0_0_var(--color-sky-600)] dark:shadow-[0_3px_0_0_var(--color-sky-400)] hover:-translate-y-px active:translate-y-[2px] active:shadow-none transition-transform cursor-pointer';
-  const secondaryBtn =
-    'inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white/80 dark:bg-slate-900/60 hover:border-sky-600 dark:hover:border-sky-400 text-slate-900 dark:text-slate-100 text-sm font-semibold transition-colors cursor-pointer';
-
+  const DirArrow = lang === 'fa' ? ArrowLeft : ArrowRight;
   return (
     <div className="space-y-12 sm:space-y-16">
       {/* Hero: statement on the left, a worked solution on the right */}
@@ -215,39 +210,21 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
           <div className="lg:col-span-7 space-y-7">
             <h1 className="text-[1.9rem] sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white leading-[1.45] sm:leading-[1.4] [text-wrap:balance]">
               {lang === 'fa'
-                ? 'تسلط عمیق بر همه علوم دانشگاهی؛ از مهندسی هسته‌ای تا علوم سیاسی'
-                : 'Master University Disciplines from Nuclear Engineering to Political Science'}
+                ? 'مفاهیم دانشگاهی را ساده‌تر یاد بگیر؛ از مهندسی تا علوم انسانی'
+                : 'Learn university concepts more simply, from engineering to the humanities'}
             </h1>
             <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-[1.95] max-w-[62ch]">
               {lang === 'fa'
-                ? `دانشیار ${ENGINEERING_COURSES.length} درس سرفصل رسمی در ${ENGINEERING_FIELDS.length} رشته دانشگاهی (مهندسی هسته‌ای، برق، کامپیوتر، پزشکی، حقوق، اقتصاد، روان‌شناسی تا علوم سیاسی و روابط بین‌الملل) را همراه با نقشه سه‌بعدی پیش‌نیازها، مدل‌های سه‌بعدی تعاملی و دستیار فاینمن یکجا گرد آورده است.`
-                : `DaneshYar unifies ${ENGINEERING_COURSES.length} official curriculum courses across ${ENGINEERING_FIELDS.length} disciplines (from Nuclear Engineering, Medicine, Law, and Economics to Political Science & IR) with 3D prerequisite graphs, interactive 3D labs, and Feynman AI.`}
+                ? `دانشیار ${ENGINEERING_COURSES.length} راهنمای درسیِ گزیده را در ${ENGINEERING_FIELDS.length} حوزهٔ موضوعی گرد آورده است. عمق پوشش در هر حوزه یکسان نیست و این راهنماها جایگزین چارت رسمی و به‌روز دانشگاه شما نیستند؛ نقشهٔ پیش‌نیازها، آزمایشگاه‌های تعاملی و دستیار فاینمن هم در دسترس‌اند.`
+                : `DaneshYar offers ${ENGINEERING_COURSES.length} curated course guides across ${ENGINEERING_FIELDS.length} subject areas. Coverage varies by area; these guides support learning and are not a substitute for your university's current official program. Explore prerequisite maps, interactive labs, and Feynman AI.`}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button type="button" onClick={() => onNavigate('exam-sprint')} className={primaryBtn}>
-                <Target className="w-4 h-4" aria-hidden="true" />
-                <span>{lang === 'fa' ? 'برای امتحان بعدی‌ات برنامه بساز' : 'Build Your Exam Prep Plan'}</span>
-              </button>
-              <button type="button" onClick={() => onOpenLabTab('solver')} className={secondaryBtn}>
-                <Calculator className="w-4 h-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-                <span>{lang === 'fa' ? 'حل فرمول و معادله' : 'Formula Solver'}</span>
-              </button>
-              <button type="button" onClick={() => onOpenLabTab('feynman')} className={secondaryBtn}>
-                <Sparkles className="w-4 h-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-                <span>{lang === 'fa' ? 'دستیار فاینمن' : 'Feynman AI'}</span>
+              <button type="button" onClick={() => onNavigate('courses')} className={primaryBtn}>
+                <BookOpen className="w-4 h-4" aria-hidden="true" />
+                <span>{lang === 'fa' ? 'مرور راهنماهای درسی' : 'Browse course guides'}</span>
               </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('courses')}
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-sky-700 dark:text-sky-300 underline decoration-sky-300 dark:decoration-sky-700 underline-offset-[6px] hover:decoration-current cursor-pointer"
-            >
-              <Network className="w-4 h-4" aria-hidden="true" />
-              <span>{lang === 'fa' ? 'نقشه سه‌بعدی و کاتالوگ دروس' : '3D Mind Map & Courses'}</span>
-              <DirArrow className="w-4 h-4 transition-transform rtl:group-hover:-translate-x-0.5 ltr:group-hover:translate-x-0.5" aria-hidden="true" />
-            </button>
           </div>
 
           {/* The memorable element: one solved problem, drawn like a page of an engineer's notebook */}
@@ -290,13 +267,6 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
                   ? 'نمونه‌ای از خروجی حل‌کننده؛ هر گام قابل بررسی و پرسیدن است.'
                   : 'Sample solver output — every step can be checked and questioned.'}
               </span>
-              <button
-                type="button"
-                onClick={() => onOpenLabTab('solver')}
-                className="shrink-0 font-semibold text-sky-700 dark:text-sky-300 hover:underline cursor-pointer"
-              >
-                {lang === 'fa' ? 'مسئله‌ی خودت را بده' : 'Try your own'}
-              </button>
             </figcaption>
           </figure>
         </div>
@@ -315,6 +285,14 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
             </div>
           ))}
         </dl>
+        <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+          {lang === 'fa'
+            ? 'این اعداد شمار مدخل‌ها و حوزه‌های موضوعی‌اند، نه تعداد رشته‌های رسمی یا تأیید سرفصل تک‌تک درس‌ها. '
+            : 'These numbers count entries and subject areas, not official degree programs or individually verified syllabi. '}
+          <a href="/course-sources.html" className="font-semibold text-sky-700 underline underline-offset-2 dark:text-sky-300">
+            {lang === 'fa' ? 'منابع و دامنهٔ پوشش' : 'Sources and coverage'}
+          </a>
+        </p>
       </section>
 
       {/* Instagram-Style DaneshReels Story Circles */}

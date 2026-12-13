@@ -1,5 +1,5 @@
 /**
- * DanehsYar Comprehensive University Course Database Client Helper
+ * DaneshYar Course Guide Database Client Helper
  * Provides type-safe querying, filtering, and export capabilities.
  */
 
@@ -59,6 +59,7 @@ export interface CourseDatabasePayload {
     totalFaculties: number;
     license: string;
     curriculaStandards: string[];
+    sourceNote: string;
   };
   faculties: CourseDatabaseFaculty[];
   disciplines: CourseDatabaseDiscipline[];
