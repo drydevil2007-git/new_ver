@@ -61,8 +61,8 @@ interface RichMathTextProps {
 export const RichMathText: React.FC<RichMathTextProps> = ({ text, className = '' }) => {
   const segments = useMemo(() => {
     if (!text) return [];
-    const tokens: Array<{ type: 'text' | 'block' | 'inline'; value: string }> = [];
-    const regex = /(\$\$[\s\S]+?\$\$|\$[^\n$]+?\$)/g;
+    const tokens: Array<{ type: 'text' | 'block' | 'inline' | 'link'; value: string }> = [];
+    const regex = /(\$\$[\s\S]+?\$\$|\$[^\n$]+?\$|\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g;
     let lastIndex = 0;
     let match: RegExpExecArray | null;
 
@@ -73,8 +73,10 @@ export const RichMathText: React.FC<RichMathTextProps> = ({ text, className = ''
       const raw = match[0];
       if (raw.startsWith('$$')) {
         tokens.push({ type: 'block', value: raw.slice(2, -2) });
-      } else {
+      } else if (raw.startsWith('$')) {
         tokens.push({ type: 'inline', value: raw.slice(1, -1) });
+      } else {
+        tokens.push({ type: 'link', value: raw });
       }
       lastIndex = regex.lastIndex;
     }
@@ -92,6 +94,21 @@ export const RichMathText: React.FC<RichMathTextProps> = ({ text, className = ''
         }
         if (seg.type === 'inline') {
           return <LatexBlock key={i} math={seg.value} displayMode={false} className="mx-1" />;
+        }
+        if (seg.type === 'link') {
+          const link = seg.value.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+          if (!link) return <span key={i}>{seg.value}</span>;
+          return (
+            <a
+              key={i}
+              href={link[2]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-600 dark:text-sky-400 underline underline-offset-2 hover:text-sky-700 dark:hover:text-sky-300"
+            >
+              {link[1]}
+            </a>
+          );
         }
         return <span key={i}>{seg.value}</span>;
       })}

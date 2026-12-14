@@ -348,6 +348,122 @@ Never let paywalls stop your university research. Over 50% of recent scholarly l
     takeawaysEn: ['Time differentiation maps to multiplication by s.'],
     status: 'published',
   },
+  {
+    id: 'art-spaced-retrieval-university-study',
+    titleFa: 'چطور برای دانشگاه درس بخوانیم تا مطالب را به‌موقع به یاد بیاوریم؟',
+    titleEn: 'How to Study at University So You Can Recall What You Learn for Exams',
+    categoryFa: 'مهارت‌های یادگیری دانشگاهی',
+    categoryEn: 'University Study Skills',
+    difficulty: 'introductory',
+    authorFa: 'تیم آموزش و پژوهش دانشیار',
+    authorEn: 'DaneshYar Learning Team',
+    readMinutes: 6,
+    date: '۱۴۰۵/۰۹/۲۳',
+    image: '/src/assets/images/hero_engineering_lab_1795017177911.jpg',
+    excerptFa: 'یادآوری فعال و مرور فاصله‌دار را برای ماندگاری بهتر مطالب دانشگاهی به کار ببرید؛ همراه با نمونه‌هایی از حسابان و مدارهای الکتریکی.',
+    excerptEn: 'Use active recall and spaced review to retain university coursework, with practical examples from calculus and electrical circuits.',
+    markdownFa: `در دانشگاه، آشنا به نظر رسیدن یک مبحث با بلدبودنش فرق دارد. ممکن است جزوه را چند بار بخوانید و هنگام مرور همه‌چیز روشن به نظر برسد، اما موقع حل مسئله یا پاسخ‌دادن به سؤال امتحان نتوانید از دانسته‌هایتان استفاده کنید.
+
+برای مطالعهٔ ماندگارتر، دو روش ساده و پژوهش‌پشتوانه‌دار را امتحان کنید: یادآوری فعال و مرور فاصله‌دار. در روش اول، بدون نگاه‌کردن به جزوه تلاش می‌کنید مطالب را از حافظه به یاد بیاورید. در روش دوم، این تلاش را به‌جای یک نوبت طولانی، در چند نوبت طی روزها و هفته‌ها پخش می‌کنید.
+
+## یادآوری فعال: جزوه را ببندید و از خودتان امتحان بگیرید
+بعد از مطالعهٔ یک مبحث، جزوه را ببندید و سعی کنید نکته‌های اصلی را روی کاغذ بنویسید، برای خودتان توضیح دهید یا مسئله‌ای مرتبط حل کنید. سپس پاسخ را با منبع درسی یا پاسخ‌نامه بسنجید و اشتباه‌ها و جاافتادگی‌ها را اصلاح کنید.
+
+این کار فقط برای درس‌های حفظی نیست. در ریاضی، فیزیک و مهندسی هم می‌توانید از حافظه مسیر حل را بازسازی کنید، فرض‌های یک قضیه را نام ببرید یا رابطهٔ میان چند مفهوم را توضیح دهید.
+
+اگر گیر کردید، می‌توانید یک راهنمای کوتاه یا سرنخ ببینید؛ بعد منبع را ببندید و راه‌حل را خودتان از ابتدا پیش ببرید. هدف این نیست که از همان بار اول بی‌نقص جواب دهید، بلکه این است که تشخیص دهید کدام بخش را واقعاً می‌توانید به‌تنهایی به کار ببرید و کدام بخش هنوز نیاز به تمرین دارد.
+
+## مرور فاصله‌دار: به‌جای یک شب فشرده، چند نوبت کوتاه
+اگر یک مبحث را فقط در یک جلسهٔ طولانی بخوانید، ممکن است همان موقع مسلط به نظر برسید، اما این احساس لزوماً به معنی یادگیری ماندگار نیست. مرور را در چند نوبت پخش کنید و در هر نوبت، پیش از بازکردن جزوه، بخشی از مطالب را از حافظه بازیابی کنید.
+
+برای نمونه، می‌توانید یک مبحث را روز یادگیری، روز بعد، چند روز بعد و حدود یک هفته بعد مرور کنید. این فاصله‌ها نسخهٔ ثابت و یکسانی برای همه نیستند؛ نقطهٔ شروعی هستند تا مرورها را از هم جدا کنید. اگر مطالب به‌آسانی یادتان می‌آیند، فاصله یا دشواری سؤال‌ها را بیشتر کنید. اگر به‌سختی می‌توانید چیزی به یاد بیاورید، به یک سرنخ یا مرور کوتاه نیاز دارید.
+
+## نمونهٔ کاربردی: تمرین مشتق و انتگرال در حسابان
+فرض کنید امروز قاعدهٔ زنجیره‌ای در مشتق‌گیری را یاد گرفته‌اید. پس از حل چند مثال، جزوه را ببندید و تلاش کنید:
+• قاعدهٔ زنجیره‌ای را با زبان خودتان توضیح دهید.
+• یک تابع تازه را بدون نگاه‌کردن به مثال حل کنید.
+• مشخص کنید در چه مرحله‌ای از حل ممکن است قاعدهٔ زنجیره‌ای را با قاعدهٔ ضرب اشتباه بگیرید.
+
+بعد پاسخ‌ها را بررسی کنید. اگر خطایی داشتید، علتش را پیدا کنید؛ مثلاً شاید تابع درونی را از قلم انداخته باشید. روز بعد یک سؤال مشابه، اما نه عین همان مثال، حل کنید. چند روز بعد مسئله‌ای را انتخاب کنید که لازم باشد اول تشخیص دهید کدام قاعدهٔ مشتق‌گیری مناسب است. به این ترتیب، فقط مراحل یک مثال را از بر نمی‌کنید—تمرین می‌کنید مفهوم را در سؤال‌های متفاوت تشخیص دهید و به کار ببرید.
+
+## نمونهٔ کاربردی: مدارهای الکتریکی
+پس از مطالعهٔ قوانین کیرشهف، به‌جای اینکه فقط متن جزوه را دوباره بخوانید، یک مدار ساده را از روی شکل تحلیل کنید. بدون نگاه‌کردن به راه‌حل، جهت جریان‌های فرضی را تعیین کنید، معادله‌های لازم را بنویسید و توضیح دهید چرا برای هر حلقه یا گره از آن رابطه استفاده کرده‌اید.
+
+وقتی کارتان تمام شد، راه‌حل را با جزوه یا پاسخ‌نامه مقایسه کنید. اگر پاسخ فرق داشت، بررسی کنید خطا از کجا آمده: انتخاب علامت‌ها، نوشتن معادله‌ها، تبدیل واحدها یا حل دستگاه معادلات؟ چند روز بعد، سراغ مداری با آرایش متفاوت بروید و همان اصول را دوباره از حافظه به کار بگیرید.
+
+## چند پیشنهاد برای اجرای روش
+• برای هر جلسه چند پرسش یا مسئلهٔ مشخص آماده کنید؛ از تعریف‌ها تا کاربرد و تحلیل.
+• پاسخ را پیش از دیدن جزوه بنویسید یا مراحل حل را خودتان توضیح دهید.
+• پاسخ‌های غلط را فقط علامت نزنید؛ دلیل اشتباه را پیدا کنید و راه‌حل درست را دوباره از ابتدا انجام دهید.
+• سؤال‌ها را به‌تدریج متنوع‌تر کنید تا مجبور شوید روش مناسب را انتخاب کنید، نه اینکه فقط مثال قبلی را تکرار کنید.
+• اگر همه‌چیز خیلی آسان است، مسئله‌ای پیچیده‌تر انتخاب کنید؛ اگر کاملاً متوقف شده‌اید، از یک سرنخ یا مرور کوتاه کمک بگیرید.
+• روخوانی، هایلایت‌کردن و بازنویسی جزوه می‌توانند برای آشنایی با مطالب مفید باشند، اما بهتر است جای تمرینِ به‌یادآوردن و حل‌کردن را نگیرند.
+
+پژوهش دربارهٔ راهبردهای یادگیری، آزمون‌گیری تمرینی و مرور فاصله‌دار را از روش‌های مؤثر برای تقویت یادگیری معرفی کرده است. یک مرور و فراتحلیل از پژوهش‌های انجام‌شده در محیط‌های آموزشی نیز نشان داد آزمون‌گیری، در مجموع، با بهبود متوسطی در پیشرفت تحصیلی همراه بوده است؛ هرچند نتیجه به عواملی مثل نوع تمرین و بازخورد بستگی دارد.
+
+پس در جلسهٔ مطالعهٔ بعدی، بعد از خواندن یک بخش، جزوه را ببندید: چند نکته را از حافظه توضیح دهید، یک مسئلهٔ تازه حل کنید و برای چند روز بعد زمانی کوتاه برای مرور دوباره بگذارید.
+
+## منابع
+• [Dunlosky و همکاران، «بهبود یادگیری با راهبردهای مؤثر یادگیری»](https://pubmed.ncbi.nlm.nih.gov/26173288/)
+• [Yang و همکاران، «آزمون‌گیری، یادگیری در کلاس را تقویت می‌کند: مرور نظام‌مند و فراتحلیل»](https://pubmed.ncbi.nlm.nih.gov/33683913/)
+• [سازمان پژوهش آموزشی استرالیا (AERO)، راهنمای مرور فاصله‌دار و یادآوری](https://www.edresearch.edu.au/guides-resources/practice-guides/spacing-and-retrieval-practice-guide-full-publication)`,
+    markdownEn: `At university, recognizing a topic is not the same as being able to use it. You may reread your notes and feel that everything looks familiar, yet struggle to apply what you know when solving a problem or answering an exam question.
+
+For more durable learning, try two research-supported approaches: active recall and spaced review. With active recall, you try to bring information to mind without looking at your notes. With spaced review, you spread those efforts across several sessions over days or weeks instead of cramming them into one long session.
+
+## Active recall: close your notes and quiz yourself
+After studying a topic, close your notes and try to write the main ideas, explain them aloud, or solve a related problem. Then compare your answer with your course material or a solution key, and correct any mistakes or gaps.
+
+This is useful for more than memorization-heavy subjects. In math, physics, and engineering, you can reconstruct a solution from memory, state a theorem’s assumptions, or explain how several concepts connect.
+
+If you get stuck, use a brief hint; then close the source and work through the solution yourself from the start. The goal is not to be perfect on the first try. It is to find out which ideas you can apply independently and which still need practice.
+
+## Spaced review: several short sessions instead of one late-night cram
+If you study a topic only in one long session, it may feel familiar at the time, but that feeling does not necessarily mean the learning will last. Spread review across several sessions, and in each one try to recall some of the material before opening your notes.
+
+For example, you might review a topic on the day you learn it, the next day, a few days later, and again about a week later. These intervals are not a fixed formula for everyone; they are a starting point for separating your reviews. If recall comes easily, increase the interval or make the questions harder. If you can barely recall anything, use a hint or a brief refresher.
+
+## Worked example: derivatives and integrals in calculus
+Suppose you learned the chain rule for differentiation today. After working through a few examples, close your notes and try to:
+• Explain the chain rule in your own words.
+• Differentiate a new function without looking at an example.
+• Identify where in a solution you might confuse the chain rule with the product rule.
+
+Then check your answers. If you made a mistake, find its cause—for instance, you may have left out the inner function. The next day, solve a similar but different question. A few days later, choose a problem where you first have to decide which differentiation rule applies. This way, you are not just memorizing one example’s steps; you are practicing how to recognize and use the idea in different questions.
+
+## Worked example: electrical circuits
+After studying Kirchhoff’s laws, analyze a simple circuit from its diagram instead of only rereading the notes. Without looking at a solution, assign directions to the assumed currents, write the required equations, and explain why each relationship applies to a particular loop or node.
+
+When you finish, compare your work with your notes or a solution key. If the answer differs, find where the error came from: choosing signs, writing equations, converting units, or solving the system? A few days later, work through a circuit with a different arrangement and use the same principles from memory.
+
+## Tips for putting the method into practice
+• Prepare a few specific questions or problems for each session, from definitions to applications and analysis.
+• Write your answer before checking your notes, or explain the steps of a solution yourself.
+• Do not just mark wrong answers; find the reason for the mistake and redo the correct solution from the start.
+• Gradually vary the questions so you have to choose the right method instead of repeating a previous example.
+• If everything feels too easy, choose a harder problem. If you are completely stuck, use a hint or a short review.
+• Rereading, highlighting, and rewriting notes can help you get familiar with material, but they should not replace practice recalling and solving.
+
+Research reviews identify practice testing and distributed practice as effective approaches for improving learning. A systematic review and meta-analysis of studies in educational settings also found that testing was associated with a medium improvement in academic achievement overall, although outcomes depend on factors such as the kind of practice and the feedback provided.
+
+So, in your next study session, close your notes after reading a section: explain a few ideas from memory, solve a new problem, and set aside a short time to review again in a few days.
+
+## References
+• [Dunlosky et al., “Improving Students’ Learning With Effective Learning Techniques”](https://pubmed.ncbi.nlm.nih.gov/26173288/)
+• [Yang et al., “Testing (Quizzing) Boosts Classroom Learning: A Systematic and Meta-Analytic Review”](https://pubmed.ncbi.nlm.nih.gov/33683913/)
+• [Australian Education Research Organisation (AERO), Spacing and Retrieval Practice Guide](https://www.edresearch.edu.au/guides-resources/practice-guides/spacing-and-retrieval-practice-guide-full-publication)`,
+    takeawaysFa: [
+      'پس از مطالعه، جزوه را ببندید و مطالب یا مراحل حل را از حافظه بازیابی کنید.',
+      'مرورهای کوتاه را طی چند روز پخش کنید و در هر نوبت پاسخ‌ها را بررسی کنید.',
+      'برای حسابان و مدار، مسئله‌های متفاوت حل کنید تا تشخیص و کاربرد مفهوم را تمرین کنید.',
+    ],
+    takeawaysEn: [
+      'Close your notes and recall ideas or solution steps after studying.',
+      'Spread short reviews over several days and check your answers each time.',
+      'Use varied calculus and circuit problems to practice applying concepts.',
+    ],
+    status: 'published',
+  },
 ];
 
 function getArticlesStore(): any[] {
