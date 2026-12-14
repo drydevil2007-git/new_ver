@@ -9,6 +9,8 @@ const CANDIDATE_MODELS = [
   'gemini-flash-latest',
 ];
 
+import { ENGINEERING_NEWS_2026 } from '../data/engineeringNews2026';
+
 function getPreferredModels(): string[] {
   try {
     const preferred = localStorage.getItem('dy_gemini_model');
@@ -464,6 +466,7 @@ So, in your next study session, close your notes after reading a section: explai
     ],
     status: 'published',
   },
+  ENGINEERING_NEWS_2026,
 ];
 
 function getArticlesStore(): any[] {
