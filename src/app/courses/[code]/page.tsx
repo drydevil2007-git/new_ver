@@ -23,11 +23,28 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
     return { title: 'درس یافت نشد | دانشیار' };
   }
   const canonicalUrl = `https://danshyar.ir/courses/${encodeURIComponent(course.code)}`;
+  const title = `${course.code} — ${course.titleFa} | دانشیار`;
+  const description = course.feynmanAnalogyFa || `${course.titleFa} (${course.titleEn}) — آموزش شهودی فاینمن، فرمول‌های کلیدی و نمونه سوال امتحانی در دانشیار.`;
   return {
-    title: `${course.code} — ${course.titleFa} | دانشیار`,
-    description: course.feynmanAnalogyFa || `${course.titleFa} (${course.titleEn}) — آموزش شهودی فاینمن، فرمول‌های کلیدی و نمونه سوال امتحانی در دانشیار.`,
+    title,
+    description,
     alternates: {
       canonical: canonicalUrl,
+    },
+    openGraph: {
+      type: 'website',
+      siteName: 'دانشیار',
+      locale: 'fa_IR',
+      url: canonicalUrl,
+      title,
+      description,
+      images: [{ url: '/og-image.jpg', alt: `راهنمای درس ${course.titleFa} در دانشیار` }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/og-image.jpg'],
     },
   };
 }
@@ -50,8 +67,11 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
     name: course.titleFa,
     alternateName: course.titleEn,
     courseCode: course.code,
+    url: `https://danshyar.ir/courses/${encodeURIComponent(course.code)}`,
     description: course.feynmanAnalogyFa || detail.feynmanChild5Fa || course.titleFa,
-    inLanguage: 'fa',
+    inLanguage: 'fa-IR',
+    educationalLevel: course.difficulty,
+    teaches: course.topicsFa,
     isAccessibleForFree: true,
     provider: {
       '@type': 'Organization',

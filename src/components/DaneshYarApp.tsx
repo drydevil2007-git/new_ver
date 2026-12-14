@@ -868,13 +868,13 @@ export default function App() {
               : 'DaneshYar (danshyar.ir) — University & Engineering Education Platform'}
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <a href="/about.html" className="hover:text-slate-900 dark:hover:text-white">
+            <a href="/about" className="hover:text-slate-900 dark:hover:text-white">
               {lang === 'fa' ? 'درباره ما' : 'About'}
             </a>
-            <a href="/privacy.html" className="hover:text-slate-900 dark:hover:text-white">
+            <a href="/privacy" className="hover:text-slate-900 dark:hover:text-white">
               {lang === 'fa' ? 'حریم خصوصی و شرایط استفاده' : 'Privacy & Terms'}
             </a>
-            <a href="/course-sources.html" className="hover:text-slate-900 dark:hover:text-white">
+            <a href="/course-sources" className="hover:text-slate-900 dark:hover:text-white">
               {lang === 'fa' ? 'منابع دروس' : 'Course sources'}
             </a>
             <button

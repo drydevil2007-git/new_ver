@@ -5,9 +5,24 @@ import { ENGINEERING_COURSES, ENGINEERING_FIELDS, FACULTY_GROUPS, getFieldFacult
 import type { FacultyGroupId } from '@/types/app';
 
 export const metadata: Metadata = {
-  title: 'جست‌وجوی راهنماهای درسی | DaneshYar',
-  description: 'جست‌وجو و فیلتر راهنماهای درسی گزیدهٔ دانشیار بر اساس عنوان، کد، حوزهٔ موضوعی، دانشکده و سطح.',
+  title: 'جست‌وجو در راهنماهای درسی دانشگاهی | دانشیار',
+  description: `در میان ${ENGINEERING_COURSES.length} راهنمای درسی گزیده در ${ENGINEERING_FIELDS.length} حوزه، بر اساس عنوان، کد، دانشکده، موضوع یا فرمول جست‌وجو کنید. این راهنماها جایگزین چارت رسمی دانشگاه نیستند.`,
   alternates: { canonical: 'https://danshyar.ir/courses' },
+  openGraph: {
+    type: 'website',
+    siteName: 'دانشیار',
+    locale: 'fa_IR',
+    url: 'https://danshyar.ir/courses',
+    title: 'جست‌وجو در راهنماهای درسی دانشگاهی | دانشیار',
+    description: `در میان ${ENGINEERING_COURSES.length} راهنمای درسی گزیده در ${ENGINEERING_FIELDS.length} حوزه، بر اساس عنوان، کد، دانشکده، موضوع یا فرمول جست‌وجو کنید.`,
+    images: [{ url: '/og-image.jpg', alt: 'کاتالوگ راهنماهای درسی دانشیار' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'جست‌وجو در راهنماهای درسی دانشگاهی | دانشیار',
+    description: `در میان ${ENGINEERING_COURSES.length} راهنمای درسی گزیده در ${ENGINEERING_FIELDS.length} حوزه، بر اساس عنوان، کد، دانشکده، موضوع یا فرمول جست‌وجو کنید.`,
+    images: ['/og-image.jpg'],
+  },
 };
 
 const catalogCourses: SearchCatalogCourse[] = ENGINEERING_COURSES.map((course) => ({

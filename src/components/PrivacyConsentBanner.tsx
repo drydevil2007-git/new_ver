@@ -56,7 +56,7 @@ export const PrivacyConsentBanner: React.FC = () => {
             {isEnglish
               ? 'Optional usage analytics (Microsoft Clarity) and error/performance diagnostics (Sentry) stay off unless you allow them. Sign-in and essential app settings still work either way.'
               : 'تحلیل استفاده (Microsoft Clarity) و گزارش خطا و عملکرد (Sentry) اختیاری‌اند و تا وقتی اجازه ندهید خاموش می‌مانند. ورود و تنظیمات ضروری برنامه در هر دو حالت کار می‌کنند.'}{' '}
-            <a href="/privacy.html#optional-analytics" className="font-semibold text-sky-700 underline underline-offset-2 dark:text-sky-300">
+            <a href="/privacy#optional-analytics" className="font-semibold text-sky-700 underline underline-offset-2 dark:text-sky-300">
               {isEnglish ? 'Privacy details' : 'جزئیات حریم خصوصی'}
             </a>
           </p>

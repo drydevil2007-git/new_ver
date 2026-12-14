@@ -5,9 +5,9 @@ import { SentryInit } from '@/components/SentryInit';
 import { PrivacyConsentBanner } from '@/components/PrivacyConsentBanner';
 
 export const metadata: Metadata = {
-  title: 'دانشیار — دستیار هوشمند آموزش دانشگاهی، چت با جزوه و حل تمرین | DaneshYar',
+  title: 'دانشیار | راهنماهای درسی دانشگاهی، حل تمرین و چت با جزوه',
   description:
-    'جزوه‌ات رو بده، تا روز امتحان آماده‌ات می‌کنم! پلتفرم رایگان آموزش دانشگاهی دانشیار با چت هوشمند جزوه PDF، حل گام‌به‌گام سوال از روی عکس، آزمون‌ساز هوشمند و موتور محاسبات مهندسی.',
+    '۲۶۳ راهنمای درسی گزیده در ۸۰ حوزه؛ جست‌وجوی درس، چت با جزوه PDF، حل گام‌به‌گام و ابزارهای آمادگی امتحان. راهنماها جایگزین چارت رسمی نیستند.',
   metadataBase: new URL('https://danshyar.ir'),
   verification: {
     google: 'htbdi9NlYCbMda3gFkMcMWg5dY0PsQvUmq9fIggTS7A',
@@ -20,9 +20,16 @@ export const metadata: Metadata = {
     locale: 'fa_IR',
     type: 'website',
     url: 'https://danshyar.ir',
-    title: 'دانشیار — دستیار هوشمند آموزش دانشگاهی و آمادگی امتحان | DaneshYar',
+    title: 'دانشیار | راهنماهای درسی دانشگاهی، حل تمرین و چت با جزوه',
     description:
-      'چت با جزوه PDF، حل گام‌به‌گام فرمول‌ها از روی عکس، تخته سفید هوشمند، آزمون‌ساز ۵ تا ۲۰ تستی و آزمایشگاه شبیه‌سازی فیزیک و مهندسی.',
+      '۲۶۳ راهنمای درسی گزیده در ۸۰ حوزه؛ جست‌وجوی درس، چت با جزوه PDF، حل گام‌به‌گام و ابزارهای آمادگی امتحان. راهنماها جایگزین چارت رسمی نیستند.',
+    images: [{ url: '/og-image.jpg', alt: 'دانشیار؛ راهنماهای درسی و ابزارهای یادگیری دانشگاهی' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'دانشیار | راهنماهای درسی دانشگاهی، حل تمرین و چت با جزوه',
+    description:
+      '۲۶۳ راهنمای درسی گزیده در ۸۰ حوزه؛ جست‌وجوی درس، چت با جزوه PDF، حل گام‌به‌گام و ابزارهای آمادگی امتحان.',
     images: ['/og-image.jpg'],
   },
 };
@@ -62,7 +69,7 @@ export default function RootLayout({
                   url: 'https://danshyar.ir',
                   potentialAction: {
                     '@type': 'SearchAction',
-                    target: 'https://danshyar.ir/?q={search_term_string}',
+                    target: 'https://danshyar.ir/courses?q={search_term_string}',
                     'query-input': 'required name=search_term_string',
                   },
                 },

@@ -59,8 +59,11 @@ export function SearchableCourseCatalog({
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const searchTerm = params.get('q');
     const facultyId = params.get('faculty');
     const fieldId = params.get('field');
+
+    if (searchTerm) setQuery(searchTerm);
 
     if (facultyId && facultyGroups.some((group) => group.id === facultyId)) {
       setSelectedFaculty(facultyId as FacultyGroupId);

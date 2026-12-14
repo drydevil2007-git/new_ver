@@ -3,24 +3,17 @@ import { ENGINEERING_COURSES } from '@/data/coursesData';
 
 export const dynamic = 'force-static';
 
-const FIXED_LAST_MOD = '2026-12-13T10:00:00.000Z';
+const BASE_URL = 'https://danshyar.ir';
+const STATIC_PAGES = ['/courses', '/about', '/privacy', '/course-sources'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://danshyar.ir';
-  const courseEntries: MetadataRoute.Sitemap = ENGINEERING_COURSES.map((c) => ({
-    url: `${baseUrl}/courses/${encodeURIComponent(c.code)}`,
-    lastModified: FIXED_LAST_MOD,
-    changeFrequency: 'weekly',
-    priority: 0.8,
+  const courseEntries: MetadataRoute.Sitemap = ENGINEERING_COURSES.map((course) => ({
+    url: `${BASE_URL}/courses/${encodeURIComponent(course.code)}`,
   }));
 
   return [
-    {
-      url: baseUrl,
-      lastModified: FIXED_LAST_MOD,
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
+    { url: BASE_URL },
+    ...STATIC_PAGES.map((path) => ({ url: `${BASE_URL}${path}` })),
     ...courseEntries,
   ];
 }

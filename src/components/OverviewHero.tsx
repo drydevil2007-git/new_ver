@@ -305,7 +305,7 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
           {lang === 'fa'
             ? 'این اعداد شمار مدخل‌ها و حوزه‌های موضوعی‌اند، نه تعداد رشته‌های رسمی یا تأیید سرفصل تک‌تک درس‌ها. '
             : 'These numbers count entries and subject areas, not official degree programs or individually verified syllabi. '}
-          <a href="/course-sources.html" className="font-semibold text-sky-700 underline underline-offset-2 dark:text-sky-300">
+          <a href="/course-sources" className="font-semibold text-sky-700 underline underline-offset-2 dark:text-sky-300">
             {lang === 'fa' ? 'منابع و دامنهٔ پوشش' : 'Sources and coverage'}
           </a>
         </p>
