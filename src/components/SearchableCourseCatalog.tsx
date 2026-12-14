@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, BookOpen, RotateCcw, Search, X } from 'lucide-react';
 import type { DifficultyLevel, FacultyGroupId } from '@/types/app';
@@ -56,6 +56,24 @@ export function SearchableCourseCatalog({
   const [difficulty, setDifficulty] = useState<DifficultyFilter>('all');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const isFa = lang === 'fa';
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const facultyId = params.get('faculty');
+    const fieldId = params.get('field');
+
+    if (facultyId && facultyGroups.some((group) => group.id === facultyId)) {
+      setSelectedFaculty(facultyId as FacultyGroupId);
+      setSelectedField('all');
+      return;
+    }
+
+    const matchedField = fields.find((field) => field.id === fieldId);
+    if (matchedField) {
+      setSelectedFaculty(matchedField.facultyGroup);
+      setSelectedField(matchedField.id);
+    }
+  }, [facultyGroups, fields]);
 
   const fieldById = useMemo(() => new Map(fields.map((field) => [field.id, field])), [fields]);
   const availableFields = useMemo(
