@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "audit:course-content": "node scripts/audit-course-content.mjs",
+    "test:course-search": "node scripts/test-course-search.mjs"
   },
   "dependencies": {
     "@sentry/browser": "^11.27.0",
