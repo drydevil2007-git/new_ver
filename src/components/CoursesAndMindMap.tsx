@@ -18,6 +18,7 @@ import {
   Download,
 } from 'lucide-react';
 import { exportCourseDatabaseAsJson } from '../lib/courseDatabase';
+import { matchesCourseSearch } from '../lib/courseSearch';
 import { ENGINEERING_FIELDS, FACULTY_GROUPS, getFieldFacultyGroup } from '../data/coursesData';
 import { MIND_MAP_TRACKS } from '../data/mindMapData';
 import { infer3DModelForCourse } from '../data/deepCourseEnrichment';
@@ -447,7 +448,7 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
   }, [currentTrack, viewMode, subTab]);
 
   // ==========================================================================
-  // 2. All-Discipline University Catalog (Nuclear Eng. to Political Science)
+  // 2. Curated University Course Guides
   // ==========================================================================
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFacultyGroup, setSelectedFacultyGroup] = useState<FacultyGroupId>('all');
@@ -479,7 +480,6 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
   }, [courses, fieldMap]);
 
   const filteredCourses = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
     return courses.filter((c) => {
       if (c.visible === false) return false;
       const field = fieldMap.get(c.fieldId);
@@ -489,16 +489,18 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
       }
       if (selectedFieldId !== 'all' && c.fieldId !== selectedFieldId) return false;
       if (difficultyFilter !== 'all' && c.difficulty !== difficultyFilter) return false;
-      if (!q) return true;
-      return (
-        c.titleFa.toLowerCase().includes(q) ||
-        c.titleEn.toLowerCase().includes(q) ||
-        c.code.toLowerCase().includes(q) ||
-        (field?.nameFa.toLowerCase().includes(q) ?? false) ||
-        (field?.nameEn.toLowerCase().includes(q) ?? false) ||
-        c.topicsFa.some((t) => t.toLowerCase().includes(q)) ||
-        c.topicsEn.some((t) => t.toLowerCase().includes(q))
-      );
+      return matchesCourseSearch(searchQuery, [
+        c.titleFa,
+        c.titleEn,
+        c.code,
+        field?.nameFa,
+        field?.nameEn,
+        field?.facultyFa,
+        field?.facultyEn,
+        ...c.topicsFa,
+        ...c.topicsEn,
+        c.keyFormula,
+      ]);
     });
   }, [courses, searchQuery, selectedFacultyGroup, selectedFieldId, difficultyFilter, fieldMap]);
 
@@ -548,13 +550,13 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
         <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
             {lang === 'fa'
-              ? 'بانک جامع دروس دانشگاهی (از مهندسی هسته‌ای تا علوم سیاسی)'
-              : 'All-Discipline University Catalog (Nuclear Eng. to Political Science)'}
+              ? 'مجموعهٔ راهنماهای درسی دانشگاهی'
+              : 'Curated University Course Guides'}
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
             {lang === 'fa'
-              ? `${courses.length} درس سرفصل رسمی در ${ENGINEERING_FIELDS.length} رشته و ۱۰ دانشکده همراه با نقشه سه‌بعدی پیش‌نیازها`
-              : `${courses.length} curriculum courses across ${ENGINEERING_FIELDS.length} disciplines & 10 faculties with 3D prerequisite graphs`}
+              ? `${courses.length} راهنمای درسی گزیده در ${ENGINEERING_FIELDS.length} حوزهٔ موضوعی؛ این مجموعه جایگزین چارت رسمی و به‌روز دانشگاه نیست.`
+              : `${courses.length} curated course guides across ${ENGINEERING_FIELDS.length} subject areas; this collection is not a substitute for a university's current official curriculum.`}
           </p>
         </div>
 
@@ -604,6 +606,14 @@ export const CoursesAndMindMap: React.FC<CoursesAndMindMapProps> = ({
             <Download className="w-4 h-4" />
             <span>{lang === 'fa' ? 'دریافت بانک داده (JSON)' : 'Export JSON DB'}</span>
           </button>
+          <a
+            href="/courses"
+            title={lang === 'fa' ? 'رفتن به صفحهٔ جست‌وجوی کامل درس‌ها' : 'Open the full searchable course catalog'}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap text-sky-700 dark:text-sky-300 hover:bg-sky-500/10"
+          >
+            <Search className="w-4 h-4" aria-hidden="true" />
+            <span>{lang === 'fa' ? 'جست‌وجوی کامل' : 'Full catalog search'}</span>
+          </a>
         </div>
       </div>
 
