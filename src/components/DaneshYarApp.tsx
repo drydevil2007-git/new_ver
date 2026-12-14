@@ -874,6 +874,9 @@ export default function App() {
             <a href="/privacy.html" className="hover:text-slate-900 dark:hover:text-white">
               {lang === 'fa' ? 'حریم خصوصی و شرایط استفاده' : 'Privacy & Terms'}
             </a>
+            <a href="/course-sources.html" className="hover:text-slate-900 dark:hover:text-white">
+              {lang === 'fa' ? 'منابع دروس' : 'Course sources'}
+            </a>
             <button
               type="button"
               onClick={() => setActiveSection('courses')}

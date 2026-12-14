@@ -1,19 +1,20 @@
 {
   "$schema": "https://danshyar.ir/schemas/courses-database.v1.json",
   "metadata": {
-    "name": "بانک جامع داده‌های درسی و سرفصل‌های دانشگاهی دانشیار",
-    "nameEn": "DaneshYar University Academic Courses & Curriculum Database",
+    "name": "مجموعهٔ راهنماهای درسی دانشیار",
+    "nameEn": "DaneshYar Course Guide Collection",
     "version": "1.0.0",
     "generatedAt": "2026-11-21T15:36:32.480Z",
     "totalCourses": 263,
     "totalFields": 80,
-    "totalFaculties": 11,
-    "license": "Open Academic Educational License (CC-BY-SA 4.0)",
+    "totalFaculties": 10,
+    "license": "نامشخص؛ برای بازنشر، مجوز منبع اصلی را بررسی کنید.",
     "curriculaStandards": [
       "سرفصل‌های مصوب شورای عالی برنامه‌ریزی وزارت علوم، تحقیقات و فناوری (MSRT)",
       "چارت درسی دانشگاه‌های صنعتی شریف، تهران، امیرکبیر و علم‌وصنعت",
       "MIT OpenCourseWare (OCW) Syllabus & Course Structure"
-    ]
+    ],
+    "sourceNote": "این مجموعه، راهنمای آموزشی گزیده است؛ حوزه‌ها لزوماً معادل رشته‌های رسمی نیستند و برای هر درس پیوند منبع، نسخه یا تاریخ تصویب مستقل ثبت نشده است. جایگزین برنامهٔ رسمی دانشگاه نیست."
   },
   "faculties": [
     {

@@ -4,37 +4,97 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>حریم خصوصی و شرایط استفاده | دانشیار</title>
+<meta name="description" content="اطلاعات روشن درباره داده‌های محلی، سرویس‌های هوش مصنوعی، میکروفون و تحلیل‌گری اختیاری در دانشیار." />
 <meta name="robots" content="index,follow" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <style>
-  :root{--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--accent:#0369a1}
-  @media (prefers-color-scheme:dark){:root{--bg:#070b15;--fg:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8}}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;line-height:2}
-  main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
-  h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:2rem}
-  p,li{color:var(--muted)} a{color:var(--accent)}
+  :root{--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--accent:#0369a1;--line:#cbd5e1;--surface:#fff;--warn:#92400e;--warn-bg:#fffbeb}
+  @media (prefers-color-scheme:dark){:root{--bg:#070b15;--fg:#e2e8f0;--muted:#b6c2d1;--accent:#38bdf8;--line:#334155;--surface:#0f172a;--warn:#fde68a;--warn-bg:#451a03}}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;line-height:1.9}
+  main{max-width:800px;margin:0 auto;padding:28px 18px 64px}
+  h1{font-size:1.65rem;line-height:1.5} h2{font-size:1.15rem;margin:2rem 0 .4rem}
+  p,li{color:var(--muted)} a{color:var(--accent)} ul{padding-inline-start:1.4rem}
+  .card{margin:1.2rem 0;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+  .notice{background:var(--warn-bg);border-color:var(--line)}
+  button{font:inherit;border:1px solid var(--line);border-radius:10px;padding:.65rem 1rem;background:var(--surface);color:var(--fg);font-weight:700;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+  #status{min-height:1.7em;font-size:.9rem}
+  .small{font-size:.9rem}
 </style>
 </head>
 <body>
 <main>
 <p><a href="/">← بازگشت به دانشیار</a></p>
-
 <h1>حریم خصوصی و شرایط استفاده</h1>
-<h2>داده‌هایی که ذخیره می‌شود</h2>
-<ul>
-<li>اطلاعات حساب کاربری (نام و ایمیل) هنگام ورود.</li>
-<li>پیشرفت مطالعه، فلش‌کارت‌ها و تنظیمات که ممکن است در مرورگر شما (localStorage) نگه‌داری شود.</li>
-<li>متن پرسش‌ها و فایل‌هایی که برای دریافت پاسخ هوش مصنوعی ارسال می‌کنید.</li>
-</ul>
-<h2>مربی صوتی و میکروفون</h2>
-<p>دسترسی به میکروفون فقط پس از اجازه شما و فقط هنگام استفاده از مربی صوتی فعال می‌شود. صدای شما برای تبدیل به متن و دریافت پاسخ به سرویس هوش مصنوعی ارسال می‌شود.</p>
-<h2>سرویس‌های شخص ثالث</h2>
-<p>برای پاسخ‌های هوشمند از Google Gemini و برای ورود/میزبانی از Firebase استفاده می‌شود. از ارسال اطلاعات شخصی یا محرمانه در پرسش‌ها خودداری کنید.</p>
-<h2>اتاق‌های مطالعه</h2>
-<p>پیام‌ها و نام نمایشی شما برای اعضای همان اتاق قابل مشاهده است. محتوای نامناسب ممنوع است و مدیران می‌توانند آن را حذف کنند.</p>
-<h2>محدودیت مسئولیت</h2>
-<p>محتوای آموزشی صرفاً جنبه کمک‌آموزشی دارد و جایگزین کتاب درسی یا استاد نیست.</p>
+<p>این صفحه توضیح می‌دهد دانشیار چه داده‌هایی را در مرورگر نگه می‌دارد و هنگام استفاده از هوش مصنوعی، میکروفون و ابزارهای اختیاری چه چیزی ارسال می‌شود.</p>
 
+<section class="card">
+  <h2>داده‌های ذخیره‌شده در این مرورگر</h2>
+  <ul>
+    <li>ورود با حساب از طریق Firebase انجام می‌شود و اطلاعات حساب مانند نام و ایمیل برای احراز هویت پردازش می‌شود.</li>
+    <li>بسته به قابلیت استفاده‌شده، تنظیمات، یادداشت‌ها، فلش‌کارت‌ها، پیشرفت و بخشی از سابقهٔ مطالعه در IndexedDB مرورگر ذخیره می‌شوند؛ در صورت در دسترس نبودن آن، برنامه از localStorage استفاده می‌کند.</li>
+    <li>این داده‌های محلی معمولاً به همین مرورگر محدودند و با پاک‌کردن داده‌های سایت از تنظیمات مرورگر حذف می‌شوند.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>پرسش‌ها، فایل‌ها و هوش مصنوعی</h2>
+  <p>وقتی از قابلیت‌های هوش مصنوعی استفاده می‌کنید، متن پرسش و محتوای لازم برای پاسخ—مانند متن استخراج‌شده از PDF یا تصویر انتخاب‌شده—به سرویس هوش مصنوعی دانشیار فرستاده می‌شود و برای تولید پاسخ به Google Gemini می‌رسد. اگر کلید Gemini خودتان را تنظیم کرده باشید، بعضی درخواست‌ها ممکن است مستقیماً از مرورگر به Google ارسال شوند. اطلاعات محرمانه، رمزها یا اسناد حساس را وارد نکنید.</p>
+</section>
+
+<section class="card">
+  <h2>مربی صوتی و میکروفون</h2>
+  <p>میکروفون فقط پس از انتخاب شما و اجازهٔ مرورگر فعال می‌شود. در حالت مکالمهٔ زنده، صدای میکروفون به‌صورت جریان صوتی به سرویس مربی صوتی ارسال می‌شود؛ متن گفتار و پاسخ مربی در همان جلسه نمایش داده می‌شوند. این صفحه مدت نگهداری صدای زنده یا متن ارسالی در سرویس‌های بیرونی را مشخص نمی‌کند.</p>
+</section>
+
+<section id="optional-analytics" class="card">
+  <h2>تحلیل‌گری و گزارش خطا (اختیاری)</h2>
+  <p>Microsoft Clarity برای تحلیل نحوهٔ استفاده از سایت و Sentry برای گزارش خطا و بخشی از داده‌های عملکردی به‌کار می‌روند. این ابزارها تا وقتی در پنجرهٔ رضایت اجازه ندهید فعال نمی‌شوند و داده‌ای به آن‌ها ارسال نمی‌شود. انتخاب شما در مرورگر ذخیره می‌شود؛ برای تغییر آن، دکمهٔ زیر را بزنید تا هنگام بازگشت به سایت دوباره انتخاب کنید.</p>
+  <button id="changeConsent" type="button">تغییر انتخاب تحلیل‌گری</button>
+</section>
+
+<section class="card">
+  <h2>مدت نگهداری و حذف داده</h2>
+  <p>داده‌های محلی تا وقتی در مرورگر پاک نشوند باقی می‌مانند. این نسخه زمان‌بندی ثابتی برای حذف درخواست‌های ارسالی به سرویس‌های هوش مصنوعی و تحلیل‌گری اعلام نمی‌کند؛ هر سرویس بیرونی نیز ممکن است طبق سیاست خودش داده را پردازش کند. در حال حاضر گزینهٔ درون‌برنامه‌ای برای حذف حساب Firebase وجود ندارد.</p>
+  <p>دکمهٔ زیر فقط داده‌های محلی دانشیار و کلید هوش مصنوعی ذخیره‌شده در همین مرورگر را پاک می‌کند. این کار حساب Firebase یا داده‌ای را که قبلاً به سرویس بیرونی رسیده حذف نمی‌کند.</p>
+  <div class="actions">
+    <button id="clearLocalData" type="button">پاک کردن داده‌های محلی دانشیار</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</section>
+
+<section class="card notice">
+  <h2>محدودیت مسئولیت</h2>
+  <p>پاسخ‌ها و راهنماهای آموزشی برای کمک به یادگیری هستند و ممکن است خطا یا تفاوت با برنامهٔ رسمی یک دانشگاه داشته باشند. برای تصمیم‌های آموزشی، پزشکی، حقوقی یا مالی، منبع رسمی و متخصص مربوط را بررسی کنید.</p>
+</section>
+
+<p class="small"><a href="/about.html">دربارهٔ دانشیار</a> · <a href="/course-sources.html">منابع و دامنهٔ پوشش دروس</a></p>
 </main>
+<script>
+  document.getElementById('changeConsent').addEventListener('click', function () {
+    try { localStorage.removeItem('dy_privacy_consent'); } catch (e) {}
+    window.location.assign('/');
+  });
+
+  document.getElementById('clearLocalData').addEventListener('click', function () {
+    var status = document.getElementById('status');
+    if (!window.confirm('داده‌های محلی دانشیار و کلید هوش مصنوعی ذخیره‌شده در این مرورگر پاک می‌شوند. حساب Firebase و داده‌های سرویس‌های بیرونی حذف نمی‌شوند. ادامه می‌دهید؟')) return;
+    try {
+      for (var i = localStorage.length - 1; i >= 0; i--) {
+        var key = localStorage.key(i);
+        if (key && (key.indexOf('dy_') === 0 || key.indexOf('daneshyar_') === 0 || key === 'gemini_api_key')) localStorage.removeItem(key);
+      }
+    } catch (e) {}
+    try {
+      var request = indexedDB.deleteDatabase('DaneshYarDB');
+      request.onsuccess = function () { status.textContent = 'داده‌های محلی دانشیار از این مرورگر پاک شد.'; };
+      request.onerror = function () { status.textContent = 'پاک‌سازی کامل نشد؛ داده‌های سایت را از تنظیمات مرورگر پاک کنید.'; };
+      request.onblocked = function () { status.textContent = 'یک زبانهٔ دیگر دانشیار باز است؛ آن را ببندید و دوباره تلاش کنید.'; };
+    } catch (e) {
+      status.textContent = 'پاک‌سازی کامل نشد؛ داده‌های سایت را از تنظیمات مرورگر پاک کنید.';
+    }
+  });
+</script>
 </body>
 </html>
