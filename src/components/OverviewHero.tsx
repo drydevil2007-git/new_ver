@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowRight,
@@ -15,7 +16,7 @@ import {
   Target,
 } from 'lucide-react';
 import { Lang, NavSection, ReelLesson } from '../types/app';
-import { ENGINEERING_COURSES, ENGINEERING_FIELDS } from '../data/coursesData';
+import { ENGINEERING_COURSES, ENGINEERING_FIELDS, FACULTY_GROUPS } from '../data/coursesData';
 import { LatexBlock } from './MathRenderer';
 import { StoryCirclesBar } from './StoryCirclesBar';
 import type { LabTab } from './AiEngineeringLab';
@@ -135,11 +136,13 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
   const stats = [
     {
       value: `${ENGINEERING_COURSES.length}`,
-      label: lang === 'fa' ? 'راهنمای درسیِ گزیده' : 'Curated course guides',
+      label: lang === 'fa' ? 'راهنمای درسی گزیده' : 'Curated course guides',
     },
     {
       value: `${ENGINEERING_FIELDS.length}`,
-      label: lang === 'fa' ? 'حوزهٔ موضوعی در ۱۰ دانشکده' : 'Subject areas · 10 faculties',
+      label: lang === 'fa'
+        ? `حوزهٔ موضوعی در ${FACULTY_GROUPS.filter((group) => group.id !== 'all').length} گروه`
+        : `Subject areas across ${FACULTY_GROUPS.filter((group) => group.id !== 'all').length} faculties`,
     },
     {
       value: lang === 'fa' ? '۶ مدل سه‌بعدی' : '6 3D Labs',
@@ -150,6 +153,19 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
       label: lang === 'fa' ? 'رندر دقیق معادلات و چارچوب‌ها' : 'Precision Mathematical Typesetting',
     },
   ];
+
+  const featuredGuideCategories = [
+    { facultyId: 'engineering', guideCode: 'AI-301' },
+    { facultyId: 'basic-sciences', guideCode: 'MATH-101' },
+    { facultyId: 'medical', guideCode: 'BME-201' },
+    { facultyId: 'law', guideCode: 'LAW-101' },
+    { facultyId: 'political-ir', guideCode: 'POL-101' },
+    { facultyId: 'humanities-psych', guideCode: 'PSY-101' },
+  ].flatMap((category) => {
+    const faculty = FACULTY_GROUPS.find((group) => group.id === category.facultyId);
+    const guide = ENGINEERING_COURSES.find((course) => course.code === category.guideCode);
+    return faculty && guide ? [{ faculty, guide }] : [];
+  });
 
 
   // Strip decorative leading emoji from titles (icons already carry that role)
@@ -210,8 +226,8 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
           <div className="lg:col-span-7 space-y-7">
             <h1 className="text-[1.9rem] sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white leading-[1.45] sm:leading-[1.4] [text-wrap:balance]">
               {lang === 'fa'
-                ? 'مفاهیم دانشگاهی را ساده‌تر یاد بگیر؛ از مهندسی تا علوم انسانی'
-                : 'Learn university concepts more simply, from engineering to the humanities'}
+                ? 'راهنماهای درسی دانشگاهی را ساده‌تر یاد بگیر؛ از مهندسی تا علوم انسانی'
+                : 'Learn from university course guides, from engineering to the humanities'}
             </h1>
             <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-[1.95] max-w-[62ch]">
               {lang === 'fa'
@@ -293,6 +309,63 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
             {lang === 'fa' ? 'منابع و دامنهٔ پوشش' : 'Sources and coverage'}
           </a>
         </p>
+      </section>
+
+      <section id="course-guides" className="space-y-5" aria-labelledby="course-guides-heading">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl space-y-2">
+            <p className="text-xs font-bold tracking-wide text-sky-700 dark:text-sky-300">
+              {lang === 'fa' ? `${ENGINEERING_COURSES.length} راهنمای گزیده · ${ENGINEERING_FIELDS.length} حوزهٔ موضوعی` : `${ENGINEERING_COURSES.length} curated guides · ${ENGINEERING_FIELDS.length} subject areas`}
+            </p>
+            <h2 id="course-guides-heading" className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+              {lang === 'fa' ? 'راهنمای درسی دانشگاهی؛ از اینجا شروع کن' : 'University course guides: start here'}
+            </h2>
+            <p className="text-sm leading-7 text-slate-700 dark:text-slate-300">
+              {lang === 'fa' ? 'یک حوزه را برای دیدن راهنماهای مرتبط انتخاب کن، یا مستقیم سراغ نمونه‌راهنماها برو.' : 'Choose a subject area to browse its guides, or open one of the examples directly.'}
+            </p>
+          </div>
+          <Link href="/courses" className={`${primaryBtn} shrink-0`}>
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            <span>{lang === 'fa' ? 'جست‌وجو در همهٔ راهنماهای درسی' : 'Search all course guides'}</span>
+            <DirArrow className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <ul className="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
+          {featuredGuideCategories.map(({ faculty, guide }) => (
+            <li key={faculty.id}>
+              <article className="h-full rounded-2xl border border-slate-200 bg-white/85 p-4 shadow-sm transition hover:border-sky-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/75 dark:hover:border-sky-800">
+                <Link
+                  href={`/courses?faculty=${encodeURIComponent(faculty.id)}`}
+                  className="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+                    <Layers className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-bold text-slate-900 group-hover:text-sky-700 dark:text-white dark:group-hover:text-sky-300">
+                      {lang === 'fa' ? faculty.nameFa : faculty.nameEn}
+                    </span>
+                    <span className="mt-1 block text-xs text-slate-600 dark:text-slate-400">
+                      {lang === 'fa' ? 'دیدن حوزه‌ها و راهنماهای این دسته' : 'Browse areas and guides in this category'}
+                    </span>
+                  </span>
+                  <DirArrow className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                </Link>
+                <div className="mt-4 border-t border-slate-200 pt-3 dark:border-slate-800">
+                  <Link
+                    href={`/courses/${encodeURIComponent(guide.code)}`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:underline dark:text-sky-300"
+                  >
+                    <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{lang === 'fa' ? `نمونهٔ راهنما: ${guide.titleFa}` : `Guide example: ${guide.titleEn}`}</span>
+                  </Link>
+                  <p className="mt-1 ps-6 font-mono text-xs text-slate-500 dark:text-slate-400">{guide.code}</p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Instagram-Style DaneshReels Story Circles */}
