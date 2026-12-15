@@ -2,7 +2,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  X,
+  ArrowLeft,
+  ArrowRight,
   Mail,
   Lock,
   User,
@@ -621,10 +622,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label={lang === 'fa' ? 'بستن' : 'Close'}
-                  className="min-w-[40px] min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center cursor-pointer"
+                  aria-label={lang === 'fa' ? 'بازگشت به سایت' : 'Back to the site'}
+                  className="min-h-[40px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 hover:border-sky-400 flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  <X className="w-4 h-4" />
+                  {lang === 'fa' ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
+                  <span>{lang === 'fa' ? 'بازگشت' : 'Back'}</span>
                 </button>
               </div>
             </div>

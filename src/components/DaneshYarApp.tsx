@@ -15,6 +15,8 @@ import {
   LogOut,
   CheckCircle2,
   X,
+  ArrowLeft,
+  ArrowRight,
 } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { OverviewHero } from '@/components/OverviewHero';
@@ -120,6 +122,7 @@ export default function App() {
   const [lang, setLang] = useState<Lang>('fa');
   const [theme, setTheme] = useState<Theme>('light');
   const [activeSection, setActiveSection] = useState<NavSection>('overview');
+  const [sectionHistory, setSectionHistory] = useState<NavSection[]>([]);
 
   // Deep-link states across sections
   const [labTab, setLabTab] = useState<LabTab>('solver');
@@ -196,11 +199,19 @@ export default function App() {
   };
 
   const navigateToSection = (section: NavSection) => {
+    if (section === activeSection) return;
+    setSectionHistory((history) => [...history, activeSection].slice(-20));
     if (section === 'overview') {
       setActiveSection(section);
       return;
     }
     void ensureApiBridge().catch(() => null).then(() => setActiveSection(section));
+  };
+
+  const navigateBack = () => {
+    const previousSection = sectionHistory[sectionHistory.length - 1] ?? 'overview';
+    setSectionHistory((history) => history.slice(0, -1));
+    setActiveSection(previousSection);
   };
 
   const openAuthModal = () => {
@@ -666,9 +677,20 @@ export default function App() {
         {/* Compact Workspace Utility Bar (Language RTL/LTR + Theme Light/Dark + Quick Breadcrumb) */}
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            {activeSection !== 'overview' && (
+              <button
+                type="button"
+                onClick={navigateBack}
+                aria-label={lang === 'fa' ? 'بازگشت به بخش قبلی' : 'Go back to the previous section'}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white/75 dark:bg-slate-900/75 font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors cursor-pointer"
+              >
+                {lang === 'fa' ? <ArrowRight className="w-3.5 h-3.5" /> : <ArrowLeft className="w-3.5 h-3.5" />}
+                <span>{lang === 'fa' ? 'بازگشت' : 'Back'}</span>
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => setActiveSection('overview')}
+              onClick={() => navigateToSection('overview')}
               className="hover:text-sky-600 dark:hover:text-sky-400 font-medium cursor-pointer"
             >
               {lang === 'fa' ? 'نمای کلی پلتفرم' : 'Platform Overview'}
