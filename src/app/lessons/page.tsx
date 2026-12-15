@@ -16,11 +16,60 @@ export const metadata: Metadata = {
     url: canonicalUrl,
     title: 'مسئله‌های چالشی ریاضی با حل قدم‌به‌قدم',
     description:
-      'هشت مسئلهٔ کاربردی از ریاضی و مهندسی؛ هرکدام با مدل‌سازی، محاسبات مرحله‌به‌مرحله و کنترل جواب.',
+      'پانزده مسئلهٔ کاربردی از ریاضی و مهندسی؛ هرکدام با مدل‌سازی، محاسبات مرحله‌به‌مرحله و کنترل جواب.',
   },
 };
 
 const lessons = [
+  {
+    href: '/lessons/staff-scheduling-integer-program',
+    title: 'چطور شیفت کارکنان را با کمترین هزینه پوشش دهیم؟',
+    topic: 'برنامه‌ریزی عددصحیح · زمان‌بندی',
+    description: 'نیاز هر بازه را به قید تبدیل کن، تعداد کارمند هر شیفت را تعیین کن و حداقل پوشش شدنی را بیاب.',
+    duration: '۱۰ دقیقه',
+  },
+  {
+    href: '/lessons/bakery-newsvendor',
+    title: 'نانوایی هر روز چند نان آماده کند؟',
+    topic: 'تصمیم‌گیری · مدل نیوزونده',
+    description: 'هزینهٔ کمبود و نان اضافه را بسنج، نسبت بحرانی را محاسبه کن و سفارش بهینه را با سود موردانتظار کنترل کن.',
+    duration: '۱۰ دقیقه',
+  },
+  {
+    href: '/lessons/project-crashing-cpm',
+    title: 'چطور پروژه را با کمترین هزینه زودتر تمام کنیم؟',
+    topic: 'تحقیق در عملیات · مسیر بحرانی',
+    description: 'مسیرهای پروژه را پیدا کن، فعالیت‌های قابل فشرده‌سازی را مقایسه کن و هزینهٔ رساندن پروژه به موعد را بهینه کن.',
+    duration: '۱۲ دقیقه',
+  },
+  {
+    href: '/lessons/ab-test-sample-size',
+    title: 'برای آزمون A/B چند کاربر لازم داریم؟',
+    topic: 'آمار · توان آزمون',
+    description: 'با نرخ پایه، اثر موردانتظار، سطح خطا و توان، حجم نمونهٔ هر گروه را قدم‌به‌قدم محاسبه کن.',
+    duration: '۱۲ دقیقه',
+  },
+  {
+    href: '/lessons/acceptance-sampling-quality-control',
+    title: 'با یک نمونه، محمولهٔ تولید را بپذیریم یا رد کنیم؟',
+    topic: 'احتمال · کنترل کیفیت',
+    description: 'احتمال پذیرش محمولهٔ خوب و بد را با توزیع دوجمله‌ای محاسبه و ریسک دو طرف را تفسیر کن.',
+    duration: '۱۰ دقیقه',
+  },
+  {
+    href: '/lessons/transportation-shipping',
+    title: 'از کدام انبار به کدام فروشگاه ارسال کنیم؟',
+    topic: 'بهینه‌سازی · مسئلهٔ حمل‌ونقل',
+    description: 'عرضه و تقاضا را متوازن کن، هزینه‌های مسیر را مقایسه کن و برنامهٔ ارسال کم‌هزینه را کنترل کن.',
+    duration: '۱۰ دقیقه',
+  },
+  {
+    href: '/lessons/reliability-redundancy',
+    title: 'افزونگی قطعات چقدر قابلیت اطمینان را بالا می‌برد؟',
+    topic: 'احتمال · قابلیت اطمینان سامانه',
+    description: 'سامانهٔ سری و موازی را مدل کن و اثر پمپ و کنترل‌گر پشتیبان را با فرض‌های روشن بسنج.',
+    duration: '۱۰ دقیقه',
+  },
   {
     href: '/lessons/production-planning',
     title: 'یک کارگاه چه ترکیبی از دو محصول تولید کند؟',
@@ -94,7 +143,7 @@ export default function MathLessonsIndexPage() {
         <header className="rounded-3xl border border-sky-200/80 bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-6 shadow-sm dark:border-sky-900/70 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/40 sm:p-9">
           <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-900 dark:bg-sky-950 dark:text-sky-200">
             <BookOpen className="h-4 w-4" aria-hidden="true" />
-            ۸ مسئلهٔ حل‌شده
+            ۱۵ مسئلهٔ حل‌شده
           </p>
           <h1 className="text-2xl font-black leading-[1.55] text-slate-950 dark:text-white sm:text-4xl">
             ریاضی را با مسئله‌های واقعی‌محور تمرین کن
