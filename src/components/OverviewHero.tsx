@@ -240,6 +240,13 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
                 <BookOpen className="w-4 h-4" aria-hidden="true" />
                 <span>{lang === 'fa' ? 'مرور راهنماهای درسی' : 'Browse course guides'}</span>
               </button>
+              <Link
+                href="/lessons/economic-dispatch"
+                className="inline-flex items-center gap-2 rounded-xl border border-sky-300 bg-white/80 px-5 py-3 text-sm font-bold text-sky-800 shadow-sm transition hover:-translate-y-px hover:border-sky-500 hover:bg-sky-50 dark:border-sky-800 dark:bg-slate-900/80 dark:text-sky-200 dark:hover:bg-sky-950/50"
+              >
+                <span>{lang === 'fa' ? 'مسئلهٔ سختِ کاربردی ریاضی' : 'Advanced applied math challenge'}</span>
+                <DirArrow className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
