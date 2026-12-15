@@ -1,5 +1,4 @@
 'use client';
-import '@/lib/apiBridge';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -22,7 +21,6 @@ import { OverviewHero } from '@/components/OverviewHero';
 import type { LabTab } from '@/components/AiEngineeringLab';
 import type { DeckTab } from '@/components/StudyDeckHub';
 import type { CourseDetailTab } from '@/components/CourseDetailModal';
-import { completeGoogleRedirectSignIn, signOutGoogle } from '@/lib/googleAuth';
 import { loadCourseDatabase } from '@/lib/courseDatabase';
 import {
   dbSeedOrMerge,
@@ -58,6 +56,18 @@ const CourseDetailModal = lazy(() => import('@/components/CourseDetailModal').th
 const AuthModal = lazy(() => import('@/components/AuthModal').then((m) => ({ default: m.AuthModal })));
 const ProfileModal = lazy(() => import('@/components/ProfileModal').then((m) => ({ default: m.ProfileModal })));
 const CreatorProfileModal = lazy(() => import('@/components/CreatorProfileModal').then((m) => ({ default: m.CreatorProfileModal })));
+
+let apiBridgePromise: Promise<typeof import('@/lib/apiBridge')> | null = null;
+
+function ensureApiBridge() {
+  if (!apiBridgePromise) {
+    apiBridgePromise = import('@/lib/apiBridge').catch((error) => {
+      apiBridgePromise = null;
+      throw error;
+    });
+  }
+  return apiBridgePromise;
+}
 
 const INITIAL_FLASHCARDS: LeitnerCard[] = [
   {
@@ -185,6 +195,22 @@ export default function App() {
     }, 3600);
   };
 
+  const navigateToSection = (section: NavSection) => {
+    if (section === 'overview') {
+      setActiveSection(section);
+      return;
+    }
+    void ensureApiBridge().catch(() => null).then(() => setActiveSection(section));
+  };
+
+  const openAuthModal = () => {
+    void ensureApiBridge().catch(() => null).then(() => setAuthModalOpen(true));
+  };
+
+  const openProfileModal = () => {
+    void ensureApiBridge().catch(() => null).then(() => setProfileModalOpen(true));
+  };
+
   useEffect(() => {
     try {
       if (user) {
@@ -223,7 +249,8 @@ export default function App() {
 
   // Complete any pending Google Redirect sign-in on boot
   useEffect(() => {
-    completeGoogleRedirectSignIn()
+    import('@/lib/googleAuth')
+      .then(({ completeGoogleRedirectSignIn }) => completeGoogleRedirectSignIn())
       .then(async (gUser) => {
         if (!gUser) return;
         const email = gUser.email.toLowerCase();
@@ -278,7 +305,7 @@ export default function App() {
 
   const handleLogout = () => {
     const prevName = user?.name;
-    signOutGoogle().catch(() => {});
+    void import('@/lib/googleAuth').then(({ signOutGoogle }) => signOutGoogle()).catch(() => {});
     setUser(null);
     if (activeSection === 'admin') {
       setActiveSection('overview');
@@ -537,33 +564,37 @@ export default function App() {
   const jumpToFeynman = (topic: string) => {
     setFeynmanTopicSeed(topic);
     setLabTab('feynman');
-    setActiveSection('ai-lab');
+    navigateToSection('ai-lab');
   };
 
   const jumpToQuiz = (topic: string) => {
     setQuizTopicSeed(topic);
     setDeckTab('quiz');
-    setActiveSection('study-deck');
+    navigateToSection('study-deck');
   };
 
   const jumpToFlashcards = (topic: string) => {
     setFlashcardTopicSeed(topic);
     setDeckTab('flashcards');
-    setActiveSection('study-deck');
+    navigateToSection('study-deck');
   };
 
   const handleOpenStoryReel = (startIndex: number) => {
-    setReelsState({ open: true, reels, initialIndex: startIndex });
+    void ensureApiBridge().catch(() => null).then(() => {
+      setReelsState({ open: true, reels, initialIndex: startIndex });
+    });
   };
 
   const handleWatchCourseReel = (course: CourseItem) => {
-    const courseReel = buildReelForCourse(course);
-    const mergedReels = [
-      courseReel,
-      ...reels.filter((r) => r.courseCode !== course.code),
-    ];
-    setDetailModal(null);
-    setReelsState({ open: true, reels: mergedReels, initialIndex: 0 });
+    void ensureApiBridge().catch(() => null).then(() => {
+      const courseReel = buildReelForCourse(course);
+      const mergedReels = [
+        courseReel,
+        ...reels.filter((r) => r.courseCode !== course.code),
+      ];
+      setDetailModal(null);
+      setReelsState({ open: true, reels: mergedReels, initialIndex: 0 });
+    });
   };
 
   const handleOpenCourseByCode = (code: string) => {
@@ -616,13 +647,13 @@ export default function App() {
           lang={lang}
           activeSection={activeSection}
           user={user}
-          onNavigate={setActiveSection}
+          onNavigate={navigateToSection}
           onLaunchVoiceCoach={() => {
             setDeckTab('voice');
-            setActiveSection('study-deck');
+            navigateToSection('study-deck');
           }}
-          onOpenAuth={() => setAuthModalOpen(true)}
-          onOpenProfile={() => setProfileModalOpen(true)}
+          onOpenAuth={openAuthModal}
+          onOpenProfile={openProfileModal}
           onOpenCreatorProfile={() => {
             if (typeof window !== 'undefined') {
               window.history.replaceState(null, '', '#profile/dry_devil');
@@ -734,14 +765,14 @@ export default function App() {
             <OverviewHero
               lang={lang}
               reels={reels}
-              onNavigate={setActiveSection}
+              onNavigate={navigateToSection}
               onOpenLabTab={(tab) => {
                 setLabTab(tab);
-                setActiveSection('ai-lab');
+                navigateToSection('ai-lab');
               }}
               onOpenDeckTab={(tab) => {
                 setDeckTab(tab);
-                setActiveSection('study-deck');
+                navigateToSection('study-deck');
               }}
               onOpenReelStory={handleOpenStoryReel}
               viewedReelIds={viewedReelIds}
@@ -753,7 +784,7 @@ export default function App() {
           {activeSection === 'exam-sprint' && (
             <ExamSprintHub
               lang={lang}
-              onNavigate={setActiveSection}
+              onNavigate={navigateToSection}
               onImportFlashcards={handleAddCards}
             />
           )}
@@ -782,7 +813,7 @@ export default function App() {
             />
           )}
 
-          {activeSection === 'articles' && <ArticlesHub lang={lang} user={user} onOpenAuth={() => setAuthModalOpen(true)} />}
+          {activeSection === 'articles' && <ArticlesHub lang={lang} user={user} onOpenAuth={openAuthModal} />}
 
           {activeSection === 'study-deck' && (
             <StudyDeckHub
@@ -804,7 +835,7 @@ export default function App() {
             <CommunityAndNotes
               lang={lang}
               user={user}
-              onOpenAuth={() => setAuthModalOpen(true)}
+              onOpenAuth={openAuthModal}
               onGenerateFlashcardsFromNote={handleAddCards}
             />
           )}
@@ -813,7 +844,7 @@ export default function App() {
             <CampusVoiceHub
               lang={lang}
               user={user}
-              onOpenAuth={() => setAuthModalOpen(true)}
+              onOpenAuth={openAuthModal}
             />
           )}
 
@@ -848,7 +879,7 @@ export default function App() {
               </p>
               <button
                 type="button"
-                onClick={() => setAuthModalOpen(true)}
+                onClick={openAuthModal}
                 className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold cursor-pointer"
               >
                 {lang === 'fa' ? 'باز کردن صفحه ورود' : 'Open Sign In'}
@@ -879,14 +910,14 @@ export default function App() {
             </a>
             <button
               type="button"
-              onClick={() => setActiveSection('courses')}
+              onClick={() => navigateToSection('courses')}
               className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
               {lang === 'fa' ? 'کاتالوگ دروس' : 'Courses'}
             </button>
             <button
               type="button"
-              onClick={() => setActiveSection('articles')}
+              onClick={() => navigateToSection('articles')}
               className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
               {lang === 'fa' ? 'مقالات علمی' : 'Articles'}
@@ -895,7 +926,7 @@ export default function App() {
               type="button"
               onClick={() => {
                 setLabTab('solver');
-                setActiveSection('ai-lab');
+                navigateToSection('ai-lab');
               }}
               className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
@@ -903,21 +934,21 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => setActiveSection('community')}
+              onClick={() => navigateToSection('community')}
               className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
               {lang === 'fa' ? 'چت علمی و انجمن' : 'Chat & Forum'}
             </button>
             <button
               type="button"
-              onClick={() => setActiveSection('campus')}
+              onClick={() => navigateToSection('campus')}
               className="hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
               {lang === 'fa' ? 'هم‌دانشگاهی' : 'Campus Voice'}
             </button>
             <button
               type="button"
-              onClick={() => setActiveSection('ai-lab')}
+              onClick={() => navigateToSection('ai-lab')}
               className="hover:text-slate-900 dark:hover:text-white cursor-pointer font-semibold text-sky-600 dark:text-sky-400"
             >
               {lang === 'fa' ? '✨ هوش مصنوعی دانشیار' : '✨ DaneshYar AI'}
@@ -925,7 +956,7 @@ export default function App() {
             {user?.role === 'admin' && (
               <button
                 type="button"
-                onClick={() => setActiveSection('admin')}
+                onClick={() => navigateToSection('admin')}
                 className="font-semibold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"
               >
                 {lang === 'fa' ? '👑 پنل مدیریت' : '👑 Admin'}
@@ -947,7 +978,7 @@ export default function App() {
             <button
               key={item.id}
               type="button"
-              onClick={() => setActiveSection(item.id)}
+              onClick={() => navigateToSection(item.id)}
               className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-colors cursor-pointer ${
                 active
                   ? 'text-sky-600 dark:text-sky-400 bg-sky-500/10 font-bold'
@@ -991,15 +1022,15 @@ export default function App() {
       )}
 
       {/* User Authentication & Registration Modal */}
-      <AuthModal
+      {authModalOpen && <AuthModal
         lang={lang}
         isOpen={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
         onLoginSuccess={handleLoginSuccess}
-      />
+      />}
 
       {/* User Profile & Avatar Customization Modal */}
-      {user && (
+      {user && profileModalOpen && (
         <ProfileModal
           lang={lang}
           isOpen={profileModalOpen}
@@ -1021,7 +1052,7 @@ export default function App() {
               window.history.replaceState(null, '', window.location.pathname + window.location.search);
             }
           }}
-          onEditOwnProfile={() => setProfileModalOpen(true)}
+          onEditOwnProfile={openProfileModal}
         />
       )}
       </Suspense>
