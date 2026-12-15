@@ -9,8 +9,15 @@ const STATIC_PAGES = [
   '/about',
   '/privacy',
   '/course-sources',
+  '/lessons',
   '/lessons/economic-dispatch',
   '/lessons/traffic-equilibrium',
+  '/lessons/inventory-eoq',
+  '/lessons/production-planning',
+  '/lessons/clinic-queueing',
+  '/lessons/bayes-medical-screening',
+  '/lessons/battery-dynamic-programming',
+  '/lessons/dijkstra-delivery-route',
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
