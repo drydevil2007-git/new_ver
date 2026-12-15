@@ -94,9 +94,9 @@ export default function AbTestSampleSizeLessonPage() {
       <LessonStep number="۳" title="جمله‌های پراکندگی را مرحله‌به‌مرحله حساب کنیم">
         <p>ابتدا ریشهٔ مربوط به فرض صفر و سپس ریشهٔ مربوط به دو نرخ واقعی را جدا می‌کنیم:</p>
         <MathFormula math={String.raw`\sqrt{2\bar p(1-\bar p)}=\sqrt{2(0.06)(0.94)}=\sqrt{0.1128}`} />
-        <MathFormula math={String.raw`\sqrt{p_1(1-p_1)+p_2(1-p_2)}=\sqrt{(0.05)(0.95)+(0.07)(0.93)}=\sqrt{0.1356}`} />
+        <MathFormula math={String.raw`\sqrt{p_1(1-p_1)+p_2(1-p_2)}=\sqrt{(0.05)(0.95)+(0.07)(0.93)}=\sqrt{0.1126}`} />
         <p>
-          بنابراین دو سهم وزنی تقریباً <span dir="ltr" className="mx-1 font-mono">1.96×√0.1128≈0.6583</span> و <span dir="ltr" className="mx-1 font-mono">0.8416×√0.1356≈0.2824</span> هستند؛ جمع آن‌ها تقریباً <span dir="ltr" className="font-mono">0.9407</span> می‌شود.
+          بنابراین دو سهم وزنی تقریباً <span dir="ltr" className="mx-1 font-mono">1.96×√0.1128≈0.6583</span> و <span dir="ltr" className="mx-1 font-mono">0.8416×√0.1126≈0.2824</span> هستند؛ جمع آن‌ها تقریباً <span dir="ltr" className="font-mono">0.9407</span> می‌شود.
         </p>
         <VerifiedResult>
           کنترل نرخ‌ها: <span dir="ltr" className="font-mono">0.05+0.07=0.12</span> و نصف آن <span dir="ltr" className="font-mono">0.06</span> است؛ کنترل اثر: <span dir="ltr" className="font-mono">0.07−0.05=0.02</span>، یعنی ۲ واحد درصد.
