@@ -45,12 +45,6 @@ export default function RootLayout({
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="stylesheet" href="/katex/katex.min.css" />
-        <script src="/scripts/tailwindcss.js" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.tailwind = window.tailwind || {}; window.tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Vazirmatn', 'system-ui', 'sans-serif'] } } } };`,
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

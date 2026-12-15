@@ -1,5 +1,8 @@
-﻿
-/* Dark mode variant handled via Tailwind runtime & .dark class */
+
+@tailwind base;
+@tailwind components;
+
+/* Dark mode variant handled via Tailwind's class configuration and .dark class */
 
 @font-face {
   font-family: 'Vazirmatn';
@@ -377,3 +380,4 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline-offset: 2px;
 }
 
+@tailwind utilities;
