@@ -257,13 +257,22 @@ export default function EconomicDispatchLessonPage() {
               به‌جای تقسیم برابر تولید، λ را طوری پیدا کردیم که هزینهٔ نهاییِ اصلاح‌شده با تلفات بین واحدها برابر شود.
             </p>
           </div>
-          <Link
-            href="/courses"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-sky-700 px-4 py-3 text-sm font-bold text-white hover:bg-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:bg-sky-600 dark:hover:bg-sky-500"
-          >
-            دیدن راهنماهای درسی
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-col gap-2 sm:items-end">
+            <Link
+              href="/lessons/traffic-equilibrium"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 py-3 text-sm font-bold text-white hover:bg-indigo-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-indigo-600 dark:hover:bg-indigo-500"
+            >
+              چالش بعدی: ترافیک شهری
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/courses"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-sky-700 px-4 py-3 text-sm font-bold text-white hover:bg-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:bg-sky-600 dark:hover:bg-sky-500"
+            >
+              دیدن راهنماهای درسی
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </footer>
       </article>
     </main>

@@ -247,6 +247,13 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
                 <span>{lang === 'fa' ? 'مسئلهٔ سختِ کاربردی ریاضی' : 'Advanced applied math challenge'}</span>
                 <DirArrow className="h-4 w-4" aria-hidden="true" />
               </Link>
+              <Link
+                href="/lessons/traffic-equilibrium"
+                className="inline-flex items-center gap-2 rounded-xl border border-indigo-300 bg-white/80 px-5 py-3 text-sm font-bold text-indigo-800 shadow-sm transition hover:-translate-y-px hover:border-indigo-500 hover:bg-indigo-50 dark:border-indigo-800 dark:bg-slate-900/80 dark:text-indigo-200 dark:hover:bg-indigo-950/50"
+              >
+                <span>{lang === 'fa' ? 'چالش ریاضیِ ترافیک شهری' : 'Traffic equilibrium challenge'}</span>
+                <DirArrow className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
