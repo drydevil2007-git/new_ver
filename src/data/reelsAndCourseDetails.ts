@@ -1549,7 +1549,9 @@ export function getCourseRichDetail(course: CourseItem, allCourses: CourseItem[]
 
   const feynmanChild5Fa =
     course.feynmanAnalogyFa?.trim() ||
-    (course.code === 'EE-201'
+    (course.code.toUpperCase() === 'BME-301'
+      ? 'ECG و EEG را مثل ضبط‌کردن صدای خیلی آرام بدن تصور کن: قلب در ECG قله‌هایی دارد که فاصله‌شان به محاسبهٔ ضربان کمک می‌کند، و EEG ریتم‌های گوناگون فعالیت مغز را ثبت می‌کند. نویز برق و حرکت مثل صدای مزاحم ضبط است؛ پردازش سیگنال کمک می‌کند الگوهای موردنظر را جدا کنیم، بی‌آنکه شکل موج مهم را خراب کنیم.'
+      : course.code === 'EE-201'
       ? 'تصور کن باتری مثل یک پمپ آب پرقدرت است و سیم‌ها جوی‌های آب هستند؛ اگر دو راه داشته باشی آب بین هر دو تقسیم می‌شود، اما اگر راهی را تنگ‌تر کنی (مقاومت بیشتر)، آب کمتری از آنجا رد می‌شود!'
       : course.code === 'AI-401'
       ? 'فکر کن یک مغز کاغذی داری که هزاران عکس گربه و سگ می‌بیند و هر بار حدس اشتباهی می‌زند، گوشزد می‌کنی «کمی گوش‌هایش را تیزتر ببین!» تا کم‌کم با تمرین استاد تشخیص شود.'
@@ -1557,7 +1559,9 @@ export function getCourseRichDetail(course: CourseItem, allCourses: CourseItem[]
 
   const feynmanChild5En =
     course.feynmanAnalogyEn?.trim() ||
-    (course.code === 'EE-201'
+    (course.code.toUpperCase() === 'BME-301'
+      ? 'Think of ECG and EEG as recordings of very quiet signals from the body: ECG has peaks whose spacing helps estimate heart rate, while EEG records rhythms of brain activity. Mains interference and movement are like unwanted sounds in a recording; signal processing helps isolate the pattern of interest without distorting important waveform features.'
+      : course.code === 'EE-201'
       ? 'Imagine a battery is a water pump and wires are garden canals: when two paths split, water divides smoothly, and squeezing one hose (higher resistance) sends less current down that branch!'
       : course.code === 'AI-401'
       ? 'Think of a giant puzzle brain looking at thousands of pictures; every time it guesses wrong, we gently nudge its tiny knobs so it gets smarter on the next try.'

@@ -24,7 +24,10 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
   }
   const canonicalUrl = `https://danshyar.ir/courses/${encodeURIComponent(course.code)}`;
   const title = `${course.code} — ${course.titleFa} | دانشیار`;
-  const description = course.feynmanAnalogyFa || `${course.titleFa} (${course.titleEn}) — آموزش شهودی فاینمن، فرمول‌های کلیدی و نمونه سوال امتحانی در دانشیار.`;
+  const description =
+    course.code.toUpperCase() === 'BME-301'
+      ? 'پردازش سیگنال‌های زیستی: حذف نویز ECG/EEG، تشخیص QRS، تحلیل طیفی و محاسبهٔ ضربان قلب از فاصلهٔ R–R.'
+      : course.feynmanAnalogyFa || `${course.titleFa} (${course.titleEn}) — آموزش شهودی فاینمن، فرمول‌های کلیدی و نمونه سوال امتحانی در دانشیار.`;
   return {
     title,
     description,
@@ -89,10 +92,11 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
       <div className="max-w-4xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-sky-600 hover:underline"
+            href="/courses"
+            aria-label="بازگشت به فهرست درس‌ها"
+            className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-white/70 px-3 py-2 text-xs sm:text-sm font-bold text-sky-700 shadow-sm transition hover:border-sky-400 hover:bg-sky-50 dark:border-sky-800 dark:bg-slate-900/70 dark:text-sky-300 dark:hover:bg-slate-800"
           >
-            ← بازگشت به پلتفرم دانشیار
+            ← بازگشت به فهرست درس‌ها
           </Link>
           <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 text-xs font-mono font-bold">
             کد درس · {course.code}
@@ -132,7 +136,11 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
 
         <section className="glass-surface rounded-3xl p-6 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-lg font-extrabold text-rose-600">سخت‌ترین سوال امتحانی (غول امتحان)</h2>
+            <h2 className="text-lg font-extrabold text-rose-600">
+              {course.code.toUpperCase() === 'BME-301'
+                ? 'تمرین کاربردی حل‌شده: تحلیل ECG'
+                : 'سخت‌ترین سوال امتحانی (غول امتحان)'}
+            </h2>
             <span className="text-xs font-bold text-slate-500">{detail.hardestExam.sourceFa}</span>
           </div>
           <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
