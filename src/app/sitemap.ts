@@ -19,6 +19,7 @@ const STATIC_PAGES = [
   '/lessons/reliability-redundancy',
   '/lessons/economic-dispatch',
   '/lessons/traffic-equilibrium',
+  '/lessons/prime-ratios-graph-proof',
   '/lessons/inventory-eoq',
   '/lessons/production-planning',
   '/lessons/clinic-queueing',

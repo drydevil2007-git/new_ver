@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     url: canonicalUrl,
     title: 'مسئله‌های چالشی ریاضی با حل قدم‌به‌قدم',
     description:
-      'پانزده مسئلهٔ کاربردی از ریاضی و مهندسی؛ هرکدام با مدل‌سازی، محاسبات مرحله‌به‌مرحله و کنترل جواب.',
+      'شانزده مسئلهٔ کاربردی از ریاضی و مهندسی؛ هرکدام با مدل‌سازی، محاسبات مرحله‌به‌مرحله و کنترل جواب.',
   },
 };
 
@@ -120,6 +120,13 @@ const lessons = [
     duration: '۱۰ دقیقه',
   },
   {
+    href: '/lessons/prime-ratios-graph-proof',
+    title: 'چرا تعداد نسبت‌های اول حداکثر n−1 است؟',
+    topic: 'نظریهٔ اعداد · گراف',
+    description: 'نسبت‌های دو عدد را به یال تبدیل کن و با تناقضِ یک دور، کران n−1 را ثابت کن.',
+    duration: '۱۲ دقیقه',
+  },
+  {
     href: '/lessons/economic-dispatch',
     title: 'چطور برق را با کمترین هزینه تولید کنیم؟',
     topic: 'بهینه‌سازی · شبکهٔ برق',
@@ -143,7 +150,7 @@ export default function MathLessonsIndexPage() {
         <header className="rounded-3xl border border-sky-200/80 bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-6 shadow-sm dark:border-sky-900/70 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/40 sm:p-9">
           <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-900 dark:bg-sky-950 dark:text-sky-200">
             <BookOpen className="h-4 w-4" aria-hidden="true" />
-            ۱۵ مسئلهٔ حل‌شده
+            ۱۶ مسئلهٔ حل‌شده
           </p>
           <h1 className="text-2xl font-black leading-[1.55] text-slate-950 dark:text-white sm:text-4xl">
             ریاضی را با مسئله‌های واقعی‌محور تمرین کن
