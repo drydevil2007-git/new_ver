@@ -175,16 +175,13 @@ export default function App() {
   });
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
-  const [creatorProfileOpen, setCreatorProfileOpen] = useState(() =>
-    typeof window !== 'undefined' && window.location.hash === '#profile/dry_devil'
-  );
+  const [creatorProfileOpen, setCreatorProfileOpen] = useState(false);
 
   useEffect(() => {
     const onHashChange = () => {
-      if (window.location.hash === '#profile/dry_devil') {
-        setCreatorProfileOpen(true);
-      }
+      setCreatorProfileOpen(window.location.hash === '#profile/dry_devil');
     };
+    onHashChange();
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
