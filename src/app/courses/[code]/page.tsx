@@ -139,7 +139,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
             <h2 className="text-lg font-extrabold text-rose-600">
               {course.code.toUpperCase() === 'BME-301'
                 ? 'تمرین کاربردی حل‌شده: تحلیل ECG'
-                : 'سخت‌ترین سوال امتحانی (غول امتحان)'}
+                : 'تمرین تحلیلی گام‌به‌گام'}
             </h2>
             <span className="text-xs font-bold text-slate-500">{detail.hardestExam.sourceFa}</span>
           </div>

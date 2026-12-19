@@ -1434,6 +1434,7 @@ function getDefaultPrerequisitesForField(fieldId: string): string[] {
 
 
 function resolveCourse3DModel(course: CourseItem, fallback: Concept3DModelType): Concept3DModelType {
+  if (course.fieldId === 'renewable' || course.code.toUpperCase().startsWith('REN-')) return 'wave_surface';
   if (course.model3d) return course.model3d;
   const fid = (course.fieldId || '').toLowerCase();
   const title = `${course.titleEn || ''} ${course.titleFa || ''}`.toLowerCase();
@@ -1625,18 +1626,27 @@ export function getCourseRichDetail(course: CourseItem, allCourses: CourseItem[]
   ];
 
   const deep = getDeepEnrichmentForCourse(course);
+  const suppliedQuestionFa = course.hardestExamQuestionFa?.trim();
+  const isGenericPlaceholderQuestion =
+    suppliedQuestionFa === 'محاسبه و تحلیل فرمول کلیدی این درس در شرایط مرزی بحرانی.' ||
+    suppliedQuestionFa === 'محاسبه و تحلیل فرمول کلیدی این درس در شرایط مرزی بحرانی';
+  const useSuppliedQuestion = Boolean(suppliedQuestionFa && !isGenericPlaceholderQuestion);
 
   const mergedHardestExam = {
     ...deep.hardestExam,
-    problemStatementFa: course.hardestExamQuestionFa?.trim() || deep.hardestExam.problemStatementFa,
-    problemStatementEn: course.hardestExamQuestionEn?.trim() || course.hardestExamQuestionFa?.trim() || deep.hardestExam.problemStatementEn,
-    problemFormulaLatex: course.hardestExamFormulaLatex?.trim() || deep.hardestExam.problemFormulaLatex,
-    steps: course.hardestExamSolutionSummaryFa?.trim()
+    problemStatementFa: useSuppliedQuestion ? suppliedQuestionFa! : deep.hardestExam.problemStatementFa,
+    problemStatementEn: useSuppliedQuestion
+      ? course.hardestExamQuestionEn?.trim() || suppliedQuestionFa!
+      : deep.hardestExam.problemStatementEn,
+    problemFormulaLatex: useSuppliedQuestion
+      ? course.hardestExamFormulaLatex?.trim() || deep.hardestExam.problemFormulaLatex
+      : deep.hardestExam.problemFormulaLatex,
+    steps: useSuppliedQuestion && course.hardestExamSolutionSummaryFa?.trim()
       ? [
           {
             stepNumber: 1,
-            titleFa: 'راهبرد و جمع‌بندی حل تشریحی مدیر/استاد',
-            titleEn: 'Instructor Verified Solution Strategy',
+            titleFa: 'راهبرد حل تشریحی',
+            titleEn: 'Worked Solution Strategy',
             explanationFa: course.hardestExamSolutionSummaryFa.trim(),
             explanationEn:
               course.hardestExamSolutionSummaryEn?.trim() ||
@@ -1673,6 +1683,6 @@ export function getCourseRichDetail(course: CourseItem, allCourses: CourseItem[]
     marketDemandFa: bp.marketFa,
     marketDemandEn: bp.marketEn,
     industryTools: bp.tools,
-    curatedVideos: bp.videos,
+    curatedVideos: [],
   };
 }

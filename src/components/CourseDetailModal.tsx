@@ -727,7 +727,7 @@ export const CourseDetailModal: React.FC<CourseDetailModalProps> = ({
           </div>
         )}
 
-        {/* TAB 4: 'غول مرحله آخر: سخت‌ترین سوال امتحانی' + 4-Step Interactive Solver */}
+        {/* TAB 4: Course-aligned authored exercise + step-by-step solver */}
         {activeTab === 'exam' && (
           <div className="space-y-5">
             <div className="rounded-2xl border border-rose-300/70 dark:border-rose-700/60 bg-rose-50/65 dark:bg-rose-950/25 p-5 space-y-3">
@@ -736,8 +736,12 @@ export const CourseDetailModal: React.FC<CourseDetailModalProps> = ({
                   <Swords className="w-4 h-4" />
                   <span>
                     {lang === 'fa'
-                      ? 'غول مرحله آخر: سخت‌ترین سوال امتحانی'
-                      : 'The Hardest Exam Challenge'}
+                      ? course.code.toUpperCase() === 'BME-301'
+                        ? 'تمرین کاربردی حل‌شده: تحلیل ECG'
+                        : 'تمرین تحلیلی گام‌به‌گام'
+                      : course.code.toUpperCase() === 'BME-301'
+                        ? 'Applied Worked Exercise: ECG Analysis'
+                        : 'Course-Aligned Step-by-Step Exercise'}
                   </span>
                 </div>
                 <div className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">
@@ -1393,6 +1397,13 @@ export const CourseDetailModal: React.FC<CourseDetailModalProps> = ({
         {/* TAB 7: Curated Video Lectures */}
         {activeTab === 'videos' && (
           <div className="space-y-3">
+            {detail.curatedVideos.length === 0 && (
+              <p className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-4 text-sm text-slate-600 dark:text-slate-300">
+                {lang === 'fa'
+                  ? 'برای این درس هنوز ویدیویی با پیوند و مشخصات قابل‌راستی‌آزمایی ثبت نشده است.'
+                  : 'No video with a verifiable link and details is registered for this course yet.'}
+              </p>
+            )}
             {detail.curatedVideos.map((vid) => (
               <div
                 key={vid.id}
