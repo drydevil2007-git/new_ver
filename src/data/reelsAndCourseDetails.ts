@@ -1544,7 +1544,7 @@ function buildCourse3DExample(course: CourseItem, modelType: Concept3DModelType)
 export function getCourseRichDetail(course: CourseItem, allCourses: CourseItem[]): CourseRichDetail {
   const bp = selectBlueprint(course.fieldId);
 
-  // Build contextual 5-year-old analogy incorporating the specific course title & topics
+  // Keep the explanation course-aligned; a broad domain metaphor can be wrong for a specific course.
   const topicZeroFa = course.topicsFa[0] || course.titleFa;
   const topicZeroEn = course.topicsEn[0] || course.titleEn;
 
@@ -1556,7 +1556,7 @@ export function getCourseRichDetail(course: CourseItem, allCourses: CourseItem[]
       ? 'تصور کن باتری مثل یک پمپ آب پرقدرت است و سیم‌ها جوی‌های آب هستند؛ اگر دو راه داشته باشی آب بین هر دو تقسیم می‌شود، اما اگر راهی را تنگ‌تر کنی (مقاومت بیشتر)، آب کمتری از آنجا رد می‌شود!'
       : course.code === 'AI-401'
       ? 'فکر کن یک مغز کاغذی داری که هزاران عکس گربه و سگ می‌بیند و هر بار حدس اشتباهی می‌زند، گوشزد می‌کنی «کمی گوش‌هایش را تیزتر ببین!» تا کم‌کم با تمرین استاد تشخیص شود.'
-      : `${bp.child5Fa} در درس «${course.titleFa}»، ما دقیقاً همین ایده ساده را برای فهمیدن «${topicZeroFa}» به کار می‌بریم.`);
+      : `برای فهم «${topicZeroFa}» در درس «${course.titleFa}»، اول روشن کنید در مسئله چه داده‌هایی معلوم‌اند و چه نتیجه‌ای باید به‌دست آید. سپس هر نماد رابطهٔ کلیدی را به همان کمیت وصل کنید و با تغییر یک دادهٔ کوچک، اثرش بر نتیجه را بررسی کنید؛ این کار معنی و محدودیت رابطه را نشان می‌دهد.`);
 
   const feynmanChild5En =
     course.feynmanAnalogyEn?.trim() ||
@@ -1566,7 +1566,7 @@ export function getCourseRichDetail(course: CourseItem, allCourses: CourseItem[]
       ? 'Imagine a battery is a water pump and wires are garden canals: when two paths split, water divides smoothly, and squeezing one hose (higher resistance) sends less current down that branch!'
       : course.code === 'AI-401'
       ? 'Think of a giant puzzle brain looking at thousands of pictures; every time it guesses wrong, we gently nudge its tiny knobs so it gets smarter on the next try.'
-      : `${bp.child5En} In "${course.titleEn}", we apply this exact everyday intuition to master ${topicZeroEn}.`);
+      : `To understand "${topicZeroEn}" in ${course.titleEn}, first identify the given information and the result you need. Match each symbol in the key relation to the quantity it represents, then change one small input and see how the result changes. This makes the relation's meaning and limits easier to see.`);
 
   // Derive sibling prerequisite / unlocked courses cleanly within same field or domain defaults
   const sameField = allCourses.filter((c) => c.fieldId === course.fieldId && c.id !== course.id);
