@@ -8,7 +8,8 @@
     "start": "next start",
     "audit:course-content": "node scripts/audit-course-content.mjs",
     "audit:course-content:check": "node scripts/audit-course-content.mjs --strict",
-    "test:course-search": "node scripts/test-course-search.mjs"
+    "test:course-search": "node scripts/test-course-search.mjs",
+    "generate:command-index": "node scripts/generate-command-palette-index.mjs"
   },
   "dependencies": {
     "@sentry/browser": "^11.27.0",
