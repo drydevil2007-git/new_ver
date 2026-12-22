@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, BookOpen, Clock3 } from 'lucide-react';
+import { MATH_LESSONS as lessons } from '@/data/mathLessons';
 
 const canonicalUrl = 'https://danshyar.ir/lessons';
 
@@ -19,121 +20,6 @@ export const metadata: Metadata = {
       'شانزده مسئلهٔ کاربردی از ریاضی و مهندسی؛ هرکدام با مدل‌سازی، محاسبات مرحله‌به‌مرحله و کنترل جواب.',
   },
 };
-
-const lessons = [
-  {
-    href: '/lessons/staff-scheduling-integer-program',
-    title: 'چطور شیفت کارکنان را با کمترین هزینه پوشش دهیم؟',
-    topic: 'برنامه‌ریزی عددصحیح · زمان‌بندی',
-    description: 'نیاز هر بازه را به قید تبدیل کن، تعداد کارمند هر شیفت را تعیین کن و حداقل پوشش شدنی را بیاب.',
-    duration: '۱۰ دقیقه',
-  },
-  {
-    href: '/lessons/bakery-newsvendor',
-    title: 'نانوایی هر روز چند نان آماده کند؟',
-    topic: 'تصمیم‌گیری · مدل نیوزونده',
-    description: 'هزینهٔ کمبود و نان اضافه را بسنج، نسبت بحرانی را محاسبه کن و سفارش بهینه را با سود موردانتظار کنترل کن.',
-    duration: '۱۰ دقیقه',
-  },
-  {
-    href: '/lessons/project-crashing-cpm',
-    title: 'چطور پروژه را با کمترین هزینه زودتر تمام کنیم؟',
-    topic: 'تحقیق در عملیات · مسیر بحرانی',
-    description: 'مسیرهای پروژه را پیدا کن، فعالیت‌های قابل فشرده‌سازی را مقایسه کن و هزینهٔ رساندن پروژه به موعد را بهینه کن.',
-    duration: '۱۲ دقیقه',
-  },
-  {
-    href: '/lessons/ab-test-sample-size',
-    title: 'برای آزمون A/B چند کاربر لازم داریم؟',
-    topic: 'آمار · توان آزمون',
-    description: 'با نرخ پایه، اثر موردانتظار، سطح خطا و توان، حجم نمونهٔ هر گروه را قدم‌به‌قدم محاسبه کن.',
-    duration: '۱۲ دقیقه',
-  },
-  {
-    href: '/lessons/acceptance-sampling-quality-control',
-    title: 'با یک نمونه، محمولهٔ تولید را بپذیریم یا رد کنیم؟',
-    topic: 'احتمال · کنترل کیفیت',
-    description: 'احتمال پذیرش محمولهٔ خوب و بد را با توزیع دوجمله‌ای محاسبه و ریسک دو طرف را تفسیر کن.',
-    duration: '۱۰ دقیقه',
-  },
-  {
-    href: '/lessons/transportation-shipping',
-    title: 'از کدام انبار به کدام فروشگاه ارسال کنیم؟',
-    topic: 'بهینه‌سازی · مسئلهٔ حمل‌ونقل',
-    description: 'عرضه و تقاضا را متوازن کن، هزینه‌های مسیر را مقایسه کن و برنامهٔ ارسال کم‌هزینه را کنترل کن.',
-    duration: '۱۰ دقیقه',
-  },
-  {
-    href: '/lessons/reliability-redundancy',
-    title: 'افزونگی قطعات چقدر قابلیت اطمینان را بالا می‌برد؟',
-    topic: 'احتمال · قابلیت اطمینان سامانه',
-    description: 'سامانهٔ سری و موازی را مدل کن و اثر پمپ و کنترل‌گر پشتیبان را با فرض‌های روشن بسنج.',
-    duration: '۱۰ دقیقه',
-  },
-  {
-    href: '/lessons/production-planning',
-    title: 'یک کارگاه چه ترکیبی از دو محصول تولید کند؟',
-    topic: 'برنامه‌ریزی خطی · تولید',
-    description: 'قیود فر و نیروی انسانی را مدل کن، رأس‌های شدنی را بسنج و ترکیب بیشینه‌کنندهٔ سود را پیدا کن.',
-    duration: '۱۰ دقیقه',
-  },
-  {
-    href: '/lessons/inventory-eoq',
-    title: 'چه مقدار سفارش بدهیم تا هزینهٔ انبار کمینه شود؟',
-    topic: 'مدیریت موجودی · EOQ',
-    description: 'مقدار سفارش اقتصادی را از مشتق به دست بیاور و نقطهٔ سفارش مجدد را با ذخیرهٔ اطمینان محاسبه کن.',
-    duration: '۱۰ دقیقه',
-  },
-  {
-    href: '/lessons/clinic-queueing',
-    title: 'آیا سرعت پذیرش درمانگاه را بیشتر کنیم؟',
-    topic: 'نظریهٔ صف · M/M/1',
-    description: 'زمان انتظار، تعداد افراد صف و هزینهٔ ساعتی دو نرخ خدمت را قدم‌به‌قدم مقایسه کن.',
-    duration: '۱۰ دقیقه',
-  },
-  {
-    href: '/lessons/bayes-medical-screening',
-    title: 'اگر تست مثبت شد، احتمال بیماری چقدر است؟',
-    topic: 'احتمال · قضیهٔ بیز',
-    description: 'با جدول ۱۰٬۰۰۰ نفره اثر شیوع کم را ببین و احتمال پسین یک یا دو تست مثبت را محاسبه کن.',
-    duration: '۱۲ دقیقه',
-  },
-  {
-    href: '/lessons/battery-dynamic-programming',
-    title: 'باتری خانه را چه زمانی شارژ و تخلیه کنیم؟',
-    topic: 'برنامه‌ریزی پویا · انرژی',
-    description: 'حالت‌های شارژ را در چهار بازه بررسی کن و ارزان‌ترین برنامهٔ روزانه را با درنظرگرفتن تلفات بیاب.',
-    duration: '۱۰ دقیقه',
-  },
-  {
-    href: '/lessons/dijkstra-delivery-route',
-    title: 'کوتاه‌ترین مسیر پیک از انبار تا مقصد',
-    topic: 'الگوریتم دایکسترا · گراف',
-    description: 'فاصله‌های موقت را به‌روزرسانی کن، رأس‌ها را تثبیت کن و مسیر ۱۳ کیلومتری را بازسازی کن.',
-    duration: '۱۰ دقیقه',
-  },
-  {
-    href: '/lessons/traffic-equilibrium',
-    title: 'چرا بهترین مسیر هر راننده برای همه بهترین نیست؟',
-    topic: 'بهینه‌سازی · ترافیک شهری',
-    description: 'تعادل انتخاب مسیر را با کمینهٔ زمان جمعی و اثر عوارض ازدحام مقایسه کن.',
-    duration: '۱۰ دقیقه',
-  },
-  {
-    href: '/lessons/prime-ratios-graph-proof',
-    title: 'چرا تعداد نسبت‌های اول حداکثر n−1 است؟',
-    topic: 'نظریهٔ اعداد · گراف',
-    description: 'نسبت‌های دو عدد را به یال تبدیل کن و با تناقضِ یک دور، کران n−1 را ثابت کن.',
-    duration: '۱۲ دقیقه',
-  },
-  {
-    href: '/lessons/economic-dispatch',
-    title: 'چطور برق را با کمترین هزینه تولید کنیم؟',
-    topic: 'بهینه‌سازی · شبکهٔ برق',
-    description: 'سهم نیروگاه‌ها را با قید تلفات، ضرایب لاگرانژ و حل عددی تعیین کن.',
-    duration: '۱۲ دقیقه',
-  },
-];
 
 export default function MathLessonsIndexPage() {
   return (

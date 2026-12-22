@@ -27,8 +27,10 @@ import {
   LayoutGrid,
   ShieldCheck,
   User,
+  Search,
 } from 'lucide-react';
 import { Lang, NavSection, UserSession } from '../types/app';
+import { openCommandPalette } from '../lib/commandPaletteEvents';
 
 interface HeaderProps {
   lang: Lang;
@@ -566,6 +568,21 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           )}
 
+          {/* Quick Search Command Palette trigger */}
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            aria-label={lang === 'fa' ? 'جست‌وجوی سریع (Ctrl+K)' : 'Quick search (Ctrl+K)'}
+            title={lang === 'fa' ? 'جست‌وجوی سریع (Ctrl+K)' : 'Quick search (Ctrl+K)'}
+            className="hidden sm:inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 hover:border-sky-400 hover:text-sky-700 dark:hover:text-sky-300 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Search className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden xl:inline">{lang === 'fa' ? 'جست‌وجو' : 'Search'}</span>
+            <kbd className="hidden 2xl:inline rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500 dark:text-slate-400">
+              Ctrl K
+            </kbd>
+          </button>
+
           {/* Voice Coach CTA */}
           <button
             type="button"
@@ -646,6 +663,24 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
               </div>
             )}
+
+            {/* Quick Search */}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                openCommandPalette();
+              }}
+              className="w-full text-start flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border border-sky-500/20 hover:bg-sky-100 dark:hover:bg-sky-900/50 transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2.5">
+                <Search className="w-4 h-4" />
+                <span>{lang === 'fa' ? 'جست‌وجوی سریع' : 'Quick search'}</span>
+              </span>
+              <kbd className="rounded-md border border-sky-500/20 bg-white/70 dark:bg-slate-900/60 px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                Ctrl K
+              </kbd>
+            </button>
 
             {/* Quick Home */}
             <button

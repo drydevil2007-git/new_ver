@@ -3,6 +3,7 @@ import './globals.css';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { SentryInit } from '@/components/SentryInit';
 import { PrivacyConsentBanner } from '@/components/PrivacyConsentBanner';
+import { CommandPalette } from '@/components/CommandPalette';
 
 export const metadata: Metadata = {
   title: 'دانشیار | راهنماهای درسی دانشگاهی، حل تمرین و چت با جزوه',
@@ -76,6 +77,7 @@ export default function RootLayout({
         <SentryInit />
         <PrivacyConsentBanner />
         <ErrorBoundary>{children}</ErrorBoundary>
+        <CommandPalette />
       </body>
     </html>
   );
