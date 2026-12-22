@@ -5,6 +5,10 @@ import Link from 'next/link';
 import { ArrowUpRight, BookOpen, RotateCcw, Search, X } from 'lucide-react';
 import type { DifficultyLevel, FacultyGroupId } from '@/types/app';
 import { matchesCourseSearch } from '@/lib/courseSearch';
+import { useStudyProgress } from '@/lib/studyProgress';
+import { StudyItemControls } from '@/components/StudyItemControls';
+import { CourseStudyProgressSummary } from '@/components/StudyProgressSummary';
+import type { CourseProgressFilter } from '@/components/StudyProgressSummary';
 
 export interface SearchCatalogCourse {
   id: string;
@@ -54,8 +58,11 @@ export function SearchableCourseCatalog({
   const [selectedFaculty, setSelectedFaculty] = useState<FacultyGroupId>('all');
   const [selectedField, setSelectedField] = useState('all');
   const [difficulty, setDifficulty] = useState<DifficultyFilter>('all');
+  const [studyFilter, setStudyFilter] = useState<CourseProgressFilter>('all');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const isFa = lang === 'fa';
+  const { isCourseBookmarked, isCourseCompleted } = useStudyProgress();
+  const courseCodes = useMemo(() => courses.map((course) => course.code), [courses]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -86,6 +93,9 @@ export function SearchableCourseCatalog({
 
   const filteredCourses = useMemo(() => courses
     .filter((course) => {
+      if (studyFilter === 'bookmarked' && !isCourseBookmarked(course.code)) return false;
+      if (studyFilter === 'completed' && !isCourseCompleted(course.code)) return false;
+      if (studyFilter === 'remaining' && isCourseCompleted(course.code)) return false;
       const field = fieldById.get(course.fieldId);
       if (selectedFaculty !== 'all' && field?.facultyGroup !== selectedFaculty) return false;
       if (selectedField !== 'all' && course.fieldId !== selectedField) return false;
@@ -104,9 +114,9 @@ export function SearchableCourseCatalog({
       ]);
     })
     .sort((a, b) => a.code.localeCompare(b.code, 'en', { numeric: true })),
-  [courses, difficulty, fieldById, query, selectedFaculty, selectedField]);
+  [courses, difficulty, fieldById, query, selectedFaculty, selectedField, studyFilter, isCourseBookmarked, isCourseCompleted]);
 
-  const hasActiveFilters = Boolean(query.trim()) || selectedFaculty !== 'all' || selectedField !== 'all' || difficulty !== 'all';
+  const hasActiveFilters = Boolean(query.trim()) || selectedFaculty !== 'all' || selectedField !== 'all' || difficulty !== 'all' || studyFilter !== 'all';
   const shownCourses = filteredCourses.slice(0, visibleCount);
 
   const resetFilters = () => {
@@ -114,6 +124,7 @@ export function SearchableCourseCatalog({
     setSelectedFaculty('all');
     setSelectedField('all');
     setDifficulty('all');
+    setStudyFilter('all');
     setVisibleCount(PAGE_SIZE);
   };
 
@@ -157,6 +168,16 @@ export function SearchableCourseCatalog({
           </p>
         </div>
       </header>
+
+      <CourseStudyProgressSummary
+        courseCodes={courseCodes}
+        activeFilter={studyFilter}
+        onFilterChange={(nextFilter) => {
+          setStudyFilter(nextFilter);
+          setVisibleCount(PAGE_SIZE);
+        }}
+        lang={lang}
+      />
 
       <section aria-label={isFa ? 'جست‌وجو و فیلتر درس‌ها' : 'Search and filter courses'} className="rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/80 sm:p-5">
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -236,12 +257,15 @@ export function SearchableCourseCatalog({
               const field = fieldById.get(course.fieldId);
               return (
                 <article key={course.id} className="flex min-h-48 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-800">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="font-mono font-bold text-sky-700 dark:text-sky-300">{course.code}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{field ? (isFa ? field.facultyFa : field.facultyEn) : ''}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">{course.credits} {isFa ? 'واحد' : 'credits'}</span>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                      <span className="font-mono font-bold text-sky-700 dark:text-sky-300">{course.code}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{field ? (isFa ? field.facultyFa : field.facultyEn) : ''}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="tabular-nums">{course.credits} {isFa ? 'واحد' : 'credits'}</span>
+                    </div>
+                    <StudyItemControls courseCode={course.code} variant="compact" lang={lang} />
                   </div>
                   <Link href={`/courses/${encodeURIComponent(course.code)}`} className="mt-3 block flex-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
                     <h3 className="font-bold leading-7 text-slate-900 hover:text-sky-700 dark:text-white dark:hover:text-sky-300">

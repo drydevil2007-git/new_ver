@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, BookOpen, Clock3 } from 'lucide-react';
 import { MATH_LESSONS as lessons } from '@/data/mathLessons';
+import { LessonCompletedBadge, LessonStudyProgressSummary } from '@/components/StudyProgressSummary';
 
 const canonicalUrl = 'https://danshyar.ir/lessons';
 
@@ -46,6 +47,8 @@ export default function MathLessonsIndexPage() {
           </p>
         </header>
 
+        <LessonStudyProgressSummary lessonHrefs={lessons.map((lesson) => lesson.href)} />
+
         <section aria-label="فهرست مسئله‌های ریاضی" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {lessons.map((lesson, index) => (
             <article
@@ -56,9 +59,12 @@ export default function MathLessonsIndexPage() {
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 font-mono text-sm font-extrabold text-sky-800 dark:bg-sky-950 dark:text-sky-200">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                  <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
-                  {lesson.duration}
+                <span className="flex flex-wrap items-center justify-end gap-2">
+                  <LessonCompletedBadge slug={lesson.href.replace('/lessons/', '')} />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
+                    {lesson.duration}
+                  </span>
                 </span>
               </div>
               <p className="mt-4 text-xs font-bold text-sky-800 dark:text-sky-300">{lesson.topic}</p>

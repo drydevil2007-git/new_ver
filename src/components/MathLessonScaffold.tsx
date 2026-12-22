@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, CheckCircle2, Lightbulb, Zap } from 'lucide-react';
 import { LatexBlock } from '@/components/MathRenderer';
+import { LessonCompletionToggle } from '@/components/LessonCompletionToggle';
 
 const sectionClass =
   'rounded-3xl border border-slate-200/80 bg-white/90 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80 sm:p-7';
@@ -91,6 +92,7 @@ export function MathLessonPage({
   relatedLinks: MathLessonLink[];
   children: ReactNode;
 }) {
+  const lessonSlug = canonicalUrl.split('/lessons/')[1]?.split(/[/?#]/)[0] ?? '';
   const lessonJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LearningResource',
@@ -162,6 +164,11 @@ export function MathLessonPage({
             <p className="mt-1 text-sm leading-7 text-slate-600 dark:text-slate-300">
               یک درس تازه انتخاب کن و ایدهٔ ریاضی را در مسئله‌ای واقعی‌محور ببین.
             </p>
+            {lessonSlug && (
+              <div className="mt-3">
+                <LessonCompletionToggle slug={lessonSlug} />
+              </div>
+            )}
           </div>
           <div className="flex flex-col gap-2 sm:items-end">
             {relatedLinks.map((link) => (
