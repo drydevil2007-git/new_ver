@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "audit:course-content": "node scripts/audit-course-content.mjs",
+    "audit:course-content:check": "node scripts/audit-course-content.mjs --strict",
     "test:course-search": "node scripts/test-course-search.mjs"
   },
   "dependencies": {
