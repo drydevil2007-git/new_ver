@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, CheckCircle2, Lightbulb, Zap } from 'lucide-react';
 import { LatexBlock } from '@/components/MathRenderer';
+import { LessonCompletionToggle } from '@/components/LessonCompletionToggle';
 
 const canonicalUrl = 'https://danshyar.ir/lessons/economic-dispatch';
 
@@ -256,6 +257,9 @@ export default function EconomicDispatchLessonPage() {
             <p className="mt-1 text-sm leading-7 text-slate-600 dark:text-slate-300">
               به‌جای تقسیم برابر تولید، λ را طوری پیدا کردیم که هزینهٔ نهاییِ اصلاح‌شده با تلفات بین واحدها برابر شود.
             </p>
+            <div className="mt-3">
+              <LessonCompletionToggle slug="economic-dispatch" />
+            </div>
           </div>
           <div className="flex flex-col gap-2 sm:items-end">
             <Link

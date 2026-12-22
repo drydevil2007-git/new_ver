@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, CheckCircle2, Lightbulb, Zap } from 'lucide-react';
 import { LatexBlock } from '@/components/MathRenderer';
+import { LessonCompletionToggle } from '@/components/LessonCompletionToggle';
 
 const canonicalUrl = 'https://danshyar.ir/lessons/traffic-equilibrium';
 
@@ -283,6 +284,9 @@ export default function TrafficEquilibriumLessonPage() {
             <p className="mt-1 text-sm leading-7 text-slate-600 dark:text-slate-300">
               در مسئلهٔ نیروگاه‌ها، لاگرانژ تولید را با تلفات شبکه هماهنگ می‌کرد؛ اینجا مشتق، ازدحامِ تحمیل‌شده به دیگران را آشکار می‌کند.
             </p>
+            <div className="mt-3">
+              <LessonCompletionToggle slug="traffic-equilibrium" />
+            </div>
           </div>
           <Link
             href="/lessons/economic-dispatch"

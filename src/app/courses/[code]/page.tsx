@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ENGINEERING_COURSES } from '@/data/coursesData';
 import { getCourseRichDetail } from '@/data/reelsAndCourseDetails';
 import { LatexBlock } from '@/components/MathRenderer';
+import { StudyItemControls } from '@/components/StudyItemControls';
 
 interface CoursePageProps {
   params: Promise<{ code: string }>;
@@ -108,6 +109,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
             {course.titleFa}
           </h1>
           <p className="text-sm text-slate-500 font-mono">{course.titleEn}</p>
+          <StudyItemControls courseCode={course.code} />
           <div className="rounded-2xl bg-slate-50 dark:bg-slate-950/70 p-4">
             <LatexBlock math={course.keyFormula} />
           </div>

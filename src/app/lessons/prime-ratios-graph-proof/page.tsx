@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, CheckCircle2, Lightbulb, Zap } from 'lucide-react';
 import { LatexBlock } from '@/components/MathRenderer';
+import { LessonCompletionToggle } from '@/components/LessonCompletionToggle';
 
 const canonicalUrl = 'https://danshyar.ir/lessons/prime-ratios-graph-proof';
 const questionUrl = 'https://fa.ims.ir/wp-content/uploads/2023/07/45th-IMC-Q1st-day.pdf';
@@ -244,6 +245,9 @@ export default function PrimeRatiosGraphProofPage() {
             <p className="mt-1 text-sm leading-7 text-slate-600 dark:text-slate-300">
               نسبت‌های اول را یال کن؛ دور باعث رابطه‌ای ناممکن میان اول‌های متمایز می‌شود؛ پس گراف جنگل و تعداد یال‌ها حداکثر n−1 است.
             </p>
+            <div className="mt-3">
+              <LessonCompletionToggle slug="prime-ratios-graph-proof" />
+            </div>
           </div>
           <Link
             href="/lessons"
