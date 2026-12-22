@@ -4,6 +4,8 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { SentryInit } from '@/components/SentryInit';
 import { PrivacyConsentBanner } from '@/components/PrivacyConsentBanner';
 import { CommandPalette } from '@/components/CommandPalette';
+import { ServiceWorkerRegistrar } from '@/components/ServiceWorkerRegistrar';
+import { OfflineBanner } from '@/components/OfflineBanner';
 
 export const metadata: Metadata = {
   title: 'دانشیار | راهنماهای درسی دانشگاهی، حل تمرین و چت با جزوه',
@@ -75,6 +77,8 @@ export default function RootLayout({
       </head>
       <body className="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
         <SentryInit />
+        <ServiceWorkerRegistrar />
+        <OfflineBanner />
         <PrivacyConsentBanner />
         <ErrorBoundary>{children}</ErrorBoundary>
         <CommandPalette />
