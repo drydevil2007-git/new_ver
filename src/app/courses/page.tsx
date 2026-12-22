@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Sigma } from 'lucide-react';
 import { SearchableCourseCatalog } from '@/components/SearchableCourseCatalog';
 import type { SearchCatalogCourse, SearchCatalogField, SearchCatalogFacultyGroup } from '@/components/SearchableCourseCatalog';
 import { ENGINEERING_COURSES, ENGINEERING_FIELDS, FACULTY_GROUPS, getFieldFacultyGroup } from '@/data/coursesData';
@@ -54,6 +56,15 @@ const catalogFacultyGroups: SearchCatalogFacultyGroup[] = FACULTY_GROUPS
 export default function CoursesPage() {
   return (
     <main className="min-h-screen canvas-backdrop">
+      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        <Link
+          href="/formulas"
+          className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-white/80 px-3.5 py-2 text-xs font-bold text-sky-700 shadow-sm transition hover:border-sky-400 hover:bg-sky-50 dark:border-sky-800 dark:bg-slate-900/80 dark:text-sky-300 dark:hover:bg-slate-800 sm:text-sm"
+        >
+          <Sigma className="h-4 w-4" aria-hidden="true" />
+          برگه فرمول‌های دانش‌یار — جست‌وجو و چاپ سریع
+        </Link>
+      </div>
       <SearchableCourseCatalog
         courses={catalogCourses}
         fields={catalogFields}
