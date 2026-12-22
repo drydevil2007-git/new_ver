@@ -6,6 +6,7 @@ export const dynamic = 'force-static';
 const BASE_URL = 'https://danshyar.ir';
 const STATIC_PAGES = [
   '/courses',
+  '/formulas',
   '/about',
   '/privacy',
   '/course-sources',
