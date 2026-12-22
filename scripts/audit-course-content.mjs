@@ -42,6 +42,41 @@ const report = [
 
 console.log(report);
 
+if (process.argv.includes('--strict')) {
+  const issues = [];
+  if (courses.length === 0) {
+    issues.push('No courses found in public/data/courses_database.json');
+  }
+  if (faAnalogy.unique !== courses.length) {
+    issues.push(`Persian Feynman analogies are not unique (${faAnalogy.unique}/${courses.length})`);
+  }
+  if (enAnalogy.unique !== courses.length) {
+    issues.push(`English Feynman analogies are not unique (${enAnalogy.unique}/${courses.length})`);
+  }
+  if (examQ.unique !== courses.length) {
+    issues.push(`Hardest exam questions are not unique (${examQ.unique}/${courses.length})`);
+  }
+  if (sameFormula > 0) {
+    issues.push(
+      `Hardest exam formula is identical to keyFormula in ${sameFormula}/${courses.length} courses`
+    );
+  }
+  if (books.unique !== courses.length) {
+    issues.push(`Reference-books lists are not unique (${books.unique}/${courses.length})`);
+  }
+  if (withSourceMeta !== courses.length) {
+    issues.push(
+      `Missing sourceUrl/sourceVersion/reviewedAt in ${courses.length - withSourceMeta} courses`
+    );
+  }
+  if (issues.length > 0) {
+    console.error('\nStrict course content audit failed:');
+    for (const issue of issues) console.error(`- ${issue}`);
+    process.exit(1);
+  }
+  console.log('Strict course content audit passed.');
+}
+
 const writeIdx = process.argv.indexOf('--write');
 if (writeIdx !== -1 && process.argv[writeIdx + 1]) {
   const outPath = path.resolve(process.cwd(), process.argv[writeIdx + 1]);
