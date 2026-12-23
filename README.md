@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# دانشیار | DaneshYar
 
-## Getting Started
+**راهنماهای درسی دانشگاهی، حل تمرین و چت با جزوه** — [danshyar.ir](https://danshyar.ir)
 
-First, run the development server:
+DaneshYar is a Persian (RTL) learning platform for university students: 263 curated
+course guides across 80 fields, with course search, step-by-step problem solving,
+PDF chat, formula sheets, and exam-preparation tools.
+
+> راهنماهای دانشیار جایگزین چارت رسمی دانشگاه نیستند؛ برای انتخاب واحد و
+> سرفصل‌های رسمی، همیشه مرجع نهایی دانشگاه شماست.
+
+## امکانات
+
+- **۲۶۳ راهنمای درسی در ۸۰ حوزه** — هر درس با توضیح ساده (به سبک فاینمن)،
+  فرمول‌های کلیدی، سخت‌ترین سؤال امتحانی، منابع مرجع و منبع و تاریخ بازبینی مشخص
+- **جست‌وجوی درس و کاتالوگ قابل جست‌وجو**، به‌همراه نقشه ذهنی درس‌ها
+- **جست‌وجوی سریع با `Ctrl+K` / `Cmd+K`** از هر جای سایت
+- **چت با جزوه PDF و ساخت آزمون** از روی فایل درسی
+- **حل گام‌به‌گام مسائل مهندسی** و تخته سفید آموزشی هوش مصنوعی
+- **برگه فرمول‌ها (`/formulas`)** — قابل جست‌وجو و قابل چاپ
+- **ابزارهای آمادگی امتحان** — اسپرینت امتحان، اتاق مطالعه و ابزارهای تمرینی
+- **بوک‌مارک و پیگیری پیشرفت مطالعه** برای درس‌ها و جلسه‌ها (ذخیره محلی)
+- **شبیه‌سازی‌های فیزیک و نمایشگر سه‌بعدی مفاهیم مهندسی**
+- **پشتیبانی آفلاین (PWA)** — سرویس‌ورکر و صفحه جایگزین `/offline`
+- ورود با حساب گوگل (Firebase)، مقالات آموزشی و بخش اجتماعی/یادداشت‌ها
+
+## تکنولوژی‌ها
+
+| بخش | ابزار |
+| --- | --- |
+| فریم‌ورک | Next.js 16 (App Router) + React 19 |
+| زبان | TypeScript 5 |
+| استایل | Tailwind CSS 3 + PostCSS |
+| بک‌اند/احراز هویت | Firebase 13 |
+| رندر ریاضی | KaTeX |
+| گرافیک سه‌بعدی | Three.js |
+| انیمیشن و آیکون | Motion + Lucide |
+| مانیتورینگ خطا | Sentry |
+
+## شروع توسعه
+
+پیش‌نیاز: Node.js و npm.
+
+```bash
+git clone https://github.com/drydevil2007-git/new_ver.git
+cd new_ver
+npm install
+```
+
+متغیرهای محیطی را از روی نمونه بسازید:
+
+```bash
+cp .env.example .env.local
+```
+
+| متغیر | توضیح |
+| --- | --- |
+| `GEMINI_API_KEY` | کلید سمت سرور Gemini برای مسیرهای هوش مصنوعی |
+| `NEXT_PUBLIC_GEMINI_API_KEY` | اختیاری؛ در محیط production خالی بماند |
+| `APP_URL` | آدرس عمومی سایت، مثلاً `https://danshyar.ir` |
+
+سپس سرور توسعه را اجرا کنید:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+و [http://localhost:3000](http://localhost:3000) را باز کنید.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## اسکریپت‌ها
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| دستور | کاربرد |
+| --- | --- |
+| `npm run dev` | اجرای سرور توسعه |
+| `npm run build` | بیلد production |
+| `npm run start` | اجرای بیلد production |
+| `npm run audit:course-content` | ممیزی کیفیت محتوای درس‌ها |
+| `npm run audit:course-content:check` | همان ممیزی در حالت سخت‌گیرانه (strict) |
+| `npm run test:course-search` | تست جست‌وجوی درس |
+| `npm run generate:command-index` | ساخت ایندکس پالت فرمان (Ctrl+K) |
 
-## Learn More
+## ساختار پروژه
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+├── app/          # مسیرها: courses, lessons, formulas, offline, api
+├── components/   # کامپوننت‌های رابط کاربری و ابزارهای آموزشی
+├── data/         # داده درس‌ها، نقشه ذهنی و محتوای آموزشی
+├── lib/          # جست‌وجوی درس، احراز هویت، پیشرفت مطالعه و API
+└── types/        # تایپ‌های TypeScript
+docs/             # گزارش ممیزی محتوای درس‌ها
+scripts/          # اسکریپت‌های ممیزی، تست و تولید ایندکس
+k8s/              # مانیفست‌های Kubernetes
+public/           # فایل‌های استاتیک و PWA
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## کیفیت محتوا
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+محتوای درس‌ها به‌صورت خودکار ممیزی می‌شود تا تکراری یا ناقص نباشد. طبق آخرین
+گزارش در [`docs/course-content-audit.md`](docs/course-content-audit.md)، هر ۲۶۳
+درس توضیح فاینمن یکتا، سؤال امتحانی یکتا، فهرست منابع مجزا و فیلدهای
+`sourceUrl`، `sourceVersion` و `reviewedAt` دارد.
 
-## Deploy on Vercel
+## استقرار
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+پروژه برای چند مسیر استقرار آماده است:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Firebase Hosting** — با `firebase.json`
+- **Docker** — با `Dockerfile` موجود در ریشه پروژه
+- **Kubernetes** — با مانیفست‌های پوشه `k8s/`
+
+## مشارکت
+
+پیشنهاد یا ایرادی دیدید؟ یک Issue باز کنید یا Pull Request بفرستید. برای تغییر
+محتوای درس‌ها، قبل از ارسال حتماً `npm run audit:course-content:check` را اجرا
+کنید تا ممیزی محتوا پاس شود.
